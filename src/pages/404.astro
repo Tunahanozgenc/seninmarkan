@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Container from '../components/Container.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  title={`404 - Bu sayfa burada değil | ${SITE_CONFIG.siteName}`}
+  description="Aradığınız sayfa mevcut değil veya taşınmış olabilir. Senin Markan ana sayfasına veya demolarına dönebilirsiniz."
+  robots="noindex, follow"
+>
+  <Header />
+
+  <main id="main-content" class="flex-1 flex items-center justify-center py-20 sm:py-28">
+    <Container>
+      <div class="mx-auto max-w-md text-center">
+        <!-- Sade 404 Göstergesi (Aşırı büyük değil) -->
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-mono font-semibold tracking-wider text-slate-400">
+          404
+        </span>
+
+        <h1 class="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          Bu sayfa burada değil.
+        </h1>
+
+        <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Girdiğiniz adres değişmiş, silinmiş veya geçici olarak taşınmış olabilir. İhtiyacınız olan bölüme aşağıdaki bağlantılardan ulaşabilirsiniz.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/"
+            data-cta="404-home"
+            class="rounded-xl bg-blue-600 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+          >
+            Ana Sayfa
+          </a>
+          <a
+            href="/demolar"
+            data-cta="404-demos"
+            class="rounded-xl border border-white/15 bg-white/5 px-6 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors"
+          >
+            Demolar
+          </a>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,635 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SENİN MARKAN - MERKEZİ TASARIM SİSTEMİ & TOKEN ALTYAPISI
+   ========================================================================== */
+
+:root {
+  /* FONT SİSTEMİ (Harici font eklenmeden önce optimize edilmiş sistem font zinciri) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* RENK SİSTEMİ (Merkezi tokenlar - İleride tek noktadan güncellenebilir) */
+  /* Marka Renkleri */
+  --color-brand-primary: #2563eb;       /* Güven veren, modern kurumsal mavi */
+  --color-brand-primary-hover: #1d4ed8; /* Vurgulu durum rengi */
+  --color-brand-accent: #0284c7;        /* İkincil modern aksan */
+  --color-brand-accent-glow: rgba(37, 99, 235, 0.15);
+
+  /* Yüzey / Arka Plan Tokenları */
+  --color-bg-base: #0b0f19;             /* Derin, modern zemin */
+  --color-bg-surface: #111827;          /* Birincil kart/yüzey rengi */
+  --color-bg-surface-elevated: #1f293d; /* Yükseltilmiş katman yüzeyi */
+  --color-bg-subtle: rgba(255, 255, 255, 0.03); /* Hafif zemin ayracı */
+  --color-bg-hover: rgba(255, 255, 255, 0.06);
+
+  /* Tipografi / Metin Tokenları */
+  --color-text-primary: #f8fafc;        /* Yüksek kontrastlı ana metin */
+  --color-text-secondary: #94a3b8;      /* Destekleyici ikincil metin */
+  --color-text-muted: #64748b;          /* Açıklama ve zayıf hiyerarşi */
+  --color-text-inverse: #0b0f19;        /* Ters renk (açık zemin üstü) */
+
+  /* Çerçeve / Kenarlık Tokenları */
+  --color-border-subtle: rgba(255, 255, 255, 0.08); /* Yumuşak çizgi */
+  --color-border-default: rgba(255, 255, 255, 0.14); /* Standart kart sınırı */
+  --color-border-strong: rgba(255, 255, 255, 0.24);  /* Etkileşimde sınır */
+  --color-border-focus: #3b82f6;
+
+  /* Yuvarlaklık / Border Radius Tokenları */
+  --radius-xs: 0.25rem;   /* 4px */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.625rem;  /* 10px */
+  --radius-lg: 0.875rem;  /* 14px */
+  --radius-xl: 1.25rem;   /* 20px */
+  --radius-2xl: 1.75rem;  /* 28px */
+  --radius-full: 9999px;
+
+  /* Gölge Tokenları */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 25px -5px var(--color-brand-accent-glow);
+
+  /* Düzen & Spacing Tokenları */
+  --container-max-width: 78rem; /* ~1248px */
+  --header-height: 4.5rem;      /* 72px */
+  --section-spacing-y: clamp(3.5rem, 6vw, 6.5rem);
+
+  /* MOTION SİSTEMİ (Merkezi Animasyon & Geçiş Tokenları) */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.9, 0.25, 1);
+  --duration-fast: 250ms;
+  --duration-normal: 500ms;
+  --duration-reveal: 700ms;
+  --duration-cinematic: 900ms;
+}
+
+/* Tailwind CSS v4 Tema Haritası */
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --ease-premium: var(--ease-premium);
+  --ease-smooth: var(--ease-smooth);
+  --duration-fast: var(--duration-fast);
+  --duration-normal: var(--duration-normal);
+  --duration-reveal: var(--duration-reveal);
+  --duration-cinematic: var(--duration-cinematic);
+
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-hover: var(--color-brand-primary-hover);
+  --color-brand-accent: var(--color-brand-accent);
+
+  --color-bg-base: var(--color-bg-base);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-elevated: var(--color-bg-surface-elevated);
+  --color-bg-subtle: var(--color-bg-subtle);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-default: var(--color-border-default);
+  --color-border-strong: var(--color-border-strong);
+}
+
+/* ==========================================================================
+   TEMEL DÜZEN VE BODY AYARLARI
+   ========================================================================== */
+
+html {
+  box-sizing: border-box;
+  width: 100%;
+  scrollbar-gutter: stable;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  tab-size: 4;
+  overflow-x: clip;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+/* Metin Seçimi (Selection) */
+::selection {
+  background-color: rgba(37, 99, 235, 0.35);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ERİŞİLEBİLİRLİK & FOCUS-VISIBLE
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+/* Ekran okuyucu yardımcı sınıfı */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Medya & Görsellerin Taşmasını Önleme */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buton ve form kontrolleri tipografi kalıtımı */
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   HERO ANİMASYON & MİKRO ETKİLEŞİM SİSTEMİ
+   ========================================================================== */
+
+@keyframes headerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroMockupIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientFloating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Giriş Animasyon Sınıfları (Staggered Entrance) */
+.hero-anim-header {
+  animation: headerEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-anim-label {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 100ms;
+}
+
+.hero-anim-title {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 180ms;
+}
+
+.hero-anim-desc {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 260ms;
+}
+
+.hero-anim-cta {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 340ms;
+}
+
+.hero-anim-features {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 420ms;
+}
+
+.hero-anim-mockup {
+  animation: heroMockupIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 480ms;
+}
+
+/* Desktop Ortamında Ambient Floating (Mobilde kapalıdır) */
+@media (min-width: 1024px) {
+  .hero-mockup-float {
+    animation: ambientFloating 7s ease-in-out infinite;
+  }
+}
+
+/* Mockup Kart Hover Etkileşimi (Desktop & Hover Destekli) */
+@media (hover: hover) and (min-width: 1024px) {
+  .hero-mockup-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+  }
+  .hero-mockup-card:hover {
+    transform: translateY(-3px) scale(1.008);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px -5px rgba(37, 99, 235, 0.15);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* CTA Buton Mikro Etkileşimleri */
+.btn-primary-interaction {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .btn-primary-interaction:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+  }
+  .btn-primary-interaction:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.3);
+  }
+}
+
+.btn-secondary-interaction {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .btn-secondary-interaction:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  .btn-secondary-interaction:active {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   İŞLETMELERE ÖZEL ÇÖZÜMLER ANİMASYON SİSTEMİ
+   ========================================================================== */
+
+/* Fallback: JS olmayan veya hazır olmayan durumlarda bütün içerik doğrudan ve eksiksiz görünür */
+html:not(.js-ready) .solution-tag-reveal,
+html:not(.js-ready) .solution-title-reveal,
+html:not(.js-ready) .solution-desc-reveal,
+html:not(.js-ready) .solution-card-anim,
+html:not(.js-ready) .story-slide,
+html:not(.js-ready) .story-preview,
+html:not(.js-ready) .package-display-card,
+html:not(.js-ready) [class*="-reveal"],
+html:not(.js-ready) [class*="hero-anim-"] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  animation: none !important;
+  pointer-events: auto !important;
+}
+
+html:not(.js-ready) .package-display-card {
+  display: block !important;
+}
+
+/* Tipografi Reveal Animasyonu */
+.solution-tag-reveal {
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform var(--duration-normal) var(--ease-premium),
+              opacity var(--duration-normal) var(--ease-premium);
+}
+
+.is-revealed .solution-tag-reveal,
+.cozumler-revealed .solution-tag-reveal,
+.hizmetler-revealed .solution-tag-reveal,
+.paketler-revealed .solution-tag-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.solution-title-reveal {
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform var(--duration-reveal) var(--ease-premium) 60ms,
+              opacity var(--duration-normal) var(--ease-premium) 60ms;
+}
+
+.is-revealed .solution-title-reveal,
+.cozumler-revealed .solution-title-reveal,
+.hizmetler-revealed .solution-title-reveal,
+.paketler-revealed .solution-title-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.solution-desc-reveal {
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform var(--duration-reveal) var(--ease-premium) 120ms,
+              opacity var(--duration-reveal) var(--ease-premium) 120ms;
+}
+
+.is-revealed .solution-desc-reveal,
+.cozumler-revealed .solution-desc-reveal,
+.hizmetler-revealed .solution-desc-reveal,
+.paketler-revealed .solution-desc-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Kart Entrance Animasyonu (Fade + TranslateY + Scale 0.985 -> 1) */
+@keyframes solutionCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.solution-card-anim {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+}
+
+.is-revealed .solution-card-anim,
+.cozumler-revealed .solution-card-anim {
+  animation: solutionCardIn var(--duration-reveal) var(--ease-premium) both;
+}
+
+/* Desktop Kademeli (Stagger) Gecikmeler */
+.is-revealed .solution-card-delay-0,
+.cozumler-revealed .solution-card-delay-0 { animation-delay: 40ms; }
+.is-revealed .solution-card-delay-1,
+.cozumler-revealed .solution-card-delay-1 { animation-delay: 140ms; }
+.is-revealed .solution-card-delay-2,
+.cozumler-revealed .solution-card-delay-2 { animation-delay: 240ms; }
+.is-revealed .solution-card-delay-3,
+.cozumler-revealed .solution-card-delay-3 { animation-delay: 340ms; }
+
+
+/* Mobilde Hızlı ve Akıcı Stagger */
+@media (max-width: 767px) {
+  .cozumler-revealed .solution-card-delay-0 { animation-delay: 20ms; }
+  .cozumler-revealed .solution-card-delay-1 { animation-delay: 70ms; }
+  .cozumler-revealed .solution-card-delay-2 { animation-delay: 120ms; }
+  .cozumler-revealed .solution-card-delay-3 { animation-delay: 170ms; }
+}
+
+/* Çözüm Kartı Hover & Mikro-Etkileşimleri */
+.solution-card {
+  transition: transform var(--duration-fast) var(--ease-premium),
+              border-color var(--duration-fast) ease,
+              box-shadow var(--duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .solution-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 0 30px -5px rgba(37, 99, 235, 0.14);
+  }
+
+  .solution-card:hover .solution-preview {
+    transform: scale(1.01);
+  }
+
+  .solution-card:hover .solution-cta-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* UI Preview Alanı Görsel Derinlik & Scale */
+.solution-preview {
+  transform: scale(0.99);
+  transition: transform var(--duration-normal) var(--ease-premium);
+}
+
+.cozumler-revealed .solution-preview {
+  transform: scale(1);
+}
+
+.solution-cta-arrow {
+  transition: transform var(--duration-fast) var(--ease-premium);
+}
+
+/* ==========================================================================
+   HİZMETLER STORYTELLING SİSTEMİ
+   ========================================================================== */
+
+.hizmetler-revealed .solution-tag-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hizmetler-revealed .solution-title-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hizmetler-revealed .solution-desc-reveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Desktop Storytelling Slayt Geçişleri */
+/* Desktop Storytelling Slayt Geçişleri (500-750ms aralığı, zero-shift, controlled opacity/transform) */
+.story-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium),
+              visibility 600ms var(--ease-premium);
+  will-change: opacity, transform;
+}
+
+.story-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Desktop Storytelling UI Önizleme Geçişleri */
+.story-preview {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.98) translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 650ms var(--ease-premium),
+              transform 650ms var(--ease-premium),
+              visibility 650ms var(--ease-premium);
+  will-change: opacity, transform;
+}
+
+.story-preview.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* İlerleme Çubuğu & Adım Belirteçleri */
+.story-progress-bar {
+  transition: width var(--duration-fast) var(--ease-premium);
+}
+
+.story-step-dot {
+  transition: all var(--duration-fast) var(--ease-premium);
+}
+
+/* ==========================================================================
+   REDUCED MOTION DESTEĞİ
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-header,
+  .hero-anim-label,
+  .hero-anim-title,
+  .hero-anim-desc,
+  .hero-anim-cta,
+  .hero-anim-features,
+  .hero-anim-mockup,
+  .hero-mockup-float {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-mockup-card,
+  .btn-primary-interaction,
+  .btn-secondary-interaction {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-mockup-card:hover,
+  .btn-primary-interaction:hover,
+  .btn-secondary-interaction:hover {
+    transform: none !important;
+  }
+
+  .solution-tag-reveal,
+  .solution-title-reveal,
+  .solution-desc-reveal,
+  .solution-card-anim,
+  .solution-preview,
+  .cozumler-revealed .solution-card-anim,
+  .cozumler-revealed .solution-preview {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .solution-card,
+  .solution-cta-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .solution-card:hover,
+  .solution-card:hover .solution-preview,
+  .solution-card:hover .solution-cta-arrow {
+    transform: none !important;
+  }
+
+  .story-slide,
+  .story-preview {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+
+  .package-display-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PAKETLER DENEYİMİ YARDIMCI VE GEÇİŞ SINIFLARI
+   ========================================================================== */
+.package-display-card {
+  will-change: opacity, transform;
+}
+
+.package-display-card.is-active {
+  transform: translateY(0) scale(1);
+}
+
+.package-display-card:not(.is-active) {
+  transform: translateY(10px) scale(0.99);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

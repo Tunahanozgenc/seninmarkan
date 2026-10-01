@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../config/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  robots?: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title = `${SITE_CONFIG.siteName} | Yerel İşletmelere Özel Web ve Dijital Sistemler`,
+  description = SITE_CONFIG.description,
+  canonical,
+  ogImage = SITE_CONFIG.ogImage,
+  robots = 'index, follow',
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalURL = canonical || (Astro.url ? Astro.url.href : `${SITE_CONFIG.siteUrl}/`);
+const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl}${ogImage}`;
+
+// Doğrulanabilir Schema / JSON-LD Altyapısı (Uydurma veri yok)
+const schemaGraph: any[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    'name': SITE_CONFIG.siteName,
+    'url': SITE_CONFIG.siteUrl,
+    'logo': `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.mark}`,
+    'description': SITE_CONFIG.description,
+    ...(SITE_CONFIG.location ? { 'address': { '@type': 'PostalAddress', 'addressCountry': 'TR', 'addressLocality': SITE_CONFIG.location } } : {}),
+    ...(SITE_CONFIG.email ? { 'email': SITE_CONFIG.email } : {}),
+    ...(SITE_CONFIG.whatsappNumber ? { 'telephone': `+${SITE_CONFIG.whatsappNumber}` } : {})
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    'url': SITE_CONFIG.siteUrl,
+    'name': SITE_CONFIG.siteName,
+    'publisher': { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    'inLanguage': 'tr-TR'
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalURL}#webpage`,
+    'url': canonicalURL,
+    'name': title,
+    'description': description,
+    'isPartOf': { '@id': `${SITE_CONFIG.siteUrl}/#website` },
+    'inLanguage': 'tr-TR'
+  }
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  schemaGraph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalURL}#breadcrumb`,
+    'itemListElement': breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': crumb.url.startsWith('http') ? crumb.url : `${SITE_CONFIG.siteUrl}${crumb.url}`
+    }))
+  });
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph
+});
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- Karakter Kümesi ve Görüntü Alanı -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Temel SEO Metadata -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#0b0f19" />
+
+    <!-- İkonlar -->
+    <link rel="icon" type="image/svg+xml" href={SITE_CONFIG.favicon} />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Open Graph / Sosyal Medya Temeli -->
+    <meta property="og:site_name" content={SITE_CONFIG.siteName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={fullOgImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImageUrl} />
+
+    <!-- JSON-LD Structured Data (Doğrulanmış ve Uydurma Verisiz) -->
+    <script type="application/ld+json" set:html={jsonLdString} />
+
+    <!-- Progressive Enhancement: JS Durumu -->
+    <script is:inline>
+      document.documentElement.classList.add('js-ready');
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#0b0f19] text-[#f8fafc] antialiased overflow-x-clip w-full m-0">
+    <!-- Erişilebilirlik İçin İçeriğe Atla Bağlantısı -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none"
+    >
+      İçeriğe Atla
+    </a>
+
+    <slot />
+
+    <!-- Genel Görünürlük ve Reveal Güvence Betiği -->
+    <script is:inline>
+      (function() {
+        const revealAll = () => {
+          document.querySelectorAll('section, .reveal-pending').forEach(el => {
+            el.classList.add('is-revealed', 'cozumler-revealed', 'hizmetler-revealed', 'paketler-revealed');
+          });
+        };
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          revealAll();
+          return;
+        }
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed', 'cozumler-revealed', 'hizmetler-revealed', 'paketler-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '100px 0px 50px 0px', threshold: 0.01 });
+
+          document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+        } else {
+          revealAll();
+        }
+
+        // Asla görünmez kalmama emniyet kemeri (2 saniye sonra otomatik açılış)
+        window.addEventListener('load', () => {
+          setTimeout(revealAll, 2000);
+        });
+      })();
+    </script>
+  </body>
+</html>

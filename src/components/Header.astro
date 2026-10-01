@@ -1,0 +1,193 @@
+---
+import Container from './Container.astro';
+import BrandLogo from './BrandLogo.astro';
+
+const navItems = [
+  { label: 'Çözümler', href: '/#cozumler' },
+  { label: 'Hizmetler', href: '/#hizmetler' },
+  { label: 'Paketler', href: '/#paketler' },
+  { label: 'Demolar', href: '/demolar' },
+  { label: 'Nasıl Çalışır?', href: '/#nasil-calisir' },
+  { label: 'Hakkımızda', href: '/#hakkimizda' },
+  { label: 'İletişim', href: '/iletisim' },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 w-full border-b border-white/8 bg-[#0b0f19]/80 backdrop-blur-md transition-[padding,background-color,border-color] duration-200 hero-anim-header"
+>
+  <Container class="flex items-center justify-between h-[4.5rem]">
+    <!-- Marka / Logo -->
+    <BrandLogo size="md" />
+
+    <!-- Masaüstü Navigasyon -->
+    <nav aria-label="Ana Navigasyon" class="hidden lg:flex items-center gap-7">
+      <ul class="flex items-center gap-5">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-xs font-medium text-slate-300 transition-colors hover:text-white"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- CTA Buton -->
+      <a
+        href="/#teklif-hesapla"
+        data-cta="header-quote"
+        class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 shadow-sm"
+      >
+        Teklif Al
+      </a>
+    </nav>
+
+    <!-- Mobil Menü Butonu -->
+    <div class="flex items-center lg:hidden">
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+        aria-label="Menüyü Aç"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <!-- Hamburger Icon -->
+        <svg
+          id="menu-open-icon"
+          class="h-6 w-6 block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <!-- Close Icon -->
+        <svg
+          id="menu-close-icon"
+          class="h-6 w-6 hidden"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </Container>
+
+  <!-- Mobil Drawer / Dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden border-b border-white/8 bg-[#0b0f19]/95 px-4 pt-3 pb-6 backdrop-blur-xl lg:hidden transition-all duration-200"
+    aria-label="Mobil Gezinme"
+  >
+    <Container>
+      <nav class="flex flex-col space-y-3">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+        <div class="pt-3 border-t border-white/8 flex flex-col gap-2">
+          <a
+            href="/#teklif-hesapla"
+            data-cta="mobile-menu-quote"
+            class="mobile-nav-link flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+          >
+            Teklif Al
+          </a>
+          <a
+            href="/iletisim"
+            data-cta="mobile-menu-contact"
+            class="mobile-nav-link flex w-full items-center justify-center rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+          >
+            İletişim & Proje Talebi
+          </a>
+        </div>
+      </nav>
+    </Container>
+  </div>
+</header>
+
+<script>
+  function setupHeader() {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+    const navLinks = document.querySelectorAll('.mobile-nav-link');
+    const header = document.getElementById('site-header');
+
+    if (!toggleBtn || !menu) return;
+
+    const activeBtn = toggleBtn as HTMLButtonElement;
+    const activeMenu = menu as HTMLElement;
+
+    let isOpen = false;
+
+    function openMenu() {
+      isOpen = true;
+      activeBtn.setAttribute('aria-expanded', 'true');
+      activeBtn.setAttribute('aria-label', 'Menüyü Kapat');
+      activeMenu.classList.remove('hidden');
+      openIcon?.classList.add('hidden');
+      closeIcon?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      isOpen = false;
+      activeBtn.setAttribute('aria-expanded', 'false');
+      activeBtn.setAttribute('aria-label', 'Menüyü Aç');
+      activeMenu.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    // Close on nav link click
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (isOpen) closeMenu();
+      });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+
+    // Close on click outside
+    document.addEventListener('click', (e) => {
+      if (isOpen && !header?.contains(e.target as Node)) {
+        closeMenu();
+      }
+    });
+  }
+
+  setupHeader();
+  document.addEventListener('astro:page-load', setupHeader);
+</script>

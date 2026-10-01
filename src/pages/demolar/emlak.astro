@@ -1,0 +1,405 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const propertyItems = [
+  {
+    id: 'eml-101',
+    title: 'Boğaz Manzaralı Bahçe Dubleksi',
+    category: 'satilik',
+    type: 'Konut / Dubleks',
+    location: 'Bebek, Beşiktaş / İstanbul',
+    specs: '4+1 • 260 m² • 2 Banyo • Özel Teras',
+    badge: 'Öne Çıkan Portföy',
+    priceStatus: 'Portföy Yetki Belgeli',
+    consultant: 'Mehmet Yılmaz',
+    icon: '🏡'
+  },
+  {
+    id: 'eml-102',
+    title: 'Modern Müstakil Havuzlu Villa',
+    category: 'satilik',
+    type: 'Lüks Villa',
+    location: 'Göktürk, Eyüpsultan / İstanbul',
+    specs: '5+2 • 420 m² • Müstakil Bahçe & Havuz',
+    badge: 'Yeni Portföy',
+    priceStatus: 'Ekspertiz Raporlu',
+    consultant: 'Selin Demir',
+    icon: '🏰'
+  },
+  {
+    id: 'eml-103',
+    title: 'Plaza Katı Prestijli Ofis Alanı',
+    category: 'kiralik',
+    type: 'Ticari / Ofis',
+    location: 'Levent, Şişli / İstanbul',
+    specs: 'Açık Ofis • 185 m² • Metro Bağlantılı',
+    badge: 'Hemen Taşınmaya Hazır',
+    priceStatus: 'Kiralık Portföy',
+    consultant: 'Mehmet Yılmaz',
+    icon: '🏢'
+  },
+  {
+    id: 'eml-104',
+    title: 'Geniş Balkonlu Şehir Dairesi',
+    category: 'kiralik',
+    type: 'Rezidans Daire',
+    location: 'Kadıköy, Moda / İstanbul',
+    specs: '3+1 • 135 m² • Deniz & Park Manzaralı',
+    badge: 'Yüksek Talep',
+    priceStatus: 'Kiralık Portföy',
+    consultant: 'Selin Demir',
+    icon: '🌆'
+  }
+];
+
+const demoHighlights = [
+  { step: '01', title: 'Portföy Arama & Filtreleme', desc: 'Satılık, kiralık, konut ve ticari kategorilerinde anında filtreleme.' },
+  { step: '02', title: 'Zengin İlan Kartları', desc: 'Metrekare, oda sayısı, konum ve özellik rozetleriyle donatılmış net sunum.' },
+  { step: '03', title: 'Doğrudan Portföy WhatsApp Hattı', desc: 'İlan kodu otomatik mesaja eklenerek tek tıkla danışmana bağlanma.' },
+  { step: '04', title: 'Yer Gösterme Randevusu', desc: 'Müşterinin uygun gün ve saat diliminde yer görme talebi oluşturabilmesi.' },
+  { step: '05', title: 'Danışman & Yetki Güvencesi', desc: 'Müşteriye güven veren kurumsal emlak ofisi ve danışman profili.' }
+];
+---
+
+<DemoLayout
+  title="Vesta Gayrimenkul & Yatırım | Lüks Emlak & Portföy Demo Vitrini"
+  description="Senin Markan tarafından hazırlanan gayrimenkul danışmanlıkları ve emlak ofislerine özel modern web sitesi ve portföy yönetim demosu."
+  sectorName="Emlak & Gayrimenkul"
+  badgeColor="bg-amber-600"
+>
+  <!-- Emlak Üst Barı -->
+  <header class="border-b border-amber-500/20 bg-black/50 px-6 py-5">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🏛️</span>
+        <div>
+          <span class="font-serif text-lg font-bold tracking-widest text-amber-200">VESTA GAYRİMENKUL</span>
+          <span class="block text-[10px] tracking-wider text-amber-500/80 uppercase">Lüks Konut & Yatırım Danışmanlığı</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-amber-100/80">
+        <a href="#portfoy" class="hover:text-amber-300 transition-colors">Portföy</a>
+        <a href="#filtre" class="hover:text-amber-300 transition-colors">İlan Ara</a>
+        <a href="#danismanlar" class="hover:text-amber-300 transition-colors">Danışmanlar</a>
+        <a href="#yer-gosterme" class="hover:text-amber-300 transition-colors">Yer Gösterme Talebi</a>
+      </nav>
+
+      <a
+        href="https://wa.me/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
+      >
+        WhatsApp Portföy Hattı
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="relative overflow-hidden py-16 lg:py-24 border-b border-white/8 bg-gradient-to-b from-black via-slate-950 to-slate-900">
+    <div class="mx-auto max-w-5xl px-4 text-center">
+      <span class="inline-block rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-amber-300">
+        Seçkin Portföy & Profesyonel Danışmanlık
+      </span>
+      <h1 class="mt-6 font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
+        Hayalinizdeki Yaşam Alanını <span class="italic text-amber-200">Keşfedin</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Yetki belgeli lüks konutlar, modern villalar ve ticari gayrimenkulleri detaylarıyla inceleyin; danışmanımızla tek tıkla yer gösterme randevusu planlayın.
+      </p>
+
+      <!-- Hızlı Filtre Arama Çubuğu -->
+      <div id="filtre" class="mt-10 mx-auto max-w-3xl rounded-2xl border border-white/12 bg-slate-900/90 p-4 shadow-2xl backdrop-blur-md">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1 text-left">Durum</label>
+            <select id="filter-type" class="w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-amber-400">
+              <option value="all">Tüm İlanlar</option>
+              <option value="satilik">Satılık</option>
+              <option value="kiralik">Kiralık</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1 text-left">Bölge</label>
+            <select id="filter-location" class="w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-amber-400">
+              <option value="all">Tüm Bölgeler</option>
+              <option value="bebek">Beşiktaş / Bebek</option>
+              <option value="gokturk">Eyüpsultan / Göktürk</option>
+              <option value="levent">Şişli / Levent</option>
+              <option value="kadikoy">Kadıköy / Moda</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1 text-left">Mülk Tipi</label>
+            <select class="w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-amber-400">
+              <option value="all">Tüm Tipler</option>
+              <option value="konut">Konut & Daire</option>
+              <option value="villa">Müstakil Villa</option>
+              <option value="ticari">Ticari & Ofis</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button
+              type="button"
+              id="filter-submit-btn"
+              class="w-full rounded-lg bg-amber-500 py-2 px-4 font-semibold text-slate-950 hover:bg-amber-400 transition-colors"
+            >
+              Filtrele
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İlanlar Portföy Bölümü -->
+  <section id="portfoy" class="py-16 sm:py-20 lg:py-24 border-b border-white/8 bg-[#090d18]">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/8 pb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">PORTFÖY VİTRİNİ</span>
+          <h2 class="mt-1 font-serif text-2xl sm:text-3xl text-white">Öne Çıkan Gayrimenkuller</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" data-filter="all" class="portfolio-tab rounded-lg bg-amber-500 text-slate-950 px-3 py-1 font-semibold">Tümü</button>
+          <button type="button" data-filter="satilik" class="portfolio-tab rounded-lg border border-white/10 bg-white/5 text-slate-300 px-3 py-1 hover:border-amber-400">Satılık</button>
+          <button type="button" data-filter="kiralik" class="portfolio-tab rounded-lg border border-white/10 bg-white/5 text-slate-300 px-3 py-1 hover:border-amber-400">Kiralık</button>
+        </div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8" id="properties-grid">
+        {propertyItems.map((item) => (
+          <article
+            class="property-card rounded-2xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between transition-all hover:border-amber-400/40 hover:bg-slate-900"
+            data-category={item.category}
+          >
+            <div>
+              <!-- Üst Kart Görseli Mockup -->
+              <div class="h-44 rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/20 border border-white/8 flex flex-col items-center justify-center p-4 relative overflow-hidden mb-5">
+                <span class="text-5xl mb-2">{item.icon}</span>
+                <span class="text-xs text-amber-300 font-mono">{item.type}</span>
+                <span class="absolute top-3 left-3 rounded-full bg-amber-500/20 border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-bold text-amber-300 uppercase">
+                  {item.badge}
+                </span>
+                <span class="absolute top-3 right-3 text-[10px] text-slate-400 font-mono">
+                  {item.id}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>📍 {item.location}</span>
+                <span class="rounded bg-white/5 px-2 py-0.5 text-[10px] text-emerald-400">{item.priceStatus}</span>
+              </div>
+
+              <h3 class="text-lg font-bold text-white mt-1">
+                {item.title}
+              </h3>
+
+              <p class="text-xs text-slate-300 mt-2 font-mono bg-white/[0.02] p-2 rounded-lg border border-white/6">
+                📐 {item.specs}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/8 flex items-center justify-between gap-3 text-xs">
+              <span class="text-slate-400">Danışman: <strong class="text-white">{item.consultant}</strong></span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-property-title={item.title}
+                  data-property-id={item.id}
+                  class="property-inquiry-btn rounded-lg bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 font-semibold text-amber-300 hover:bg-amber-500/20"
+                >
+                  Sunum İste
+                </button>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(`Merhaba, Vesta Gayrimenkul ${item.id} kodlu "${item.title}" portföyü hakkında bilgi ve sunum almak istiyorum.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500 transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Yer Gösterme & Randevu Formu -->
+  <section id="yer-gosterme" class="py-16 sm:py-20 border-b border-white/8 bg-black/60">
+    <div class="mx-auto max-w-3xl px-4">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">BİREBİR ZİYARET</span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Yer Gösterme Talebi Oluşturun</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          İlgilendiğiniz portföyü yerinde görmek için uygun zamanınızı belirtin; danışmanımız randevuyu onaylasın.
+        </p>
+      </div>
+
+      <form id="emlak-randevu-form" class="rounded-2xl border border-white/10 bg-slate-900/90 p-6 sm:p-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">Adınız Soyadınız</label>
+            <input type="text" name="fullname" required placeholder="Örn: Ahmet Yılmaz" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">Telefon Numaranız</label>
+            <input type="tel" name="phone" required placeholder="05XX XXX XX XX" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">İlgilenilen Portföy</label>
+            <select name="property" id="emlak-form-property" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-amber-400">
+              <option value="Boğaz Manzaralı Bahçe Dubleksi">Boğaz Manzaralı Bahçe Dubleksi (EML-101)</option>
+              <option value="Modern Müstakil Havuzlu Villa">Modern Müstakil Havuzlu Villa (EML-102)</option>
+              <option value="Plaza Katı Prestijli Ofis Alanı">Plaza Katı Prestijli Ofis Alanı (EML-103)</option>
+              <option value="Geniş Balkonlu Şehir Dairesi">Geniş Balkonlu Şehir Dairesi (EML-104)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">Tercih Edilen Zaman</label>
+            <select name="timeslot" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-amber-400">
+              <option value="Hafta İçi Öğleden Sonra">Hafta İçi (14:00 - 17:00)</option>
+              <option value="Cumartesi Sabah">Cumartesi Sabah (10:00 - 13:00)</option>
+              <option value="Pazar Günü">Pazar Günü Özel Randevu</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-amber-500 py-3 text-xs sm:text-sm font-semibold text-slate-950 hover:bg-amber-400 transition-colors shadow-lg shadow-amber-900/30"
+        >
+          Yer Gösterme Randevusu Talep Et
+        </button>
+
+        <!-- Dürüst Demo Bildirim Kutusu -->
+        <div id="emlak-form-status" class="hidden rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 text-xs space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+            <span class="font-bold text-amber-300 uppercase font-mono tracking-wider">Demo Talep Önizlemesi</span>
+          </div>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            Bu sayfa bir vitrin demosu olduğu için veritabanına kayıt yazılmamıştır. Gerçek sistemde bu talep anında emlak ofisi CRM sistemine ve danışmanın telefonuna bildirim olarak iletilir.
+          </p>
+          <a
+            id="emlak-whatsapp-transfer"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+          >
+            <span>Talebi WhatsApp Danışmanına İlet</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- BU DEMODA NELER GÖRÜYORSUNUZ? (Tanıtım & Satış Sunum Alanı)               -->
+  <!-- ========================================================================= -->
+  <section class="py-16 sm:py-20 border-b border-white/8 bg-slate-950">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">SİSTEM ÖZELLİKLERİ</span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Bu Demoda Neler Görüyorsunuz?</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Gayrimenkul ofisinizin dijital itibarını güçlendiren ve müşteri taleplerini düzenleyen temel bileşenler.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {demoHighlights.map((hl) => (
+          <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+            <span class="font-mono text-sm font-bold text-amber-400">{hl.step}</span>
+            <h3 class="text-sm font-bold text-white">{hl.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{hl.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    function setupEmlakDemo() {
+      // Filtreleme Tabları
+      const tabs = document.querySelectorAll('.portfolio-tab');
+      const cards = document.querySelectorAll('.property-card');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('bg-amber-500', 'text-slate-950');
+            t.classList.add('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+          });
+          tab.classList.add('bg-amber-500', 'text-slate-950');
+          tab.classList.remove('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+
+          const filter = tab.getAttribute('data-filter') || 'all';
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              (card as HTMLElement).style.display = 'flex';
+            } else {
+              (card as HTMLElement).style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Hızlı Form Eşleştirme
+      const inquiryButtons = document.querySelectorAll('.property-inquiry-btn');
+      const propertySelect = document.getElementById('emlak-form-property') as HTMLSelectElement | null;
+      inquiryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-property-title');
+          if (propertySelect && title) {
+            for (let i = 0; i < propertySelect.options.length; i++) {
+              if (propertySelect.options[i].text.includes(title)) {
+                propertySelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          const formSec = document.getElementById('yer-gosterme');
+          formSec?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Form Gönderim Simülasyonu
+      const form = document.getElementById('emlak-randevu-form') as HTMLFormElement | null;
+      const statusBox = document.getElementById('emlak-form-status');
+      const transferBtn = document.getElementById('emlak-whatsapp-transfer') as HTMLAnchorElement | null;
+
+      if (form && statusBox && transferBtn) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = (data.get('fullname') as string || '').trim();
+          const phone = (data.get('phone') as string || '').trim();
+          const prop = data.get('property') as string || '';
+          const slot = data.get('timeslot') as string || '';
+
+          if (!name || !phone) return;
+
+          const msg = `Merhaba, Vesta Gayrimenkul portföyü için yer gösterme randevusu talep ediyorum:\n\nİsim: ${name}\nTelefon: ${phone}\nPortföy: ${prop}\nZaman: ${slot}\n\nUygunluğunuzu teyit edebilir misiniz?`;
+          transferBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          statusBox.classList.remove('hidden');
+          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    setupEmlakDemo();
+    document.addEventListener('astro:page-load', setupEmlakDemo);
+  </script>
+</DemoLayout>

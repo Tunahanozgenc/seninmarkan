@@ -1,0 +1,298 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Container from '../components/Container.astro';
+import { SITE_CONFIG, buildWhatsAppUrl, hasDirectWhatsApp } from '../config/site';
+
+const directWhatsAppAvailable = hasDirectWhatsApp();
+const defaultWaUrl = buildWhatsAppUrl({
+  context: 'Genel İletişim',
+  customMessage: 'Merhaba Senin Markan, işletmem için web çözümleri hakkında bilgi almak istiyorum.'
+});
+---
+
+<Layout
+  title={`İletişim | ${SITE_CONFIG.siteName}`}
+  description="İşletmenize özel web sitesi, randevu ve dijital sistemler hakkında projenizi konuşalım. Senin Markan iletişim kanalları."
+  canonical={`${SITE_CONFIG.siteUrl}/iletisim`}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1 py-16 sm:py-24">
+    <Container>
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 text-xs font-medium text-slate-400">
+        <a href="/" class="hover:text-white transition-colors">Ana Sayfa</a>
+        <span>/</span>
+        <span class="text-blue-400">İletişim</span>
+      </nav>
+
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <!-- Sol Kolon: Projenizi Konuşalım -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+              BİRLİKTE ÜRETELİM
+            </span>
+
+            <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Projenizi konuşalım.
+            </h1>
+
+            <p class="mt-4 text-base text-slate-300 leading-relaxed sm:text-lg">
+              İşletmenizin dijitalde müşteriyi nasıl karşılayacağını, hangi özelliklere ihtiyacı olduğunu birlikte belirleyelim.
+            </p>
+
+            <div class="mt-10 space-y-6">
+              <!-- Durum Rozeti -->
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400">
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-white">Çalışma Durumu</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">{SITE_CONFIG.statusBadge}</p>
+                  <p class="text-xs text-slate-500 mt-1 font-mono">{SITE_CONFIG.supportHours}</p>
+                </div>
+              </div>
+
+              <!-- Lokasyon -->
+              {SITE_CONFIG.location && (
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
+                    📍
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-white">Lokasyon</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">{SITE_CONFIG.location}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Tüm Türkiye'deki yerel işletmelere uzaktan ve yerinde hizmet.</p>
+                  </div>
+                </div>
+              )}
+
+              <!-- WhatsApp Doğrudan Kanalı -->
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400">
+                  💬
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-white">Hızlı Yanıt</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    Proje sorularınız ve kapsam belirleme için WhatsApp üzerinden hızlıca iletişime geçebilirsiniz.
+                  </p>
+                  <a
+                    href={defaultWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="whatsapp-contact-page"
+                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                  >
+                    <span>WhatsApp Hattını Başlat</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stüdyo Güvencesi -->
+          <div class="mt-12 rounded-2xl border border-white/8 bg-slate-900/40 p-5 text-xs text-slate-400">
+            <span class="font-semibold text-slate-200 block mb-1">✓ Şeffaf Süreç Sözü</span>
+            Görüşmelerimizde gereksiz teknik karmaşadan uzak durur; ihtiyacınız olan doğru kapsamı net bütçeyle sunarız.
+          </div>
+        </div>
+
+        <!-- Sağ Kolon: İletişim Formu -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-white/12 bg-slate-900/70 p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+            <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Proje Bilgileri
+            </h2>
+            <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+              Aşağıdaki formu doldurarak projenizin ana hatlarını bize iletebilirsiniz.
+            </p>
+
+            <!-- Dürüst Bilgilendirme Notu -->
+            <div class="mt-6 rounded-xl border border-blue-500/20 bg-blue-950/20 p-4 text-xs text-slate-300">
+              <span class="font-semibold text-blue-300 block mb-0.5">💡 Demo Sürümü Bilgilendirmesi</span>
+              Sitemiz üçüncü taraf sunucu veritabanı barındırmaz. Formu doldurduğunuzda bilgileriniz güvenli bir mesaj formatına dönüştürülerek doğrudan WhatsApp veya e-posta taslağınıza aktarılır.
+            </div>
+
+            <form id="contact-form" class="mt-6 space-y-5" novalidate>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <!-- Ad Soyad -->
+                <div>
+                  <label for="contact-name" class="block text-xs font-medium text-slate-300 mb-1.5">
+                    Adınız & Soyadınız <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    required
+                    placeholder="Örn: Ahmet Yılmaz"
+                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+
+                <!-- İşletme Adı -->
+                <div>
+                  <label for="contact-business" class="block text-xs font-medium text-slate-300 mb-1.5">
+                    İşletme Adınız <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-business"
+                    name="business"
+                    required
+                    placeholder="Örn: Moda Kuyumculuk"
+                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <!-- İletişim Kanalı (Telefon veya E-posta) -->
+                <div>
+                  <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">
+                    Telefon veya E-posta <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-info"
+                    name="contactInfo"
+                    required
+                    placeholder="05XX XXX XX XX veya e-posta"
+                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+
+                <!-- İhtiyaç Duyulan Çözüm -->
+                <div>
+                  <label for="contact-solution" class="block text-xs font-medium text-slate-300 mb-1.5">
+                    İhtiyaç Duyulan Çözüm
+                  </label>
+                  <select
+                    id="contact-solution"
+                    name="solution"
+                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  >
+                    <option value="Kurumsal Web Sitesi">Kurumsal Web Sitesi</option>
+                    <option value="Ürün / Vitrin Kataloğu">Ürün / Vitrin Kataloğu</option>
+                    <option value="Online Randevu & Takvim">Online Randevu & Takvim</option>
+                    <option value="Restoran QR & Dijital Menü">Restoran QR & Dijital Menü</option>
+                    <option value="Kapsamlı Özel Proje">Kapsamlı Özel Proje</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mesaj / Not -->
+              <div>
+                <label for="contact-message" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Projeniz Hakkında Kısa Not
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Mevcut bir siteniz var mı? Özel olarak istediğiniz bir özellik bulunuyor mu?"
+                  class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                ></textarea>
+              </div>
+
+              <!-- Geri Bildirim Alanı -->
+              <div id="contact-feedback" class="hidden rounded-xl p-4 text-xs"></div>
+
+              <!-- Gönderim Butonları -->
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="submit"
+                  id="contact-submit-btn"
+                  data-cta="contact-submit"
+                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-colors"
+                >
+                  <span>WhatsApp ile Talebi Başlat</span>
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+
+                <a
+                  href="/#teklif-hesapla"
+                  data-cta="contact-quote-link"
+                  class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                >
+                  Otomatik Fiyat Analizi
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    (function() {
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('contact-feedback');
+
+      if (!form) return;
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('contact-name');
+        const businessInput = document.getElementById('contact-business');
+        const infoInput = document.getElementById('contact-info');
+        const solutionSelect = document.getElementById('contact-solution');
+        const messageInput = document.getElementById('contact-message');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const business = businessInput ? businessInput.value.trim() : '';
+        const contactInfo = infoInput ? infoInput.value.trim() : '';
+        const solution = solutionSelect ? solutionSelect.value : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+
+        if (!name || !business || !contactInfo) {
+          if (feedback) {
+            feedback.className = 'rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 text-xs text-rose-300 block';
+            feedback.innerHTML = 'Lütfen adınızı, işletme adınızı ve iletişim bilginizi eksiksiz giriniz.';
+          }
+          return;
+        }
+
+        // WhatsApp Mesaj Taslağı Oluştur
+        const textParts = [
+          'Merhaba Senin Markan, iletişim formu üzerinden talep oluşturuyorum:',
+          '',
+          `* Ad Soyad: ${name}`,
+          `* İşletme: ${business}`,
+          `* İletişim: ${contactInfo}`,
+          `* İhtiyaç: ${solution}`
+        ];
+
+        if (message) {
+          textParts.push(`* Not: ${message}`);
+        }
+
+        textParts.push('', 'Bu proje için uygun zamanınızda görüşmek istiyorum.');
+        const fullMessage = textParts.join('\n');
+        const targetUrl = 'https://wa.me/?text=' + encodeURIComponent(fullMessage);
+
+        if (feedback) {
+          feedback.className = 'rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 block';
+          feedback.innerHTML = 'Talebiniz hazırlandı! Şimdi WhatsApp uygulaması açılarak mesajınız aktarılıyor...';
+        }
+
+        setTimeout(function() {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }, 600);
+      });
+    })();
+  </script>
+</Layout>

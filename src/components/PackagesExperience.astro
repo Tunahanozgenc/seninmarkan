@@ -1,0 +1,925 @@
+---
+import Container from './Container.astro';
+import {
+  PACKAGES,
+  PACKAGE_COMPARISON_MATRIX,
+  MANAGEMENT_LEVELS,
+  DELIVERY_ITEMS,
+  MAINTENANCE_OPTIONS,
+  DOMAIN_HOSTING_GUIDE,
+  GROWTH_LADDER_STEPS,
+  DECISION_GUIDE_ITEMS,
+  RESPONSIVE_VS_NATIVE,
+  PAYMENT_ARCHITECTURE_INFO
+} from '../config/solutions';
+---
+
+<section
+  id="paketler"
+  aria-labelledby="paketler-title"
+  class="is-revealed paketler-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#080d1a]"
+>
+  <!-- Arka plan zarif derinlik ışığı (Taşma korumalı) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div
+      class="absolute -top-24 left-1/3 h-[32rem] w-[32rem] rounded-full bg-blue-600/5 blur-[120px]"
+    ></div>
+    <div
+      class="absolute bottom-10 right-10 h-[28rem] w-[28rem] rounded-full bg-indigo-600/5 blur-[100px]"
+    ></div>
+  </div>
+
+  <Container>
+    <!-- Section Başlık Alanı -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div class="overflow-hidden inline-block">
+        <span class="solution-tag-reveal inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+          ÇÖZÜM KAPSAMLARI & SATIŞ ŞEFFAFLIĞI
+        </span>
+      </div>
+
+      <div class="mt-4">
+        <h2
+          id="paketler-title"
+          class="solution-title-reveal text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+        >
+          Pakette ne var, ne yok? Tamamen net.
+        </h2>
+      </div>
+
+      <p class="solution-desc-reveal mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        Fiyat manipülasyonu veya gizli maddeler yok. 4 ana çözümümüzün her birinde ne elde edeceğinizi, hangi yönetim panelini kullanacağınızı ve nelerin ayrı proje olduğunu açıkça listeliyoruz.
+      </p>
+
+      <!-- Temel İlke Rozetleri -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-medium text-emerald-300">
+          <span>✓</span>
+          <span>Her çözümde yönetim paneli vardır</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 font-medium text-indigo-300">
+          <span>📱</span>
+          <span>Mobil uygulama ayrı seçenektir</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-medium text-amber-300">
+          <span>💳</span>
+          <span>Ödeme tek sağlayıcı olarak seçilir</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 1. ETKİLEŞİMLİ 4 ANA PAKET SEÇİM DENEYİMİ                                 -->
+    <!-- ========================================================================= -->
+    <div class="mt-12 sm:mt-16">
+      
+      <!-- Paket Seçim Segment Kontrolleri -->
+      <div class="flex items-center justify-start lg:justify-center overflow-x-auto pb-4 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="inline-flex items-center rounded-2xl border border-white/10 bg-slate-900/90 p-1.5 backdrop-blur-md gap-1 sm:gap-2" role="tablist" aria-label="Paket Çözümleri">
+          {PACKAGES.map((pkg, idx) => (
+            <button
+              type="button"
+              data-package-tab={pkg.id}
+              class:list={[
+                'package-tab-btn relative rounded-xl px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer whitespace-nowrap focus-visible:outline-blue-500',
+                idx === 1
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40 is-active'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              ]}
+              aria-selected={idx === 1 ? 'true' : 'false'}
+              role="tab"
+            >
+              <span class="font-mono text-xs opacity-75">0{idx + 1}</span>
+              <span>{pkg.name}</span>
+              {idx === 1 && (
+                <span class="rounded bg-blue-400/25 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-100">
+                  Önerilen
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Paket Detay Alanı (Sol Kolon: Hızlı Seçim & Panel Özeti + Sağ Kolon: Zengin Kapsam Kartı) -->
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 items-start">
+        
+        <!-- Sol Kolon (4 Kolon): Yönetim Paneli İlkesi & Paket Hızlı Geçiş -->
+        <div class="space-y-6 lg:col-span-4">
+          
+          <!-- KRİTİK: YÖNETİM PANELİ KAPSAM İLKESİ KARTI -->
+          <div class="rounded-3xl border border-blue-500/25 bg-gradient-to-br from-blue-950/40 via-slate-900/80 to-slate-950 p-6 sm:p-7 relative overflow-hidden">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 font-bold border border-blue-500/30">
+                ⚙️
+              </span>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block">
+                  TEMEL PRENSİBİMİZ
+                </span>
+                <span class="text-xs font-semibold text-slate-200">
+                  Yönetim Paneli Garantisi
+                </span>
+              </div>
+            </div>
+
+            <h3 class="mt-4 text-base font-bold text-white leading-snug">
+              "Her web çözümünde yönetim vardır; kapsamı seçilen çözüme göre değişir."
+            </h3>
+
+            <p class="mt-2.5 text-xs text-slate-300 leading-relaxed">
+              En temel Dijital Vitrin'de bile fotoğraflarınızı ve metinlerinizi kendiniz güncellersiniz. Katalog'da ürün ve fiyat yönetimi, İşletme Araçları'nda ise randevu ve takvim kontrolleri panele dahil olur.
+            </p>
+
+            <div class="mt-4 pt-4 border-t border-white/8 space-y-2 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Yazılımcıya bağımlı kalmadan anında güncelleme</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Akıllı telefondan tek dokunuşla fotoğraf yükleme</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Sade, karmaşık olmayan Türkçe arayüz</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Çözüm Kapsam Kartları Seçici -->
+          <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5 space-y-2.5">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block px-1">
+              4 Ana Çözüm Paketi
+            </span>
+            <div class="space-y-2">
+              {PACKAGES.map((item, idx) => (
+                <button
+                  type="button"
+                  data-switch-to={item.id}
+                  class="w-full text-left rounded-2xl border border-white/6 bg-white/[0.02] p-3.5 transition-all hover:bg-white/6 hover:border-white/15 flex items-center justify-between group cursor-pointer focus-visible:outline-blue-500"
+                >
+                  <div class="min-w-0 pr-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs text-slate-400 font-semibold">0{idx + 1}</span>
+                      <span class="text-xs font-bold text-white group-hover:text-blue-400 transition-colors truncate">
+                        {item.name}
+                      </span>
+                    </div>
+                    <span class="text-[11px] text-slate-400 block mt-1 line-clamp-1">{item.idealFor}</span>
+                  </div>
+                  <span class="text-slate-500 group-hover:text-blue-400 transition-colors text-xs font-mono shrink-0">
+                    Detay →
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- MOBİL VE ÖDEME AYRIMI KARTI -->
+          <div class="rounded-3xl border border-indigo-500/25 bg-indigo-950/20 p-5 space-y-3">
+            <div class="flex items-center gap-2 text-indigo-300">
+              <span class="text-lg">📱</span>
+              <span class="text-xs font-bold uppercase tracking-wider">Mobil & Ödeme Netliği</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              <strong>Mobil Uyum:</strong> Tüm web sitelerimiz telefonlarda kusursuz çalışır. Play Store / App Store için gerçek native mobil uygulama ayrı bir geliştirme seçeneğidir.
+            </p>
+            <p class="text-[11px] text-slate-300 leading-relaxed border-t border-white/8 pt-2">
+              <strong>Online Ödeme:</strong> Shopier veya iyzico gibi sanal POS altyapıları pakete zorla eklenmez; işletmeniz kapora veya tahsilat istiyorsa tek sağlayıcı olarak seçilir.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Sağ Kolon (8 Kolon): BÜYÜK DERİN PAKET DETAY ALANI (Tüm Soruların Cevabı) -->
+        <div class="lg:col-span-8">
+          <div class="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 p-6 sm:p-8 lg:p-9 shadow-2xl shadow-black/60">
+            <div id="packages-cards-container" class="relative">
+              {PACKAGES.map((pkg, idx) => (
+                <div
+                  id={`pkg-card-${pkg.id}`}
+                  data-package-card={pkg.id}
+                  class:list={[
+                    'package-display-card transition-all duration-300',
+                    idx === 1 ? 'block opacity-100 is-active' : 'hidden opacity-0'
+                  ]}
+                >
+                  <!-- 1. Kart Başlığı ve Üst Barı -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+                    <div>
+                      <div class="flex items-center gap-3">
+                        <span class="font-mono text-sm font-bold text-blue-400">0{idx + 1}</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                          {pkg.name}
+                        </h3>
+                        <span class="rounded-full border border-blue-500/30 bg-blue-500/15 px-3 py-0.5 text-xs font-semibold text-blue-300">
+                          {pkg.badge}
+                        </span>
+                      </div>
+                      <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+                        {pkg.shortDesc}
+                      </p>
+                    </div>
+
+                    <div class="text-left sm:text-right shrink-0">
+                      <div class="text-xs font-bold text-white bg-blue-600/20 border border-blue-500/30 rounded-xl px-3.5 py-1.5 inline-block">
+                        Fiyat Listesi Değil • Kapsam
+                      </div>
+                      <span class="text-[11px] text-slate-400 block mt-1">
+                        {pkg.scopeNote}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- 2. "BU PAKETLE NE YAPABİLİRİM?" (Sonuç Odaklı Alan) -->
+                  <div class="mt-6 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-4 sm:p-5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block mb-1">
+                      🎯 BU PAKETLE NE YAPABİLİRSİNİZ?
+                    </span>
+                    <p class="text-sm sm:text-base font-bold text-white leading-snug">
+                      "{pkg.whatCanIDo}"
+                    </p>
+                  </div>
+
+                  <!-- 3. Kimler İçin & Ne Problemi Çözer? Grid -->
+                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-4">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        👤 KİMLER İÇİN UYGUN?
+                      </span>
+                      <p class="text-slate-200 leading-relaxed">{pkg.idealFor}</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-4">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">
+                        💡 NE PROBLEMİ ÇÖZER?
+                      </span>
+                      <p class="text-slate-200 leading-relaxed">{pkg.whatProblemSolves}</p>
+                    </div>
+                  </div>
+
+                  <!-- 4. Ne Zaman Bu Paket? (Manipülatif Olmayan Uygunluk Bildirimi) -->
+                  <div class="mt-4 rounded-xl border border-white/8 bg-slate-950/70 p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
+                    <span class="text-blue-400 font-bold shrink-0 text-sm mt-0.5">ℹ️</span>
+                    <div>
+                      <strong class="text-white font-semibold">Sizin İçin Uygun Olabilir: </strong>
+                      <span>{pkg.whenToChoose}</span>
+                    </div>
+                  </div>
+
+                  <!-- 5. KAPSAM DETAYLARI: DAHİL OLANLAR / EKLENEBİLENLER / BU KAPSAMIN DIŞINDA / TESLİMAT -->
+                  <div class="mt-6 space-y-4">
+                    
+                    <!-- A. PROJE TESLİMİNDE BU PAKETLE NE ALIRSINIZ? (Pakete Özel Teslimat Kapsamı) -->
+                    <div class="rounded-2xl border border-blue-500/35 bg-blue-950/25 p-4 sm:p-5">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1.5">
+                          <span>📦</span>
+                          <span>BU PAKETİN TESLİMİNDE NE ALIRSINIZ?</span>
+                        </span>
+                        <span class="text-[10px] text-blue-300 font-mono bg-blue-500/20 px-2 py-0.5 rounded">Eksiksiz Teslimat</span>
+                      </div>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+                        {pkg.deliverables.map((item) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-blue-400 font-bold shrink-0 mt-0.5">✓</span>
+                            <span class="leading-snug">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- B. PAKETE DAHİL OLANLAR (✓ Dahil) -->
+                    <div class="rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-4 sm:p-5">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                          <span>✓</span>
+                          <span>PAKETE DAHİL OLANLAR (STANDART)</span>
+                        </span>
+                        <span class="text-[10px] text-emerald-300 font-medium">Anahtar Teslim</span>
+                      </div>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+                        {pkg.included.map((item) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
+                            <span class="leading-snug">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- C. OPSİYONEL EKLENEBİLENLER (+ Eklenebilir) -->
+                    <div class="rounded-2xl border border-sky-500/25 bg-sky-950/15 p-4 sm:p-5">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                          <span>+</span>
+                          <span>BU PAKETE EKLENEBİLEN EK MODÜLLER</span>
+                        </span>
+                        <span class="text-[10px] text-sky-300 font-medium">İhtiyaca Göre</span>
+                      </div>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                        {pkg.optional.map((item) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-sky-400 font-bold shrink-0 mt-0.5">+</span>
+                            <span class="leading-snug">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- D. BU KAPSAMIN DIŞINDA (Ek Kapsam Olarak Planlanabilir) -->
+                    <div class="rounded-2xl border border-white/8 bg-slate-950/60 p-4 sm:p-5">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                          <span>—</span>
+                          <span>BU KAPSAMIN DIŞINDA (EK KAPSAM OLARAK PLANLANABİLİR)</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-medium">Ayrı Çözüm</span>
+                      </div>
+                      <ul class="space-y-1.5 text-xs text-slate-300">
+                        {pkg.excluded.map((item) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-slate-500 font-mono shrink-0 mt-0.5">–</span>
+                            <span class="leading-snug">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- E. BU PAKETTE YÖNETİM PANELİ KAPSAMI -->
+                    <div class="rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-950/30 to-slate-950 p-4 sm:p-5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block mb-2">
+                        ⚙️ BU PAKETTE NELERİ KENDİNİZ DEĞİŞTİREBİLİRSİNİZ?
+                      </span>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200">
+                        {pkg.managementScope.map((scopeItem) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-blue-400 font-bold shrink-0">✓</span>
+                            <span>{scopeItem}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                  </div>
+
+                  <!-- 6. Mobil ve Ödeme Durumu Detay Kutuları -->
+                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-xl border border-white/8 bg-slate-950/70 p-3 text-slate-300">
+                      <strong class="text-indigo-400 font-semibold block mb-0.5">Mobil Durumu:</strong>
+                      <span class="text-[11px] leading-relaxed text-slate-400">{pkg.mobileAppStatus}</span>
+                    </div>
+                    <div class="rounded-xl border border-white/8 bg-slate-950/70 p-3 text-slate-300">
+                      <strong class="text-amber-400 font-semibold block mb-0.5">Ödeme Altyapısı:</strong>
+                      <span class="text-[11px] leading-relaxed text-slate-400">{pkg.paymentStatus}</span>
+                    </div>
+                  </div>
+
+                  <!-- 7. Alt Aksiyon Barı (Demo Gör + Teklif Kapsamına Ekle) -->
+                  <div class="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                      <a
+                        href={pkg.sampleDemoRoute}
+                        data-cta={`package-demo-${pkg.id}`}
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                      >
+                        <span>Örnek Demoyu Aç: {pkg.sampleDemoLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                      <span class="text-[11px] text-slate-400 block mt-0.5">Sektörel demoda canlı deneyimleyin.</span>
+                    </div>
+
+                    <a
+                      href={`/#teklif-hesapla?package=${pkg.id}`}
+                      data-cta={`package-select-${pkg.id}`}
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-all hover:bg-blue-500 whitespace-nowrap"
+                    >
+                      <span>Bu Paketle Teklif Hazırla</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 2. "HANGİSİ SİZE DAHA YAKIN?" — MÜŞTERİ İÇİN KARAR REHBERİ                 -->
+    <!-- ========================================================================= -->
+    <div class="mt-20 sm:mt-24" id="karar-rehberi">
+      <div class="mx-auto max-w-3xl text-center mb-8">
+        <span class="rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400 inline-block">
+          SEÇİM REHBERİ
+        </span>
+        <h3 class="mt-3 text-2xl sm:text-3xl font-bold text-white">
+          Hangisi Size Daha Yakın?
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">
+          Yapay sıralamalar veya "en iyi paket" gibi yönlendirmeler yok. İşletmenizin mevcut ihtiyacına göre en doğru başlangıç noktasını eşleştirin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {DECISION_GUIDE_ITEMS.map((item, idx) => (
+          <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-5 flex flex-col justify-between transition-all duration-300 hover:border-blue-500/40 hover:bg-slate-900 group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-slate-400">
+                  {item.tag}
+                </span>
+                <span class="text-xs font-mono text-blue-400 font-bold">0{idx + 1}</span>
+              </div>
+              <h4 class="text-xs font-semibold text-white leading-snug">
+                "{item.targetNeed}"
+              </h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                {item.summary}
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-white/8 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-500 block uppercase tracking-wider">Önerilen Çözüm</span>
+                <span class="text-xs font-bold text-blue-400 group-hover:text-blue-300 transition-colors">
+                  {item.matchPackage}
+                </span>
+              </div>
+              <button
+                type="button"
+                data-switch-to={item.packageId}
+                class="rounded-lg bg-blue-600/20 border border-blue-500/30 px-3 py-1.5 text-[11px] font-semibold text-blue-300 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
+              >
+                İncele →
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 3. BÜYÜYEBİLİR PROJE MERDİVENİ (VISUAL GROWTH LADDER)                       -->
+    <!-- ========================================================================= -->
+    <div class="mt-20 sm:mt-28 rounded-3xl border border-white/12 bg-gradient-to-b from-slate-900/90 via-slate-900/60 to-slate-950 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 right-1/4 h-64 w-64 rounded-full bg-blue-600/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-3xl text-center mb-10">
+        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-emerald-400 inline-block">
+          ESNEK DİJİTAL GELİŞİM
+        </span>
+        <h3 class="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
+          Bugün ihtiyacınız kadar başlayın.<br class="hidden sm:inline" />
+          Yarın ihtiyacınız büyüdükçe genişletin.
+        </h3>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Baştan büyük sistemler satın almak zorunda değilsiniz. Sistemin mimarisi modülerdir; işletmeniz büyüdükçe yeni modüller kademe kademe devreye alınır.
+        </p>
+      </div>
+
+      <!-- Merdiven Adımları Akışı (Visual Ladder) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 relative">
+        {GROWTH_LADDER_STEPS.map((step, idx) => (
+          <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-4 flex flex-col justify-between relative group hover:border-emerald-500/40 hover:bg-slate-950 transition-all">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">{step.icon}</span>
+                <span class="font-mono text-xs font-bold text-emerald-400/80">{step.step}</span>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  {step.name}
+                </h4>
+                <span class="text-[10px] text-emerald-400 font-medium block mt-0.5">
+                  {step.badge}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+
+            <div class="pt-3 mt-3 border-t border-white/6 text-[10px] text-slate-400 font-mono">
+              <span class="text-slate-300 font-medium block">{step.capability}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 4. RESPONSIVE WEB VS NATIVE MOBIL UYGULAMA VE ÖDEME MİMARİSİ               -->
+    <!-- ========================================================================= -->
+    <div class="mt-14 sm:mt-18 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- A. RESPONSIVE WEB VS NATIVE MOBIL (7 Kolon) -->
+      <div class="lg:col-span-7 rounded-3xl border border-indigo-500/25 bg-slate-900/70 p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span>📱</span>
+            <span>KRİTİK TEKNİK AYRIM</span>
+          </div>
+          <h4 class="text-xl font-bold text-white">
+            Responsive Web vs Native Mobil Uygulama
+          </h4>
+          <p class="mt-2 text-xs sm:text-sm text-indigo-200/90 font-medium">
+            "{RESPONSIVE_VS_NATIVE.message}"
+          </p>
+          <p class="mt-1 text-xs text-slate-400 leading-relaxed">
+            {RESPONSIVE_VS_NATIVE.note}
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <!-- Web -->
+            <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-4 space-y-2">
+              <div class="flex items-center justify-between border-b border-white/8 pb-2">
+                <strong class="text-white font-semibold">{RESPONSIVE_VS_NATIVE.web.title}</strong>
+                <span class="text-[10px] text-emerald-400 font-medium">Standart</span>
+              </div>
+              <ul class="space-y-1.5 text-[11px] text-slate-300">
+                {RESPONSIVE_VS_NATIVE.web.items.map((item) => (
+                  <li class="flex items-start gap-1.5">
+                    <span class="text-emerald-400 font-bold shrink-0">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Native -->
+            <div class="rounded-2xl border border-indigo-500/20 bg-indigo-950/20 p-4 space-y-2">
+              <div class="flex items-center justify-between border-b border-white/8 pb-2">
+                <strong class="text-indigo-200 font-semibold">{RESPONSIVE_VS_NATIVE.native.title}</strong>
+                <span class="text-[10px] text-indigo-300 font-medium">Ayrı Proje</span>
+              </div>
+              <ul class="space-y-1.5 text-[11px] text-slate-300">
+                {RESPONSIVE_VS_NATIVE.native.items.map((item) => (
+                  <li class="flex items-start gap-1.5">
+                    <span class="text-indigo-400 font-bold shrink-0">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/8 text-[11px] text-slate-400">
+          Native mobil uygulama (Android / iOS) ihtiyacınız varsa teklif sihirbazında bağımsız seçenek olarak işaretleyebilirsiniz.
+        </div>
+      </div>
+
+      <!-- B. ÖDEME MİMARİSİ VE TEK SAĞLAYICI KURALI (5 Kolon) -->
+      <div class="lg:col-span-5 rounded-3xl border border-amber-500/25 bg-slate-900/70 p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span>💳</span>
+            <span>ÖDEME ALTYAPISI MİMARİSİ</span>
+          </div>
+          <h4 class="text-xl font-bold text-white">
+            {PAYMENT_ARCHITECTURE_INFO.rule}
+          </h4>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            {PAYMENT_ARCHITECTURE_INFO.description}
+          </p>
+
+          <!-- 4 Adımlı Ödeme Akış Şeması -->
+          <div class="mt-4 space-y-2 text-xs">
+            {PAYMENT_ARCHITECTURE_INFO.flow.map((item, idx) => (
+              <div class="rounded-xl border border-white/8 bg-slate-950/70 p-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-amber-400 font-bold">0{idx + 1}</span>
+                  <div>
+                    <span class="font-semibold text-white block">{item.title}</span>
+                    <span class="text-[10px] text-slate-400">{item.desc}</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded shrink-0">
+                  {item.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/8 text-[11px] text-slate-400">
+          Sağlayıcılar: <strong>Shopier</strong> (Hızlı başlangıç) • <strong>iyzico</strong> (Kurumsal Sanal POS) • <strong>Stripe</strong> (Global Kartlar) • <strong>Özel Banka POS</strong>.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 5. ŞEFFAF PAKET KARŞILAŞTIRMA MATRİSİ (DESKTOP TABLO + MOBİL AKORDİYON)    -->
+    <!-- ========================================================================= -->
+    <div class="mt-20 sm:mt-28" id="karsilastirma-matrisi">
+      <div class="mx-auto max-w-3xl text-center mb-10">
+        <span class="rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400 inline-block">
+          DETAYLI KARŞILAŞTIRMA
+        </span>
+        <h3 class="mt-3 text-2xl sm:text-3xl font-bold text-white">
+          Tüm Özelliklerin Paket Dağılımı
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">
+          Hangi pakette nelerin dahil olduğunu, nelerin sonradan eklenebileceğini tek tabloda görün.
+        </p>
+
+        <!-- Matris Gösterge Lejantı -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">
+            <span>✓</span>
+            <span>Dahil</span>
+          </span>
+          <span class="inline-flex items-center gap-1 text-sky-400 font-medium">
+            <span>+</span>
+            <span>Eklenebilir</span>
+          </span>
+          <span class="inline-flex items-center gap-1 text-purple-400 font-medium">
+            <span>—</span>
+            <span>Özel Kapsam / Ayrı Seçenek</span>
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-500 font-medium">
+            <span>–</span>
+            <span>Dahil Değil</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- DESKTOP KARŞILAŞTIRMA TABLOSU (md ve üzeri ekranlar) -->
+      <div class="hidden md:block overflow-hidden rounded-3xl border border-white/12 bg-slate-900/80 shadow-2xl backdrop-blur-md">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-white/12 bg-slate-950/80">
+              <th scope="col" class="py-4 px-5 text-slate-300 font-semibold uppercase tracking-wider text-[11px] w-2/5">
+                Özellik & Altyapı
+              </th>
+              <th scope="col" class="py-4 px-3 text-center text-white font-bold text-xs w-3/20">
+                Dijital Vitrin
+              </th>
+              <th scope="col" class="py-4 px-3 text-center text-blue-400 font-bold text-xs w-3/20 bg-blue-950/20 border-x border-white/8">
+                Katalog + Yönetim
+                <span class="block text-[10px] text-blue-300 font-normal">Önerilen</span>
+              </th>
+              <th scope="col" class="py-4 px-3 text-center text-white font-bold text-xs w-3/20">
+                İşletme Araçları
+              </th>
+              <th scope="col" class="py-4 px-3 text-center text-white font-bold text-xs w-3/20">
+                Özel Sistem
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/6 text-slate-300">
+            {PACKAGE_COMPARISON_MATRIX.map((row) => (
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="py-3.5 px-5">
+                  <div class="font-semibold text-white">{row.feature}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">{row.desc}</div>
+                </td>
+                
+                <!-- Vitrin -->
+                <td class="py-3.5 px-3 text-center">
+                  {row.vitrin === 'included' && <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-emerald-400 font-bold text-[11px]">✓ Dahil</span>}
+                  {row.vitrin === 'optional' && <span class="inline-flex items-center gap-1 rounded bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-sky-300 font-medium text-[11px]">+ Eklenebilir</span>}
+                  {row.vitrin === 'custom' && <span class="inline-flex items-center gap-1 rounded bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 text-purple-300 font-medium text-[11px]">— Ayrı Proje</span>}
+                  {row.vitrin === 'none' && <span class="text-slate-600 font-mono text-sm">–</span>}
+                </td>
+
+                <!-- Katalog -->
+                <td class="py-3.5 px-3 text-center bg-blue-950/15 border-x border-white/8">
+                  {row.katalog === 'included' && <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-emerald-400 font-bold text-[11px]">✓ Dahil</span>}
+                  {row.katalog === 'optional' && <span class="inline-flex items-center gap-1 rounded bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-sky-300 font-medium text-[11px]">+ Eklenebilir</span>}
+                  {row.katalog === 'custom' && <span class="inline-flex items-center gap-1 rounded bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 text-purple-300 font-medium text-[11px]">— Ayrı Proje</span>}
+                  {row.katalog === 'none' && <span class="text-slate-600 font-mono text-sm">–</span>}
+                </td>
+
+                <!-- İşletme -->
+                <td class="py-3.5 px-3 text-center">
+                  {row.isletme === 'included' && <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-emerald-400 font-bold text-[11px]">✓ Dahil</span>}
+                  {row.isletme === 'optional' && <span class="inline-flex items-center gap-1 rounded bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-sky-300 font-medium text-[11px]">+ Eklenebilir</span>}
+                  {row.isletme === 'custom' && <span class="inline-flex items-center gap-1 rounded bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 text-purple-300 font-medium text-[11px]">— Ayrı Proje</span>}
+                  {row.isletme === 'none' && <span class="text-slate-600 font-mono text-sm">–</span>}
+                </td>
+
+                <!-- Özel -->
+                <td class="py-3.5 px-3 text-center">
+                  {row.ozel === 'included' && <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-emerald-400 font-bold text-[11px]">✓ Dahil</span>}
+                  {row.ozel === 'optional' && <span class="inline-flex items-center gap-1 rounded bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-sky-300 font-medium text-[11px]">+ Eklenebilir</span>}
+                  {row.ozel === 'custom' && <span class="inline-flex items-center gap-1 rounded bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 text-purple-300 font-medium text-[11px]">— Özel Kapsam</span>}
+                  {row.ozel === 'none' && <span class="text-slate-600 font-mono text-sm">–</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MOBİL ADAPTİF KARŞILAŞTIRMA (768px altı — Asla yatay kırpma veya bozuk scroll yok!) -->
+      <div class="block md:hidden space-y-4">
+        {PACKAGES.map((pkg, idx) => (
+          <div class="rounded-2xl border border-white/10 bg-slate-900/80 p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <span class="font-mono text-xs text-blue-400 font-bold">0{idx + 1}</span>
+                <h4 class="text-base font-bold text-white">{pkg.name}</h4>
+              </div>
+              <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-300">
+                {pkg.badge}
+              </span>
+            </div>
+
+            <!-- Bu paketin temel özellikleri -->
+            <div class="space-y-2 text-xs">
+              {PACKAGE_COMPARISON_MATRIX.map((row) => {
+                const status = (pkg.id === 'vitrin') ? row.vitrin : (pkg.id === 'katalog') ? row.katalog : (pkg.id === 'isletme') ? row.isletme : row.ozel;
+                if (status === 'none') return null;
+                return (
+                  <div class="flex items-center justify-between py-1 border-b border-white/4">
+                    <span class="text-slate-300 text-[11px]">{row.feature}</span>
+                    <span class="shrink-0 text-[10px]">
+                      {status === 'included' && <span class="text-emerald-400 font-bold">✓ Dahil</span>}
+                      {status === 'optional' && <span class="text-sky-300">+ Eklenebilir</span>}
+                      {status === 'custom' && <span class="text-purple-300">— Ayrı Proje</span>}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div class="pt-2">
+              <a
+                href={`/#teklif-hesapla?package=${pkg.id}`}
+                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600/30 border border-blue-500/40 py-2 text-xs font-semibold text-blue-200 hover:bg-blue-600 hover:text-white transition-colors"
+              >
+                <span>Bu Paketi Seç</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 3. TESLİM KAPSAMI, MÜLKİYET & BÜYÜTME GÜVENCESİ                          -->
+    <!-- ========================================================================= -->
+    <div class="mt-20 sm:mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- A. PROJE TESLİMİNDE VERİLENLER -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 text-sm font-bold">
+            📦
+          </span>
+          <h4 class="text-base font-bold text-white">Proje Tesliminde Ne Alırsınız?</h4>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Gerçek operasyon modeline sadık, eksiksiz teslim maddeleri:
+        </p>
+
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          {DELIVERY_ITEMS.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-blue-400 font-bold shrink-0">{item.step}.</span>
+              <div>
+                <strong class="text-white block font-semibold">{item.title}</strong>
+                <span class="text-[11px] text-slate-400 leading-snug">{item.desc}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- B. "SONRADAN BÜYÜTEBİLİR MİYİM?" GÜVENCESİ -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 text-sm font-bold">
+            🌱
+          </span>
+          <h4 class="text-base font-bold text-white">"Sonradan Büyütebilir Miyim?"</h4>
+        </div>
+
+        <p class="text-xs font-semibold text-emerald-300 leading-relaxed">
+          Evet. Projeniz büyüdükçe yeni modüller sonradan kolayca eklenebilir.
+        </p>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Başlangıçta ihtiyacınız olmayan özellikleri baştan satın almak zorunda değilsiniz. Bugün Dijital Vitrin ile başlayıp, yarın ürün kataloğu, sonrasında randevu motoru veya tekil online ödeme entegrasyonu ekleyebilirsiniz.
+        </p>
+
+        <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-3.5 space-y-2 text-xs">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            İsteğe Bağlı Devam Hizmeti (Bakım & Geliştirme):
+          </span>
+          {MAINTENANCE_OPTIONS.map((m) => (
+            <div class="text-[11px] text-slate-300">
+              <strong class="text-white">• {m.title}:</strong> <span class="text-slate-400">{m.desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- C. DOMAIN, HOSTING & MÜLKİYET ŞEFFAFLIĞI -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 space-y-4 md:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-purple-500/20 text-purple-400 text-sm font-bold">
+            🔒
+          </span>
+          <h4 class="text-base font-bold text-white">Domain & Hosting Mülkiyeti</h4>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          {DOMAIN_HOSTING_GUIDE.ownership}
+        </p>
+
+        <div class="space-y-3 text-xs text-slate-300">
+          <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-3">
+            <strong class="text-purple-300 block mb-0.5">Bağımsızlık Garantisi:</strong>
+            <span class="text-[11px] text-slate-400">{DOMAIN_HOSTING_GUIDE.independence}</span>
+          </div>
+
+          <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-3">
+            <strong class="text-purple-300 block mb-0.5">Kurulum Desteği:</strong>
+            <span class="text-[11px] text-slate-400">{DOMAIN_HOSTING_GUIDE.support}</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="/iletisim"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <span>Özel Sorularınız İçin Bize Yazın</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </Container>
+</section>
+
+<script>
+  function setupPackagesExperience() {
+    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.package-tab-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.package-display-card');
+    const quickSwitchButtons = document.querySelectorAll<HTMLButtonElement>('[data-switch-to]');
+
+    const selectPackage = (pkgId: string) => {
+      tabButtons.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-package-tab') === pkgId;
+        if (isMatch) {
+          btn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-900/40', 'is-active');
+          btn.classList.remove('text-slate-300', 'hover:bg-white/5');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-900/40', 'is-active');
+          btn.classList.add('text-slate-300', 'hover:bg-white/5');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+
+      cards.forEach((card) => {
+        const isMatch = card.getAttribute('data-package-card') === pkgId;
+        if (isMatch) {
+          card.classList.remove('hidden', 'opacity-0');
+          card.classList.add('block', 'opacity-100', 'is-active');
+        } else {
+          card.classList.remove('block', 'opacity-100', 'is-active');
+          card.classList.add('hidden', 'opacity-0');
+        }
+      });
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pkgId = btn.getAttribute('data-package-tab');
+        if (pkgId) selectPackage(pkgId);
+      });
+    });
+
+    quickSwitchButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pkgId = btn.getAttribute('data-switch-to');
+        if (pkgId) {
+          selectPackage(pkgId);
+          const container = document.getElementById('packages-cards-container');
+          if (container) {
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      });
+    });
+  }
+
+  setupPackagesExperience();
+  document.addEventListener('astro:page-load', setupPackagesExperience);
+</script>

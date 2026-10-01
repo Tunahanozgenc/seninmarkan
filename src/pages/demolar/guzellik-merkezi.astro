@@ -1,0 +1,369 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const services = [
+  {
+    id: 'cilt',
+    title: 'Medikal Cilt Bakımı & Hydrafacial',
+    category: 'Cilt Bakımı',
+    duration: '60 Dakika',
+    expert: 'Uzm. Estetisyen Melis',
+    badge: 'En Çok Tercih Edilen',
+    desc: 'Derinlemesine gözenek temizliği, vitamin infüzyonu ve antioksidan nem terapisi.',
+    icon: '✨'
+  },
+  {
+    id: 'lazer',
+    title: 'Buz Başlıklı Lazer Epilasyon',
+    category: 'Lazer & Pürüzsüzlük',
+    duration: '45 Dakika',
+    expert: 'Uzm. Eda Kaya',
+    badge: 'Konforlu Teknoloji',
+    desc: 'Dört mevsim uygulanabilen, soğutucu başlıklı acısız epilasyon seansları.',
+    icon: '❄️'
+  },
+  {
+    id: 'incelme',
+    title: 'G5 Masajı & Bölgesel İncelme',
+    category: 'Vücut Bakımı',
+    duration: '50 Dakika',
+    expert: 'Fizyoterapist Derya',
+    badge: 'Sıkılaşma & Drenaj',
+    desc: 'Lenf drenaj ve ritmik titreşimli G5 masajı ile selülit karşıtı şekillendirme.',
+    icon: '🌸'
+  },
+  {
+    id: 'masaj',
+    title: 'Aromaterapi & Rahatlama Masajı',
+    category: 'Spa & Terapi',
+    duration: '60 Dakika',
+    expert: 'Terapist Selen',
+    badge: 'Zihinsel Dinginlik',
+    desc: 'Doğal esansiyel yağlarla tüm vücut kas gerginliğini azaltan özel spa seansı.',
+    icon: '🕯️'
+  }
+];
+
+const experts = [
+  { name: 'Melis Vural', role: 'Kıdemli Estetisyen', exp: '8 Yıllık Deneyim', icon: '👩‍⚕️' },
+  { name: 'Eda Kaya', role: 'Lazer & Cilt Uzmanı', exp: '6 Yıllık Deneyim', icon: '💆‍♀️' },
+  { name: 'Derya Aksoy', role: 'Vücut & Spa Terapisti', exp: '10 Yıllık Deneyim', icon: '🌿' }
+];
+
+const demoHighlights = [
+  { step: '01', title: 'Hizmet & Bakım Kataloğu', desc: 'Süre, uzman ve işlem detaylarıyla zenginleştirilmiş bakım menüsü.' },
+  { step: '02', title: 'Uzman Seçimli Randevu Motoru', desc: 'Müşterinin dilediği estetisyeni seçerek takvimden saat alabilmesi.' },
+  { step: '03', title: 'WhatsApp Ön Bilgilendirme', desc: 'İşlem öncesi hazırlık soruları ve seans teyidi için doğrudan bağlantı.' },
+  { step: '04', title: 'Mobil Uyumlu Randevu Akışı', desc: 'Telefon üzerinden 30 saniyede tamamlanabilen pürüzsüz rezervasyon formu.' },
+  { step: '05', title: 'Kampanya & Paket Tanıtımı', desc: 'Seanslı paketlerin ve dönemsel indirimlerin şık vitrini.' }
+];
+---
+
+<DemoLayout
+  title="L'Éclat Estetik & Spa | Güzellik Merkezi & Randevu Demo Vitrini"
+  description="Senin Markan tarafından hazırlanan güzellik merkezleri, klinikler ve spa salonlarına özel modern web sitesi ve randevu motoru demosu."
+  sectorName="Güzellik Merkezi & Bakım"
+  badgeColor="bg-rose-500"
+>
+  <!-- Güzellik Salonu Üst Barı -->
+  <header class="border-b border-rose-500/20 bg-black/50 px-6 py-5">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🌺</span>
+        <div>
+          <span class="font-serif text-lg font-bold tracking-widest text-rose-200">L'ÉCLAT ESTETİK</span>
+          <span class="block text-[10px] tracking-wider text-rose-400/80 uppercase">Güzellik, Cilt Bakımı & Spa</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-rose-100/80">
+        <a href="#hizmetler" class="hover:text-rose-300 transition-colors">Bakım Menüsü</a>
+        <a href="#uzmanlar" class="hover:text-rose-300 transition-colors">Uzmanlarımız</a>
+        <a href="#randevu" class="hover:text-rose-300 transition-colors">Online Randevu</a>
+        <a href="#iletisim" class="hover:text-rose-300 transition-colors">İletişim</a>
+      </nav>
+
+      <a
+        href="https://wa.me/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-rose-400/40 bg-rose-500/10 px-4 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors"
+      >
+        WhatsApp Danışma Hattı
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="relative overflow-hidden py-16 lg:py-24 border-b border-white/8 bg-gradient-to-b from-black via-slate-950 to-slate-900">
+    <div class="mx-auto max-w-5xl px-4 text-center">
+      <span class="inline-block rounded-full border border-rose-400/30 bg-rose-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-rose-300">
+        Işıltınızı Yeniden Keşfedin
+      </span>
+      <h1 class="mt-6 font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
+        Kişiye Özel Cilt ve <span class="italic text-rose-200">Güzellik Terapileri</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Modern medikal bakım protokolleri, buz başlıklı lazer teknolojisi ve uzman kadromuzla kendinize hak ettiğiniz zamanı ayırın.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#randevu"
+          class="rounded-xl bg-rose-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500 transition-colors shadow-lg shadow-rose-900/40"
+        >
+          Online Randevu Alın
+        </a>
+        <a
+          href="#hizmetler"
+          class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+        >
+          Hizmet Menüsünü İnceleyin
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bakım Hizmetleri Bölümü -->
+  <section id="hizmetler" class="py-16 sm:py-20 lg:py-24 border-b border-white/8 bg-[#090d18]">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">BAKIM PROTOKOLLERİ</span>
+        <h2 class="mt-1 font-serif text-2xl sm:text-3xl text-white">Öne Çıkan Güzellik Hizmetleri</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Uluslararası standartlarda dermokozmetik ürünler ve sertifikalı estetisyenler eşliğinde sunulan seanslarımız.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {services.map((svc) => (
+          <article class="rounded-2xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between transition-all hover:border-rose-400/40 hover:bg-slate-900">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-full bg-rose-500/10 border border-rose-500/30 px-3 py-0.5 text-[10px] font-bold text-rose-300 uppercase">
+                  {svc.badge}
+                </span>
+                <span class="text-xs text-slate-400 font-mono">⏱️ {svc.duration}</span>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="text-3xl">{svc.icon}</span>
+                <div>
+                  <h3 class="text-lg font-bold text-white">{svc.title}</h3>
+                  <span class="text-xs text-rose-400 block mt-0.5">{svc.category} • {svc.expert}</span>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">{svc.desc}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/8 flex items-center justify-between gap-3 text-xs">
+              <span class="text-slate-400">Seans Öncesi Danışmanlık Ücretsiz</span>
+              <button
+                type="button"
+                data-service-title={svc.title}
+                class="service-select-btn rounded-lg bg-rose-600 px-3.5 py-1.5 font-semibold text-white hover:bg-rose-500 transition-colors"
+              >
+                Bu Hizmete Randevu Al
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Uzman Kadro Bölümü -->
+  <section id="uzmanlar" class="py-14 border-b border-white/8 bg-black/40">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">UZMAN EKİBİMİZ</span>
+        <h2 class="mt-1 font-serif text-2xl text-white">Deneyimli Estetisyen ve Terapistler</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {experts.map((exp) => (
+          <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 text-center space-y-2">
+            <span class="text-4xl block mb-2">{exp.icon}</span>
+            <h3 class="text-base font-bold text-white">{exp.name}</h3>
+            <span class="text-xs text-rose-300 block">{exp.role}</span>
+            <span class="text-[11px] text-slate-400 block">{exp.exp}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Randevu Formu Akışı -->
+  <section id="randevu" class="py-16 sm:py-20 border-b border-white/8 bg-slate-950">
+    <div class="mx-auto max-w-3xl px-4">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">7/24 ONLİNE RANDEVU</span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Seansınızı Kolayca Planlayın</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Hizmetinizi, uzmanınızı ve takvimdeki müsait saati seçerek randevu talebinizi hemen iletin.
+        </p>
+      </div>
+
+      <form id="guzellik-randevu-form" class="rounded-2xl border border-white/10 bg-slate-900/90 p-6 sm:p-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">Adınız Soyadınız</label>
+            <input type="text" name="fullname" required placeholder="Örn: Ayşe Kaya" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">Telefon Numaranız</label>
+            <input type="tel" name="phone" required placeholder="05XX XXX XX XX" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">Bakım Hizmeti</label>
+            <select name="service" id="guzellik-form-service" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400">
+              <option value="Medikal Cilt Bakımı">Medikal Cilt Bakımı & Hydrafacial</option>
+              <option value="Lazer Epilasyon">Buz Başlıklı Lazer Epilasyon</option>
+              <option value="Bölgesel İncelme">G5 Masajı & Bölgesel İncelme</option>
+              <option value="Aromaterapi Masajı">Aromaterapi & Rahatlama Masajı</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">Tercih Edilen Uzman</label>
+            <select name="expert" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400">
+              <option value="Farketmez">İlk Müsait Uzman</option>
+              <option value="Melis Vural">Melis Vural (Kıdemli Estetisyen)</option>
+              <option value="Eda Kaya">Eda Kaya (Lazer Uzmanı)</option>
+              <option value="Derya Aksoy">Derya Aksoy (Terapist)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">Tarih</label>
+            <select name="date" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400">
+              <option value="Bugün">Bugün (Hızlı Seans)</option>
+              <option value="Yarın">Yarın</option>
+              <option value="Hafta Sonu">Hafta Sonu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">Saat Dilimi</label>
+            <select name="time" class="w-full rounded-lg border border-white/10 bg-slate-950 p-2.5 text-white outline-none focus:border-rose-400">
+              <option value="11:00">11:00</option>
+              <option value="13:30">13:30</option>
+              <option value="15:00">15:00</option>
+              <option value="17:30">17:30</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-rose-600 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500 transition-colors shadow-lg shadow-rose-900/30"
+        >
+          Randevu Talebi Oluştur
+        </button>
+
+        <!-- Dürüst Demo Bildirim Alanı -->
+        <div id="guzellik-form-status" class="hidden rounded-xl border border-rose-500/30 bg-rose-950/30 p-4 text-xs space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-rose-400"></span>
+            <span class="font-bold text-rose-300 uppercase font-mono tracking-wider">Demo Randevu Önizlemesi</span>
+          </div>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            Bu sayfa bir Senin Markan vitrin demosu olduğu için veritabanına rezervasyon kaydı açılmamıştır. Gerçek sistemde bu talep işletmenin randevu paneline düşer ve müşteriye WhatsApp teyidi gönderilir.
+          </p>
+          <a
+            id="guzellik-whatsapp-transfer"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+          >
+            <span>Talebi WhatsApp ile Gönder</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- BU DEMODA NELER GÖRÜYORSUNUZ? (Tanıtım & Satış Sunum Alanı)               -->
+  <!-- ========================================================================= -->
+  <section class="py-16 sm:py-20 border-b border-white/8 bg-black/60">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">ÇÖZÜM MODÜLLERİ</span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Bu Demoda Neler Görüyorsunuz?</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Güzellik merkezleri ve klinikler için randevu trafiğini dijitalleştiren temel özellikler.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {demoHighlights.map((hl) => (
+          <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+            <span class="font-mono text-sm font-bold text-rose-400">{hl.step}</span>
+            <h3 class="text-sm font-bold text-white">{hl.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{hl.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    function setupGuzellikDemo() {
+      // Hızlı Hizmet Seçimi
+      const serviceButtons = document.querySelectorAll('.service-select-btn');
+      const serviceSelect = document.getElementById('guzellik-form-service') as HTMLSelectElement | null;
+
+      serviceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-service-title');
+          if (serviceSelect && title) {
+            for (let i = 0; i < serviceSelect.options.length; i++) {
+              if (serviceSelect.options[i].text.includes(title) || title.includes(serviceSelect.options[i].value)) {
+                serviceSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          const formSec = document.getElementById('randevu');
+          formSec?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Form Simülasyonu
+      const form = document.getElementById('guzellik-randevu-form') as HTMLFormElement | null;
+      const statusBox = document.getElementById('guzellik-form-status');
+      const transferBtn = document.getElementById('guzellik-whatsapp-transfer') as HTMLAnchorElement | null;
+
+      if (form && statusBox && transferBtn) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = (data.get('fullname') as string || '').trim();
+          const phone = (data.get('phone') as string || '').trim();
+          const svc = data.get('service') as string || '';
+          const exp = data.get('expert') as string || '';
+          const date = data.get('date') as string || '';
+          const time = data.get('time') as string || '';
+
+          if (!name || !phone) return;
+
+          const msg = `Merhaba, L'Éclat Estetik bakım seansı için randevu talebinde bulunuyorum:\n\nİsim: ${name}\nTelefon: ${phone}\nHizmet: ${svc}\nUzman: ${exp}\nTarih & Saat: ${date} ${time}\n\nRandevu uygunluğunuzu teyit edebilir misiniz?`;
+          transferBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          statusBox.classList.remove('hidden');
+          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    setupGuzellikDemo();
+    document.addEventListener('astro:page-load', setupGuzellikDemo);
+  </script>
+</DemoLayout>

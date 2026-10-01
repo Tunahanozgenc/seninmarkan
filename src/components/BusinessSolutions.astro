@@ -1,0 +1,388 @@
+---
+import Container from './Container.astro';
+
+const solutions = [
+  {
+    id: 'kuyumcu',
+    colSpan: 'md:col-span-2 lg:col-span-8',
+    delayClass: 'solution-card-delay-0',
+    badge: 'Lüks & Zanaat',
+    badgeColor: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+    icon: '💎',
+    title: 'Kuyumcu & Mücevher',
+    description: 'Ürünlerinizi sergileyin, müşterilerinizin size WhatsApp üzerinden ulaşmasını sağlayın.',
+    features: [
+      'Ürün kataloğu',
+      'Güncel piyasa modülü',
+      'WhatsApp iletişim',
+      'Mağaza bilgileri'
+    ],
+    ctaText: 'Örneği İncele',
+    type: 'kuyumcu',
+    demoRoute: '/demolar/kuyumcu',
+    isFocal: true
+  },
+  {
+    id: 'restoran',
+    colSpan: 'md:col-span-2 lg:col-span-4',
+    delayClass: 'solution-card-delay-1',
+    badge: 'Gastronomi',
+    badgeColor: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+    icon: '🍽️',
+    title: 'Restoran & Kafe',
+    description: 'Menünüzü modern bir dijital deneyime dönüştürün.',
+    features: [
+      'Dijital QR menü',
+      'Masa rezervasyonu',
+      'WhatsApp sipariş',
+      'Çalışma saatleri'
+    ],
+    ctaText: 'Örneği İncele',
+    type: 'restoran',
+    demoRoute: '/demolar/restoran',
+    isFocal: false
+  },
+  {
+    id: 'yoresel',
+    colSpan: 'md:col-span-1 lg:col-span-6',
+    delayClass: 'solution-card-delay-2',
+    badge: 'Doğal & Yöresel',
+    badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    icon: '🧀',
+    title: 'Yöresel Ürünler & Şarküteri',
+    description: 'Ürünlerinizi fotoğraf, açıklama ve fiyat bilgileriyle dijital vitrininize taşıyın.',
+    features: [
+      'Ürün kataloğu',
+      'Kategori yönetimi',
+      'WhatsApp sipariş',
+      'Ürün yönetimi'
+    ],
+    ctaText: 'Örneği İncele',
+    type: 'yoresel',
+    demoRoute: '/demolar/yoresel-urunler',
+    isFocal: false
+  },
+  {
+    id: 'berber',
+    colSpan: 'md:col-span-1 lg:col-span-6',
+    delayClass: 'solution-card-delay-3',
+    badge: 'Bakım & Hizmet',
+    badgeColor: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+    icon: '💈',
+    title: 'Berber & Kuaför',
+    description: 'Çalışma saatlerinizi ve hizmetlerinizi müşterilerinize gösterin, randevu taleplerini kolaylaştırın.',
+    features: [
+      'Hizmet kataloğu',
+      'Online randevu',
+      'Çalışma saatleri',
+      'WhatsApp bildirim'
+    ],
+    ctaText: 'Örneği İncele',
+    type: 'berber',
+    demoRoute: '/demolar/berber',
+    isFocal: false
+  }
+];
+
+// Demo sayfaları oluşturuldu, doğrudan rotalara yönlendirilir
+const ENABLE_DEMO_ROUTES = true;
+---
+
+<section
+  id="cozumler"
+  aria-labelledby="cozumler-title"
+  class="cozumler-revealed is-revealed relative overflow-hidden border-t border-b border-white/[0.08] py-20 sm:py-28 lg:py-32 bg-[#0b0f19]"
+>
+  <!-- Arka plan için çok hafif, derinlik veren zarif radial ışık -->
+  <div
+    class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/5 blur-[120px]"
+    aria-hidden="true"
+  ></div>
+
+  <Container>
+    <!-- Section Başlık Alanı (Kusursuz Tipografi Reveal & Birleşik Grid Hizalaması) -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div class="overflow-hidden inline-block">
+        <span class="solution-tag-reveal inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+          İŞLETMENİZE ÖZEL
+        </span>
+      </div>
+
+      <div class="mt-4 overflow-hidden">
+        <h2
+          id="cozumler-title"
+          class="solution-title-reveal text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+        >
+          Her işletmenin dijital ihtiyacı farklı.
+        </h2>
+      </div>
+
+      <p class="solution-desc-reveal mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        Kuyumcudan restorana, berberden yöresel ürün işletmesine kadar işletmenizin çalışma şekline uygun web çözümleri tasarlıyoruz.
+      </p>
+    </div>
+
+    <!-- Editorial Asimetrik Bento Izgara Düzeni (Focal Card + Secondary Cards) -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+      {solutions.map((item) => (
+        <article
+          class:list={[
+            'solution-card solution-card-anim group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-7 shadow-xl shadow-black/35 backdrop-blur-sm relative overflow-hidden',
+            item.colSpan,
+            item.delayClass,
+            item.isFocal ? 'ring-1 ring-white/10' : ''
+          ]}
+        >
+          <!-- Kuyumcu (Focal Card) İçin Desktop İki Kolonlu Kompozisyon -->
+          {item.isFocal ? (
+            <div class="flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 h-full">
+              <!-- Sol İç Kolon: Metin, Rozet, Özellikler ve CTA -->
+              <div class="flex flex-col justify-between lg:col-span-5">
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-xl sm:text-2xl" role="img" aria-label={item.title}>
+                        {item.icon}
+                      </span>
+                      <h3 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <span class:list={['rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide', item.badgeColor]}>
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    {item.description}
+                  </p>
+
+                  <ul class="mt-5 flex flex-wrap gap-2 text-xs" aria-label={`${item.title} Özellikleri`}>
+                    {item.features.map((feat) => (
+                      <li class="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/4 px-2.5 py-1 text-slate-300">
+                        <span class="h-1 w-1 rounded-full bg-blue-400"></span>
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-white/8 flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Lüks vitrin & anlık iletişim</span>
+                  <a
+                    href={ENABLE_DEMO_ROUTES ? item.demoRoute : "#iletisim-cta"}
+                    data-cta={`solution-demo-${item.id}`}
+                    data-demo-target={item.demoRoute}
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                    aria-label={`${item.title} için ${item.ctaText}`}
+                  >
+                    <span>{item.ctaText}</span>
+                    <span class="solution-cta-arrow inline-block" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Sağ İç Kolon: Rafine Canlı Piyasa & Mücevher Showcase UI -->
+              <div class="mt-6 lg:mt-0 lg:col-span-7 flex flex-col justify-center">
+                <div class="solution-preview overflow-hidden rounded-xl border border-white/10 bg-slate-950/90 p-4 sm:p-5 shadow-inner">
+                  <!-- Canlı Altın Piyasası Şeridi -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3 text-[11px]">
+                    <div class="flex items-center gap-1.5 font-medium text-amber-300">
+                      <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+                      Canlı Altın Piyasası
+                    </div>
+                    <div class="flex items-center gap-3 font-mono text-[10px] text-slate-300">
+                      <span>Has: <strong class="text-white">3.180 ₺</strong> <span class="text-emerald-400">▲</span></span>
+                      <span>Çeyrek: <strong class="text-white">5.220 ₺</strong> <span class="text-emerald-400">▲</span></span>
+                    </div>
+                  </div>
+
+                  <!-- Vitrin Mücevher Kartı -->
+                  <div class="mt-3.5 space-y-3 rounded-lg border border-white/6 bg-white/[0.03] p-3.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-400">Öne Çıkan Koleksiyon</span>
+                      <span class="text-[10px] text-emerald-400 font-medium">Stokta Mevcut</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">14K Baget Pırlanta Tektaş Yüzük</p>
+                      <p class="text-[11px] text-slate-400 mt-0.5">0.45 Karat F/VS1 • Sertifikalı & Sigortalı Teslimat</p>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/5">
+                      <span class="font-mono text-xs font-bold text-white">Fiyat Teklifi Alın</span>
+                      <span class="inline-flex items-center gap-1 rounded bg-emerald-600/20 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-medium text-emerald-300 whitespace-nowrap">
+                        WhatsApp Fiyat Sor
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Diğer Kartlar İçin Dikey / Dengeli Düzen */
+            <div class="flex flex-col justify-between h-full">
+              <!-- Üst Kısım: Başlık, Rozet ve Açıklama -->
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-xl sm:text-2xl" role="img" aria-label={item.title}>
+                      {item.icon}
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <span class:list={['rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide', item.badgeColor]}>
+                    {item.badge}
+                  </span>
+                </div>
+
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  {item.description}
+                </p>
+
+                <!-- Özellikler Listesi -->
+                <ul class="mt-4 flex flex-wrap gap-2 text-xs" aria-label={`${item.title} Özellikleri`}>
+                  {item.features.map((feat) => (
+                    <li class="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/4 px-2.5 py-1 text-slate-300">
+                      <span class="h-1 w-1 rounded-full bg-blue-400"></span>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Orta Kısım: Gerçekçi CSS/HTML UI Önizlemesi -->
+              <div class="my-6">
+                <div class="solution-preview overflow-hidden rounded-xl border border-white/10 bg-slate-950/90 p-4 shadow-inner">
+                  {item.type === 'restoran' && (
+                    <div class="space-y-3">
+                      <!-- QR Menü Masası & Rezervasyon Barı -->
+                      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-2.5 text-[11px]">
+                        <div class="flex items-center gap-1.5 text-rose-300 font-medium">
+                          <svg class="h-3.5 w-3.5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM14.625 3.75c-.621 0-1.125.504-1.125 1.125v4.5c0 .621.504 1.125 1.125 1.125h4.5c.621 0 1.125-.504 1.125-1.125v-4.5c0-.621-.504-1.125-1.125-1.125h-4.5z" />
+                          </svg>
+                          Masa 04 • QR Menü
+                        </div>
+                        <span class="rounded bg-white/6 px-2 py-0.5 text-[10px] text-slate-300">
+                          Rezervasyon Açık
+                        </span>
+                      </div>
+
+                      <!-- Menü Spesiyali -->
+                      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-lg border border-white/6 bg-white/[0.03] p-3">
+                        <div>
+                          <span class="text-[10px] uppercase tracking-wider text-amber-400">Şefin Spesiyali</span>
+                          <p class="text-xs font-semibold text-white">Ağır Ateşte Kuzu Gerdan</p>
+                          <p class="text-[11px] text-slate-400">Trüflü patates püresi ile</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white shadow-sm whitespace-nowrap">
+                          Masa Ayırt
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {item.type === 'yoresel' && (
+                    <div class="space-y-3">
+                      <!-- Kategori Seçimi -->
+                      <div class="flex items-center gap-1.5 text-[11px] overflow-x-auto pb-1 text-slate-300">
+                        <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-emerald-300 font-medium whitespace-nowrap">Tümü</span>
+                        <span class="rounded bg-white/5 px-2 py-0.5 text-slate-400 whitespace-nowrap">Peynirler</span>
+                        <span class="rounded bg-white/5 px-2 py-0.5 text-slate-400 whitespace-nowrap">Zeytinyağı</span>
+                        <span class="rounded bg-white/5 px-2 py-0.5 text-slate-400 whitespace-nowrap">Doğal Bal</span>
+                      </div>
+
+                      <!-- Ürün Kartı -->
+                      <div class="flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.03] p-3">
+                        <div>
+                          <p class="text-xs font-semibold text-white">Hakiki Kars Gravyeri (500g)</p>
+                          <p class="text-[11px] text-slate-400">Geleneksel mayalama • 340 ₺</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-medium text-white shadow-sm whitespace-nowrap">
+                          Sipariş Ver
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {item.type === 'berber' && (
+                    <div class="space-y-3">
+                      <!-- Çalışma Durumu -->
+                      <div class="flex items-center justify-between text-[11px] border-b border-white/8 pb-2">
+                        <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+                          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                          Bugün Açık (09:00 - 20:30)
+                        </span>
+                        <span class="text-slate-400">Moda, Kadıköy</span>
+                      </div>
+
+                      <!-- Randevu Slotları -->
+                      <div class="space-y-1.5">
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wide block">Günün Uygun Saatleri</span>
+                        <div class="grid grid-cols-3 gap-1.5 text-[11px] text-center font-mono">
+                          <span class="rounded bg-white/4 px-1.5 py-1 text-slate-500 line-through">14:00</span>
+                          <span class="rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-1 text-sky-300 font-medium">15:15 ✓</span>
+                          <span class="rounded bg-white/6 px-1.5 py-1 text-slate-300">16:30</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <!-- Alt Kısım: Aksiyon Butonu -->
+              <div class="pt-3 border-t border-white/8 flex items-center justify-between">
+                <span class="text-xs text-slate-400">İşletmenize özel entegrasyon</span>
+                <a
+                  href={ENABLE_DEMO_ROUTES ? item.demoRoute : "#iletisim-cta"}
+                  data-cta={`solution-demo-${item.id}`}
+                  data-demo-target={item.demoRoute}
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                  aria-label={`${item.title} için ${item.ctaText}`}
+                >
+                  <span>{item.ctaText}</span>
+                  <span class="solution-cta-arrow inline-block" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<!-- Section IntersectionObserver Betiği (Pasif, Düşük Maliyetli, Reduced-Motion Safe) -->
+<script>
+  const setupSolutionsObserver = () => {
+    if (typeof window === 'undefined') return;
+    const section = document.getElementById('cozumler');
+    if (!section) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.classList.add('cozumler-revealed');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('cozumler-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(section);
+  };
+
+  setupSolutionsObserver();
+  document.addEventListener('astro:page-load', setupSolutionsObserver);
+</script>

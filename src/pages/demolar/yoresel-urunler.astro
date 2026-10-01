@@ -1,0 +1,348 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+
+const regionalProducts = [
+  {
+    name: 'Eski Kars Kaşarı (12 Ay Dinlenmiş)',
+    category: 'Doğal Peynirler',
+    weight: '1.000g Blok Vakum',
+    note: 'Yayla sütü, sıfır katkı, geleneksel şirden mayası',
+    badge: 'Çok Satan',
+    code: 'YOR-101'
+  },
+  {
+    name: 'Doğu Anadolu Karakovan Süzme Balı',
+    category: 'Hakiki Ballar',
+    weight: '850g Cam Kavanoz',
+    note: '2.400m rakım çiçek florası, analiz raporlu saf bal',
+    badge: 'Organik',
+    code: 'YOR-102'
+  },
+  {
+    name: 'Geleneksel Trabzon Yayla Tereyağı',
+    category: 'Süt Ürünleri',
+    weight: '1.000g Külek',
+    note: 'Tuzsuz, mis gibi taze yayla kremasından dövülmüş',
+    badge: 'Taze',
+    code: 'YOR-103'
+  },
+  {
+    name: 'Deri Tulum Peyniri (Kemah)',
+    category: 'Doğal Peynirler',
+    weight: '750g Özel Deri Basım',
+    note: 'Koyun sütü ağırlıklı, mağarada olgunlaştırılmış',
+    badge: 'Zanaat',
+    code: 'YOR-104'
+  }
+];
+---
+
+<DemoLayout
+  title="Yayladan Sofraya | Doğal & Yöresel Ürünler Demo Vitrini"
+  description="Senin Markan tarafından yöresel şarküteri ve doğal gıda üreticileri için hazırlanan modern katalog ve sepetsiz WhatsApp sipariş web demosu."
+  sectorName="Yöresel Ürünler"
+  badgeColor="bg-emerald-600"
+>
+  <!-- Yöresel Şarküteri Header -->
+  <header class="border-b border-emerald-500/20 bg-slate-950/80 px-6 py-4">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🧀</span>
+        <div>
+          <span class="font-serif text-lg font-bold tracking-wide text-emerald-200">YAYLADAN SOFRAYA</span>
+          <span class="block text-[10px] text-emerald-400/80 uppercase">Doğal Şarküteri & Yöresel Lezzetler</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300">
+        <a href="#katalog" class="hover:text-emerald-300 transition-colors">Ürün Kataloğu</a>
+        <a href="#hikaye" class="hover:text-emerald-300 transition-colors">Yayla Hikayemiz</a>
+        <a href="#siparis" class="hover:text-emerald-300 transition-colors">Nasıl Sipariş Verilir?</a>
+        <a href="#iletisim" class="hover:text-emerald-300 transition-colors">İletişim & Konum</a>
+      </nav>
+
+      <a
+        href="https://wa.me/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors shadow-sm"
+      >
+        WhatsApp Sipariş Hattı
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="relative py-20 lg:py-24 border-b border-white/8 bg-gradient-to-b from-slate-950 via-emerald-950/10 to-slate-950">
+    <div class="mx-auto max-w-4xl px-4 text-center">
+      <span class="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+        Köyden Doğrudan Kapınıza
+      </span>
+      <h1 class="mt-5 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+        Katkısız Peynirler, Saf Ballar ve <span class="text-emerald-300">Geleneksel Yayla Lezzetleri</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Kars, Trabzon ve Erzincan yaylalarından özenle derlediğimiz doğal ürünleri sepetsiz, karmaşık üyelik gerektirmeden tek tıkla WhatsApp üzerinden sipariş verin.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#katalog"
+          class="rounded-xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-500 transition-colors shadow-md shadow-emerald-950"
+        >
+          Doğal Ürün Kataloğunu İncele
+        </a>
+        <a
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+        >
+          Hızlı Sipariş WhatsApp
+        </a>
+      </div>
+
+      <!-- Soğuk Zincir Güvencesi Rozetleri -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+        <div class="rounded-xl border border-white/8 bg-slate-900/60 p-3.5 flex items-center gap-3">
+          <span class="text-xl">❄️</span>
+          <div>
+            <span class="text-xs font-bold text-white block">Soğuk Zincir Strafor</span>
+            <span class="text-[11px] text-slate-400">Buz aküsüyle bozulmadan teslim</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-white/8 bg-slate-900/60 p-3.5 flex items-center gap-3">
+          <span class="text-xl">🍯</span>
+          <div>
+            <span class="text-xs font-bold text-white block">%100 Doğal & Analizli</span>
+            <span class="text-[11px] text-slate-400">Laboratuvar saflık garantisi</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-white/8 bg-slate-900/60 p-3.5 flex items-center gap-3">
+          <span class="text-xl">⚡</span>
+          <div>
+            <span class="text-xs font-bold text-white block">Hızlı WhatsApp İletişim</span>
+            <span class="text-[11px] text-slate-400">Saniyeler içinde sipariş onayı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürün Kataloğu -->
+  <section id="katalog" class="py-16 sm:py-20 max-w-6xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">ÖNE ÇIKAN YÖRESEL ÜRÜNLER</span>
+        <h2 class="mt-1 font-serif text-2xl sm:text-3xl text-white">Doğal Şarküteri Vitrini</h2>
+      </div>
+      <p class="text-xs text-slate-400 max-w-xs">
+        İstediğiniz ürünün altındaki WhatsApp butonuna tıklayarak doğrudan o ürünün adıyla sipariş oluşturabilirsiniz.
+      </p>
+    </div>
+
+    <!-- Kategori Filtreleme Sekmeleri (Demo Etkileşimi) -->
+    <div class="flex flex-wrap items-center gap-2 mb-8" id="yoresel-filter-tabs">
+      <button
+        type="button"
+        data-filter="all"
+        class="yoresel-filter-btn rounded-xl border border-emerald-500 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-medium text-emerald-200 transition-colors"
+      >
+        Tümü (4)
+      </button>
+      <button
+        type="button"
+        data-filter="Doğal Peynirler"
+        class="yoresel-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+      >
+        Doğal Peynirler
+      </button>
+      <button
+        type="button"
+        data-filter="Hakiki Ballar"
+        class="yoresel-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+      >
+        Hakiki Ballar
+      </button>
+      <button
+        type="button"
+        data-filter="Süt Ürünleri"
+        class="yoresel-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+      >
+        Süt Ürünleri
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="yoresel-products-grid">
+      {regionalProducts.map((prod) => (
+        <article
+          data-category={prod.category}
+          class="yoresel-product-card group rounded-2xl border border-white/10 bg-slate-900/70 p-5 flex flex-col justify-between transition-all duration-300 hover:border-emerald-500/40 hover:bg-slate-900"
+        >
+          <div>
+            <div class="h-44 rounded-xl border border-white/8 bg-gradient-to-br from-emerald-950/20 to-slate-950 flex items-center justify-center relative overflow-hidden mb-4">
+              <span class="text-5xl group-hover:scale-110 transition-transform duration-500">🧈</span>
+              <span class="absolute top-2.5 right-2.5 rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-medium text-emerald-300 border border-emerald-500/30">
+                {prod.badge}
+              </span>
+            </div>
+
+            <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wide">{prod.category}</span>
+            <h3 class="mt-1 text-sm font-bold text-white group-hover:text-emerald-200 transition-colors">
+              {prod.name}
+            </h3>
+            <p class="mt-1 text-xs text-slate-400">
+              {prod.note}
+            </p>
+            <span class="mt-2 inline-block rounded bg-white/5 px-2 py-0.5 text-[10px] font-mono text-slate-300">
+              Paket: {prod.weight}
+            </span>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-white/8 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-slate-400">{prod.code}</span>
+            <a
+              href={`https://wa.me/?text=Merhaba,%20Yayladan%20Sofraya%20${prod.code}%20kodlu%20${encodeURIComponent(prod.name)}%20siparişi%20vermek%20istiyorum.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors"
+            >
+              <span>WhatsApp Sipariş</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Hikaye & Üretici Bilgisi -->
+  <section id="hikaye" class="py-16 border-t border-white/8 bg-slate-950">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">GÜVEN VE DOĞALLIK</span>
+      <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Yayla Hikayemiz</h2>
+      <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
+        Büyük e-ticaret sitelerinin günlerce süren onay süreçleri ve karışık sepetleriyle uğraşmazsınız. WhatsApp üzerinden tek mesajla adresinizi ve istediğiniz ürünleri iletirsiniz; aynı gün özenle hazırlanıp kargoya verilir.
+      </p>
+    </div>
+  </section>
+
+  <!-- Nasıl Sipariş Verilir? (#siparis) -->
+  <section id="siparis" class="py-16 border-t border-white/8 bg-slate-900/60">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">KOLAY ALIŞVERİŞ</span>
+      <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">3 Adımda Kolay WhatsApp Siparişi</h2>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-left">
+        <div class="rounded-xl border border-white/10 bg-slate-950/80 p-5">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold mb-3">1</span>
+          <h3 class="font-bold text-white text-sm">Ürünü Seçin</h3>
+          <p class="mt-1 text-slate-400">Katalogdan istediğiniz ürünün altındaki WhatsApp Sipariş butonuna tıklayın.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-950/80 p-5">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold mb-3">2</span>
+          <h3 class="font-bold text-white text-sm">Adresinizi İletin</h3>
+          <p class="mt-1 text-slate-400">Açılan hazır WhatsApp mesajına teslimat adresinizi ve miktarınızı yazın.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-950/80 p-5">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold mb-3">3</span>
+          <h3 class="font-bold text-white text-sm">Soğuk Zincir Teslimat</h3>
+          <p class="mt-1 text-slate-400">Buz aküleri ve özel koruyucu ambalajla kapınıza kadar taze ulaştıralım.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim & Konum (#iletisim) -->
+  <section id="iletisim" class="py-16 border-t border-white/8 bg-black/60">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">İLETİŞİM & ÇİFTLİK</span>
+      <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Bize Ulaşın & Sipariş Takibi</h2>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-left">
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5">
+          <span class="text-emerald-400 font-bold block mb-1">Üretim & Mandıra</span>
+          <p class="text-slate-300">Kars Boğatepe Köyü & Bolu Yayla Çiftliği</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5">
+          <span class="text-emerald-400 font-bold block mb-1">Kargo Çıkış Günleri</span>
+          <p class="text-slate-300">Pazartesi, Salı, Çarşamba (Soğuk zincir güvencesiyle)</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5">
+          <span class="text-emerald-400 font-bold block mb-1">Doğrudan Sipariş Hattı</span>
+          <p class="text-slate-300">WhatsApp üzerinden 7/24 mesaj bırakabilirsiniz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function() {
+      const tabs = document.querySelectorAll('.yoresel-filter-btn');
+      const cards = document.querySelectorAll('.yoresel-product-card');
+
+      if (!tabs.length || !cards.length) return;
+
+      tabs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const filter = btn.getAttribute('data-filter');
+
+          tabs.forEach(function(t) {
+            t.className = 'yoresel-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors';
+          });
+          btn.className = 'yoresel-filter-btn rounded-xl border border-emerald-500 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-medium text-emerald-200 transition-colors';
+
+          cards.forEach(function(card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+  <!-- ========================================================================= -->
+  <!-- BU DEMODA NELER GÖRÜYORSUNUZ? (Tanıtım & Satış Sunum Alanı)               -->
+  <!-- ========================================================================= -->
+  <section class="py-16 sm:py-20 border-t border-white/8 bg-slate-950">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">SİSTEM ÖZELLİKLERİ</span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Bu Demoda Neler Görüyorsunuz?</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Yöresel gıda ve şarküteri üreticileri için hızlı WhatsApp sipariş ve taze ürün vitrini.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+          <span class="font-mono text-sm font-bold text-emerald-400">01</span>
+          <h3 class="text-sm font-bold text-white">Doğal Ürün Kataloğu</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Peynir, bal, tereyağı gibi kategorilere ayrılmış fotoğraflı vitrin.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+          <span class="font-mono text-sm font-bold text-emerald-400">02</span>
+          <h3 class="text-sm font-bold text-white">Sepetsiz Tek Tık Sipariş</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Müşterinin üyelik zorunluluğu olmadan ürünü doğrudan WhatsApp'tan istemesi.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+          <span class="font-mono text-sm font-bold text-emerald-400">03</span>
+          <h3 class="text-sm font-bold text-white">Soğuk Zincir Bilgilendirmesi</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Buz aküsü, kargo çıkış günleri ve güven tazeleyen teslimat notları.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+          <span class="font-mono text-sm font-bold text-emerald-400">04</span>
+          <h3 class="text-sm font-bold text-white">Üretici Hikayesi & Şeffaflık</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Rakım, yayla konumu ve katkısız üretim felsefesini anlatan güven alanı.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
+          <span class="font-mono text-sm font-bold text-emerald-400">05</span>
+          <h3 class="text-sm font-bold text-white">Dinamik Stok & Gramaj</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Ürün paket ağırlıkları ve stok durumunun anında güncellenebilmesi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</DemoLayout>

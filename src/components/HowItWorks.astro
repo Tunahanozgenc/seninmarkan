@@ -1,0 +1,170 @@
+---
+import Container from './Container.astro';
+import {
+  PROJECT_WORKFLOW_7_STEPS,
+  PROJECT_PREPARATION_ITEMS,
+  POST_DELIVERY_RELATIONSHIP
+} from '../config/solutions';
+---
+
+<section
+  id="nasil-calisir"
+  aria-labelledby="nasil-calisir-title"
+  class="is-revealed relative border-b border-white/8 py-20 sm:py-28 lg:py-32 bg-[#080c16] overflow-hidden"
+>
+  <Container>
+    <!-- ========================================================================= -->
+    <!-- 1. SECTION BAŞLIK ALANI & 7 ADIMLI EDITORIAL TIMELINE                     -->
+    <!-- ========================================================================= -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+        ÇALIŞMA SÜRECİMİZ
+      </span>
+      <h2
+        id="nasil-calisir-title"
+        class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+      >
+        Karmaşık süreçler yok. Adım adım, net bir şekilde ilerliyoruz.
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        Teknik karmaşayla vakit kaybetmeden, 7 adımlık şeffaf süreçle ihtiyacınızı anlıyor, tasarlıyor, test ediyor ve anahtar teslim devreye alıyoruz.
+      </p>
+    </div>
+
+    <!-- 7 Adımlık Editorial Timeline Akışı (Kompakt & Okunaklı) -->
+    <div class="mt-14 sm:mt-18 max-w-4xl mx-auto space-y-4">
+      {PROJECT_WORKFLOW_7_STEPS.map((step) => (
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300 hover:border-blue-500/30 hover:bg-slate-900 group">
+          <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+            <span class="font-mono text-2xl sm:text-3xl font-extrabold text-blue-400/90 shrink-0 mt-0.5">
+              {step.num}
+            </span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
+                  {step.title}
+                </h3>
+                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-slate-400">
+                  {step.subtitle}
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                {step.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="shrink-0 self-start md:self-center pl-10 md:pl-0">
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/25 bg-blue-600/10 px-3 py-1.5 text-[11px] font-semibold text-blue-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+              {step.highlight}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 2. #proje-hazirligi: PROJEYE BAŞLAMADAN ÖNCE SİZDEN NE GEREKİYOR?          -->
+    <!-- ========================================================================= -->
+    <div id="proje-hazirligi" class="mt-20 sm:mt-28 rounded-3xl border border-white/12 bg-slate-900/70 p-6 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md">
+      <div class="mx-auto max-w-3xl text-center mb-8 sm:mb-10">
+        <span class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+          HAZIRLIK REHBERİ
+        </span>
+        <h3 class="mt-3 text-2xl sm:text-3xl font-bold text-white">
+          Projeye başlamadan önce sizden ne gerekiyor?
+        </h3>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Tüm malzemelerinizin baştan hazır olması şart değildir. Hazır olanları alırız; hazır olmayanları projenin ilk adımlarında birlikte planlarız. Sahte veya kurgu servis vaatleri yerine gerçek durum üzerinden ilerleriz.
+        </p>
+      </div>
+
+      <!-- Gerekenler Kart Grid'i -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {PROJECT_PREPARATION_ITEMS.map((item) => (
+          <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">{item.icon}</span>
+                <span class:list={[
+                  'rounded-md px-2 py-0.5 text-[10px] font-semibold',
+                  item.status === 'essential'
+                    ? 'border border-blue-500/30 bg-blue-500/10 text-blue-300'
+                    : 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                ]}>
+                  {item.status === 'essential' ? 'Temel Bilgi' : 'Esnek / Birlikte Planlanır'}
+                </span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-white">
+                {item.title}
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+
+        <!-- Eksik Bilgi Reassurance Kartı -->
+        <div class="rounded-2xl border border-dashed border-indigo-500/40 bg-indigo-950/15 p-4 sm:p-5 flex flex-col justify-between space-y-2 sm:col-span-2 lg:col-span-2">
+          <div class="flex items-center gap-2 text-indigo-300 font-bold text-xs uppercase tracking-wider">
+            <span>💡</span>
+            <span>Bir kısmı henüz hazır değilse ne olacak?</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Sorun değil. Birçok işletme fotoğrafları veya logo dosyaları olmadan süreci başlatır. Eksik olan kurumsal metinleri, fotoğraf çekim yönlendirmelerini veya alan adı seçimini analiz aşamasında sizinle birlikte organize ederiz. Süreci tıkayacak hiçbir şey yoktur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 3. TESLİM SONRASI: YAYINLANDIKTAN SONRA NE OLUR?                          -->
+    <!-- ========================================================================= -->
+    <div class="mt-20 sm:mt-28">
+      <div class="mx-auto max-w-3xl text-center mb-8 sm:mb-10">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-emerald-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          UZUN VADELİ İŞ BİRLİĞİ
+        </span>
+        <h3 class="mt-3 text-2xl sm:text-3xl font-bold text-white">
+          Yayınlandıktan sonra ne olur?
+        </h3>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
+          "Satış bitti, ilişki bitti" anlayışını reddediyoruz. Web siteniz canlıya alındıktan sonra da sistemin arkasındayız.
+        </p>
+      </div>
+
+      <!-- 5 Temel Güvence Kartı -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        {POST_DELIVERY_RELATIONSHIP.map((post) => (
+          <div class="rounded-2xl border border-white/8 bg-slate-900/70 p-4 sm:p-5 flex flex-col justify-between space-y-2.5 hover:border-emerald-500/30 hover:bg-slate-900 transition-all">
+            <div>
+              <span class="text-xl block mb-2">{post.icon}</span>
+              <h4 class="text-xs sm:text-sm font-bold text-white">
+                {post.title}
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                {post.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA Butonu -->
+      <div class="mt-10 text-center">
+        <a
+          href="/#teklif-hesapla"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-900/40 hover:bg-blue-500 transition-colors"
+        >
+          <span>Proje Kapsamınızı Şimdi Belirleyin</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </Container>
+</section>
