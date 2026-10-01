@@ -1,5 +1,6 @@
 ---
 import Container from './Container.astro';
+import FreeDraftHook from './FreeDraftHook.astro';
 ---
 
 <section
@@ -14,6 +15,11 @@ import Container from './Container.astro';
   ></div>
 
   <Container>
+    <!-- Ücretsiz Örnek Taslak Kancası -->
+    <div class="mb-16">
+      <FreeDraftHook />
+    </div>
+
     <div class="relative mx-auto max-w-4xl rounded-2xl border border-white/12 bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center backdrop-blur-sm sm:p-12 md:p-16">
       <!-- Küçük Üst Etiket -->
       <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">

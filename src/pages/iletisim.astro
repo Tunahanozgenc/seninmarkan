@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import Icon from '../components/Icon.astro';
+import FreeDraftHook from '../components/FreeDraftHook.astro';
 import { SITE_CONFIG, buildWhatsAppUrl, hasDirectWhatsApp, WHATSAPP_NUMBER, EMAIL, PHONE_DISPLAY, PHONE_TEL, WEB3FORMS_KEY } from '../config/site';
 
 const directWhatsAppAvailable = hasDirectWhatsApp();
@@ -28,6 +29,11 @@ const defaultWaUrl = buildWhatsAppUrl({
         <span>/</span>
         <span class="text-blue-400">İletişim</span>
       </nav>
+
+      <!-- Ücretsiz Örnek Taslak Kancası -->
+      <div class="mb-14">
+        <FreeDraftHook />
+      </div>
 
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <!-- Sol Kolon: İletişim Bilgileri -->

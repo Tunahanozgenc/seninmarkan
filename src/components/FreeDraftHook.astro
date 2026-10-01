@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+import { SITE_CONFIG, WHATSAPP_NUMBER, buildWhatsAppUrl, WEB3FORMS_KEY, EMAIL } from '../config/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['rounded-3xl border border-blue-500/30 bg-gradient-to-b from-blue-950/40 via-slate-900/90 to-slate-950 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden', className]}>
+  <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="max-w-2xl mx-auto text-center">
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+      <Icon name="sparkles" class="w-3.5 h-3.5 text-blue-400" />
+      <span>RİSKSİZ & ÜCRETSİZ ÖN HAZIRLIK</span>
+    </span>
+
+    <h3 class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+      Ücretsiz Örnek Taslak Hazırlayalım
+    </h3>
+
+    <p class="mt-2 text-sm sm:text-base leading-relaxed text-slate-300">
+      İşletme adınızı veya Instagram hesabınızı gönderin, <strong>48 saat içinde</strong> işletmenize özel ücretsiz taslak hazırlayalım.
+    </p>
+  </div>
+
+  <form
+    id="free-draft-form"
+    data-whatsapp-number={WHATSAPP_NUMBER}
+    data-web3forms-key={WEB3FORMS_KEY}
+    class="mt-8 max-w-xl mx-auto space-y-4"
+  >
+    <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+    <input type="hidden" name="subject" value="Yeni Ücretsiz Taslak Talebi" />
+    <input type="hidden" name="from_name" value="Senin Markan Taslak Formu" />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="draft-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Adınız Soyadınız *
+        </label>
+        <input
+          type="text"
+          id="draft-name"
+          name="name"
+          required
+          placeholder="Örn: Ahmet Yılmaz"
+          class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="draft-business" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          İşletme Adınız *
+        </label>
+        <input
+          type="text"
+          id="draft-business"
+          name="business_name"
+          required
+          placeholder="Örn: Yılmaz Kuyumculuk"
+          class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="draft-phone" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Telefon / WhatsApp Hattınız *
+        </label>
+        <input
+          type="tel"
+          id="draft-phone"
+          name="phone"
+          required
+          placeholder="05XX XXX XX XX"
+          class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="draft-instagram" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Instagram Linki veya Kullanıcı Adı
+        </label>
+        <input
+          type="text"
+          id="draft-instagram"
+          name="instagram"
+          placeholder="@isletmeniz veya link"
+          class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <div class="pt-1">
+      <label class="flex items-start gap-2.5 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          name="kvkk_consent"
+          required
+          class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-950 text-blue-600 focus:ring-blue-500"
+        />
+        <span class="text-xs text-slate-400 leading-relaxed">
+          <a href="/kvkk" target="_blank" class="underline hover:text-slate-200">KVKK Aydınlatma Metni</a>'ni okudum, ücretsiz taslak hazırlanması amacıyla bilgilerimin işlenmesini onaylıyorum.
+        </span>
+      </label>
+    </div>
+
+    <div id="free-draft-feedback" class="hidden text-xs rounded-xl p-3"></div>
+
+    <div class="pt-2">
+      <button
+        type="submit"
+        id="free-draft-submit-btn"
+        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/40 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-blue-500 transition-all active:scale-[0.98]"
+      >
+        <span>48 Saatte Ücretsiz Taslak İste</span>
+        <Icon name="arrow-right" class="w-4 h-4" />
+      </button>
+      <p class="mt-2 text-center text-[11px] text-slate-500">
+        Hiçbir ücret talep edilmez. Kredi kartı gerekmez. Beğenmezseniz devam etmek zorunda değilsiniz.
+      </p>
+    </div>
+  </form>
+</div>
+
+<script>
+  function setupFreeDraftForm() {
+    const form = document.getElementById('free-draft-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('free-draft-submit-btn') as HTMLButtonElement | null;
+      const feedback = document.getElementById('free-draft-feedback');
+      const waNumber = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
+      const web3FormsKey = form.getAttribute('data-web3forms-key') || '';
+
+      const name = (form.querySelector('#draft-name') as HTMLInputElement)?.value || '';
+      const business = (form.querySelector('#draft-business') as HTMLInputElement)?.value || '';
+      const phone = (form.querySelector('#draft-phone') as HTMLInputElement)?.value || '';
+      const instagram = (form.querySelector('#draft-instagram') as HTMLInputElement)?.value || '';
+
+      const waMessage = `Merhaba Senin Markan, 48 saatte ücretsiz örnek taslak hazırlamanızı rica ediyorum:\n\n* Ad Soyad: ${name}\n* İşletme Adı: ${business}\n* Telefon: ${phone}\n* Instagram: ${instagram || 'Belirtilmedi'}\n* KVKK: Onaylandı`;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Gönderiliyor...</span>';
+      }
+
+      if (web3FormsKey && web3FormsKey.trim() !== '') {
+        try {
+          const formData = new FormData(form);
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+          });
+          const result = await res.json();
+          if (result.success) {
+            if (feedback) {
+              feedback.className = 'block rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3 text-xs text-emerald-300 text-center';
+              feedback.innerHTML = '<strong>Talebiniz alındı!</strong> 48 saat içinde taslağınızla iletişime geçeceğiz. <br><a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="underline font-bold mt-1 inline-block">WhatsApp üzerinden anında teyit etmek için tıklayın →</a>';
+            }
+            form.reset();
+            return;
+          }
+        } catch (err) {
+          // fallback to whatsapp
+        }
+      }
+
+      // WhatsApp Fallback
+      if (feedback) {
+        feedback.className = 'block rounded-xl border border-blue-500/30 bg-blue-950/30 p-3 text-xs text-blue-300 text-center';
+        feedback.innerHTML = 'Talebiniz hazırlandı! <br><a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="underline font-bold mt-1 inline-block">WhatsApp ile Şimdi Gönderin →</a>';
+      }
+      window.open(waUrl, '_blank');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>48 Saatte Ücretsiz Taslak İste</span>';
+      }
+    });
+  }
+
+  setupFreeDraftForm();
+  document.addEventListener('astro:page-load', setupFreeDraftForm);
+</script>
