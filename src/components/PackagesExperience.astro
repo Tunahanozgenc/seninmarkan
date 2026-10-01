@@ -224,157 +224,158 @@ import {
                     </div>
 
                     <div class="text-left sm:text-right shrink-0">
-                      <div class="text-xs font-bold text-white bg-blue-600/20 border border-blue-500/30 rounded-xl px-3.5 py-1.5 inline-block">
-                        Fiyat Listesi Değil • Kapsam
+                      <div class="text-[11px] font-bold text-white bg-blue-600/20 border border-blue-500/30 rounded-xl px-3 py-1.5 inline-block">
+                        Ücretsiz Ön Analiz • 24 Saat İçinde Dönüş • Kapsama Göre Net Teklif
                       </div>
-                      <span class="text-[11px] text-slate-400 block mt-1">
-                        {pkg.scopeNote}
-                      </span>
                     </div>
                   </div>
 
-                  <!-- 2. "BU PAKETLE NE YAPABİLİRİM?" (Sonuç Odaklı Alan) -->
-                  <div class="mt-6 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-4 sm:p-5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block mb-1">
-                      🎯 BU PAKETLE NE YAPABİLİRSİNİZ?
+                  <!-- 2. ÖNE ÇIKAN 3 TEMEL MADDE (Varsayılan Görünüm) -->
+                  <div class="mt-5 rounded-2xl border border-white/8 bg-white/[0.02] p-4">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                      ÖNE ÇIKAN 3 TEMEL MADDE
                     </span>
-                    <p class="text-sm sm:text-base font-bold text-white leading-snug">
-                      "{pkg.whatCanIDo}"
-                    </p>
+                    <ul class="space-y-2 text-xs text-slate-200">
+                      {pkg.included.slice(0, 3).map((item) => (
+                        <li class="flex items-center gap-2">
+                          <span class="text-emerald-400 font-bold shrink-0">✓</span>
+                          <span class="leading-snug">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <!-- 3. Kimler İçin & Ne Problemi Çözer? Grid -->
-                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                        👤 KİMLER İÇİN UYGUN?
+                  <!-- 3. KAPSAM DETAYLARI AKORDEONU (Varsayılan Kapalı) -->
+                  <details class="package-details-accordion group mt-5 rounded-2xl border border-white/10 bg-slate-950/70 p-4 transition-all">
+                    <summary class="flex items-center justify-between cursor-pointer list-none select-none text-xs font-semibold text-blue-400 hover:text-blue-300">
+                      <span class="flex items-center gap-2">
+                        <span>🔍</span>
+                        <span>Tüm Paket Kapsamını & Detayları İncele</span>
                       </span>
-                      <p class="text-slate-200 leading-relaxed">{pkg.idealFor}</p>
-                    </div>
-                    <div class="rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">
-                        💡 NE PROBLEMİ ÇÖZER?
+                      <span class="rounded-lg border border-white/10 bg-white/5 p-1 text-slate-400 group-open:rotate-180 transition-transform">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
                       </span>
-                      <p class="text-slate-200 leading-relaxed">{pkg.whatProblemSolves}</p>
-                    </div>
-                  </div>
+                    </summary>
 
-                  <!-- 4. Ne Zaman Bu Paket? (Manipülatif Olmayan Uygunluk Bildirimi) -->
-                  <div class="mt-4 rounded-xl border border-white/8 bg-slate-950/70 p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
-                    <span class="text-blue-400 font-bold shrink-0 text-sm mt-0.5">ℹ️</span>
-                    <div>
-                      <strong class="text-white font-semibold">Sizin İçin Uygun Olabilir: </strong>
-                      <span>{pkg.whenToChoose}</span>
-                    </div>
-                  </div>
-
-                  <!-- 5. KAPSAM DETAYLARI: DAHİL OLANLAR / EKLENEBİLENLER / BU KAPSAMIN DIŞINDA / TESLİMAT -->
-                  <div class="mt-6 space-y-4">
-                    
-                    <!-- A. PROJE TESLİMİNDE BU PAKETLE NE ALIRSINIZ? (Pakete Özel Teslimat Kapsamı) -->
-                    <div class="rounded-2xl border border-blue-500/35 bg-blue-950/25 p-4 sm:p-5">
-                      <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1.5">
-                          <span>📦</span>
-                          <span>BU PAKETİN TESLİMİNDE NE ALIRSINIZ?</span>
+                    <div class="mt-4 pt-4 border-t border-white/8 space-y-5">
+                      <!-- Sonuç Odaklı Alan -->
+                      <div class="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block mb-1">
+                          🎯 BU PAKETLE NE YAPABİLİRSİNİZ?
                         </span>
-                        <span class="text-[10px] text-blue-300 font-mono bg-blue-500/20 px-2 py-0.5 rounded">Eksiksiz Teslimat</span>
+                        <p class="text-xs sm:text-sm font-bold text-white leading-snug">
+                          "{pkg.whatCanIDo}"
+                        </p>
                       </div>
-                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
-                        {pkg.deliverables.map((item) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-blue-400 font-bold shrink-0 mt-0.5">✓</span>
-                            <span class="leading-snug">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <!-- B. PAKETE DAHİL OLANLAR (✓ Dahil) -->
-                    <div class="rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-4 sm:p-5">
-                      <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                          <span>✓</span>
-                          <span>PAKETE DAHİL OLANLAR (STANDART)</span>
+                      <!-- Kimler İçin & Ne Problemi Çözer? -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-xl border border-white/8 bg-white/[0.02] p-3">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                            👤 KİMLER İÇİN UYGUN?
+                          </span>
+                          <p class="text-slate-200 leading-relaxed text-[11px]">{pkg.idealFor}</p>
+                        </div>
+                        <div class="rounded-xl border border-white/8 bg-white/[0.02] p-3">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">
+                            💡 NE PROBLEMİ ÇÖZER?
+                          </span>
+                          <p class="text-slate-200 leading-relaxed text-[11px]">{pkg.whatProblemSolves}</p>
+                        </div>
+                      </div>
+
+                      <!-- Teslimat Kapsamı -->
+                      <div class="rounded-xl border border-blue-500/35 bg-blue-950/25 p-3.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block mb-2">
+                          📦 BU PAKETİN TESLİMİNDE NE ALIRSINIZ?
                         </span>
-                        <span class="text-[10px] text-emerald-300 font-medium">Anahtar Teslim</span>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-200">
+                          {pkg.deliverables.map((item) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-blue-400 font-bold shrink-0 mt-0.5">✓</span>
+                              <span class="leading-snug">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
-                        {pkg.included.map((item) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
-                            <span class="leading-snug">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <!-- C. OPSİYONEL EKLENEBİLENLER (+ Eklenebilir) -->
-                    <div class="rounded-2xl border border-sky-500/25 bg-sky-950/15 p-4 sm:p-5">
-                      <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-                          <span>+</span>
-                          <span>BU PAKETE EKLENEBİLEN EK MODÜLLER</span>
+                      <!-- Pakete Dahil Olanlar -->
+                      <div class="rounded-xl border border-emerald-500/25 bg-emerald-950/15 p-3.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-2">
+                          ✓ PAKETE DAHİL OLANLAR (STANDART)
                         </span>
-                        <span class="text-[10px] text-sky-300 font-medium">İhtiyaca Göre</span>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-200">
+                          {pkg.included.map((item) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
+                              <span class="leading-snug">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
-                        {pkg.optional.map((item) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-sky-400 font-bold shrink-0 mt-0.5">+</span>
-                            <span class="leading-snug">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <!-- D. BU KAPSAMIN DIŞINDA (Ek Kapsam Olarak Planlanabilir) -->
-                    <div class="rounded-2xl border border-white/8 bg-slate-950/60 p-4 sm:p-5">
-                      <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                          <span>—</span>
-                          <span>BU KAPSAMIN DIŞINDA (EK KAPSAM OLARAK PLANLANABİLİR)</span>
+                      <!-- Eklenebilenler -->
+                      <div class="rounded-xl border border-sky-500/25 bg-sky-950/15 p-3.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block mb-2">
+                          + BU PAKETE EKLENEBİLEN EK MODÜLLER
                         </span>
-                        <span class="text-[10px] text-slate-400 font-medium">Ayrı Çözüm</span>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-300">
+                          {pkg.optional.map((item) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-sky-400 font-bold shrink-0 mt-0.5">+</span>
+                              <span class="leading-snug">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul class="space-y-1.5 text-xs text-slate-300">
-                        {pkg.excluded.map((item) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-slate-500 font-mono shrink-0 mt-0.5">–</span>
-                            <span class="leading-snug">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <!-- E. BU PAKETTE YÖNETİM PANELİ KAPSAMI -->
-                    <div class="rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-950/30 to-slate-950 p-4 sm:p-5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                        ⚙️ BU PAKETTE NELERİ KENDİNİZ DEĞİŞTİREBİLİRSİNİZ?
-                      </span>
-                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200">
-                        {pkg.managementScope.map((scopeItem) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-blue-400 font-bold shrink-0">✓</span>
-                            <span>{scopeItem}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                      <!-- Kapsam Dışı -->
+                      {pkg.excluded && pkg.excluded.length > 0 && (
+                        <div class="rounded-xl border border-white/8 bg-slate-950/60 p-3.5">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                            — BU KAPSAMIN DIŞINDA (AYRI ÇÖZÜM)
+                          </span>
+                          <ul class="space-y-1 text-[11px] text-slate-400">
+                            {pkg.excluded.map((item) => (
+                              <li class="flex items-start gap-1.5">
+                                <span class="text-slate-500 shrink-0">–</span>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
-                  </div>
+                      <!-- Yönetim Paneli Kapsamı -->
+                      <div class="rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/30 to-slate-950 p-3.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block mb-2">
+                          ⚙️ NELERİ KENDİNİZ DEĞİŞTİREBİLİRSİNİZ?
+                        </span>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-200">
+                          {pkg.managementScope.map((scopeItem) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-blue-400 font-bold shrink-0">✓</span>
+                              <span>{scopeItem}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-                  <!-- 6. Mobil ve Ödeme Durumu Detay Kutuları -->
-                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div class="rounded-xl border border-white/8 bg-slate-950/70 p-3 text-slate-300">
-                      <strong class="text-indigo-400 font-semibold block mb-0.5">Mobil Durumu:</strong>
-                      <span class="text-[11px] leading-relaxed text-slate-400">{pkg.mobileAppStatus}</span>
+                      <!-- Mobil & Ödeme Durumu -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                        <div class="rounded-lg border border-white/8 bg-slate-950 p-2.5 text-slate-300">
+                          <strong class="text-indigo-400 font-semibold block mb-0.5">Mobil Durumu:</strong>
+                          <span class="text-slate-400">{pkg.mobileAppStatus}</span>
+                        </div>
+                        <div class="rounded-lg border border-white/8 bg-slate-950 p-2.5 text-slate-300">
+                          <strong class="text-amber-400 font-semibold block mb-0.5">Ödeme Altyapısı:</strong>
+                          <span class="text-slate-400">{pkg.paymentStatus}</span>
+                        </div>
+                      </div>
                     </div>
-                    <div class="rounded-xl border border-white/8 bg-slate-950/70 p-3 text-slate-300">
-                      <strong class="text-amber-400 font-semibold block mb-0.5">Ödeme Altyapısı:</strong>
-                      <span class="text-[11px] leading-relaxed text-slate-400">{pkg.paymentStatus}</span>
-                    </div>
-                  </div>
+                  </details>
 
                   <!-- 7. Alt Aksiyon Barı (Demo Gör + Teklif Kapsamına Ekle) -->
                   <div class="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -391,11 +392,11 @@ import {
                     </div>
 
                     <a
-                      href={`/#teklif-hesapla?package=${pkg.id}`}
+                      href={`/?package=${pkg.id}#teklif-hesapla`}
                       data-cta={`package-select-${pkg.id}`}
                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-all hover:bg-blue-500 whitespace-nowrap"
                     >
-                      <span>Bu Paketle Teklif Hazırla</span>
+                      <span>Başlangıç Fiyatı İçin Görüşelim</span>
                       <span aria-hidden="true">→</span>
                     </a>
                   </div>
@@ -753,7 +754,7 @@ import {
 
             <div class="pt-2">
               <a
-                href={`/#teklif-hesapla?package=${pkg.id}`}
+                href={`/?package=${pkg.id}#teklif-hesapla`}
                 class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600/30 border border-blue-500/40 py-2 text-xs font-semibold text-blue-200 hover:bg-blue-600 hover:text-white transition-colors"
               >
                 <span>Bu Paketi Seç</span>

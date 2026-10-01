@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../../layouts/DemoLayout.astro';
+import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../../config/site';
 
 const services = [
   {
@@ -85,7 +86,7 @@ const timeSlots = ['10:00', '11:00', '12:00', '14:00', '15:30', '17:00', '18:30'
           Takvimden Saat Seç
         </a>
         <a
-          href="https://wa.me/"
+          href={buildWhatsAppUrl('Merhaba, The Gentleman Barber salonu hakkında bilgi almak istiyorum.')}
           target="_blank"
           rel="noopener noreferrer"
           class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
@@ -141,7 +142,7 @@ const timeSlots = ['10:00', '11:00', '12:00', '14:00', '15:30', '17:00', '18:30'
         </p>
       </div>
 
-      <form id="berber-randevu-form" class="rounded-2xl border border-white/12 bg-slate-900 p-6 sm:p-8 space-y-5">
+      <form id="berber-randevu-form" data-whatsapp-number={WHATSAPP_NUMBER} class="rounded-2xl border border-white/12 bg-slate-900 p-6 sm:p-8 space-y-5">
         <!-- Hizmet Seçimi -->
         <div>
           <label for="berber-service" class="block text-xs font-semibold text-slate-300 mb-1.5">1. Hizmet Seçin</label>
@@ -255,7 +256,7 @@ const timeSlots = ['10:00', '11:00', '12:00', '14:00', '15:30', '17:00', '18:30'
           </p>
           <a
             id="berber-whatsapp-transfer"
-            href="https://wa.me/"
+            href={buildWhatsAppUrl('Merhaba, The Gentleman Barber randevu talebim hakkında görüşmek istiyorum.')}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
@@ -360,7 +361,8 @@ const timeSlots = ['10:00', '11:00', '12:00', '14:00', '15:30', '17:00', '18:30'
 
         if (transferBtn && statusBox) {
           const msg = `Merhaba, The Gentleman Barber için randevu oluşturmak istiyorum:\n\nHizmet: ${service}\nBerber/Stilist: ${stylist}\nSaat: ${slot}\nİsim: ${name}\nTelefon: ${tel}\n\nRandevu kaydımı onaylayabilir misiniz?`;
-          transferBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          const waNum = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
+          transferBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
           statusBox.classList.remove('hidden');
           statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }

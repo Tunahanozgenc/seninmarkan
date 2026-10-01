@@ -6,662 +6,162 @@ import { SERVICE_SCENES } from '../config/solutions';
 <section
   id="hizmetler"
   aria-labelledby="hizmetler-title"
-  class="is-revealed hizmetler-revealed relative border-b border-white/8 pt-20 sm:pt-28 lg:pt-32 pb-12 lg:pb-16 bg-[#0b0f19]"
+  class="is-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#0b0f19]"
 >
-  <!-- Arka plan zarif derinlik ışığı (Taşma korumalı) -->
+  <!-- Arka plan zarif derinlik ışığı -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden -z-10" aria-hidden="true">
     <div
-      class="absolute top-1/4 right-1/4 h-[32rem] w-[32rem] rounded-full bg-blue-600/5 blur-[120px]"
+      class="absolute top-1/4 right-1/4 h-96 w-96 rounded-full bg-blue-600/5 blur-[120px]"
     ></div>
     <div
-      class="absolute bottom-1/4 left-10 h-[28rem] w-[28rem] rounded-full bg-emerald-600/5 blur-[100px]"
+      class="absolute bottom-1/4 left-10 h-80 w-80 rounded-full bg-emerald-600/5 blur-[100px]"
     ></div>
   </div>
 
   <Container>
     <!-- Section Başlık Alanı -->
     <div class="mx-auto max-w-3xl text-center">
-      <div class="overflow-hidden inline-block">
-        <span class="solution-tag-reveal inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-          ÇÖZÜM EKOSİSTEMİ
-        </span>
-      </div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+        ÇÖZÜM EKOSİSTEMİ
+      </span>
 
-      <div class="mt-4">
-        <h2
-          id="hizmetler-title"
-          class="solution-title-reveal text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
-        >
-          İşletmenizi dijitalde büyüten 6 ana çözüm boyutu.
-        </h2>
-      </div>
+      <h2
+        id="hizmetler-title"
+        class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+      >
+        İşletmenizi dijitalde büyüten 6 ana çözüm boyutu.
+      </h2>
 
-      <p class="solution-desc-reveal mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
         Basit bir sayfa değil; işletmenizin çalışma şekline uyum sağlayan, ürünlerinizi vitrine çıkaran, müşteri iletişimini ve randevularınızı kolaylaştıran eksiksiz dijital çözümler.
       </p>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- DESKTOP STICKY STORYTELLING ALANI (lg ve üzeri ekranlar)                   -->
+    <!-- TEK BİLEŞEN: MOBİLDE AKORDEON (<details>), MASAÜSTÜNDE KOMPAKT GRID      -->
+    <!-- (DOM'da iki kez render EDİLMEZ; CSS ile duyarlı olarak düzenlenir)        -->
     <!-- ========================================================================= -->
-    <div id="services-desktop-story" class="hidden lg:block mt-14">
-      <!-- Kalibre edilmiş track yüksekliği: 220vh (hızlı ve akıcı hikaye ilerleyişi) -->
-      <div id="services-story-track" class="relative min-h-[220vh]">
-        <!-- Sticky Görünüm Alanı (Viewport'a kilitlenen çerçeve) -->
-        <div class="sticky top-28 h-[calc(100vh-8.5rem)] flex flex-col justify-center">
-          
-          <!-- Üst Adım Navigasyonu & Sayaç (Doğal scroll tetikleyici düğmeler) -->
-          <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-3.5 bg-slate-900/40 rounded-xl px-4 backdrop-blur-sm">
-            <div class="flex items-center gap-3">
-              <span class="font-mono text-sm font-bold text-blue-400" id="story-active-number">01</span>
-              <span class="text-xs text-slate-500 font-mono">/ 06</span>
-              <span class="h-3 w-px bg-white/15"></span>
-              <span class="text-xs font-medium text-slate-300" id="story-active-label">Modern Web Sitesi</span>
-            </div>
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      {SERVICE_SCENES.map((scene, idx) => {
+        const pkgTarget = scene.type === 'website' ? 'vitrin' : scene.type === 'randevu' ? 'isletme' : scene.type === 'custom' ? 'ozel' : 'katalog';
+        const teklifHref = `/?service=${scene.type}&package=${pkgTarget}#teklif-hesapla`;
 
-            <!-- Adım Navigasyon Düğmeleri (Tıklanınca ilgili sahneye smooth scroll yapar) -->
-            <div class="flex items-center gap-1.5" role="tablist" aria-label="Hizmet Adımları">
-              {SERVICE_SCENES.map((item, idx) => (
-                <button
-                  type="button"
-                  class:list={[
-                    'story-step-btn inline-flex items-center justify-center rounded-lg border px-3 py-1 text-xs font-mono font-medium transition-all duration-200 cursor-pointer',
-                    idx === 0
-                      ? 'border-blue-400 bg-blue-600 text-white shadow-sm shadow-blue-500/30'
-                      : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white'
-                  ]}
-                  data-step-index={idx}
-                  title={`Sahne ${item.step}: ${item.badge}`}
-                  aria-label={`Sahne ${item.step}: ${item.badge}`}
-                  aria-pressed={idx === 0 ? 'true' : 'false'}
-                >
-                  <span>{item.step}</span>
-                  <span class="hidden xl:inline-block ml-1.5 text-[10px] text-slate-300 opacity-80">{item.badge}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <!-- Ana Storytelling Sahnesi (2 Kolonlu Kompozisyon) -->
-          <div class="grid grid-cols-12 gap-8 items-center">
-            
-            <!-- Sol Kolon: Zengin Sahne Detayları (560px kalibreli yükseklik, sıfır zıplama) -->
-            <div class="col-span-5 relative min-h-[560px] flex items-center">
-              {SERVICE_SCENES.map((scene, idx) => (
-                <div
-                  class:list={[
-                    'story-slide flex flex-col justify-between py-2',
-                    idx === 0 ? 'is-active' : ''
-                  ]}
-                  data-scene-index={idx}
-                  aria-hidden={idx === 0 ? 'false' : 'true'}
-                >
-                  <div class="space-y-3.5">
-                    <!-- Üst Badge & Kimler İçin -->
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="inline-block rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase text-blue-400">
-                        SAHNE {scene.step} • {scene.badge}
-                      </span>
-                      <span class="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
-                        <span class="text-blue-400">👤</span>
-                        <span>{scene.targetAudience}</span>
-                      </span>
-                    </div>
-
-                    <!-- Başlık & Açıklama -->
-                    <div>
-                      <h3 class="text-xl font-bold tracking-tight text-white xl:text-2xl">
-                        {scene.title}
-                      </h3>
-                      <p class="mt-2 text-xs font-medium text-slate-200 leading-relaxed">
-                        {scene.lead}
-                      </p>
-                      <p class="mt-1 text-[11px] text-slate-400 leading-relaxed">
-                        {scene.description}
-                      </p>
-                    </div>
-
-                    <!-- Neden Gerekli? Kutusu -->
-                    <div class="rounded-lg border border-white/8 bg-white/[0.03] p-2.5 text-[11px] text-slate-300">
-                      <span class="font-semibold text-blue-400 block mb-0.5">Neden Önemli?</span>
-                      <span>{scene.whyNeeded}</span>
-                    </div>
-
-                    <!-- Kapsama Dahil Maddeler -->
-                    <div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                        Kapsama Dahil Özellikler
-                      </span>
-                      <ul class="grid grid-cols-2 gap-1.5 text-[11px]">
-                        {scene.coreFeatures.slice(0, 6).map((feat) => (
-                          <li class="inline-flex items-center gap-1.5 text-slate-300">
-                            <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
-                            <span class="truncate">{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <!-- Ek Seçenekler -->
-                    <div class="pt-1">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                        Opsiyonel Geliştirmeler
-                      </span>
-                      <div class="flex flex-wrap gap-1">
-                        {scene.extraOptions.slice(0, 4).map((opt) => (
-                          <span class="rounded bg-white/5 px-2 py-0.5 text-[10px] text-slate-400">
-                            + {opt}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Alt CTA Grubu: Demo İncele + Teklif Kapsamına Ekle -->
-                  <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-                    <a
-                      href={scene.demoRoute}
-                      data-cta={`service-demo-${scene.type}`}
-                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
-                    >
-                      <span>{scene.demoLabel}</span>
-                      <span class="solution-cta-arrow inline-block" aria-hidden="true">→</span>
-                    </a>
-
-                    <a
-                      href={`/#teklif-hesapla?service=${scene.type}&package=${scene.type === 'website' ? 'vitrin' : scene.type === 'randevu' ? 'isletme' : scene.type === 'custom' ? 'ozel' : 'katalog'}`}
-                      data-cta={`service-add-${scene.type}`}
-                      class="inline-flex items-center gap-1 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 hover:text-white transition-colors"
-                    >
-                      <span>Teklif Kapsamına Ekle</span>
-                      <span aria-hidden="true">+</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <!-- Sağ Kolon: Büyük Device/Browser UI Vitrini -->
-            <div class="col-span-7">
-              <div class="overflow-hidden rounded-2xl border border-white/12 bg-slate-900 shadow-2xl shadow-black/60 relative">
-                <!-- Browser Üst Barı -->
-                <div class="flex items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 py-2.5 text-xs">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
-                  </div>
-
-                  <div class="flex items-center gap-1.5 rounded-md border border-white/8 bg-slate-900 px-3 py-0.5 text-[11px] text-slate-400">
-                    <span class="text-emerald-400 font-mono">🔒</span>
-                    <span class="font-mono text-slate-300" id="preview-url-bar">seninmarkan.tr/cozum/web-sitesi</span>
-                  </div>
-
-                  <span class="text-[10px] text-emerald-400 font-medium">İnteraktif Önizleme</span>
-                </div>
-
-                <!-- Preview Konteynırı (6 Sahne Üst Üste Süzülür) -->
-                <div class="relative min-h-[420px] p-5 sm:p-6 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 text-white flex items-center justify-center">
-                  
-                  <!-- PREVIEW 01: Modern Web Sitesi -->
-                  <div class="story-preview is-active w-full" data-preview-index="0">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-3">
-                        <span class="text-xs font-bold text-white tracking-wide">NOVA MİMARLIK & TASARIM</span>
-                        <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                          <span>Projeler</span>
-                          <span>Hakkımızda</span>
-                          <span class="rounded bg-blue-600/20 px-2 py-0.5 text-blue-300">İletişim</span>
-                        </div>
-                      </div>
-
-                      <div class="space-y-2">
-                        <span class="text-[10px] font-semibold uppercase text-blue-400">Kurumsal Dijital Varlık</span>
-                        <h4 class="text-base font-bold text-white">Modern Yaşam Alanları İçin Rafine Tasarımlar</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                          Yüksek çözünürlüklü görsel sunumu, mobil-first kodlama altyapısı ve Google Haritalar rotası.
-                        </p>
-                      </div>
-
-                      <div class="grid grid-cols-3 gap-2 pt-2">
-                        <div class="rounded-lg bg-white/4 p-2.5 text-center border border-white/6">
-                          <span class="block text-[10px] text-slate-400">Hız Skoru</span>
-                          <span class="text-sm font-bold text-emerald-400">99 / 100</span>
-                        </div>
-                        <div class="rounded-lg bg-white/4 p-2.5 text-center border border-white/6">
-                          <span class="block text-[10px] text-slate-400">Cihaz Uyumu</span>
-                          <span class="text-sm font-bold text-blue-400">%100 Tam Uyum</span>
-                        </div>
-                        <div class="rounded-lg bg-white/4 p-2.5 text-center border border-white/6">
-                          <span class="block text-[10px] text-slate-400">Google SEO</span>
-                          <span class="text-sm font-bold text-amber-400">Yerel A+</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PREVIEW 02: Ürün ve Hizmet Kataloğu -->
-                  <div class="story-preview w-full" data-preview-index="1">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-3.5">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
-                        <span class="text-xs font-semibold text-white">Dinamik Ürün Kataloğu</span>
-                        <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
-                          <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-emerald-300 font-medium">Tümü</span>
-                          <span class="rounded bg-white/5 px-2 py-0.5">Mobilya</span>
-                          <span class="rounded bg-white/5 px-2 py-0.5">Aydınlatma</span>
-                        </div>
-                      </div>
-
-                      <div class="grid grid-cols-2 gap-3">
-                        <div class="rounded-lg border border-white/10 bg-slate-900/80 p-3 space-y-2">
-                          <div class="h-20 rounded bg-white/5 flex items-center justify-center text-2xl">🪑</div>
-                          <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-white">İskandinav Berjer</span>
-                            <span class="rounded bg-emerald-500/10 text-emerald-400 text-[10px] px-1.5">Stokta</span>
-                          </div>
-                          <span class="text-[11px] text-slate-400 block">Doğal meşe ayak, antrasit kumaş</span>
-                          <div class="pt-1 border-t border-white/6 flex justify-between items-center text-[10px]">
-                            <span class="text-blue-400">WhatsApp'tan Sor</span>
-                            <span class="text-slate-500">Katalog No: 104</span>
-                          </div>
-                        </div>
-
-                        <div class="rounded-lg border border-white/10 bg-slate-900/80 p-3 space-y-2">
-                          <div class="h-20 rounded bg-white/5 flex items-center justify-center text-2xl">💡</div>
-                          <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-white">Pirinç Lambader</span>
-                            <span class="rounded bg-amber-500/10 text-amber-400 text-[10px] px-1.5">Özel Seri</span>
-                          </div>
-                          <span class="text-[11px] text-slate-400 block">El işçiliği fırçalanmış pirinç</span>
-                          <div class="pt-1 border-t border-white/6 flex justify-between items-center text-[10px]">
-                            <span class="text-blue-400">WhatsApp'tan Sor</span>
-                            <span class="text-slate-500">Katalog No: 208</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PREVIEW 03: WhatsApp Sipariş & İletişim -->
-                  <div class="story-preview w-full" data-preview-index="2">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-3">
-                      <div class="flex items-center gap-3 border-b border-white/8 pb-3">
-                        <div class="h-9 w-9 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">
-                          💬
-                        </div>
-                        <div>
-                          <span class="text-xs font-bold text-white block">WhatsApp İşletme Hattı</span>
-                          <span class="text-[10px] text-emerald-400">Çevrimiçi • Tek Tıkla Bağlantı</span>
-                        </div>
-                      </div>
-
-                      <div class="space-y-2 text-xs py-1">
-                        <div class="rounded-lg bg-white/5 p-3 text-slate-300 max-w-[85%] border border-white/6">
-                          <span class="block text-[10px] text-blue-400 font-semibold mb-1">Müşteri Mesaj Şablonu:</span>
-                          "Merhaba, Aura Mücevherat kataloğunuzdaki AUR-104 kodlu Baget Yüzük hakkında bilgi almak ve fiyat öğrenmek istiyorum."
-                        </div>
-                        <div class="rounded-lg bg-emerald-600/20 border border-emerald-500/30 p-2.5 text-emerald-200 ml-auto max-w-[85%] text-right text-[11px]">
-                          "Merhaba! Baget yüzüğümüz 0.42 karat pırlantalı ve sertifikalıdır. Size showroomumuzda veya görüntülü olarak gösterebiliriz."
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PREVIEW 04: Randevu & Rezervasyon -->
-                  <div class="story-preview w-full" data-preview-index="3">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-3.5">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
-                        <span class="text-xs font-semibold text-white">Online Randevu Takvimi</span>
-                        <span class="text-[10px] text-blue-400 font-medium">Hizmet → Uzman → Saat</span>
-                      </div>
-
-                      <div class="grid grid-cols-3 gap-2 text-xs">
-                        <div class="rounded-lg bg-white/5 p-2 text-center border border-white/10">
-                          <span class="text-[10px] text-slate-400 block">1. Hizmet</span>
-                          <span class="font-bold text-white text-[11px]">Saç Tasarımı</span>
-                        </div>
-                        <div class="rounded-lg bg-white/5 p-2 text-center border border-white/10">
-                          <span class="text-[10px] text-slate-400 block">2. Uzman</span>
-                          <span class="font-bold text-white text-[11px]">Ahmet Usta</span>
-                        </div>
-                        <div class="rounded-lg bg-blue-600/30 border border-blue-500/40 p-2 text-center">
-                          <span class="text-[10px] text-blue-300 block">3. Saat</span>
-                          <span class="font-bold text-white text-[11px]">Bugün 15:30</span>
-                        </div>
-                      </div>
-
-                      <div class="grid grid-cols-4 gap-1.5 pt-1 text-[11px]">
-                        <span class="rounded bg-white/5 py-1 text-center text-slate-400">14:00</span>
-                        <span class="rounded bg-white/5 py-1 text-center text-slate-400">14:45</span>
-                        <span class="rounded bg-blue-600 py-1 text-center font-bold text-white shadow-sm">15:30</span>
-                        <span class="rounded bg-white/5 py-1 text-center text-slate-500 line-through">16:15</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PREVIEW 05: Yönetim Paneli -->
-                  <div class="story-preview w-full" data-preview-index="4">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-3">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
-                        <span class="text-xs font-bold text-white">Yönetim Dashboard</span>
-                        <span class="rounded bg-emerald-500/10 text-emerald-400 text-[10px] px-2 py-0.5">Sürüm 2.4</span>
-                      </div>
-
-                      <div class="grid grid-cols-3 gap-2">
-                        <div class="rounded-lg bg-slate-900 p-2.5 border border-white/6 text-center">
-                          <span class="text-[10px] text-slate-400 block">Aktif Ürünler</span>
-                          <span class="text-sm font-bold text-white">48 Parça</span>
-                        </div>
-                        <div class="rounded-lg bg-slate-900 p-2.5 border border-white/6 text-center">
-                          <span class="text-[10px] text-slate-400 block">Bugünkü Randevu</span>
-                          <span class="text-sm font-bold text-blue-400">6 Talep</span>
-                        </div>
-                        <div class="rounded-lg bg-slate-900 p-2.5 border border-white/6 text-center">
-                          <span class="text-[10px] text-slate-400 block">WhatsApp Tık</span>
-                          <span class="text-sm font-bold text-emerald-400">142 Ziyaret</span>
-                        </div>
-                      </div>
-
-                      <div class="rounded-lg bg-slate-900 p-2.5 border border-white/6 flex items-center justify-between text-xs">
-                        <span class="text-slate-300">Yeni Ürün Ekle / Fiyat Güncelle</span>
-                        <span class="rounded bg-blue-600 px-2 py-0.5 text-[10px] font-semibold text-white">Düzenle</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PREVIEW 06: Özel Dijital Sistemler -->
-                  <div class="story-preview w-full" data-preview-index="5">
-                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-3.5">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
-                        <span class="text-xs font-bold text-white">Özel Mimari & Otomasyon</span>
-                        <span class="rounded bg-purple-500/20 text-purple-300 text-[10px] px-2 py-0.5">Enterprise</span>
-                      </div>
-
-                      <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="rounded-lg bg-slate-900/90 p-2.5 border border-white/8">
-                          <span class="text-[10px] text-purple-400 font-bold block mb-1">CRM & Sipariş Akışı</span>
-                          <p class="text-slate-400 text-[11px]">Özel müşteri geçmişi, teklif onayları ve koli takibi.</p>
-                        </div>
-                        <div class="rounded-lg bg-slate-900/90 p-2.5 border border-white/8">
-                          <span class="text-[10px] text-purple-400 font-bold block mb-1">Çoklu Şube & Roller</span>
-                          <p class="text-slate-400 text-[11px]">Yönetici, şube müdürü ve personel yetki seviyeleri.</p>
-                        </div>
-                      </div>
-
-                      <div class="rounded-lg border border-purple-500/30 bg-purple-950/20 p-2.5 text-center text-xs">
-                        <span class="text-purple-200 font-semibold block">İşletmenizin Çalışma Şekline Özel Tasarım</span>
-                      </div>
-                    </div>
-                  </div>
-
+        return (
+          <details
+            class="service-scene-card group rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-6 transition-all duration-300 hover:border-white/20 hover:bg-slate-900 shadow-lg shadow-black/30"
+          >
+            <summary class="flex items-center justify-between cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="font-mono text-sm font-bold text-blue-400 shrink-0">
+                  0{idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    {scene.badge}
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors truncate">
+                    {scene.title}
+                  </h3>
                 </div>
               </div>
-            </div>
 
-          </div>
-        </div>
-      </div>
-    </div>
+              <!-- Mobilde Akordeon Oku, Desktop'ta Gizli -->
+              <span class="accordion-chevron md:hidden shrink-0 ml-2 rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-400 group-open:rotate-180 transition-transform">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </summary>
 
-    <!-- ========================================================================= -->
-    <!-- MOBİL GÖRÜNÜM (lg altı ekranlar: Temiz Adımlı Çözüm Kartları)              -->
-    <!-- ========================================================================= -->
-    <div class="block lg:hidden mt-12 space-y-6">
-      <!-- Mobil Yatay Kategori Navigasyonu -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs">
-        {SERVICE_SCENES.map((scene, idx) => (
-          <a
-            href={`#mobil-hizmet-${idx}`}
-            class="shrink-0 rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 font-mono text-slate-300 hover:border-blue-400 hover:text-white"
-          >
-            {scene.step} • {scene.badge}
-          </a>
-        ))}
-      </div>
+            <!-- Gövde Alanı: Mobilde Akordeon İçeriği, Desktop'ta Sürekli Açık -->
+            <div class="scene-body mt-4 pt-4 border-t border-white/8 space-y-4">
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {scene.lead}
+              </p>
 
-      <!-- Mobil Kartlar -->
-      {SERVICE_SCENES.map((scene, idx) => (
-        <article
-          id={`mobil-hizmet-${idx}`}
-          class="rounded-2xl border border-white/10 bg-slate-900/80 p-5 space-y-4"
-        >
-          <div class="flex items-center justify-between border-b border-white/8 pb-3">
-            <span class="rounded bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 font-mono text-xs font-bold text-blue-400">
-              0{idx + 1} • {scene.badge}
-            </span>
-            <span class="text-[10px] text-slate-400">{scene.targetAudience}</span>
-          </div>
+              <div class="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-xs text-slate-300">
+                <strong class="text-blue-400 block text-[11px] mb-1">🎯 Neden Önemli?</strong>
+                <p class="text-[11px] text-slate-400 leading-relaxed">{scene.whyNeeded}</p>
+              </div>
 
-          <div>
-            <h3 class="text-lg font-bold text-white">{scene.title}</h3>
-            <p class="mt-1 text-xs text-slate-300">{scene.lead}</p>
-          </div>
-
-          <div class="rounded-lg bg-white/[0.02] p-3 text-[11px] text-slate-300 border border-white/6">
-            <strong class="text-blue-400 block mb-0.5">Neden Önemli?</strong>
-            {scene.whyNeeded}
-          </div>
-
-          <div class="space-y-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Kapsam</span>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              {scene.coreFeatures.slice(0, 4).map((f) => (
-                <span class="rounded bg-white/5 px-2 py-0.5 text-slate-300 border border-white/6">
-                  ✓ {f}
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                  Temel Kabiliyetler
                 </span>
-              ))}
-            </div>
-          </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  {scene.coreFeatures.slice(0, 4).map((f) => (
+                    <span class="rounded-md border border-white/6 bg-white/4 px-2 py-0.5 text-slate-300">
+                      ✓ {f}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-          <div class="pt-2 border-t border-white/8 flex items-center justify-between gap-3 text-xs">
-            <a
-              href={scene.demoRoute}
-              data-cta={`service-demo-mobile-${scene.type}`}
-              class="font-semibold text-blue-400 hover:text-blue-300"
-            >
-              {scene.demoLabel} →
-            </a>
-            <a
-              href={`/#teklif-hesapla?service=${scene.type}&package=${scene.type === 'website' ? 'vitrin' : scene.type === 'randevu' ? 'isletme' : scene.type === 'custom' ? 'ozel' : 'katalog'}`}
-              data-cta={`service-add-mobile-${scene.type}`}
-              class="rounded-lg bg-blue-600 px-3.5 py-1.5 font-semibold text-white hover:bg-blue-500 whitespace-nowrap"
-            >
-              Kapsama Ekle +
-            </a>
-          </div>
-        </article>
-      ))}
+              <div class="pt-3 border-t border-white/8 flex items-center justify-between gap-3 text-xs">
+                <a
+                  href={scene.demoRoute}
+                  data-cta={`service-demo-${scene.type}`}
+                  class="font-semibold text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-1"
+                >
+                  <span>{scene.demoLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+
+                <a
+                  href={teklifHref}
+                  data-cta={`service-teklif-${scene.type}`}
+                  class="rounded-xl bg-blue-600 px-3.5 py-1.5 font-semibold text-white hover:bg-blue-500 transition-colors whitespace-nowrap shadow-sm shadow-blue-900/40"
+                >
+                  Kapsama Ekle +
+                </a>
+              </div>
+            </div>
+          </details>
+        );
+      })}
     </div>
 
-    <!-- ========================================================================= -->
-    <!-- HİZMETLERDEN DEMOLARA VE PAKETLERE GEÇİŞ KÖPRÜSÜ                           -->
-    <!-- (Özenle ayarlanmış dikey ritim, 80-120px uyumlu geçiş)                     -->
-    <!-- ========================================================================= -->
-    <div class="mt-12 sm:mt-16 rounded-2xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-      <div>
-        <p class="text-sm sm:text-base font-semibold text-white">
-          Tüm bu sistemlerin yerel işletmelerde nasıl çalıştığını keşfetmeye hazır mısınız?
-        </p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Kuyumcu, restoran, yöresel ürün, berber, emlak ve güzellik merkezi örneklerimizi canlı deneyimleyin.
-        </p>
-      </div>
-
-      <div class="flex items-center gap-3 shrink-0">
+    <!-- Alt İletişim / Teklif Köprüsü -->
+    <div class="mt-12 text-center">
+      <p class="text-xs sm:text-sm text-slate-400 mb-3">
+        İhtiyacınıza uygun kombinasyonu paketlerimizle karşılaştırabilir veya sihirbazdan seçebilirsiniz.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
         <a
-          href="/demolar"
-          data-demo-hub="/demolar"
-          class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 whitespace-nowrap"
+          href="/#paketler"
+          class="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
         >
-          <span>Canlı Demoları İncele</span>
-          <span aria-hidden="true">→</span>
+          Paket Kapsamlarını İncele
+        </a>
+        <a
+          href="/#teklif-hesapla"
+          class="rounded-xl bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-500 transition-colors shadow-lg shadow-blue-900/30"
+        >
+          Teklif Sihirbazını Aç →
         </a>
       </div>
     </div>
   </Container>
 </section>
 
-<!-- ========================================================================= -->
-    <!-- DESKTOP STICKY STORYTELLING MOTORU                                       -->
-    <!-- (Pasif, rAF throttled, sıfır scroll-jacking, reduced-motion korumalı)     -->
-<!-- ========================================================================= -->
-<script>
-  const setupServicesStorytelling = () => {
-    if (typeof window === 'undefined') return;
-    const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const section = document.getElementById('hizmetler');
-    if (!section) return;
-
-    if (prefersReducedMotion) {
-      section.classList.add('hizmetler-revealed');
-    } else {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            section.classList.add('hizmetler-revealed');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      revealObserver.observe(section);
+<style>
+  /* Mobilde details varsayılan kapalı; desktopta daima açık ve summary tıklanamaz */
+  @media (min-width: 768px) {
+    details.service-scene-card summary {
+      cursor: default;
+      pointer-events: none;
     }
+    details.service-scene-card summary::-webkit-details-marker {
+      display: none;
+    }
+    details.service-scene-card > .scene-body {
+      display: block !important;
+    }
+  }
 
-    if (!isDesktop) return;
-
-    const track = document.getElementById('services-story-track');
-    const slides = document.querySelectorAll('.story-slide');
-    const previews = document.querySelectorAll('.story-preview');
-    const stepButtons = document.querySelectorAll('.story-step-btn');
-    const activeNumberDisplay = document.getElementById('story-active-number');
-    const activeLabelDisplay = document.getElementById('story-active-label');
-    const urlBarDisplay = document.getElementById('preview-url-bar');
-
-    if (!track || slides.length === 0) return;
-
-    const totalScenes = slides.length;
-    let activeIndex = -1;
-    let ticking = false;
-
-    const sceneLabels = [
-      'Modern Web Sitesi',
-      'Ürün & Hizmet Kataloğu',
-      'WhatsApp İletişim',
-      'Randevu & Rezervasyon',
-      'Yönetim Paneli',
-      'Özel Dijital Sistemler'
-    ];
-
-    const sceneUrls = [
-      'seninmarkan.tr/cozum/web-sitesi',
-      'seninmarkan.tr/cozum/dijital-katalog',
-      'seninmarkan.tr/cozum/whatsapp-hatti',
-      'seninmarkan.tr/cozum/online-randevu',
-      'seninmarkan.tr/cozum/yonetim-paneli',
-      'seninmarkan.tr/cozum/ozel-mimari'
-    ];
-
-    const updateStoryScene = () => {
-      const rect = track.getBoundingClientRect();
-      const trackHeight = rect.height;
-      const windowHeight = window.innerHeight;
-
-      // Normal scroll akışına bağlı sahne hesaplaması
-      const scrollableDistance = trackHeight - windowHeight;
-      const scrollProgress = scrollableDistance > 0
-        ? Math.min(Math.max(-rect.top / scrollableDistance, 0), 0.999)
-        : 0;
-
-      const targetIndex = Math.floor(scrollProgress * totalScenes);
-
-      if (targetIndex !== activeIndex && targetIndex >= 0 && targetIndex < totalScenes) {
-        activeIndex = targetIndex;
-
-        // Sol Slaytlar
-        slides.forEach((slide, idx) => {
-          if (idx === activeIndex) {
-            slide.classList.add('is-active');
-            slide.setAttribute('aria-hidden', 'false');
-          } else {
-            slide.classList.remove('is-active');
-            slide.setAttribute('aria-hidden', 'true');
-          }
-        });
-
-        // Sağ UI Önizlemeleri
-        previews.forEach((prev, idx) => {
-          if (idx === activeIndex) {
-            prev.classList.add('is-active');
-          } else {
-            prev.classList.remove('is-active');
-          }
-        });
-
-        // Adım Düğmeleri
-        stepButtons.forEach((btn, idx) => {
-          if (idx === activeIndex) {
-            btn.classList.add('border-blue-400', 'bg-blue-600', 'text-white', 'shadow-sm', 'shadow-blue-500/30');
-            btn.classList.remove('border-white/10', 'bg-white/5', 'text-slate-300');
-            btn.setAttribute('aria-pressed', 'true');
-          } else {
-            btn.classList.remove('border-blue-400', 'bg-blue-600', 'text-white', 'shadow-sm', 'shadow-blue-500/30');
-            btn.classList.add('border-white/10', 'bg-white/5', 'text-slate-300');
-            btn.setAttribute('aria-pressed', 'false');
-          }
-        });
-
-        // Gösterge Etiketleri
-        if (activeNumberDisplay) {
-          activeNumberDisplay.textContent = `0${activeIndex + 1}`;
-        }
-        if (activeLabelDisplay && sceneLabels[activeIndex]) {
-          activeLabelDisplay.textContent = sceneLabels[activeIndex];
-        }
-        if (urlBarDisplay && sceneUrls[activeIndex]) {
-          urlBarDisplay.textContent = sceneUrls[activeIndex];
-        }
-      }
-      ticking = false;
-    };
-
-    // Adım düğmesine tıklandığında ilgili sahneye doğal smooth scroll yapma
-    stepButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const stepIdx = parseInt(btn.getAttribute('data-step-index') || '0', 10);
-        const trackRect = track.getBoundingClientRect();
-        const currentScroll = window.scrollY;
-        const trackTopInDocument = currentScroll + trackRect.top;
-        const trackHeight = track.offsetHeight;
-        const windowHeight = window.innerHeight;
-        const scrollableDistance = trackHeight - windowHeight;
-
-        // Sahnenin merkez scroll noktasını kusursuz hesapla (aktif aralığın tam ortası)
-        const targetScroll = trackTopInDocument + (scrollableDistance * ((stepIdx + 0.5) / totalScenes));
-
-        window.scrollTo({
-          top: targetScroll,
-          behavior: 'smooth'
-        });
-      });
-    });
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateStoryScene);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-
-    // İlk durum kontrolü
-    updateStoryScene();
-  };
-
-  setupServicesStorytelling();
-  document.addEventListener('astro:page-load', setupServicesStorytelling);
-</script>
+  /* summary default marker gizleme */
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

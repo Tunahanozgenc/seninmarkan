@@ -1,0 +1,21 @@
+{
+  "name": "Senin Markan",
+  "short_name": "Senin Markan",
+  "description": "İşletmeler İçin Modern Web Deneyimleri ve Dijital Çözümler",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

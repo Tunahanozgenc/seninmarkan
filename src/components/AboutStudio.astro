@@ -23,12 +23,45 @@ const principles = [
     desc: 'Ağır hazır temalar yerine sıfırdan optimize edilmiş, hızlı açılan ve teknik olarak bağımsız yönetebileceğiniz temiz altyapıyı teslim ederiz.'
   }
 ];
+
+const commitments = [
+  {
+    icon: '✨',
+    title: 'Özel Tasarım',
+    desc: 'Rastgele hazır temalar yerine işletmenizin kurumsal renklerine, ürün gamına ve sektörüne özel tipografi ve arayüz tasarımı.'
+  },
+  {
+    icon: '📱',
+    title: 'Mobil Öncelikli',
+    desc: 'Müşterilerinizin ezici çoğunluğu sitenizi akıllı telefondan ziyaret eder. Her buton ve menü tek elle rahatça kullanılacak şekilde kodlanır.'
+  },
+  {
+    icon: '⚙️',
+    title: 'Kolay Yönetim',
+    desc: 'Fiyat, ürün veya fotoğraf güncellemek için teknik bilgiye gerek duymazsınız. Telefonunuzdan bile dakikalar içinde güncelleyebilirsiniz.'
+  },
+  {
+    icon: '⚡',
+    title: 'Modern Altyapı',
+    desc: 'Gereksiz eklenti çöplüğünden uzak, modern mimari ile saniyeler içinde açılan ve arama motorlarının sevdiği hızlı sayfalar.'
+  },
+  {
+    icon: '🤝',
+    title: 'Şeffaf Süreç',
+    desc: 'Süreç boyunca neyin ne zaman teslim edileceğini bilirsiniz. Gizli ek ücretler, zorunlu yıllık bağımlılıklar olmadan net anlaşma.'
+  },
+  {
+    icon: '🌱',
+    title: 'İhtiyaca Göre Geliştirme',
+    desc: 'İşletmeniz büyüdükçe sitenizi çöpe atmazsınız. İleride yeni dil, online randevu, katalog veya özel entegrasyonlar kolayca eklenir.'
+  }
+];
 ---
 
 <section
   id="hakkimizda"
   aria-labelledby="hakkimizda-title"
-  class="is-revealed relative border-b border-white/8 py-20 sm:py-28 lg:py-32 bg-[#060a14] overflow-hidden"
+  class="is-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#060a14] overflow-hidden"
 >
   <!-- Ambient background glow -->
   <div
@@ -66,7 +99,7 @@ const principles = [
           </p>
         </div>
 
-        <!-- Rol / Stüdyo Rozeti (CV değil, duruş göstergesi) -->
+        <!-- Rol / Stüdyo Rozeti -->
         <div class="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5 w-full sm:w-auto">
           <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-sm">
             SM
@@ -83,7 +116,7 @@ const principles = [
         </div>
       </div>
 
-      <!-- Sağ Kolon: Abstract Workspace / Craft Visual (Sahte insan fotoğrafı YOK!) -->
+      <!-- Sağ Kolon: Abstract Workspace / Craft Visual -->
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl border border-white/12 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
           <!-- Üst Terminal Bar -->
@@ -96,25 +129,25 @@ const principles = [
             <span class="font-mono text-[11px] text-slate-400">craft-manifesto.ts</span>
           </div>
 
-          <!-- İçerik Katmanları / Kod & Tasarım Soyut Görseli -->
+          <!-- İçerik Katmanları -->
           <div class="mt-6 space-y-4">
             <div class="rounded-xl border border-white/6 bg-white/[0.03] p-4">
               <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                 <span>01. Odak</span>
-                <span class="text-emerald-400 font-semibold">%100 Amaca Yönelik</span>
+                <span class="text-emerald-400 font-semibold">Satış & Dönüşüm</span>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">
-                İşletmenizin satış yapmasını veya müşteri çekmesini sağlamayan hiçbir süs koda girmez.
+                Tasarım sadece güzel görünmek için değil; ziyaretçiyi müşteriye, siparişe veya randevuya dönüştürmek için çalışır.
               </p>
             </div>
 
             <div class="rounded-xl border border-white/6 bg-white/[0.03] p-4">
               <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                 <span>02. Hız & Güvenlik</span>
-                <span class="text-blue-400 font-semibold">Statik + Edge Mimari</span>
+                <span class="text-blue-400 font-semibold">Modern Bulut Mimarisi</span>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Hantal sunucular ve kırılgan veritabanları yerine milisaniyeler içinde açılan modern teknoloji.
+                Gereksiz eklenti çöplüğünden uzak, modern bulut teknolojisiyle milisaniyeler içinde açılan güvenli ve dayanıklı mimari.
               </p>
             </div>
 
@@ -124,7 +157,7 @@ const principles = [
                 <span class="text-purple-400 font-semibold">Tam Şeffaflık</span>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Web siteniz size aittir; gizli abonelik tuzakları veya zorunlu bağımlılıklar barındırmaz.
+                Web siteniz size aittir; gizli abonelik tuzakları veya zorunlu yıllık bağımlılıklar barındırmaz.
               </p>
             </div>
           </div>
@@ -138,27 +171,56 @@ const principles = [
       </div>
     </div>
 
-    <!-- Neden Senin Markan? 3 Temel İlke -->
-    <div class="mt-20 pt-16 border-t border-white/8">
+    <!-- 1. Üretim Prensipleri (3 Temel İlke) -->
+    <div class="mt-16 pt-12 border-t border-white/8">
       <div class="max-w-2xl">
         <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
           İşletmenize hazır bir şablon vermiyoruz. İhtiyacınıza göre bir dijital deneyim oluşturuyoruz.
         </h3>
-        <p class="mt-2 text-sm text-slate-400">
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
           Her işbirliğimizde taviz vermeden uyguladığımız 3 adımlı üretim prensibimiz:
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {principles.map((item) => (
-          <div class="group relative rounded-2xl border border-white/8 bg-slate-900/40 p-6 transition-all duration-300 hover:border-blue-500/40 hover:bg-slate-900/80">
+          <div class="group relative rounded-2xl border border-white/8 bg-slate-900/40 p-5 transition-all duration-300 hover:border-blue-500/40 hover:bg-slate-900/80">
             <span class="text-2xl font-mono font-extrabold text-blue-500/60 group-hover:text-blue-400 transition-colors">
               {item.step}
             </span>
-            <h4 class="mt-3 text-base font-bold text-white">
+            <h4 class="mt-2 text-sm sm:text-base font-bold text-white">
               {item.title}
             </h4>
-            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-300">
+            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 2. Güven & Taahhütlerimiz (Birleştirilmiş Standartlar) -->
+    <div class="mt-16 pt-12 border-t border-white/8">
+      <div class="max-w-2xl">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">
+          SOMUT GÜVENCELER
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+          Güven & Çalışma Taahhütlerimiz
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          Abartılı vaatler değil, işinizi kolaylaştıran somut çözümler ve şeffaf süreç taahhütleri:
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {commitments.map((item) => (
+          <div class="rounded-2xl border border-white/8 bg-slate-900/40 p-5 space-y-2 hover:border-emerald-500/30 hover:bg-slate-900/80 transition-all">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">{item.icon}</span>
+              <h4 class="text-sm font-bold text-white">{item.title}</h4>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
               {item.desc}
             </p>
           </div>

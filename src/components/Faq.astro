@@ -4,11 +4,15 @@ import Container from './Container.astro';
 const faqs = [
   {
     q: 'Web sitesi ne kadar sürede hazırlanır?',
-    a: 'Süre; projenizin kapsamına, ürün sayınıza ve talep edilen modüllere (katalog, randevu vb.) göre değişir. Kapsam netleştikten sonra net bir teslim takvimi belirlenir ve aşama aşama ilerlenir.'
+    a: 'Dijital Vitrin projeleri ortalama 5–7 iş günü, Katalog + Yönetim projeleri 10–14 iş günü, İşletme Araçları (randevu/takvim dahil) projeleri 14–21 iş günü içinde teslim edilir. Özel Sistem projeleri kapsamına göre değerlendirilir. Kapsam netleştikten sonra size net bir teslim takvimi verilir.'
   },
   {
     q: 'İçerikleri sonradan kendim değiştirebilir miyim?',
     a: 'Evet. Size teslim edeceğimiz Türkçe ve sade yönetim paneli sayesinde ürünlerinizi, fiyatlarınızı, fotoğraflarınızı ve çalışma saatlerinizi telefonunuzdan dahi saniyeler içinde güncelleyebilirsiniz.'
+  },
+  {
+    q: 'Yönetim paneli teknik olarak nasıl çalışır?',
+    a: 'Yönetim paneli, projenizin kapsamına göre Headless CMS (içerik yönetim sistemi) veya özel admin arayüzü şeklinde sunulur. Basit vitrin projelerinde statik site üzerine bağlanan Türkçe bir içerik editörüyle çalışırken, katalog veya randevu gibi dinamik modüllerde verileri güvenli şekilde saklayan ve yöneten bir altyapı kurulur. Her iki durumda da teknik bilgi gerekmez; telefonunuzdan bile kullanabilirsiniz.'
   },
   {
     q: 'Yönetim paneli pakete dahil mi?',
@@ -17,6 +21,10 @@ const faqs = [
   {
     q: 'Mobil uygulama (PWA) yapıyor musunuz?',
     a: 'Evet. Web sitenizi müşterilerinizin telefonunun ana ekranına tek dokunuşla eklenebilen mobil web uygulaması (PWA) formatında yapılandırabiliyoruz.'
+  },
+  {
+    q: 'Domain ve hosting yıllık maliyeti kime ait? Teslimden sonra aylık zorunlu ücret var mı?',
+    a: 'Alan adı (domain) ve hosting hesapları sizin adınıza açılır, mülkiyet tamamen size aittir. Yıllık domain ücreti (ortalama 150–400 ₺) ve barındırma maliyeti siz ödersiniz. Teslim sonrası zorunlu aylık ücretimiz yoktur. Bakım, güncelleme veya geliştirme desteği isterseniz isteğe bağlı destek paketi sunabiliriz, ancak bu zorunlu değildir.'
   },
   {
     q: 'Alan adı (domain) ve hosting süreci nasıl ilerliyor?',
@@ -35,6 +43,19 @@ const faqs = [
     a: 'Evet. Sitenizin altyapısı genişletilebilir şekilde kodlanır. İşletmeniz büyüdükçe çoklu dil, online randevu, ödeme altyapısı veya özel entegrasyonları istediğiniz zaman ekleyebiliriz.'
   }
 ];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map(f => ({
+    '@type': 'Question',
+    'name': f.q,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': f.a
+    }
+  }))
+});
 ---
 
 <section
@@ -64,7 +85,7 @@ const faqs = [
     <div class="mt-14 sm:mt-18 max-w-3xl mx-auto space-y-4">
       {faqs.map((item, idx) => (
         <details class="group rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition-colors hover:border-white/20 hover:bg-slate-900">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden">
             <span>{item.q}</span>
             <span class="shrink-0 font-mono text-blue-400 transition-transform duration-300 group-open:rotate-45 text-lg">
               +
@@ -77,4 +98,7 @@ const faqs = [
       ))}
     </div>
   </Container>
+
+  <!-- FAQPage JSON-LD Yapılandırılmış Veri -->
+  <script type="application/ld+json" set:html={faqSchema} />
 </section>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, WHATSAPP_NUMBER, PHONE_TEL, buildWhatsAppUrl } from '../config/site';
 
 interface BreadcrumbItem {
   name: string;
@@ -31,12 +31,13 @@ const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.sit
 // Doğrulanabilir Schema / JSON-LD Altyapısı (Uydurma veri yok)
 const schemaGraph: any[] = [
   {
-    '@type': 'Organization',
+    '@type': 'ProfessionalService',
     '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     'name': SITE_CONFIG.siteName,
     'url': SITE_CONFIG.siteUrl,
     'logo': `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.mark}`,
     'description': SITE_CONFIG.description,
+    'areaServed': { '@type': 'Country', 'name': 'TR' },
     ...(SITE_CONFIG.location ? { 'address': { '@type': 'PostalAddress', 'addressCountry': 'TR', 'addressLocality': SITE_CONFIG.location } } : {}),
     ...(SITE_CONFIG.email ? { 'email': SITE_CONFIG.email } : {}),
     ...(SITE_CONFIG.whatsappNumber ? { 'telephone': `+${SITE_CONFIG.whatsappNumber}` } : {})
@@ -98,6 +99,8 @@ const jsonLdString = JSON.stringify({
     <!-- İkonlar -->
     <link rel="icon" type="image/svg+xml" href={SITE_CONFIG.favicon} />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Sosyal Medya Temeli -->
     <meta property="og:site_name" content={SITE_CONFIG.siteName} />
@@ -135,6 +138,28 @@ const jsonLdString = JSON.stringify({
 
     <slot />
 
+    <!-- Mobil Sabit WhatsApp + Ara Butonları -->
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 lg:hidden" style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px))" id="mobile-fixed-cta">
+      <a
+        href={`tel:${PHONE_TEL}`}
+        aria-label="Ara"
+        data-cta="mobile-call"
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 border border-white/15 text-white shadow-xl hover:bg-slate-700 transition-colors"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      </a>
+      <a
+        href={buildWhatsAppUrl('Merhaba, web projesi hakkında bilgi almak istiyorum.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp ile mesaj gönder"
+        data-cta="mobile-whatsapp"
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl hover:bg-emerald-500 transition-colors"
+      >
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+      </a>
+    </div>
+
     <!-- Genel Görünürlük ve Reveal Güvence Betiği -->
     <script is:inline>
       (function() {
@@ -169,6 +194,26 @@ const jsonLdString = JSON.stringify({
           setTimeout(revealAll, 2000);
         });
       })();
+    </script>
+
+    <!-- Vercel Analytics & Cookie-Free Event Tracking -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script is:inline>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      document.addEventListener('click', function(e) {
+        var target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], [data-cta]') : null;
+        if (!target) return;
+        if (target.matches('a[href*="wa.me"]')) {
+          window.va('event', { name: 'whatsapp_click', data: { url: target.href } });
+        } else if (target.matches('[data-cta]')) {
+          window.va('event', { name: 'cta_click', data: { cta: target.getAttribute('data-cta') } });
+        }
+      });
+      document.addEventListener('submit', function(e) {
+        if (e.target && e.target.tagName === 'FORM') {
+          window.va('event', { name: 'form_submit', data: { formId: e.target.id || 'form' } });
+        }
+      });
     </script>
   </body>
 </html>

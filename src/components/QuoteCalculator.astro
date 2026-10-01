@@ -20,6 +20,7 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
 
 <section
   id="teklif-hesapla"
+  data-whatsapp-number={SITE_CONFIG.whatsappNumber}
   aria-labelledby="teklif-title"
   class="is-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#080d19]"
 >
@@ -629,7 +630,7 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
           <div class="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-[11px] text-slate-400 flex items-start gap-2">
             <span class="text-blue-400">ℹ️</span>
             <span>
-              <strong>Fiyat Manipülasyonu Yok:</strong> Her işletmenin kapsam ve gereksinimleri farklıdır; fiyatlar açıkça sunulmaz, bu net çerçeve doğrultusunda şeffaf bir değerlendirme ve çalışma takvimi planlanır.
+              <strong>Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif:</strong> Her işletmenin kapsam ve gereksinimleri farklıdır; bu net çerçeve doğrultusunda şeffaf bir değerlendirme ve çalışma takvimi planlanır.
             </span>
           </div>
         </div>
@@ -647,7 +648,7 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
           <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
             <a
               id="wizard-whatsapp-cta"
-              href="https://wa.me/"
+              href={buildWhatsAppUrl('Merhaba, Senin Markan üzerinden proje teklifi almak istiyorum.')}
               target="_blank"
               rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-950/40"
@@ -857,7 +858,7 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
       moduleNames.forEach((m) => {
         plainSummary += `- ${m}\n`;
       });
-      plainSummary += `\nNot: Fiyat manipülasyonu olmaksızın şeffaf kapsam belirlenmiştir.`;
+      plainSummary += `\nNot: Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif.`;
 
       // WhatsApp mesajını bağla
       if (whatsappBtn) {
@@ -875,7 +876,8 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
         });
         msg += `\nBu kapsam için görüşme ve detaylı teklif alabilir miyim?`;
 
-        whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        const waNum = (document.getElementById('teklif-hesapla')?.getAttribute('data-whatsapp-number') || '905XXXXXXXXX');
+        whatsappBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
       }
 
       // Kopyalama butonu işlevi

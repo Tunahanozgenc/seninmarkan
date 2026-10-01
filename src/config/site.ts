@@ -38,35 +38,50 @@ export interface SiteConfig {
   statusBadge: string;
 }
 
+/**
+ * ─── TEK KAYNAK SABİTLER ───
+ * Aşağıdaki değerleri canlıya almadan önce doldurun.
+ * Tüm bileşenler bu sabitleri kullanır.
+ */
+export const WHATSAPP_NUMBER = '905XXXXXXXXX'; // TODO: Gerçek numara girin (ör: 905301234567)
+export const EMAIL = 'ornek@mail.com'; // TODO: Gerçek e-posta girin
+export const PHONE_DISPLAY = '0530 123 45 67'; // TODO: Görüntülenen telefon formatı
+export const PHONE_TEL = '+905301234567'; // TODO: tel: linki için
+export const SITE_URL = 'https://seninmarkan.vercel.app';
+export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
+
+// Web3Forms — ücretsiz iletişim formu servisi (https://web3forms.com)
+export const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE'; // TODO: web3forms.com → create access key
+
 export const SITE_CONFIG: SiteConfig = {
   siteName: 'Senin Markan',
   brandMark: 'SM',
   tagline: 'İşletmeler İçin Modern Web Deneyimleri ve Dijital Çözümler',
   description: "Türkiye'deki yerel işletmelere özel modern web siteleri, katalog sistemleri, online randevu ve dijital yönetim altyapıları sunan bağımsız dijital ürün stüdyosu.",
-  domain: 'seninmarkan.tr',
-  siteUrl: 'https://seninmarkan.tr',
+  domain: DOMAIN_DISPLAY,
+  siteUrl: SITE_URL,
   logo: {
     mark: '/favicon.svg',
     wordmark: 'Senin Markan',
     alt: 'Senin Markan Logo'
   },
   favicon: '/favicon.svg',
-  ogImage: '/og-image.svg',
+  ogImage: '/og-image.png',
   
-  // İletişim - Canlıya alırken doldurulacak alanlar (Uydurma veri yok)
-  whatsappNumber: '', // Canlı telefon numarası girilmediğinde teklif hesaplama veya iletişim formuna yönlendirilir
-  email: '',
-  location: '', // Canlı işletme lokasyonu belirlendiğinde girilir
+  // İletişim — Tek kaynak sabitleri kullan
+  whatsappNumber: WHATSAPP_NUMBER,
+  email: EMAIL,
+  location: 'İstanbul, Türkiye',
   instagram: '',
   linkedin: '',
 
   // Kurucu & Stüdyo Yapısı
-  founderName: '', // Gerçek isim verilmediği sürece 'Stüdyo Kurucusu' olarak anılır
+  founderName: '',
   founderTitle: 'Dijital Ürün Geliştirici & Tasarımcı',
   founderRole: 'Stüdyo Kurucusu',
 
   // Operasyon Durumu
-  supportHours: 'Pazartesi - Cumartesi: 09:00 - 19:00',
+  supportHours: 'Pazartesi – Cumartesi: 09:00 – 19:00',
   statusBadge: 'Yeni Proje Görüşmelerine Açık'
 };
 
@@ -124,12 +139,8 @@ export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): stri
 
   const encoded = encodeURIComponent(message);
   
-  if (SITE_CONFIG.whatsappNumber) {
-    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
-  }
-  
-  // Numarasız hazır metin parametresi (Kullanıcı WhatsApp açtığında alıcıyı seçip mesajı gönderebilir)
-  return `https://wa.me/?text=${encoded}`;
+  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
+  return `https://wa.me/${number}?text=${encoded}`;
 }
 
 /**

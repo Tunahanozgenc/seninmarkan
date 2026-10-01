@@ -35,28 +35,28 @@ import {
     <!-- 7 Adımlık Editorial Timeline Akışı (Kompakt & Okunaklı) -->
     <div class="mt-14 sm:mt-18 max-w-4xl mx-auto space-y-4">
       {PROJECT_WORKFLOW_7_STEPS.map((step) => (
-        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300 hover:border-blue-500/30 hover:bg-slate-900 group">
-          <div class="flex items-start gap-4 sm:gap-5 min-w-0">
-            <span class="font-mono text-2xl sm:text-3xl font-extrabold text-blue-400/90 shrink-0 mt-0.5">
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-3.5 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 hover:border-blue-500/30 hover:bg-slate-900 group">
+          <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+            <span class="font-mono text-xl sm:text-2xl font-extrabold text-blue-400 shrink-0">
               {step.num}
             </span>
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition-colors truncate">
                   {step.title}
                 </h3>
-                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-slate-400">
+                <span class="hidden sm:inline-block rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-slate-400 shrink-0">
                   {step.subtitle}
                 </span>
               </div>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+              <p class="text-[11px] sm:text-xs text-slate-400 leading-snug line-clamp-1 sm:line-clamp-none mt-0.5">
                 {step.desc}
               </p>
             </div>
           </div>
 
-          <div class="shrink-0 self-start md:self-center pl-10 md:pl-0">
-            <span class="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/25 bg-blue-600/10 px-3 py-1.5 text-[11px] font-semibold text-blue-300">
+          <div class="shrink-0">
+            <span class="inline-flex items-center gap-1 rounded-lg border border-blue-500/25 bg-blue-600/10 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold text-blue-300 whitespace-nowrap">
               <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
               {step.highlight}
             </span>
@@ -82,8 +82,8 @@ import {
         </p>
       </div>
 
-      <!-- Gerekenler Kart Grid'i -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Gerekenler Kart Grid'i (Mobilde 2 Kolon Kompakt) -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {PROJECT_PREPARATION_ITEMS.map((item) => (
           <div class="rounded-2xl border border-white/8 bg-slate-950/70 p-4 sm:p-5 flex flex-col justify-between space-y-3">
             <div>
@@ -138,8 +138,8 @@ import {
         </p>
       </div>
 
-      <!-- 5 Temel Güvence Kartı -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <!-- 5 Temel Güvence Kartı (Mobilde 2 Kolon Kompakt) -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5">
         {POST_DELIVERY_RELATIONSHIP.map((post) => (
           <div class="rounded-2xl border border-white/8 bg-slate-900/70 p-4 sm:p-5 flex flex-col justify-between space-y-2.5 hover:border-emerald-500/30 hover:bg-slate-900 transition-all">
             <div>

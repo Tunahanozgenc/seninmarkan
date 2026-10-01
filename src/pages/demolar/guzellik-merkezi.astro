@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../../layouts/DemoLayout.astro';
+import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../../config/site';
 
 const services = [
   {
@@ -84,7 +85,7 @@ const demoHighlights = [
       </nav>
 
       <a
-        href="https://wa.me/"
+        href={buildWhatsAppUrl("Merhaba, L'Éclat Estetik bakım danışma hattından bilgi almak istiyorum.")}
         target="_blank"
         rel="noopener noreferrer"
         class="rounded-full border border-rose-400/40 bg-rose-500/10 px-4 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors"
@@ -204,7 +205,7 @@ const demoHighlights = [
         </p>
       </div>
 
-      <form id="guzellik-randevu-form" class="rounded-2xl border border-white/10 bg-slate-900/90 p-6 sm:p-8 space-y-4">
+      <form id="guzellik-randevu-form" data-whatsapp-number={WHATSAPP_NUMBER} class="rounded-2xl border border-white/10 bg-slate-900/90 p-6 sm:p-8 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
             <label class="block text-slate-300 mb-1">Adınız Soyadınız</label>
@@ -275,7 +276,7 @@ const demoHighlights = [
           </p>
           <a
             id="guzellik-whatsapp-transfer"
-            href="https://wa.me/"
+            href={buildWhatsAppUrl("Merhaba, L'Éclat Estetik randevu talebim hakkında görüşmek istiyorum.")}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
@@ -356,7 +357,8 @@ const demoHighlights = [
           if (!name || !phone) return;
 
           const msg = `Merhaba, L'Éclat Estetik bakım seansı için randevu talebinde bulunuyorum:\n\nİsim: ${name}\nTelefon: ${phone}\nHizmet: ${svc}\nUzman: ${exp}\nTarih & Saat: ${date} ${time}\n\nRandevu uygunluğunuzu teyit edebilir misiniz?`;
-          transferBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          const waNum = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
+          transferBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
           statusBox.classList.remove('hidden');
           statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });

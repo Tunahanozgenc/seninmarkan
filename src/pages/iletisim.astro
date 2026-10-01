@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
-import { SITE_CONFIG, buildWhatsAppUrl, hasDirectWhatsApp } from '../config/site';
+import { SITE_CONFIG, buildWhatsAppUrl, hasDirectWhatsApp, WHATSAPP_NUMBER, EMAIL, PHONE_DISPLAY, PHONE_TEL, WEB3FORMS_KEY } from '../config/site';
 
 const directWhatsAppAvailable = hasDirectWhatsApp();
 const defaultWaUrl = buildWhatsAppUrl({
@@ -29,7 +29,7 @@ const defaultWaUrl = buildWhatsAppUrl({
       </nav>
 
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-        <!-- Sol Kolon: Projenizi Konuşalım -->
+        <!-- Sol Kolon: İletişim Bilgileri -->
         <div class="lg:col-span-5 flex flex-col justify-between">
           <div>
             <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
@@ -72,25 +72,47 @@ const defaultWaUrl = buildWhatsAppUrl({
                 </div>
               )}
 
-              <!-- WhatsApp Doğrudan Kanalı -->
+              <!-- WhatsApp -->
               <div class="flex items-start gap-4">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400">
                   💬
                 </div>
                 <div>
-                  <h2 class="text-sm font-semibold text-white">Hızlı Yanıt</h2>
-                  <p class="text-xs text-slate-400 mt-0.5">
-                    Proje sorularınız ve kapsam belirleme için WhatsApp üzerinden hızlıca iletişime geçebilirsiniz.
-                  </p>
+                  <h2 class="text-sm font-semibold text-white">WhatsApp</h2>
                   <a
                     href={defaultWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta="whatsapp-contact-page"
-                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                    class="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                   >
-                    <span>WhatsApp Hattını Başlat</span>
-                    <span aria-hidden="true">→</span>
+                    <span>WhatsApp ile Mesaj Gönder →</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Telefon -->
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
+                  📞
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-white">Telefon</h2>
+                  <a href={PHONE_TEL} class="text-xs text-blue-400 hover:text-blue-300 mt-0.5 inline-block transition-colors">
+                    {PHONE_DISPLAY}
+                  </a>
+                </div>
+              </div>
+
+              <!-- E-posta -->
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
+                  ✉️
+                </div>
+                <div>
+                  <h2 class="text-sm font-semibold text-white">E-posta</h2>
+                  <a href={`mailto:${EMAIL}`} class="text-xs text-blue-400 hover:text-blue-300 mt-0.5 inline-block transition-colors">
+                    {EMAIL}
                   </a>
                 </div>
               </div>
@@ -100,7 +122,7 @@ const defaultWaUrl = buildWhatsAppUrl({
           <!-- Stüdyo Güvencesi -->
           <div class="mt-12 rounded-2xl border border-white/8 bg-slate-900/40 p-5 text-xs text-slate-400">
             <span class="font-semibold text-slate-200 block mb-1">✓ Şeffaf Süreç Sözü</span>
-            Görüşmelerimizde gereksiz teknik karmaşadan uzak durur; ihtiyacınız olan doğru kapsamı net bütçeyle sunarız.
+            Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif. Görüşmelerimizde gereksiz teknik karmaşadan uzak durur; ihtiyacınız olan doğru kapsamı net bütçeyle sunarız.
           </div>
         </div>
 
@@ -111,21 +133,21 @@ const defaultWaUrl = buildWhatsAppUrl({
               Proje Bilgileri
             </h2>
             <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
-              Aşağıdaki formu doldurarak projenizin ana hatlarını bize iletebilirsiniz.
+              Aşağıdaki formu doldurarak projenizin ana hatlarını bize iletin. Bilgileriniz e-posta olarak tarafımıza ulaşır.
             </p>
 
-            <!-- Dürüst Bilgilendirme Notu -->
-            <div class="mt-6 rounded-xl border border-blue-500/20 bg-blue-950/20 p-4 text-xs text-slate-300">
-              <span class="font-semibold text-blue-300 block mb-0.5">💡 Demo Sürümü Bilgilendirmesi</span>
-              Sitemiz üçüncü taraf sunucu veritabanı barındırmaz. Formu doldurduğunuzda bilgileriniz güvenli bir mesaj formatına dönüştürülerek doğrudan WhatsApp veya e-posta taslağınıza aktarılır.
-            </div>
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-5" novalidate>
+              <!-- Honeypot -->
+              <input type="text" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+              <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+              <input type="hidden" name="subject" value="Senin Markan — Yeni Proje Talebi" />
+              <input type="hidden" name="from_name" value="Senin Markan İletişim Formu" />
 
-            <form id="contact-form" class="mt-6 space-y-5" novalidate>
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <!-- Ad Soyad -->
                 <div>
                   <label for="contact-name" class="block text-xs font-medium text-slate-300 mb-1.5">
-                    Adınız & Soyadınız <span class="text-rose-400">*</span>
+                    Adınız &amp; Soyadınız <span class="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -154,7 +176,7 @@ const defaultWaUrl = buildWhatsAppUrl({
               </div>
 
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <!-- İletişim Kanalı (Telefon veya E-posta) -->
+                <!-- İletişim Kanalı -->
                 <div>
                   <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">
                     Telefon veya E-posta <span class="text-rose-400">*</span>
@@ -181,8 +203,8 @@ const defaultWaUrl = buildWhatsAppUrl({
                   >
                     <option value="Kurumsal Web Sitesi">Kurumsal Web Sitesi</option>
                     <option value="Ürün / Vitrin Kataloğu">Ürün / Vitrin Kataloğu</option>
-                    <option value="Online Randevu & Takvim">Online Randevu & Takvim</option>
-                    <option value="Restoran QR & Dijital Menü">Restoran QR & Dijital Menü</option>
+                    <option value="Online Randevu &amp; Takvim">Online Randevu &amp; Takvim</option>
+                    <option value="Restoran QR &amp; Dijital Menü">Restoran QR &amp; Dijital Menü</option>
                     <option value="Kapsamlı Özel Proje">Kapsamlı Özel Proje</option>
                   </select>
                 </div>
@@ -202,6 +224,21 @@ const defaultWaUrl = buildWhatsAppUrl({
                 ></textarea>
               </div>
 
+              <!-- KVKK Onay -->
+              <div class="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="kvkk-consent"
+                  name="kvkkConsent"
+                  required
+                  class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-950 text-blue-600 focus:ring-blue-500 focus:ring-offset-0 shrink-0"
+                />
+                <label for="kvkk-consent" class="text-xs text-slate-400 leading-relaxed">
+                  <a href="/kvkk" target="_blank" class="text-blue-400 underline hover:text-blue-300">KVKK Aydınlatma Metni</a>'ni okudum ve kişisel verilerimin proje değerlendirmesi amacıyla işlenmesini kabul ediyorum.
+                  <span class="text-rose-400">*</span>
+                </label>
+              </div>
+
               <!-- Geri Bildirim Alanı -->
               <div id="contact-feedback" class="hidden rounded-xl p-4 text-xs"></div>
 
@@ -211,20 +248,22 @@ const defaultWaUrl = buildWhatsAppUrl({
                   type="submit"
                   id="contact-submit-btn"
                   data-cta="contact-submit"
-                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-colors"
+                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-colors min-h-[44px]"
                 >
-                  <span>WhatsApp ile Talebi Başlat</span>
+                  <span>Formu Gönder</span>
                   <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
                 </button>
 
                 <a
-                  href="/#teklif-hesapla"
-                  data-cta="contact-quote-link"
-                  class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="contact-whatsapp-backup"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-600/10 px-5 py-3.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/20 hover:text-emerald-200 transition-colors min-h-[44px]"
                 >
-                  Otomatik Fiyat Analizi
+                  <span>WhatsApp ile Gönder</span>
                 </a>
               </div>
             </form>
@@ -240,23 +279,21 @@ const defaultWaUrl = buildWhatsAppUrl({
     (function() {
       const form = document.getElementById('contact-form');
       const feedback = document.getElementById('contact-feedback');
+      const submitBtn = document.getElementById('contact-submit-btn');
 
       if (!form) return;
 
-      form.addEventListener('submit', function(e) {
+      form.addEventListener('submit', async function(e) {
         e.preventDefault();
 
         const nameInput = document.getElementById('contact-name');
         const businessInput = document.getElementById('contact-business');
         const infoInput = document.getElementById('contact-info');
-        const solutionSelect = document.getElementById('contact-solution');
-        const messageInput = document.getElementById('contact-message');
+        const kvkkCheck = document.getElementById('kvkk-consent');
 
         const name = nameInput ? nameInput.value.trim() : '';
         const business = businessInput ? businessInput.value.trim() : '';
         const contactInfo = infoInput ? infoInput.value.trim() : '';
-        const solution = solutionSelect ? solutionSelect.value : '';
-        const message = messageInput ? messageInput.value.trim() : '';
 
         if (!name || !business || !contactInfo) {
           if (feedback) {
@@ -266,32 +303,49 @@ const defaultWaUrl = buildWhatsAppUrl({
           return;
         }
 
-        // WhatsApp Mesaj Taslağı Oluştur
-        const textParts = [
-          'Merhaba Senin Markan, iletişim formu üzerinden talep oluşturuyorum:',
-          '',
-          `* Ad Soyad: ${name}`,
-          `* İşletme: ${business}`,
-          `* İletişim: ${contactInfo}`,
-          `* İhtiyaç: ${solution}`
-        ];
-
-        if (message) {
-          textParts.push(`* Not: ${message}`);
+        if (kvkkCheck && !kvkkCheck.checked) {
+          if (feedback) {
+            feedback.className = 'rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 text-xs text-rose-300 block';
+            feedback.innerHTML = 'Devam etmek için KVKK Aydınlatma Metni\'ni onaylamanız gerekmektedir.';
+          }
+          return;
         }
 
-        textParts.push('', 'Bu proje için uygun zamanınızda görüşmek istiyorum.');
-        const fullMessage = textParts.join('\n');
-        const targetUrl = 'https://wa.me/?text=' + encodeURIComponent(fullMessage);
-
-        if (feedback) {
-          feedback.className = 'rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 block';
-          feedback.innerHTML = 'Talebiniz hazırlandı! Şimdi WhatsApp uygulaması açılarak mesajınız aktarılıyor...';
+        // Disable button
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Gönderiliyor...</span>';
         }
 
-        setTimeout(function() {
-          window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        }, 600);
+        try {
+          const formData = new FormData(form);
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            if (feedback) {
+              feedback.className = 'rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 block';
+              feedback.innerHTML = '✓ Talebiniz başarıyla iletildi! En kısa sürede size dönüş yapacağız.';
+            }
+            form.reset();
+          } else {
+            throw new Error(result.message || 'Gönderim başarısız');
+          }
+        } catch (err) {
+          if (feedback) {
+            feedback.className = 'rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 text-xs text-rose-300 block';
+            feedback.innerHTML = 'Form gönderilemedi. Lütfen WhatsApp ile iletişime geçin veya tekrar deneyin.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Formu Gönder</span><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>';
+          }
+        }
       });
     })();
   </script>

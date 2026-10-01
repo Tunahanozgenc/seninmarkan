@@ -3,16 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
-import BusinessSolutions from '../components/BusinessSolutions.astro';
+import DemoShowcase from '../components/DemoShowcase.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
 import PackagesExperience from '../components/PackagesExperience.astro';
-import DemoShowcase from '../components/DemoShowcase.astro';
+import QuoteCalculator from '../components/QuoteCalculator.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import AboutStudio from '../components/AboutStudio.astro';
-import Advantages from '../components/Advantages.astro';
-import QuoteCalculator from '../components/QuoteCalculator.astro';
-import FinalCta from '../components/FinalCta.astro';
 import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 ---
 
 <Layout
@@ -131,7 +129,7 @@ import Faq from '../components/Faq.astro';
                         <svg class="h-3 w-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                         </svg>
-                        <span class="font-mono text-slate-300">seninmarkan.tr</span>
+                        <span class="font-mono text-slate-300">seninmarkan.vercel.app</span>
                       </div>
 
                       <!-- Durum Rozeti -->
@@ -145,7 +143,9 @@ import Faq from '../components/Faq.astro';
                     </div>
 
                     <!-- Browser İçi Örnek Yerel İşletme Web Sitesi -->
-                    <div class="bg-gradient-to-b from-slate-900 to-slate-950 p-4 sm:p-6 text-white">
+                    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 p-4 sm:p-6 text-white">
+                      <!-- ÖRNEK ARAYÜZ Etiketi -->
+                      <span class="absolute top-2 right-2 rounded bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-300 z-10">ÖRNEK ARAYÜZ</span>
                       <!-- Örnek Site Mini Nav -->
                       <div class="flex items-center justify-between border-b border-white/8 pb-3">
                         <div class="flex items-center gap-2">
@@ -201,8 +201,8 @@ import Faq from '../components/Faq.astro';
                           </div>
 
                           <div class="rounded-lg border border-white/8 bg-white/4 p-2.5">
-                            <span class="block text-[10px] text-slate-400">Müşteri Puanı</span>
-                            <span class="mt-0.5 block text-xs font-semibold text-amber-400">★ 4.9 (180+ Yorum)</span>
+                            <span class="block text-[10px] text-slate-400">Konum</span>
+                            <span class="mt-0.5 block text-xs font-semibold text-blue-400">📍 Google Harita</span>
                           </div>
 
                           <div class="col-span-2 sm:col-span-1 rounded-lg border border-white/8 bg-white/4 p-2.5">
@@ -282,37 +282,29 @@ import Faq from '../components/Faq.astro';
       document.addEventListener('astro:page-load', initHeroParallax);
     </script>
 
-    <!-- SECTION 2: İŞLETMELERE ÖZEL ÇÖZÜMLER -->
-    <BusinessSolutions />
+    <!-- SECTION 2: CANLI DEMO VİTRİNİ -->
+    <DemoShowcase />
 
-    <!-- SECTION 3: HİZMETLER STORYTELLING -->
+    <!-- SECTION 3: SEKTÖR / ÇÖZÜM ÖZETİ (6 Çözüm Tek Kompakt Grid / Akordeon) -->
     <ServicesStorytelling />
-
 
     <!-- SECTION 4: PAKETLER DENEYİMİ -->
     <PackagesExperience />
 
+    <!-- SECTION 5: TEKLİF HESAPLAMA & SİHİRBAZ -->
+    <QuoteCalculator />
 
-    <!-- SECTION 5: DEMO SHOWCASE -->
-    <DemoShowcase />
-
-    <!-- SECTION 6: NASIL ÇALIŞIR -->
+    <!-- SECTION 6: SÜREÇ & HAZIRLIK (Tek Bölümde Kısaltılmış) -->
     <HowItWorks />
 
-    <!-- SECTION 7: HAKKIMIZDA & STÜDYO YAKLAŞIMI -->
+    <!-- SECTION 7: HAKKIMIZDA & GÜVEN TAAHHÜTLERİ (Birleştirilmiş) -->
     <AboutStudio />
 
-    <!-- SECTION 8: GÜVEN & TAAHHÜTLERİMİZ -->
-    <Advantages />
-
-    <!-- SECTION 8: TEKLİF HESAPLAMA & KAPSAM BELİRLEME -->
-    <QuoteCalculator />
+    <!-- SECTION 8: SSS (SIKÇA SORULAN SORULAR) -->
+    <Faq />
 
     <!-- SECTION 9: FINAL CTA -->
     <FinalCta />
-
-    <!-- SECTION 10: SSS (SIKÇA SORULAN SORULAR) -->
-    <Faq />
   </main>
 
   <Footer />
