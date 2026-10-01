@@ -1,5 +1,6 @@
 ---
 import Container from './Container.astro';
+import Icon from './Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 import { DEMO_ITEMS } from '../config/solutions';
 ---
@@ -89,7 +90,7 @@ import { DEMO_ITEMS } from '../config/solutions';
                 </div>
               )}
 
-              <!-- Tarayıcı Mockup Görünümü (Hover Subtle Scale) -->
+              <!-- Tarayıcı Mockup Görünümü (Gerçek AVIF/WebP Demo Ekran Görüntüsü) -->
               <div class="rounded-2xl border border-white/10 bg-slate-950 overflow-hidden mb-5 shadow-inner min-w-0">
                 <div class="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2 text-xs bg-slate-950/80 min-w-0">
                   <div class="flex items-center gap-1.5 shrink-0">
@@ -100,15 +101,30 @@ import { DEMO_ITEMS } from '../config/solutions';
                   <span class="font-mono text-[10px] text-slate-400 truncate min-w-0 text-center">{SITE_CONFIG.domain}{item.route}</span>
                   <span class="text-[9px] text-amber-400 font-medium shrink-0 whitespace-nowrap">Örnek Demo</span>
                 </div>
-                <div class:list={[
-                  'bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col items-center justify-center p-4 text-center group-hover:scale-[1.02] transition-transform duration-500',
-                  isFeatured ? 'h-40 sm:h-44' : 'h-36'
-                ]}>
-                  <span class:list={['mb-1.5', isFeatured ? 'text-5xl' : 'text-4xl']}>{item.icon}</span>
-                  <span class:list={['font-serif font-bold text-white tracking-wide', isFeatured ? 'text-lg sm:text-xl' : 'text-base']}>
-                    {item.title}
-                  </span>
-                  <span class="text-xs text-slate-400 mt-0.5">{item.sector}</span>
+
+                <div class="relative overflow-hidden aspect-[16/10] bg-slate-900 group-hover:scale-[1.02] transition-transform duration-300">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.avif`} type="image/avif" />
+                    <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.webp`} type="image/webp" />
+                    <source srcset={`/demos/${item.id}-desktop.avif`} type="image/avif" />
+                    <source srcset={`/demos/${item.id}-desktop.webp`} type="image/webp" />
+                    <img
+                      src={`/demos/${item.id}-desktop.webp`}
+                      alt={`${item.title} Demo Canlı Önizleme`}
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover object-top"
+                    />
+                  </picture>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
+                  <div class="absolute bottom-2.5 left-3 flex items-center gap-2">
+                    <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900/90 border border-white/15 text-blue-400 backdrop-blur-sm shadow-sm">
+                      <Icon name={item.icon as any} class="h-4 w-4" />
+                    </div>
+                    <span class="text-xs font-semibold text-white drop-shadow-md">{item.title}</span>
+                  </div>
                 </div>
               </div>
 
@@ -148,7 +164,7 @@ import { DEMO_ITEMS } from '../config/solutions';
                 </span>
                 {item.featuresInDemo.map((f) => (
                   <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
-                    <span class="text-emerald-400 text-xs">✓</span>
+                    <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                     <span>{f}</span>
                   </div>
                 ))}
@@ -163,7 +179,7 @@ import { DEMO_ITEMS } from '../config/solutions';
                 class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-900/30 transition-all hover:bg-blue-500"
               >
                 <span>Deneyimi Aç</span>
-                <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
           </article>

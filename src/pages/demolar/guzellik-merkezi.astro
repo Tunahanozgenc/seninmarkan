@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../../layouts/DemoLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../../config/site';
 
 const services = [
@@ -11,7 +12,7 @@ const services = [
     expert: 'Uzm. Estetisyen Melis',
     badge: 'En Çok Tercih Edilen',
     desc: 'Derinlemesine gözenek temizliği, vitamin infüzyonu ve antioksidan nem terapisi.',
-    icon: '✨'
+    icon: 'sparkles'
   },
   {
     id: 'lazer',
@@ -21,7 +22,7 @@ const services = [
     expert: 'Uzm. Eda Kaya',
     badge: 'Konforlu Teknoloji',
     desc: 'Dört mevsim uygulanabilen, soğutucu başlıklı acısız epilasyon seansları.',
-    icon: '❄️'
+    icon: 'zap'
   },
   {
     id: 'incelme',
@@ -31,7 +32,7 @@ const services = [
     expert: 'Fizyoterapist Derya',
     badge: 'Sıkılaşma & Drenaj',
     desc: 'Lenf drenaj ve ritmik titreşimli G5 masajı ile selülit karşıtı şekillendirme.',
-    icon: '🌸'
+    icon: 'activity'
   },
   {
     id: 'masaj',
@@ -41,14 +42,14 @@ const services = [
     expert: 'Terapist Selen',
     badge: 'Zihinsel Dinginlik',
     desc: 'Doğal esansiyel yağlarla tüm vücut kas gerginliğini azaltan özel spa seansı.',
-    icon: '🕯️'
+    icon: 'heart'
   }
 ];
 
 const experts = [
-  { name: 'Melis Vural', role: 'Kıdemli Estetisyen', exp: '8 Yıllık Deneyim', icon: '👩‍⚕️' },
-  { name: 'Eda Kaya', role: 'Lazer & Cilt Uzmanı', exp: '6 Yıllık Deneyim', icon: '💆‍♀️' },
-  { name: 'Derya Aksoy', role: 'Vücut & Spa Terapisti', exp: '10 Yıllık Deneyim', icon: '🌿' }
+  { name: 'Melis Vural', role: 'Kıdemli Estetisyen', exp: '8 Yıllık Deneyim', icon: 'user' },
+  { name: 'Eda Kaya', role: 'Lazer & Cilt Uzmanı', exp: '6 Yıllık Deneyim', icon: 'user' },
+  { name: 'Derya Aksoy', role: 'Vücut & Spa Terapisti', exp: '10 Yıllık Deneyim', icon: 'sprout' }
 ];
 
 const demoHighlights = [
@@ -70,7 +71,9 @@ const demoHighlights = [
   <header class="border-b border-rose-500/20 bg-black/50 px-6 py-5">
     <div class="mx-auto flex max-w-6xl items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="text-2xl">🌺</span>
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">
+          <Icon name="sparkles" class="w-5 h-5" />
+        </div>
         <div>
           <span class="font-serif text-lg font-bold tracking-widest text-rose-200">L'ÉCLAT ESTETİK</span>
           <span class="block text-[10px] tracking-wider text-rose-400/80 uppercase">Güzellik, Cilt Bakımı & Spa</span>
@@ -144,11 +147,16 @@ const demoHighlights = [
                 <span class="rounded-full bg-rose-500/10 border border-rose-500/30 px-3 py-0.5 text-[10px] font-bold text-rose-300 uppercase">
                   {svc.badge}
                 </span>
-                <span class="text-xs text-slate-400 font-mono">⏱️ {svc.duration}</span>
+                <span class="text-xs text-slate-400 font-mono inline-flex items-center gap-1">
+                  <Icon name="clock" class="w-3.5 h-3.5 text-rose-400" />
+                  <span>{svc.duration}</span>
+                </span>
               </div>
 
               <div class="flex items-start gap-4">
-                <span class="text-3xl">{svc.icon}</span>
+                <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 shrink-0">
+                  <Icon name={svc.icon as any} class="w-6 h-6" />
+                </div>
                 <div>
                   <h3 class="text-lg font-bold text-white">{svc.title}</h3>
                   <span class="text-xs text-rose-400 block mt-0.5">{svc.category} • {svc.expert}</span>
@@ -184,7 +192,9 @@ const demoHighlights = [
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {experts.map((exp) => (
           <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 text-center space-y-2">
-            <span class="text-4xl block mb-2">{exp.icon}</span>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400">
+              <Icon name={exp.icon as any} class="w-6 h-6" />
+            </div>
             <h3 class="text-base font-bold text-white">{exp.name}</h3>
             <span class="text-xs text-rose-300 block">{exp.role}</span>
             <span class="text-[11px] text-slate-400 block">{exp.exp}</span>

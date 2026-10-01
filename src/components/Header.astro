@@ -14,9 +14,17 @@ const navItems = [
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 w-full border-b border-white/8 bg-[#0b0f19]/80 backdrop-blur-md transition-[padding,background-color,border-color] duration-200 hero-anim-header"
+  transition:persist
+  class="sticky top-0 z-50 w-full border-b border-white/8 bg-[#0b0f19]/80 backdrop-blur-md transition-all duration-200"
 >
-  <Container class="flex items-center justify-between h-[4.5rem]">
+  <!-- 2px Scroll İlerleme Çubuğu -->
+  <div
+    id="scroll-progress-bar"
+    class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 origin-left scale-x-0 z-50 pointer-events-none transition-transform duration-75"
+    aria-hidden="true"
+  ></div>
+
+  <Container class="flex items-center justify-between h-[4.5rem] transition-[height] duration-200" id="header-container">
     <!-- Marka / Logo -->
     <BrandLogo size="md" />
 
@@ -163,6 +171,39 @@ const navItems = [
         openMenu();
       }
     });
+
+    // Scroll > 24px and progress bar update with requestAnimationFrame
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const headerContainer = document.getElementById('header-container');
+
+    let ticking = false;
+    function updateScrollState() {
+      const scrollY = window.scrollY;
+      if (scrollY > 24) {
+        header?.classList.add('is-scrolled');
+        headerContainer?.classList.remove('h-[4.5rem]');
+        headerContainer?.classList.add('h-14');
+      } else {
+        header?.classList.remove('is-scrolled');
+        headerContainer?.classList.remove('h-14');
+        headerContainer?.classList.add('h-[4.5rem]');
+      }
+
+      if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollState);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateScrollState();
 
     // Close on nav link click
     navLinks.forEach((link) => {

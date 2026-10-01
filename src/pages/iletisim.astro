@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
 import { SITE_CONFIG, buildWhatsAppUrl, hasDirectWhatsApp, WHATSAPP_NUMBER, EMAIL, PHONE_DISPLAY, PHONE_TEL, WEB3FORMS_KEY } from '../config/site';
 
 const directWhatsAppAvailable = hasDirectWhatsApp();
@@ -62,7 +63,7 @@ const defaultWaUrl = buildWhatsAppUrl({
               {SITE_CONFIG.location && (
                 <div class="flex items-start gap-4">
                   <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
-                    📍
+                    <Icon name="map-pin" class="w-5 h-5 text-slate-300" />
                   </div>
                   <div>
                     <h2 class="text-sm font-semibold text-white">Lokasyon</h2>
@@ -75,7 +76,7 @@ const defaultWaUrl = buildWhatsAppUrl({
               <!-- WhatsApp -->
               <div class="flex items-start gap-4">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400">
-                  💬
+                  <Icon name="whatsapp" class="w-5 h-5 text-emerald-400" />
                 </div>
                 <div>
                   <h2 class="text-sm font-semibold text-white">WhatsApp</h2>
@@ -94,7 +95,7 @@ const defaultWaUrl = buildWhatsAppUrl({
               <!-- Telefon -->
               <div class="flex items-start gap-4">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
-                  📞
+                  <Icon name="phone" class="w-5 h-5 text-slate-300" />
                 </div>
                 <div>
                   <h2 class="text-sm font-semibold text-white">Telefon</h2>
@@ -107,7 +108,7 @@ const defaultWaUrl = buildWhatsAppUrl({
               <!-- E-posta -->
               <div class="flex items-start gap-4">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 border border-white/10 text-slate-300">
-                  ✉️
+                  <Icon name="mail" class="w-5 h-5 text-slate-300" />
                 </div>
                 <div>
                   <h2 class="text-sm font-semibold text-white">E-posta</h2>
@@ -121,7 +122,10 @@ const defaultWaUrl = buildWhatsAppUrl({
 
           <!-- Stüdyo Güvencesi -->
           <div class="mt-12 rounded-2xl border border-white/8 bg-slate-900/40 p-5 text-xs text-slate-400">
-            <span class="font-semibold text-slate-200 block mb-1">✓ Şeffaf Süreç Sözü</span>
+            <span class="font-semibold text-slate-200 flex items-center gap-1.5 mb-1">
+              <Icon name="check" class="w-3.5 h-3.5 text-emerald-400" />
+              <span>Şeffaf Süreç Sözü</span>
+            </span>
             Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif. Görüşmelerimizde gereksiz teknik karmaşadan uzak durur; ihtiyacınız olan doğru kapsamı net bütçeyle sunarız.
           </div>
         </div>
@@ -136,7 +140,15 @@ const defaultWaUrl = buildWhatsAppUrl({
               Aşağıdaki formu doldurarak projenizin ana hatlarını bize iletin. Bilgileriniz e-posta olarak tarafımıza ulaşır.
             </p>
 
-            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-5" novalidate>
+            <form
+              id="contact-form"
+              action="https://api.web3forms.com/submit"
+              method="POST"
+              class="mt-6 space-y-5"
+              novalidate
+              data-whatsapp-number={WHATSAPP_NUMBER}
+              data-email={EMAIL}
+            >
               <!-- Honeypot -->
               <input type="text" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
               <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
@@ -311,6 +323,26 @@ const defaultWaUrl = buildWhatsAppUrl({
           return;
         }
 
+        const solutionInput = document.getElementById('contact-solution');
+        const messageInput = document.getElementById('contact-message');
+        const solution = solutionInput ? solutionInput.value : '';
+        const msgText = messageInput ? messageInput.value.trim() : '';
+
+        const hasKey = form.querySelector('input[name="access_key"]')?.value;
+        const waNum = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
+        const contactEmail = form.getAttribute('data-email') || 'ornek@mail.com';
+        const waMessage = `Merhaba, yeni proje talebi:\n• İsim: ${name}\n• İşletme: ${business}\n• İletişim: ${contactInfo}\n• Çözüm: ${solution}${msgText ? `\n• Not: ${msgText}` : ''}`;
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMessage)}`;
+
+        if (!hasKey) {
+          if (feedback) {
+            feedback.className = 'rounded-xl border border-blue-500/30 bg-blue-950/30 p-4 text-xs text-blue-200 block';
+            feedback.innerHTML = `Talebiniz hazırlandı! Doğrudan WhatsApp üzerinden iletmek için <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-white">buraya tıklayın</a> veya <a href="mailto:${contactEmail}?subject=${encodeURIComponent('Proje Talebi — ' + business)}&body=${encodeURIComponent(waMessage)}" class="underline text-slate-300">e-posta ile gönderin</a>.`;
+          }
+          window.open(waUrl, '_blank');
+          return;
+        }
+
         // Disable button
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -329,7 +361,7 @@ const defaultWaUrl = buildWhatsAppUrl({
           if (result.success) {
             if (feedback) {
               feedback.className = 'rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 block';
-              feedback.innerHTML = '✓ Talebiniz başarıyla iletildi! En kısa sürede size dönüş yapacağız.';
+              feedback.innerHTML = '<strong>Talebiniz başarıyla iletildi!</strong> En kısa sürede size dönüş yapacağız.';
             }
             form.reset();
           } else {
@@ -338,7 +370,7 @@ const defaultWaUrl = buildWhatsAppUrl({
         } catch (err) {
           if (feedback) {
             feedback.className = 'rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 text-xs text-rose-300 block';
-            feedback.innerHTML = 'Form gönderilemedi. Lütfen WhatsApp ile iletişime geçin veya tekrar deneyin.';
+            feedback.innerHTML = `Form iletilemedi. Lütfen doğrudan <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-white">WhatsApp ile iletmek için tıklayın</a> veya <a href="mailto:${contactEmail}?subject=Proje Talebi&body=${encodeURIComponent(waMessage)}" class="underline text-slate-300">e-posta gönderin</a>.`;
           }
         } finally {
           if (submitBtn) {

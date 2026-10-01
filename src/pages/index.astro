@@ -37,191 +37,119 @@ import FinalCta from '../components/FinalCta.astro';
           <!-- Sol Kolon: Metin Hiyerarşisi ve CTA -->
           <div
             id="hero-content-col"
-            class="flex flex-col items-start lg:col-span-6 xl:col-span-6 transition-opacity duration-150"
+            class="flex flex-col items-start lg:col-span-7 transition-opacity duration-150"
             style="opacity: var(--scroll-opacity, 1);"
           >
             <!-- Üst Küçük Label -->
-            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400 hero-anim-label">
+            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400 hero-anim-label">
               <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-              İŞLETMELER İÇİN DİJİTAL ÇÖZÜMLER
+              ESNAF VE YEREL İŞLETMELERE ÖZEL
             </div>
 
-            <!-- Ana Başlık -->
+            <!-- Ana Başlık (Somut Vaat) -->
             <h1
               id="hero-title"
               class="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-5xl xl:text-[3.25rem] xl:leading-[1.12] hero-anim-title"
             >
-              İşletmenizi dijitalde büyütün.
+              Esnafın WhatsApp'a bağlı web sitesi. 5-7 iş gününde yayında.
             </h1>
 
             <!-- Alt Açıklama -->
-            <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg hero-anim-desc">
-              Markanıza özel, hızlı ve modern web siteleri. Ürünlerinizi sergileyin, müşterilerinize ulaşın ve işletmenizi dijitalde daha güçlü bir şekilde temsil edin.
+            <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg hero-anim-desc max-w-2xl">
+              Aracı komisyonu ödemeden doğrudan WhatsApp'tan sipariş ve randevu alın. Google Haritalar uyumlu, hızlı ve modern arayüzle işletmenizi internette profesyonelce temsil edin.
             </p>
 
             <!-- Aksiyon Butonları (Primary & Secondary CTA) -->
             <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 hero-anim-cta">
               <a
-                href="#iletisim-cta"
-                data-cta="hero-talk-project"
-                class="btn-primary-interaction inline-flex h-12 items-center justify-center rounded-lg bg-blue-600 px-7 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                href="#teklif-hesapla"
+                data-cta="hero-free-analysis"
+                class="btn-primary-interaction inline-flex h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-all"
               >
-                Projenizi Konuşalım
+                Ücretsiz Ön Analiz Al
               </a>
 
               <a
-                href="#nasil-calisir"
-                data-cta="hero-how-it-works"
-                class="btn-secondary-interaction inline-flex h-12 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-6 text-sm font-semibold text-slate-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
+                href="#demolar"
+                data-cta="hero-view-demos"
+                class="btn-secondary-interaction inline-flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 transition-all"
               >
-                Nasıl Çalışıyoruz?
+                Demoları Gör
               </a>
             </div>
 
-            <!-- Güven Veren Önemli Mikro Özellikler -->
+            <!-- Somut Süreç ve Güven Unsurları (Sahte metrik yok) -->
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-400 hero-anim-features">
               <span class="inline-flex items-center gap-1.5">
-                <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
-                Hızlı Teslimat
+                5-7 İş Gününde Kurulum
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
-                %100 Mobil Uyumlu
+                Doğrudan WhatsApp İletişimi
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
-                WhatsApp Entegrasyonu
+                Google Haritalar & Yerel SEO
               </span>
             </div>
           </div>
 
-          <!-- Sağ Kolon: Premium Website Showcase (CSS/HTML Browser Mockup) -->
-          <div class="w-full lg:col-span-6 xl:col-span-6">
-            <!-- Scroll Parallax Wrapper (Desktop) -->
+          <!-- Sağ Kolon: Telefon Çerçevesi İçinde En İyi Demo Ekran Görüntüsü -->
+          <div class="w-full lg:col-span-5 flex justify-center lg:justify-end">
             <div
               id="hero-mockup-parallax"
-              class="w-full will-change-transform"
+              class="relative w-full max-w-[310px] sm:max-w-[330px]"
               style="transform: translateY(var(--scroll-translate, 0px));"
             >
-              <!-- Ambient Floating Wrapper (Desktop) -->
-              <div class="hero-mockup-float w-full">
-                <!-- Entrance Animation Wrapper -->
-                <div class="relative mx-auto w-full max-w-xl lg:max-w-none hero-anim-mockup">
-                  <!-- Cihaz / Browser Çerçevesi (Hover Etkileşimi) -->
-                  <div class="hero-mockup-card overflow-hidden rounded-xl border border-white/12 bg-slate-900 shadow-2xl shadow-black/50">
-                    <!-- Browser Üst Başlık Çubuğu -->
-                    <div class="flex items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 py-3">
-                      <!-- Pencere Butonları -->
-                      <div class="flex items-center gap-1.5">
-                        <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                        <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
-                        <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
-                      </div>
-
-                      <!-- Adres Çubuğu -->
-                      <div class="flex items-center gap-1.5 rounded-md border border-white/8 bg-slate-900/90 px-3 py-1 text-[11px] text-slate-400">
-                        <svg class="h-3 w-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                        </svg>
-                        <span class="font-mono text-slate-300">seninmarkan.vercel.app</span>
-                      </div>
-
-                      <!-- Durum Rozeti -->
-                      <div class="flex items-center gap-1.5">
-                        <span class="relative flex h-2 w-2">
-                          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
-                          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                        </span>
-                        <span class="text-[10px] font-medium text-slate-400">Yayında</span>
-                      </div>
-                    </div>
-
-                    <!-- Browser İçi Örnek Yerel İşletme Web Sitesi -->
-                    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 p-4 sm:p-6 text-white">
-                      <!-- ÖRNEK ARAYÜZ Etiketi -->
-                      <span class="absolute top-2 right-2 rounded bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-300 z-10">ÖRNEK ARAYÜZ</span>
-                      <!-- Örnek Site Mini Nav -->
-                      <div class="flex items-center justify-between border-b border-white/8 pb-3">
-                        <div class="flex items-center gap-2">
-                          <span class="flex h-6 w-6 items-center justify-center rounded bg-blue-600 text-[10px] font-bold text-white">
-                            M
-                          </span>
-                          <span class="text-xs font-semibold tracking-wide text-white">MİVA ARTISAN</span>
-                        </div>
-
-                        <div class="hidden sm:flex items-center gap-4 text-[11px] text-slate-300">
-                          <span>Menü</span>
-                          <span>Hakkımızda</span>
-                          <span>Konum</span>
-                        </div>
-
-                        <span class="rounded bg-blue-600/20 border border-blue-500/30 px-2 py-0.5 text-[10px] font-medium text-blue-300">
-                          Rezervasyon
-                        </span>
-                      </div>
-
-                      <!-- Örnek Site İçerik Vitrini -->
-                      <div class="mt-5 space-y-4">
-                        <div>
-                          <span class="text-[10px] font-semibold tracking-wider uppercase text-blue-400">
-                            Kadıköy / Moda • Butik Kafe & Fırın
-                          </span>
-                          <p class="mt-1 text-base font-bold text-white sm:text-lg">
-                            Günün her anına özel taze lezzetler ve sakin bir atmosfer.
-                          </p>
-                          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                            Özel kavrum kahveler, ekşi mayalı fırın ürünleri ve anında masa rezervasyonu.
-                          </p>
-                        </div>
-
-                        <!-- Örnek Aksiyon Butonları -->
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                          <span class="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm">
-                            Online QR Menü
-                          </span>
-                          <span class="inline-flex items-center gap-1 rounded bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 text-[11px] font-medium text-emerald-300">
-                            <svg class="h-3 w-3 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
-                            </svg>
-                            WhatsApp Sipariş
-                          </span>
-                        </div>
-
-                        <!-- Örnek Modül Kartları (3 Kolon) -->
-                        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 pt-2">
-                          <div class="rounded-lg border border-white/8 bg-white/4 p-2.5">
-                            <span class="block text-[10px] text-slate-400">Çalışma Saatleri</span>
-                            <span class="mt-0.5 block text-xs font-semibold text-white">08:30 – 23:00</span>
-                          </div>
-
-                          <div class="rounded-lg border border-white/8 bg-white/4 p-2.5">
-                            <span class="block text-[10px] text-slate-400">Konum</span>
-                            <span class="mt-0.5 block text-xs font-semibold text-blue-400">📍 Google Harita</span>
-                          </div>
-
-                          <div class="col-span-2 sm:col-span-1 rounded-lg border border-white/8 bg-white/4 p-2.5">
-                            <span class="block text-[10px] text-slate-400">Sipariş & Teslimat</span>
-                            <span class="mt-0.5 block text-xs font-semibold text-emerald-400">Aktif & Hızlı</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Showcase Alt Bilgilendirme Çubuğu -->
-                    <div class="flex items-center justify-between border-t border-white/8 bg-slate-950 px-4 py-2 text-[11px] text-slate-400">
-                      <span class="flex items-center gap-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-                        SEO & Google Haritalar Uyumlu
-                      </span>
-                      <span class="font-mono text-[10px] text-slate-500">Mobil / Tablet / Desktop</span>
-                    </div>
+              <!-- Telefon Çerçevesi (Realistic Bezel & Screen) -->
+              <div class="relative rounded-[40px] border-[7px] border-slate-800 bg-slate-950 p-2 shadow-2xl shadow-blue-950/40 ring-1 ring-white/15">
+                <!-- Üst Dinamik Ada / Hoparlör Çentiği -->
+                <div class="relative z-20 flex justify-center pb-2 pt-1">
+                  <div class="h-4 w-24 rounded-full bg-slate-900 border border-white/10 flex items-center justify-end pr-2.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-blue-500/60"></span>
                   </div>
+                </div>
+
+                <!-- Ekran Görseli (Eager AVIF/WebP, explicitly sized) -->
+                <div class="overflow-hidden rounded-[30px] bg-slate-900 border border-white/10 aspect-[390/780] relative">
+                  <picture>
+                    <source srcset="/demos/hero-phone.avif" type="image/avif" />
+                    <source srcset="/demos/hero-phone.webp" type="image/webp" />
+                    <img
+                      src="/demos/hero-phone.webp"
+                      alt="Senin Markan WhatsApp Bağlantılı Mobil Web Sitesi Demosu"
+                      width="390"
+                      height="780"
+                      loading="eager"
+                      fetchpriority="high"
+                      decoding="async"
+                      class="h-full w-full object-cover object-top"
+                    />
+                  </picture>
+
+                  <!-- Canlı Demo Rozeti (Köşede) -->
+                  <div class="absolute bottom-3 left-3 right-3 rounded-xl border border-white/15 bg-slate-950/90 backdrop-blur-md px-3 py-2 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-1.5">
+                      <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                      </span>
+                      <span class="text-[11px] font-medium text-slate-200">Canlı Mobil Arayüz</span>
+                    </div>
+                    <span class="text-[10px] text-blue-400 font-semibold uppercase tracking-wider">Örnek Demo</span>
+                  </div>
+                </div>
+
+                <!-- Alt Çizgi / Home Bar -->
+                <div class="mt-2 flex justify-center pb-1">
+                  <div class="h-1 w-28 rounded-full bg-slate-700"></div>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 ---
 import Container from './Container.astro';
+import Icon from './Icon.astro';
 import { SERVICE_SCENES } from '../config/solutions';
 ---
 
@@ -81,7 +82,10 @@ import { SERVICE_SCENES } from '../config/solutions';
               </p>
 
               <div class="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-xs text-slate-300">
-                <strong class="text-blue-400 block text-[11px] mb-1">🎯 Neden Önemli?</strong>
+                <strong class="text-blue-400 flex items-center gap-1.5 text-[11px] mb-1">
+                  <Icon name="target" class="w-3.5 h-3.5" />
+                  <span>Neden Önemli?</span>
+                </strong>
                 <p class="text-[11px] text-slate-400 leading-relaxed">{scene.whyNeeded}</p>
               </div>
 
@@ -91,8 +95,9 @@ import { SERVICE_SCENES } from '../config/solutions';
                 </span>
                 <div class="flex flex-wrap gap-1.5 text-[11px]">
                   {scene.coreFeatures.slice(0, 4).map((f) => (
-                    <span class="rounded-md border border-white/6 bg-white/4 px-2 py-0.5 text-slate-300">
-                      ✓ {f}
+                    <span class="inline-flex items-center gap-1 rounded-md border border-white/6 bg-white/4 px-2 py-0.5 text-slate-300">
+                      <Icon name="check" class="w-3 h-3 text-emerald-400" />
+                      <span>{f}</span>
                     </span>
                   ))}
                 </div>

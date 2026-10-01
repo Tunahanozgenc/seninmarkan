@@ -97,7 +97,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'kuyumcu',
     name: 'Kuyumcu & Mücevherat',
-    icon: '💎',
+    icon: 'gem',
     badge: 'Lüks & Vitrin',
     description: 'Değerli maden, pırlanta vitrini ve WhatsApp VIP teklif hattı.',
     suggestedPackageId: 'katalog',
@@ -106,7 +106,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'yoresel',
     name: 'Yöresel Ürünler & Gıda',
-    icon: '🧀',
+    icon: 'shopping-bag',
     badge: 'Doğal Şarküteri',
     description: 'Yöresel lezzetler, soğuk zincir teslimat ve sepetsiz WhatsApp sipariş.',
     suggestedPackageId: 'katalog',
@@ -115,7 +115,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'berber',
     name: 'Berber & Kuaför Salonu',
-    icon: '💈',
+    icon: 'scissors',
     badge: 'Bakım & Randevu',
     description: 'Stilist seçimi, takvim saatleri ve 7/24 online randevu motoru.',
     suggestedPackageId: 'isletme',
@@ -124,7 +124,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'restoran',
     name: 'Restoran & Bistro / Kafe',
-    icon: '🍽️',
+    icon: 'utensils',
     badge: 'Gastronomi & Masa',
     description: 'QR dijital menü, mevsimsel lezzetler ve online masa rezervasyonu.',
     suggestedPackageId: 'isletme',
@@ -133,7 +133,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'emlak',
     name: 'Emlak & Gayrimenkul',
-    icon: '🏢',
+    icon: 'building',
     badge: 'Portföy & İlan',
     description: 'Filtrelenebilir gayrimenkul portföyü, harita ve danışman yer gösterme talebi.',
     suggestedPackageId: 'katalog',
@@ -142,7 +142,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'guzellik',
     name: 'Güzellik & Estetik Merkezi',
-    icon: '✨',
+    icon: 'sparkles',
     badge: 'Klinik & Seans',
     description: 'Cilt/vücut bakım paketleri, uzman hekim/estetisyen randevuları ve kampanyalar.',
     suggestedPackageId: 'isletme',
@@ -151,7 +151,7 @@ export const BUSINESS_TYPES: BusinessType[] = [
   {
     id: 'diger',
     name: 'Diğer Yerel İşletme',
-    icon: '🏪',
+    icon: 'layout',
     badge: 'Özel Çözüm',
     description: 'Atölye, klinik, hukuk bürosu, butik imalat ve özel hizmetler.',
     suggestedPackageId: 'vitrin',
@@ -630,7 +630,7 @@ export const PACKAGES: PackageScope[] = [
   }
 ];
 
-// 4. PAKET KARŞILAŞTIRMA MATRİSİ (✓ Dahil, ○ Eklenebilir, — Ayrı Seçenek / Kapsam Dışı)
+// 4. PAKET KARŞILAŞTIRMA MATRİSİ (Dahil, Eklenebilir, Ayrı Seçenek / Kapsam Dışı)
 export interface MatrixRow {
   category: string;
   feature: string;
@@ -1017,7 +1017,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['Lüks Vitrin Arayüzü', 'WhatsApp VIP Danışma', 'Showroom Randevu Modülü'],
     featuresInDemo: ['Ürün vitrini', 'WhatsApp danışma', 'Canlı altın piyasası', 'Showroom randevu talebi'],
     route: '/demolar/kuyumcu',
-    icon: '💎'
+    icon: 'gem'
   },
   {
     id: 'yoresel-urunler',
@@ -1030,7 +1030,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['Kategori Filtresi', 'Sepetsiz WhatsApp Sipariş', 'Soğuk Zincir Güvencesi'],
     featuresInDemo: ['Kategori filtreleme', 'Doğrudan WhatsApp sipariş', 'Soğuk zincir güvencesi', 'Üretici hikayesi'],
     route: '/demolar/yoresel-urunler',
-    icon: '🧀'
+    icon: 'shopping-bag'
   },
   {
     id: 'berber',
@@ -1043,7 +1043,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['Hizmet Kataloğu', 'Stilist Seçimi', 'Canlı Saat Uygunluğu'],
     featuresInDemo: ['Hizmet menüsü', 'Stiliste göre değişen saatler', 'Online randevu formu', 'Salon konumu & saatler'],
     route: '/demolar/berber',
-    icon: '💈'
+    icon: 'scissors'
   },
   {
     id: 'restoran',
@@ -1056,7 +1056,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['Dijital QR Menü', 'Masa Rezervasyonu', 'Kategori Filtreleme'],
     featuresInDemo: ['Kategori filtreli şef menüsü', 'Masa rezervasyon formu', 'Mutfak felsefesi', 'Servis saatleri & ulaşım'],
     route: '/demolar/restoran',
-    icon: '🍽️'
+    icon: 'utensils'
   },
   {
     id: 'emlak',
@@ -1069,7 +1069,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['İlan Filtreleme', 'Yer Gösterme Randevusu', 'Danışman İletişim Hattı'],
     featuresInDemo: ['Konut ve arsa filtreleme', 'İlan detay kartları', 'Danışman profili', 'WhatsApp yer gösterme talebi'],
     route: '/demolar/emlak',
-    icon: '🏢'
+    icon: 'building'
   },
   {
     id: 'guzellik-merkezi',
@@ -1082,7 +1082,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     highlights: ['Bakım Paketleri', 'Uzman Estetisyen Seçimi', 'Online Seans Talebi'],
     featuresInDemo: ['Bakım kategorileri', 'Seans talep motoru', 'Uzman kadro profili', 'Kampanyalar & WhatsApp'],
     route: '/demolar/guzellik-merkezi',
-    icon: '✨'
+    icon: 'sparkles'
   }
 ];
 
@@ -1097,13 +1097,13 @@ export interface GrowthStep {
 }
 
 export const GROWTH_LADDER_STEPS: GrowthStep[] = [
-  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Google ve sosyal medyada güven veren, hızlı ve mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: '🌐' },
-  { step: '02', name: 'Catalog', badge: 'Ürün & Portföy', desc: 'Ürünlerinizi kategorilerle sergileyin; fiyat ve stokları telefonunuzdan kendiniz güncelleyin.', capability: 'Dinamik Ürün Yönetimi', icon: '📦' },
-  { step: '03', name: 'Randevu', badge: '7/24 Rezervasyon', desc: 'Telefon trafiğini azaltın; müşteriniz uygun saati ve uzmanı seçerek anında randevu alsın.', capability: 'Otomatik Takvim Motoru', icon: '📅' },
-  { step: '04', name: 'Sipariş', badge: 'Sepet & Talep Toplama', desc: 'Çoklu ürün seçimi ve doğrudan WhatsApp veya yönetim paneline düşen organize sipariş akışı.', capability: 'Sepet & Sipariş Akışı', icon: '🛍️' },
-  { step: '05', name: 'Payment', badge: 'Tek Sağlayıcı Ödeme', desc: 'Shopier, iyzico veya Stripe ile sepette veya randevuda kapora/ödeme tahsilatı.', capability: 'Güvenli Sanal POS', icon: '💳' },
-  { step: '06', name: 'Mobile', badge: 'Native iOS & Android', desc: 'Web sitesinden bağımsız, Play Store ve App Store mağazalarında yayınlanan Flutter uygulaması.', capability: 'Push Bildirim & Mağaza', icon: '📱' },
-  { step: '07', name: 'Custom System', badge: 'Özel Mimari & Dashboard', desc: 'Şubeler, muhasebe/ERP bağlantısı, bayi portali ve işletmenize has süreç otomasyonları.', capability: 'Uçtan Uca Dijital Operasyon', icon: '⚡' }
+  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Google ve sosyal medyada güven veren, hızlı ve mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: 'layout' },
+  { step: '02', name: 'Catalog', badge: 'Ürün & Portföy', desc: 'Ürünlerinizi kategorilerle sergileyin; fiyat ve stokları telefonunuzdan kendiniz güncelleyin.', capability: 'Dinamik Ürün Yönetimi', icon: 'package' },
+  { step: '03', name: 'Randevu', badge: '7/24 Rezervasyon', desc: 'Telefon trafiğini azaltın; müşteriniz uygun saati ve uzmanı seçerek anında randevu alsın.', capability: 'Otomatik Takvim Motoru', icon: 'calendar' },
+  { step: '04', name: 'Sipariş', badge: 'Sepet & Talep Toplama', desc: 'Çoklu ürün seçimi ve doğrudan WhatsApp veya yönetim paneline düşen organize sipariş akışı.', capability: 'Sepet & Sipariş Akışı', icon: 'shopping-bag' },
+  { step: '05', name: 'Payment', badge: 'Tek Sağlayıcı Ödeme', desc: 'Shopier, iyzico veya Stripe ile sepette veya randevuda kapora/ödeme tahsilatı.', capability: 'Güvenli Sanal POS', icon: 'credit-card' },
+  { step: '06', name: 'Mobile', badge: 'Native iOS & Android', desc: 'Web sitesinden bağımsız, Play Store ve App Store mağazalarında yayınlanan Flutter uygulaması.', capability: 'Push Bildirim & Mağaza', icon: 'smartphone' },
+  { step: '07', name: 'Custom System', badge: 'Özel Mimari & Dashboard', desc: 'Şubeler, muhasebe/ERP bağlantısı, bayi portali ve işletmenize has süreç otomasyonları.', capability: 'Uçtan Uca Dijital Operasyon', icon: 'zap' }
 ];
 
 // 8. PROJEYE BAŞLAMADAN ÖNCE MÜŞTERİDEN GEREKENLER (#proje-hazirligi)
@@ -1116,13 +1116,13 @@ export interface PrepItem {
 }
 
 export const PROJECT_PREPARATION_ITEMS: PrepItem[] = [
-  { id: 'logo', title: 'Logo & Kurumsal Kimlik', desc: 'Varsa vektörel veya yüksek çözünürlüklü logonuz; henüz yoksa sade tipografik logo ile başlanabilir.', status: 'flexible', icon: '🎨' },
-  { id: 'business-info', title: 'İşletme Bilgileri & Hikaye', desc: 'Faaliyet alanınız, kuruluş hikayeniz, çalışma prensipleriniz ve sunduğunuz temel değer.', status: 'essential', icon: '🏢' },
-  { id: 'services-products', title: 'Hizmet & Ürün Bilgileri', desc: 'Sunduğunuz hizmetlerin kapsamı veya sergilenecek ürünlerin isimleri, özellikleri ve fiyatları.', status: 'essential', icon: '📋' },
-  { id: 'photos', title: 'Fotoğraflar & Mekan Görselleri', desc: 'Mekanınız, ürünleriniz veya ekibinizin fotoğrafları. Hazır değilse görsel seçiminde birlikte planlama yapılır.', status: 'flexible', icon: '📸' },
-  { id: 'contact', title: 'İletişim & Çalışma Saatleri', desc: 'Telefon, resmi WhatsApp hattı, açık adres, Google Harita konumu ve haftalık çalışma saatleri.', status: 'essential', icon: '📍' },
-  { id: 'social', title: 'Sosyal Medya Hesapları', desc: 'Aktif olarak kullandığınız Instagram, Facebook, LinkedIn veya diğer profil bağlantıları.', status: 'flexible', icon: '🔗' },
-  { id: 'domain', title: 'Varsa Mevcut Web Sitesi / Domain', desc: 'Önceden aldığınız bir alan adı veya eski siteniz varsa aktarım planlanır; yoksa seçim rehberliği sağlanır.', status: 'flexible', icon: '🌐' }
+  { id: 'logo', title: 'Logo & Kurumsal Kimlik', desc: 'Varsa vektörel veya yüksek çözünürlüklü logonuz; henüz yoksa sade tipografik logo ile başlanabilir.', status: 'flexible', icon: 'sparkles' },
+  { id: 'business-info', title: 'İşletme Bilgileri & Hikaye', desc: 'Faaliyet alanınız, kuruluş hikayeniz, çalışma prensipleriniz ve sunduğunuz temel değer.', status: 'essential', icon: 'building' },
+  { id: 'services-products', title: 'Hizmet & Ürün Bilgileri', desc: 'Sunduğunuz hizmetlerin kapsamı veya sergilenecek ürünlerin isimleri, özellikleri ve fiyatları.', status: 'essential', icon: 'package' },
+  { id: 'photos', title: 'Fotoğraflar & Mekan Görselleri', desc: 'Mekanınız, ürünleriniz veya ekibinizin fotoğrafları. Hazır değilse görsel seçiminde birlikte planlama yapılır.', status: 'flexible', icon: 'layout' },
+  { id: 'contact', title: 'İletişim & Çalışma Saatleri', desc: 'Telefon, resmi WhatsApp hattı, açık adres, Google Harita konumu ve haftalık çalışma saatleri.', status: 'essential', icon: 'map-pin' },
+  { id: 'social', title: 'Sosyal Medya Hesapları', desc: 'Aktif olarak kullandığınız Instagram, Facebook, LinkedIn veya diğer profil bağlantıları.', status: 'flexible', icon: 'external-link' },
+  { id: 'domain', title: 'Varsa Mevcut Web Sitesi / Domain', desc: 'Önceden aldığınız bir alan adı veya eski siteniz varsa aktarım planlanır; yoksa seçim rehberliği sağlanır.', status: 'flexible', icon: 'layout' }
 ];
 
 // 9. 7 ADIMLI EDITORIAL PROJE SÜRECİ
@@ -1146,11 +1146,11 @@ export const PROJECT_WORKFLOW_7_STEPS: WorkflowStep7[] = [
 
 // 10. TESLİM SONRASI İLİŞKİ VE DESTEK
 export const POST_DELIVERY_RELATIONSHIP = [
-  { title: 'Yönetim Paneli Kullanımı', desc: 'Fiyatlarınızı, metinlerinizi ve fotoğraflarınızı telefonunuzdan nasıl güncelleyeceğinizi sade bir anlatımla aktarıyoruz.', icon: '📱' },
-  { title: 'Teknik Teslim & Mülkiyet', desc: 'Alan adı ve barındırma ortamı işletmenizin mülkiyetinde teslim edilir; ajansa bağımlı kalmazsınız.', icon: '🔑' },
-  { title: 'Yeni Geliştirmeler & Talepler', desc: 'Yeni kampanya sayfaları, mevsimlik duyurular veya ek tasarım ihtiyaçlarınızda doğrudan iletişimde kalırız.', icon: '✨' },
-  { title: 'Bakım & Destek Seçeneği', desc: 'Sistemin teknik sağlığı, güvenlik güncellemeleri ve SSL takibi için isteğe bağlı devam desteği sunarız.', icon: '🛡️' },
-  { title: 'Yeni Modüller ile Büyütme', desc: 'İşletmeniz büyüdükçe kataloğunuza online ödeme, randevu motoru veya mobil uygulama ekleyebilirsiniz.', icon: '🚀' }
+  { title: 'Yönetim Paneli Kullanımı', desc: 'Fiyatlarınızı, metinlerinizi ve fotoğraflarınızı telefonunuzdan nasıl güncelleyeceğinizi sade bir anlatımla aktarıyoruz.', icon: 'smartphone' },
+  { title: 'Teknik Teslim & Mülkiyet', desc: 'Alan adı ve barındırma ortamı işletmenizin mülkiyetinde teslim edilir; ajansa bağımlı kalmazsınız.', icon: 'shield-check' },
+  { title: 'Yeni Geliştirmeler & Talepler', desc: 'Yeni kampanya sayfaları, mevsimlik duyurular veya ek tasarım ihtiyaçlarınızda doğrudan iletişimde kalırız.', icon: 'sparkles' },
+  { title: 'Bakım & Destek Seçeneği', desc: 'Sistemin teknik sağlığı, güvenlik güncellemeleri ve SSL takibi için isteğe bağlı devam desteği sunarız.', icon: 'shield' },
+  { title: 'Yeni Modüller ile Büyütme', desc: 'İşletmeniz büyüdükçe kataloğunuza online ödeme, randevu motoru veya mobil uygulama ekleyebilirsiniz.', icon: 'zap' }
 ];
 
 // 11. MÜŞTERİ İÇİN KARAR REHBERİ (Manipülasyonsuz Eşleştirme)
@@ -1218,9 +1218,9 @@ export const PAYMENT_ARCHITECTURE_INFO = {
   rule: 'Tek Sağlayıcı İlkesi',
   description: 'Online ödeme altyapısı tercih edildiğinde tek bir sağlayıcı (Shopier, iyzico, Stripe veya Özel Sanal POS) sisteme entegre edilir. Aynı anda iki farklı ödeme kanalı karmaşa yaratmaması için bağlanmaz.',
   flow: [
-    { title: 'Katalog', status: '✓ Dahil / Hazır', desc: 'Ürünlerin kategorilerle listelenmesi' },
-    { title: 'Sepet', status: '✓ Eklenebilir', desc: 'Birden fazla ürünün seçilmesi' },
-    { title: 'Sipariş', status: '✓ Eklenebilir', desc: 'Müşteri adres ve iletişim bilgileri' },
+    { title: 'Katalog', status: 'Dahil / Hazır', desc: 'Ürünlerin kategorilerle listelenmesi' },
+    { title: 'Sepet', status: 'Eklenebilir', desc: 'Birden fazla ürünün seçilmesi' },
+    { title: 'Sipariş', status: 'Eklenebilir', desc: 'Müşteri adres ve iletişim bilgileri' },
     { title: 'Ödeme', status: '1 Sağlayıcı Seçimi', desc: 'Seçilen tek geçit ile güvenli tahsilat' }
   ]
 };
@@ -1235,15 +1235,15 @@ export const DEPENDENCY_EXPLANATIONS = [
 
 // 15. MERKEZİ VERİ MODELİNDE GELECEK SEKTÖRLER
 export const FUTURE_BUSINESS_SECTORS = [
-  { id: 'otomotiv', name: 'Otomotiv & Servis / Ekspertiz', icon: '🚗', defaultPkg: 'isletme' },
-  { id: 'otel', name: 'Otel & Butik Pansiyon', icon: '🏨', defaultPkg: 'isletme' },
-  { id: 'klinik', name: 'Klinik & Özel Muayenehane', icon: '🩺', defaultPkg: 'isletme' },
-  { id: 'spor', name: 'Spor Salonu & Kişisel Antrenör', icon: '💪', defaultPkg: 'isletme' },
-  { id: 'butik', name: 'Butik Giyim & Moda Tasarım', icon: '👗', defaultPkg: 'katalog' },
-  { id: 'fotograf', name: 'Fotoğrafçı & Prodüksiyon Stüdyosu', icon: '📷', defaultPkg: 'vitrin' },
-  { id: 'mobilya', name: 'Mobilya & Dekorasyon Atölyesi', icon: '🛋️', defaultPkg: 'katalog' },
-  { id: 'egitim', name: 'Eğitim & Kurs / Akademi', icon: '🎓', defaultPkg: 'isletme' },
-  { id: 'mimarlik', name: 'Mimarlık & İç Tasarım Ofisi', icon: '📐', defaultPkg: 'vitrin' }
+  { id: 'otomotiv', name: 'Otomotiv & Servis / Ekspertiz', icon: 'car', defaultPkg: 'isletme' },
+  { id: 'otel', name: 'Otel & Butik Pansiyon', icon: 'building', defaultPkg: 'isletme' },
+  { id: 'klinik', name: 'Klinik & Özel Muayenehane', icon: 'stethoscope', defaultPkg: 'isletme' },
+  { id: 'spor', name: 'Spor Salonu & Kişisel Antrenör', icon: 'activity', defaultPkg: 'isletme' },
+  { id: 'butik', name: 'Butik Giyim & Moda Tasarım', icon: 'shopping-bag', defaultPkg: 'katalog' },
+  { id: 'fotograf', name: 'Fotoğrafçı & Prodüksiyon Stüdyosu', icon: 'camera', defaultPkg: 'vitrin' },
+  { id: 'mobilya', name: 'Mobilya & Dekorasyon Atölyesi', icon: 'home', defaultPkg: 'katalog' },
+  { id: 'egitim', name: 'Eğitim & Kurs / Akademi', icon: 'graduation-cap', defaultPkg: 'isletme' },
+  { id: 'mimarlik', name: 'Mimarlık & İç Tasarım Ofisi', icon: 'ruler', defaultPkg: 'vitrin' }
 ];
 
 // 16. WIZARD İHTİYAÇ VE KARAR SORULARI

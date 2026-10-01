@@ -51,7 +51,21 @@ export const SITE_URL = 'https://seninmarkan.vercel.app';
 export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
 
 // Web3Forms — ücretsiz iletişim formu servisi (https://web3forms.com)
-export const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE'; // TODO: web3forms.com → create access key
+// Ortam değişkeni yoksa form güvenli bir şekilde WhatsApp/mailto fallback'ine geçer.
+export const WEB3FORMS_KEY = (typeof process !== 'undefined' && process.env?.WEB3FORMS_ACCESS_KEY) || 
+  (typeof import.meta !== 'undefined' && (import.meta as any).env?.WEB3FORMS_ACCESS_KEY) || '';
+
+/**
+ * Paket Başlangıç Fiyatları (Opsiyonel)
+ * Fiyat netleştiğinde buraya yazılabilir (ör: '₺14.500').
+ * Boş / undefined bırakıldığında buton ve kartlarda "Başlangıç Fiyatı İçin Görüşelim" gösterilir.
+ */
+export const PACKAGE_STARTING_PRICES: Record<string, string | undefined> = {
+  vitrin: undefined,
+  katalog: undefined,
+  isletme: undefined,
+  ozel: undefined
+};
 
 export const SITE_CONFIG: SiteConfig = {
   siteName: 'Senin Markan',

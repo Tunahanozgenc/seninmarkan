@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG, WHATSAPP_NUMBER, PHONE_TEL, buildWhatsAppUrl } from '../config/site';
 
 interface BreadcrumbItem {
@@ -102,6 +103,13 @@ const jsonLdString = JSON.stringify({
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Preload Variable Fonts -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <!-- Astro View Transitions (ClientRouter) -->
+    <ClientRouter />
+
     <!-- Open Graph / Sosyal Medya Temeli -->
     <meta property="og:site_name" content={SITE_CONFIG.siteName} />
     <meta property="og:type" content="website" />
@@ -127,7 +135,7 @@ const jsonLdString = JSON.stringify({
       document.documentElement.classList.add('js-ready');
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[#0b0f19] text-[#f8fafc] antialiased overflow-x-clip w-full m-0">
+  <body class="min-h-screen flex flex-col bg-[#0b0f19] text-[#f8fafc] antialiased overflow-x-clip w-full m-0 font-sans">
     <!-- Erişilebilirlik İçin İçeriğe Atla Bağlantısı -->
     <a
       href="#main-content"
@@ -139,7 +147,12 @@ const jsonLdString = JSON.stringify({
     <slot />
 
     <!-- Mobil Sabit WhatsApp + Ara Butonları -->
-    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 lg:hidden" style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px))" id="mobile-fixed-cta">
+    <div
+      class="fixed bottom-4 right-4 z-50 flex items-center gap-2 lg:hidden"
+      style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px))"
+      id="mobile-fixed-cta"
+      transition:persist
+    >
       <a
         href={`tel:${PHONE_TEL}`}
         aria-label="Ara"
@@ -160,45 +173,45 @@ const jsonLdString = JSON.stringify({
       </a>
     </div>
 
-    <!-- Genel Görünürlük ve Reveal Güvence Betiği -->
+    <!-- Hafif IntersectionObserver & Reveal Sistemi (Tek Observer, Sayfa Yüklenişlerinde Yeniden Bağlanır) -->
     <script is:inline>
-      (function() {
-        const revealAll = () => {
-          document.querySelectorAll('section, .reveal-pending').forEach(el => {
-            el.classList.add('is-revealed', 'cozumler-revealed', 'hizmetler-revealed', 'paketler-revealed');
-          });
-        };
+      function setupLightweightReveal() {
+        var elements = document.querySelectorAll('.reveal');
+        if (!elements.length) return;
 
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          revealAll();
+          elements.forEach(function(el) { el.classList.add('is-revealed'); });
           return;
         }
 
         if ('IntersectionObserver' in window) {
-          const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
               if (entry.isIntersecting) {
-                entry.target.classList.add('is-revealed', 'cozumler-revealed', 'hizmetler-revealed', 'paketler-revealed');
+                entry.target.classList.add('is-revealed');
                 observer.unobserve(entry.target);
               }
             });
-          }, { rootMargin: '100px 0px 50px 0px', threshold: 0.01 });
+          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
 
-          document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+          elements.forEach(function(el) { observer.observe(el); });
         } else {
-          revealAll();
+          elements.forEach(function(el) { el.classList.add('is-revealed'); });
         }
+      }
 
-        // Asla görünmez kalmama emniyet kemeri (2 saniye sonra otomatik açılış)
-        window.addEventListener('load', () => {
-          setTimeout(revealAll, 2000);
-        });
-      })();
+      setupLightweightReveal();
+      document.addEventListener('astro:page-load', setupLightweightReveal);
     </script>
 
     <!-- Vercel Analytics & Cookie-Free Event Tracking -->
-    <script defer src="/_vercel/insights/script.js"></script>
     <script is:inline>
+      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      }
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       document.addEventListener('click', function(e) {
         var target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], [data-cta]') : null;
