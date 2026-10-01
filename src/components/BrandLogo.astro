@@ -29,7 +29,7 @@ const cur = sizeMap[size];
       'group inline-flex items-center gap-2.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-lg',
       className
     ]}
-    aria-label="Senin Markan Ana Sayfa"
+    aria-label={variant === 'icon' ? 'Senin Markan Ana Sayfa' : undefined}
   >
     {variant !== 'wordmark' && (
       <span class:list={['relative inline-flex items-center justify-center shrink-0 rounded-xl bg-slate-900 border border-white/12 p-1.5 shadow-sm group-hover:border-blue-500/50 transition-colors', cur.icon]}>

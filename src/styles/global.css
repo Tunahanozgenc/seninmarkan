@@ -617,7 +617,12 @@ html.js-ready .reveal.is-revealed {
 /* ==========================================================================
    PERFORMANS OPTİMİZASYONU: CONTENT-VISIBILITY & SCROLLBAR
    ========================================================================== */
-.cv-auto {
+.cv-auto,
+#paketler,
+#nasil-calisir,
+#hakkimizda,
+#sss,
+#iletisim-cta {
   content-visibility: auto;
   contain-intrinsic-size: 1px 800px;
 }
