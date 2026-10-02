@@ -2,26 +2,21 @@
 import Container from './Container.astro';
 import BrandLogo from './BrandLogo.astro';
 import { SITE_CONFIG, PHONE_DISPLAY, PHONE_TEL, EMAIL } from '../config/site';
+import { NAV_ORDER, SERVICES, SECTORS, PRIMARY_CTA } from '../config/nav';
 
 const currentYear = new Date().getFullYear();
 
+// Header ve PageNav ile birebir aynı sırada Sayfalar listesi
 const pageLinks = [
-  { label: 'Hizmetler', href: '/hizmetler' },
-  { label: 'Paketler', href: '/paketler' },
-  { label: 'Süreç', href: '/surec' },
-  { label: 'Hakkımızda', href: '/hakkimizda' },
+  ...NAV_ORDER.map(item => ({ label: item.label, href: item.href })),
   { label: 'Sıkça Sorulan Sorular', href: '/sss' },
-  { label: 'Hızlı Teklif Al', href: '/teklif' },
+  { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href }
 ];
 
+const serviceLinks = SERVICES.map(s => ({ label: s.title, href: s.href }));
 const demoLinks = [
-  { label: 'Kuyumcu & Mücevherat', href: '/demolar/kuyumcu' },
-  { label: 'Yöresel & Gurme Gıda', href: '/demolar/yoresel-urunler' },
-  { label: 'Berber & Kuaför', href: '/demolar/berber' },
-  { label: 'Restoran & Cafe', href: '/demolar/restoran' },
-  { label: 'Gayrimenkul & Emlak', href: '/demolar/emlak' },
-  { label: 'Güzellik Merkezi', href: '/demolar/guzellik-merkezi' },
-  { label: 'Tüm Canlı Demolar', href: '/demolar' },
+  ...SECTORS.map(sec => ({ label: sec.title, href: sec.href })),
+  { label: 'Tüm Canlı Demolar →', href: '/demolar' }
 ];
 
 const legalLinks = [
@@ -34,7 +29,7 @@ const legalLinks = [
 <footer class="mt-auto border-t border-white/8 bg-[#070b14] text-slate-400">
   <Container class="py-12 sm:py-16">
     <!-- 4 Sütun Masaüstü, 2 Sütun Mobil Grid -->
-    <div class="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
       
       <!-- Sütun 1: Marka Tanıtımı & Durum -->
       <div class="col-span-2 sm:col-span-2 lg:col-span-4 space-y-4">
@@ -53,7 +48,7 @@ const legalLinks = [
         </div>
       </div>
 
-      <!-- Sütun 2: Sayfalar -->
+      <!-- Sütun 2: Sayfalar (NAV_ORDER ile senkron) -->
       <div class="col-span-1 lg:col-span-2 space-y-3">
         <h3 class="text-xs font-semibold tracking-wider uppercase text-slate-200">
           Sayfalar
@@ -69,10 +64,10 @@ const legalLinks = [
         </ul>
       </div>
 
-      <!-- Sütun 3: Demolar -->
+      <!-- Sütun 3: Demolar (SECTORS ile senkron) -->
       <div class="col-span-1 lg:col-span-3 space-y-3">
         <h3 class="text-xs font-semibold tracking-wider uppercase text-slate-200">
-          Demolar
+          Canlı Demolar
         </h3>
         <ul class="space-y-2 text-xs sm:text-sm">
           {demoLinks.map((item) => (
@@ -96,11 +91,13 @@ const legalLinks = [
               Tel: {PHONE_DISPLAY}
             </a>
           </div>
-          <div>
-            <a href={`mailto:${EMAIL}`} class="hover:text-white transition-colors">
-              {EMAIL}
-            </a>
-          </div>
+          {EMAIL && (
+            <div>
+              <a href={`mailto:${EMAIL}`} class="hover:text-white transition-colors">
+                {EMAIL}
+              </a>
+            </div>
+          )}
           <div class="text-slate-400">
             {SITE_CONFIG.supportHours}
           </div>

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Container from '../../components/Container.astro';
+import PageNav from '../../components/PageNav.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { DEMO_ITEMS } from '../../config/solutions';
@@ -29,8 +30,8 @@ import { DEMO_ITEMS } from '../../config/solutions';
           Farklı sektörlerdeki yerel işletmeler için tasarladığımız premium web sitelerini, online katalogları ve randevu sistemlerini birebir deneyimleyin.
         </p>
 
-        <!-- Kategori Filtreleme Tabları -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs" role="tablist" aria-label="Demo Filtreleri">
+        <!-- Kategori Filtreleme Butonları -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs" role="group" aria-label="Demo Filtreleri">
           <button
             type="button"
             data-hub-filter="all"
@@ -240,6 +241,7 @@ import { DEMO_ITEMS } from '../../config/solutions';
     </Container>
   </main>
 
+  <PageNav currentPath="/demolar" />
   <Footer />
 </Layout>
 

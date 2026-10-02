@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
+import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 
@@ -191,5 +192,6 @@ const postDelivery = [
     </section>
   </main>
 
+  <PageNav currentPath="/surec" />
   <Footer />
 </Layout>

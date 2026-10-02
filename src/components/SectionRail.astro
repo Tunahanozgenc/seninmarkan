@@ -1,0 +1,122 @@
+---
+import { HOME_SECTIONS } from '../config/nav';
+
+interface Props {
+  sections?: { id: string; label: string }[];
+}
+
+const { sections = HOME_SECTIONS } = Astro.props;
+---
+
+<!-- Ana Sayfa Bölüm Rayı (≥1280px Masaüstü) -->
+<nav
+  id="section-rail"
+  aria-label="Sayfa İçi Bölüm Gezinmesi"
+  class="fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3.5 pointer-events-auto select-none"
+>
+  {sections.map((sec, idx) => (
+    <a
+      href={`#${sec.id}`}
+      data-section-id={sec.id}
+      class="rail-dot-link group relative flex items-center justify-end py-1 px-1 focus:outline-none"
+      aria-label={`${sec.label} bölümüne git`}
+    >
+      <!-- Sol Açılır Cam Etiket Pill -->
+      <span
+        class="rail-label absolute right-7 pointer-events-none rounded-lg border border-white/10 bg-[#080c16]/90 px-2.5 py-1 text-xs font-medium text-slate-200 backdrop-blur-md shadow-lg opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 whitespace-nowrap"
+      >
+        {sec.label}
+      </span>
+
+      <!-- Ray Noktası -->
+      <span class="rail-dot-wrapper relative flex h-4 w-4 items-center justify-center">
+        <!-- Aktif Halka Göstergesi -->
+        <span class="rail-ring absolute inset-0 rounded-full border border-blue-500 scale-0 opacity-0 transition-all duration-300"></span>
+        <!-- Merkez Nokta -->
+        <span class="rail-dot h-2 w-2 rounded-full bg-slate-500 group-hover:bg-blue-400 group-focus-visible:bg-blue-400 transition-all duration-200"></span>
+      </span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .rail-dot-link.is-active .rail-ring {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .rail-dot-link.is-active .rail-dot {
+    background-color: #3b82f6;
+    transform: scale(1.1);
+  }
+</style>
+
+<script>
+  function initSectionRail() {
+    const rail = document.getElementById('section-rail');
+    if (!rail) return;
+
+    const links = rail.querySelectorAll<HTMLAnchorElement>('.rail-dot-link');
+    if (!links.length) return;
+
+    const sectionIds = Array.from(links).map((l) => l.getAttribute('data-section-id') || '');
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!sections.length) return;
+
+    // IntersectionObserver to detect active section
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((link) => {
+              if (link.getAttribute('data-section-id') === id) {
+                link.classList.add('is-active');
+              } else {
+                link.classList.remove('is-active');
+              }
+            });
+          }
+        });
+      },
+      {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Smooth scroll handling for clicks
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('data-section-id');
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.pushState(null, '', `#${id}`);
+        }
+      });
+    });
+  }
+
+  initSectionRail();
+  document.addEventListener('astro:page-load', initSectionRail);
+</script>
+
+<style>
+  @media (min-width: 1280px) {
+    #section-rail {
+      display: flex !important;
+    }
+  }
+  @media (max-width: 1279px) {
+    #section-rail {
+      display: none !important;
+    }
+  }
+</style>

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
+import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_CONFIG, PACKAGE_STARTING_PRICES } from '../config/site';
 import {
@@ -289,5 +290,6 @@ const guideItems = [
     </section>
   </main>
 
+  <PageNav currentPath="/paketler" />
   <Footer />
 </Layout>
