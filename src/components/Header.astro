@@ -2,15 +2,19 @@
 /**
  * SENİN MARKAN — PRESTİJ MASAÜSTÜ & MOBİL HEADER
  * 
- * Yüzen cam pill (floating glass pill), mega menü, kayan pill vurgu,
- * ⌘K arama tetikleyicisi, WhatsApp hızlı erişim butonu,
- * 100dvh tam ekran numaralı mobil çekmece ve sıfır CLS mimarisi.
+ * Kurumsal, resmi, dengeli ve sıfır CLS mimarisi.
+ * - Grid: auto 1fr auto (logo, merkez menü, sağ kontroller)
+ * - Eşit 14.5px/500/lh:1 tipografi (link ve açılır menü butonları birebir aynı)
+ * - Birleşik 40px kontrol sistemi (Ara, WhatsApp r:12, Teklif Al)
+ * - Platforma duyarlı Inter kbd ipucu (Windows: Ctrl K, Mac: ⌘ K)
+ * - Ref-count scroll kilidi ve View Transitions tam uyumu
  */
-import { NAV_ORDER, SERVICES, SECTORS, PRIMARY_CTA } from '../config/nav';
-import { SITE_CONFIG, AVAILABLE_FOR_PROJECTS, ANNOUNCEMENT, WHATSAPP_URL, PHONE_TEL } from '../config/site';
+import { NAV_ORDER, SERVICES, SECTORS } from '../config/nav';
+import { SITE_CONFIG, ANNOUNCEMENT, WHATSAPP_URL, PHONE_TEL } from '../config/site';
 import Icon from './Icon.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
 ---
 
 <!-- Opsiyonel Duyuru Çubuğu (Varsa 36px) -->
@@ -20,7 +24,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     class="fixed top-0 left-0 right-0 z-[60] h-9 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-600 text-white px-4 text-xs font-medium flex items-center justify-between shadow-sm"
   >
     <div class="mx-auto flex items-center gap-2 truncate">
-      <span class="inline-block w-2 h-2 rounded-full bg-white animate-pulse"></span>
+      <span class="inline-block w-2 h-2 rounded-full bg-white"></span>
       <a href={ANNOUNCEMENT.href} class="hover:underline truncate">{ANNOUNCEMENT.text}</a>
     </div>
     <button
@@ -40,17 +44,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   class="fixed left-0 right-0 z-50 mx-auto transition-[height,background-color,box-shadow,transform] duration-250 ease-out"
   style="top: calc(var(--announce-h, 0px) + 12px);"
 >
-  <!-- Cam Pill Gövdesi -->
+  <!-- Cam Pill Gövdesi: grid auto 1fr auto -->
   <div
     id="header-pill"
-    class="header-pill-container relative flex items-center justify-between w-full h-[60px] lg:h-[68px] px-3 sm:px-3.5 lg:px-3.5 xl:px-5 rounded-[18px] lg:rounded-[22px] border border-white/[0.09] bg-[#080c16]/75 backdrop-blur-[16px] backdrop-saturate-[150%] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65)] transition-[height,padding,background-color,border-color] duration-250 overflow-visible"
+    class="header-pill-container relative grid grid-cols-[auto_1fr_auto] items-center w-full h-16 min-h-[64px] pl-4 pr-3 rounded-[18px] lg:rounded-[22px] border border-white/[0.09] bg-[#080c16]/75 backdrop-blur-[16px] backdrop-saturate-[150%] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65)] transition-[height,padding,background-color,border-color] duration-250 overflow-visible"
   >
-    <!-- Açılışta 900ms Tek Seferlik Işık Geçişi (Reduced-motion'da kapalı) -->
-    <div
-      class="header-sweep-line pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 z-10"
-      aria-hidden="true"
-    ></div>
-
     <!-- Alt Kenar 2px Scroll İlerleme Çizgisi -->
     <div
       id="header-scroll-progress"
@@ -58,14 +56,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       aria-hidden="true"
     ></div>
 
-    <!-- SOL: Logo + Monogram + (Opsiyonel) Proje Durumu -->
-    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+    <!-- 1. SOL: Logo + Monogram -->
+    <div class="flex items-center gap-2.5 shrink-0">
       <a
         href="/"
         class="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-blue-500 rounded-xl"
         aria-label="Senin Markan Ana Sayfa"
       >
-        <!-- 38x38 SM Monogramı (Satır içi SVG) -->
+        <!-- 38x38 SM Monogramı -->
         <div
           class="header-monogram relative flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 shadow-md shadow-blue-500/25 border border-white/20 transition-transform duration-300"
         >
@@ -105,37 +103,26 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           </span>
         </div>
       </a>
-
-      <!-- 1280px+ Yeni Projelere Açık Rozeti -->
-      {AVAILABLE_FOR_PROJECTS && (
-        <div class="header-project-pill items-center gap-1.5 ml-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 select-none whitespace-nowrap">
-          <span class="relative flex h-2 w-2">
-            <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-          </span>
-          <span>Yeni projelere açık</span>
-        </div>
-      )}
     </div>
 
-    <!-- ORTA: Masaüstü Gezinme Menüsü (NAV_ORDER) + Kayan Pill -->
+    <!-- 2. ORTA: Masaüstü Gezinme Menüsü (Merkezde) -->
     <nav
       aria-label="Ana Navigasyon"
-      class="items-center relative mx-1 shrink-0"
+      class="justify-self-center items-center relative shrink-0"
       id="desktop-nav-container"
     >
       <ul
-        class="relative flex items-center gap-0.5 xl:gap-1.5 list-none p-0 m-0 shrink-0"
+        class="relative flex items-center gap-0.5 list-none p-0 m-0 shrink-0"
         id="desktop-nav-list"
       >
         <!-- Kayan Pill Vurgusu (Hover/Focus) -->
         <li
           id="nav-pill-indicator"
-          class="pointer-events-none absolute h-[34px] rounded-xl bg-white/[0.08] border border-white/10 transition-all duration-200 ease-out opacity-0 z-0"
+          class="pointer-events-none absolute rounded-[10px] bg-white/[0.08] transition-all duration-200 ease-out opacity-0 z-0"
           aria-hidden="true"
         ></li>
 
-        {NAV_ORDER.map((item) => {
+        {desktopNavItems.map((item) => {
           const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
           const isMegaTrigger = item.id === 'hizmetler' || item.id === 'demolar';
 
@@ -144,10 +131,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
               {isMegaTrigger ? (
                 <button
                   type="button"
-                  class={`nav-link-item group inline-flex items-center gap-1 rounded-xl px-1.5 xl:px-2.5 py-1.5 text-[12.5px] xl:text-[14px] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
-                    isActive
-                      ? 'text-white font-semibold'
-                      : 'text-slate-300 font-medium hover:text-white'
+                  class={`nav-link-item group inline-flex items-center gap-1.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
+                    isActive ? 'nav-link-active' : 'text-slate-300 hover:text-white'
                   }`}
                   aria-haspopup="true"
                   aria-expanded="false"
@@ -159,7 +144,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
                     class="h-3.5 w-3.5 text-slate-400 group-hover:text-white transition-transform duration-200 chevron-icon shrink-0"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.75"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
@@ -169,10 +154,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
               ) : (
                 <a
                   href={item.href}
-                  class={`nav-link-item inline-flex items-center rounded-xl px-1.5 xl:px-2.5 py-1.5 text-[12.5px] xl:text-[14px] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
-                    isActive
-                      ? 'text-white font-semibold'
-                      : 'text-slate-300 font-medium hover:text-white'
+                  class={`nav-link-item inline-flex items-center rounded-[10px] px-3 py-2 text-[14.5px] font-medium leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
+                    isActive ? 'nav-link-active' : 'text-slate-300 hover:text-white'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -185,47 +168,57 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </ul>
     </nav>
 
-    <!-- SAĞ: Ara (⌘K) + WhatsApp + Teklif Al + Mobil Hamburger -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <!-- (a) Ara Butonu (Ctrl+K / ⌘K) -->
+    <!-- 3. SAĞ: Kontrol Sistemi (Tümü 40px yükseklik, radius 12px, 8px aralık) -->
+    <div class="justify-self-end flex items-center gap-2 shrink-0">
+      <!-- İnce Ayırıcı Çizgi (Menü ile Sağ Kontroller Arası) -->
+      <div class="header-nav-divider w-px h-5 bg-white/10 shrink-0 mr-1" aria-hidden="true"></div>
+
+      <!-- (a) Ara Butonu: ≥1280px'te metin + kbd (~130px), <1280px'te 40x40 ikon -->
       <button
         type="button"
         data-open-palette
-        class="header-search-btn inline-flex items-center justify-center gap-1.5 h-10 w-10 2xl:w-auto px-0 2xl:px-3 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0"
+        id="header-search-trigger"
+        class="header-search-btn inline-flex items-center h-10 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 cursor-pointer"
         aria-label="Site İçi Ara (Ctrl+K)"
       >
-        <Icon name="search" size={17} />
-        <span class="header-search-text text-xs font-medium whitespace-nowrap">Ara</span>
-        <kbd class="header-search-kbd items-center rounded px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 shrink-0">⌘K</kbd>
+        <span class="flex items-center justify-center w-10 h-10 shrink-0">
+          <Icon name="search" size={17} />
+        </span>
+        <span class="header-search-label hidden xl:inline text-[13px] font-medium text-slate-300 whitespace-nowrap pr-2">
+          Ara
+        </span>
+        <span class="header-search-kbd hidden xl:inline-flex items-center gap-0.5 pr-2.5 ml-auto">
+          <kbd class="kbd-mod">Ctrl</kbd>
+          <kbd class="kbd-key">K</kbd>
+        </span>
       </button>
 
-      <!-- (b) WhatsApp İkon Butonu -->
+      <!-- (b) WhatsApp Butonu: 40x40, radius 12px (daire değil!), yeşil ikon + 1px kenarlık -->
       <a
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp'tan yaz"
-        class="inline-flex items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-md hover:shadow-[#25D366]/20 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#25D366] shrink-0"
+        class="inline-flex items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-md hover:shadow-[#25D366]/20 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#25D366] shrink-0"
       >
         <Icon name="whatsapp" size={19} />
       </a>
 
-      <!-- (c) Teklif Al Birincil Butonu (Masaüstü) -->
+      <!-- (c) Teklif Al Butonu: 40px, padding 0 16px, radius 12px, gradient, 14px/600, ok 16px -->
       <a
         href="/teklif"
         data-cta="header-quote-desktop"
-        class="header-quote-btn relative overflow-hidden items-center gap-1.5 h-[42px] px-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 active:scale-[0.98] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 group shrink-0 whitespace-nowrap"
+        class="header-quote-btn relative overflow-hidden items-center gap-1.5 h-10 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white text-sm font-semibold shadow-md shadow-blue-600/25 active:scale-[0.98] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 group shrink-0 whitespace-nowrap hover:-translate-y-[1px]"
       >
         <span class="relative z-10">Teklif Al</span>
-        <Icon name="arrow-right" size={15} class="relative z-10 transition-transform group-hover:translate-x-0.5 shrink-0" />
-        <span class="header-btn-shine pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-out"></span>
+        <Icon name="arrow-right" size={16} class="relative z-10 transition-transform group-hover:translate-x-0.5 shrink-0" />
       </a>
 
-      <!-- Mobil Hamburger Toggle Butonu (Tek İkon 2-Çizgi Dönüşümü) -->
+      <!-- Mobil Hamburger Toggle Butonu: 40x40, radius 12px -->
       <button
         type="button"
         id="mobile-nav-toggle"
-        class="relative inline-flex items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0"
+        class="relative items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0"
         aria-label="Menüyü Aç"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
@@ -326,6 +319,17 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   tabindex="-1"
 >
   <div class="flex flex-col space-y-4">
+    <!-- Mobil Arama Butonu -->
+    <button
+      type="button"
+      data-open-palette
+      class="flex items-center gap-3 w-full h-11 px-4 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white text-sm font-medium transition-colors cursor-pointer"
+      aria-label="Site İçi Ara"
+    >
+      <Icon name="search" size={17} class="text-slate-400" />
+      <span>Sayfa, hizmet veya sektör ara…</span>
+    </button>
+
     <!-- Numaralı Sayfa Bağlantıları -->
     <nav aria-label="Mobil Sayfa Bağlantıları" class="flex flex-col divide-y divide-white/8">
       {NAV_ORDER.map((item, idx) => {
@@ -344,7 +348,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                <span class="font-mono text-xs font-semibold text-slate-400">{num}</span>
+                <span class="text-xs font-semibold text-slate-400">{num}</span>
                 <span>{item.label}</span>
               </a>
 
@@ -418,21 +422,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <span>WhatsApp'tan Yaz</span>
     </a>
 
-    <!-- İletişim Bilgileri & Durum -->
+    <!-- İletişim Bilgileri -->
     <div class="pt-2 flex items-center justify-between text-xs text-slate-400">
-      {AVAILABLE_FOR_PROJECTS && (
-        <span class="inline-flex items-center gap-1.5 text-emerald-400">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Yeni projelere açık</span>
-        </span>
-      )}
-      <a href={`tel:${PHONE_TEL}`} class="hover:text-white">{PHONE_TEL}</a>
+      <span>{SITE_CONFIG.supportHours}</span>
+      <a href={`tel:${PHONE_TEL}`} class="hover:text-white font-medium">{PHONE_TEL}</a>
     </div>
   </div>
 </div>
 
 <style>
-  /* Header Pill Boyutlandırması & Üst Parlama */
+  /* Header Boyutlandırması */
   #site-header {
     width: calc(100% - 16px);
   }
@@ -453,7 +452,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     }
   }
 
-  /* Scoped Responsive Display Kuralları */
+  /* Sub-logo gizleme/gösterme */
   .header-sub-logo {
     display: none;
   }
@@ -463,30 +462,91 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     }
   }
 
-  .header-project-pill {
-    display: none;
+  /* Menü link ve butonlarının birebir eşit tipografisi */
+  .nav-link-item {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: inherit;
+    color: #cbd5e1;
+    background: transparent;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
   }
-  @media (min-width: 1360px) {
-    .header-project-pill {
-      display: inline-flex;
+
+  .nav-link-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+
+  .nav-link-active,
+  .nav-link-item[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff !important;
+    font-weight: 500 !important;
+  }
+
+  /* Ara butonu: ≥1280px genişlik ~130px, altında 40x40 ikon */
+  .header-search-btn {
+    width: 40px;
+    justify-content: center;
+  }
+  @media (min-width: 1280px) {
+    .header-search-btn {
+      width: 132px;
+      justify-content: flex-start;
     }
   }
 
-  .header-search-text {
-    display: none;
-  }
-  @media (min-width: 1440px) {
-    .header-search-text {
-      display: inline;
-    }
+  /* Inter KBD Stili */
+  .kbd-mod,
+  .kbd-key {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
   }
 
-  .header-search-kbd {
-    display: none;
-  }
-  @media (min-width: 1440px) {
+  @media (pointer: coarse) {
     .header-search-kbd {
-      display: inline-flex;
+      display: none !important;
+    }
+  }
+
+  /* Scoped Responsive Display Kuralları */
+  #desktop-nav-container {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    #desktop-nav-container {
+      display: flex;
+    }
+  }
+
+  #mobile-nav-toggle {
+    display: inline-flex;
+  }
+  @media (min-width: 1024px) {
+    #mobile-nav-toggle {
+      display: none;
+    }
+  }
+
+  .header-nav-divider {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .header-nav-divider {
+      display: block;
     }
   }
 
@@ -496,44 +556,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   @media (min-width: 640px) {
     .header-quote-btn {
       display: inline-flex;
-    }
-  }
-
-  /* Çok Dar Ekranda (<=340px) Ara Butonunu Gizle */
-  @media (max-width: 340px) {
-    .header-search-btn {
-      display: none !important;
-    }
-  }
-
-  /* Header Kenarlık Işık Süpürme Animasyonu (Tek Seferlik, 900ms) */
-  @keyframes sweepBorder {
-    0% {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    30% {
-      opacity: 0.9;
-    }
-    100% {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .header-sweep-line {
-      animation: sweepBorder 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 1 forwards;
-    }
-    .status-pulse {
-      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-  }
-
-  @keyframes ping {
-    75%, 100% {
-      transform: scale(2);
-      opacity: 0;
     }
   }
 
@@ -548,24 +570,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* Responsive Nav Bar kuralları */
-  #desktop-nav-container {
-    display: none;
-  }
-  #mobile-nav-toggle {
-    display: inline-flex;
-  }
-
-  @media (min-width: 1024px) {
-    #desktop-nav-container {
-      display: flex;
-    }
-    #mobile-nav-toggle {
-      display: none;
-    }
-  }
-
-  /* Backdrop-filter desteklenmeyen tarayıcılara fallback */
+  /* Backdrop-filter fallback */
   @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
     #header-pill,
     #mega-menu-panel,
@@ -575,6 +580,284 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 </style>
 
-<script is:inline>
-(function(){function w(){const y=document.getElementById("site-header"),p=document.getElementById("header-pill"),b=document.getElementById("header-scroll-progress"),l=document.getElementById("desktop-nav-list"),a=document.getElementById("nav-pill-indicator"),o=document.getElementById("mega-menu-panel"),g=document.querySelectorAll("[data-mega-trigger]"),r=document.getElementById("mobile-nav-toggle"),c=document.getElementById("mobile-nav-drawer"),I=document.querySelectorAll(".mobile-drawer-link"),M=document.querySelectorAll(".mobile-sub-toggle");if(!y||!p)return;let u=!1,s=null,m=!1;function f(){o&&(clearTimeout(s),u=!1,o.classList.remove("opacity-100","translate-y-0","pointer-events-auto"),o.classList.add("opacity-0","-translate-y-2","pointer-events-none"),setTimeout(function(){u||o.classList.add("hidden")},200),g.forEach(function(e){e.setAttribute("aria-expanded","false");const t=e.querySelector(".chevron-icon");t&&(t.style.transform="")}))}let h=0;function v(){!c||!r||(m=!1,r.setAttribute("aria-expanded","false"),r.setAttribute("aria-label","Menüyü Aç"),c.classList.remove("opacity-100","translate-y-0"),c.classList.add("opacity-0","translate-y-4"),document.body.style.overflow="",typeof h=="number"&&window.scrollTo({top:h,behavior:"instant"}),setTimeout(function(){m||c.classList.add("hidden")},300))}let L=!1;function A(){const e=window.scrollY;if(e>24?(p.classList.remove("h-[60px]","lg:h-[68px]"),p.classList.add("h-[52px]","lg:h-[58px]","bg-[#080c16]/92","shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]")):(p.classList.remove("h-[52px]","lg:h-[58px]","bg-[#080c16]/92","shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]"),p.classList.add("h-[60px]","lg:h-[68px]")),b){const t=document.documentElement.scrollHeight-window.innerHeight,n=t>0?Math.min(Math.max(e/t,0),1):0;b.style.transform=`scaleX(${n})`}L=!1}window.addEventListener("scroll",function(){L||(window.requestAnimationFrame(A),L=!0)},{passive:!0}),A();function E(e){if(!e||!l||!a)return;const t=l.getBoundingClientRect(),n=e.getBoundingClientRect();if(n.width===0)return;const d=n.left-t.left,i=n.top-t.top;a.style.width=Math.round(n.width)+"px",a.style.height=Math.round(n.height)+"px",a.style.transform=`translate3d(${Math.round(d)}px, ${Math.round(i)}px, 0)`,a.style.opacity="1"}function x(){if(!l||!a)return;const e=l.querySelector('[aria-current="page"]');e?E(e):a.style.opacity="0"}function S(){f(),v();const e=window.location.pathname.replace(/\/$/,"")||"/";document.querySelectorAll(".nav-link-item, .mobile-drawer-link").forEach(function(n){const d=n.getAttribute("href");if(!d)return;const i=d.replace(/\/$/,"")||"/";i===e||i!=="/"&&e.startsWith(i)?(n.setAttribute("aria-current","page"),n.classList.contains("nav-link-item")&&(n.classList.add("text-white","font-semibold"),n.classList.remove("text-slate-300","font-medium"))):(n.removeAttribute("aria-current"),n.classList.contains("nav-link-item")&&(n.classList.remove("text-white","font-semibold"),n.classList.add("text-slate-300","font-medium")))}),x()}if(y.dataset.navBound==="true"){S();return}y.dataset.navBound="true",l&&a&&(l.querySelectorAll(".nav-link-item").forEach(function(t){t.addEventListener("mouseenter",function(){E(t)}),t.addEventListener("focus",function(){E(t)})}),l.addEventListener("mouseleave",function(){x()}),requestAnimationFrame(function(){setTimeout(x,60)}));function k(){o&&(clearTimeout(s),u=!0,o.classList.remove("hidden","pointer-events-none","opacity-0","-translate-y-2"),o.classList.add("opacity-100","translate-y-0","pointer-events-auto"),g.forEach(function(e){e.setAttribute("aria-expanded","true");const t=e.querySelector(".chevron-icon");t&&(t.style.transform="rotate(180deg)")}))}g.forEach(function(e){e.addEventListener("mouseenter",function(){clearTimeout(s),s=setTimeout(k,120)}),e.addEventListener("mouseleave",function(){clearTimeout(s),s=setTimeout(function(){o?.matches(":hover")||f()},180)}),e.addEventListener("click",function(t){t.stopPropagation(),u?f():k()})}),o?.addEventListener("mouseenter",function(){clearTimeout(s)}),o?.addEventListener("mouseleave",function(){clearTimeout(s),s=setTimeout(f,180)});function q(){!c||!r||(m=!0,h=window.scrollY,r.setAttribute("aria-expanded","true"),r.setAttribute("aria-label","Menüyü Kapat"),c.classList.remove("hidden"),document.body.style.overflow="hidden",requestAnimationFrame(function(){c.classList.remove("opacity-0","translate-y-4"),c.classList.add("opacity-100","translate-y-0")}))}r?.addEventListener("click",function(){m?v():q()}),I.forEach(function(e){e.addEventListener("click",function(){m&&v()})}),M.forEach(function(e){e.addEventListener("click",function(t){t.preventDefault(),t.stopPropagation();const n=e.getAttribute("aria-controls"),d=n?document.getElementById(n):null,i=e.querySelector(".sub-chevron");e.getAttribute("aria-expanded")==="true"?(e.setAttribute("aria-expanded","false"),d?.classList.add("hidden"),i&&(i.style.transform="")):(e.setAttribute("aria-expanded","true"),d?.classList.remove("hidden"),i&&(i.style.transform="rotate(180deg)"))})}),document.addEventListener("keydown",function(e){e.key==="Escape"&&(u&&f(),m&&(v(),r?.focus()))}),document.addEventListener("click",function(e){const t=e.target;u&&!o?.contains(t)&&!Array.from(g).some(function(n){return n.contains(t)})&&f()});const T=document.getElementById("announcement-dismiss"),B=document.getElementById("site-announcement");T&&B&&T.addEventListener("click",function(){B.style.display="none",document.documentElement.style.setProperty("--announce-h","0px"),sessionStorage.setItem("announcement_dismissed","true")})}document.addEventListener("astro:page-load",w),w()})();
+<script>
+  // Global Ortak Sayaçlı (Ref-Count) Scroll Kilidi Yardımcısı
+  (window as any).__smScrollLock = (window as any).__smScrollLock || {
+    locks: new Set<string>(),
+    y: 0,
+    lock(id: string) {
+      if (this.locks.size === 0) {
+        this.y = window.scrollY;
+        document.body.style.overflow = 'hidden';
+      }
+      this.locks.add(id);
+    },
+    unlock(id: string) {
+      this.locks.delete(id);
+      if (this.locks.size === 0) {
+        document.body.style.overflow = '';
+        window.scrollTo({ top: this.y, behavior: 'instant' });
+      }
+    }
+  };
+
+  const setupKbdPlatform = () => {
+    const isMac = /(Mac|iPhone|iPod|iPad)/i.test(
+      ((navigator as any).userAgentData?.platform) || navigator.platform || navigator.userAgent || ''
+    );
+    if (isMac) {
+      document.querySelectorAll('.kbd-mod').forEach((el) => {
+        el.textContent = '⌘';
+      });
+    }
+  };
+
+  function initHeader() {
+    setupKbdPlatform();
+
+    const header = document.getElementById('site-header');
+    const pill = document.getElementById('header-pill');
+    const scrollProgress = document.getElementById('header-scroll-progress');
+    const navList = document.getElementById('desktop-nav-list');
+    const navPill = document.getElementById('nav-pill-indicator');
+    const megaPanel = document.getElementById('mega-menu-panel');
+    const megaTriggers = document.querySelectorAll('[data-mega-trigger]');
+    const mobileToggle = document.getElementById('mobile-nav-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    const drawerLinks = document.querySelectorAll('.mobile-drawer-link');
+    const subToggles = document.querySelectorAll('.mobile-sub-toggle');
+
+    if (!header || !pill) return;
+
+    let megaOpen = false;
+    let megaTimeout: any = null;
+    let drawerOpen = false;
+
+    const closeMega = () => {
+      if (!megaPanel) return;
+      clearTimeout(megaTimeout);
+      megaOpen = false;
+      megaPanel.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      megaPanel.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      setTimeout(() => { if (!megaOpen) megaPanel.classList.add('hidden'); }, 200);
+      megaTriggers.forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'false');
+        const chev = btn.querySelector('.chevron-icon') as HTMLElement | null;
+        if (chev) chev.style.transform = '';
+      });
+    };
+
+    const openMega = () => {
+      if (!megaPanel) return;
+      clearTimeout(megaTimeout);
+      megaOpen = true;
+      megaPanel.classList.remove('hidden', 'pointer-events-none', 'opacity-0', '-translate-y-2');
+      megaPanel.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      megaTriggers.forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'true');
+        const chev = btn.querySelector('.chevron-icon') as HTMLElement | null;
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      });
+    };
+
+    const closeDrawer = () => {
+      if (!mobileDrawer || !mobileToggle) return;
+      drawerOpen = false;
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Menüyü Aç');
+      mobileDrawer.classList.remove('opacity-100', 'translate-y-0');
+      mobileDrawer.classList.add('opacity-0', 'translate-y-4');
+      (window as any).__smScrollLock.unlock('mobile-nav');
+      setTimeout(() => { if (!drawerOpen) mobileDrawer.classList.add('hidden'); }, 300);
+    };
+
+    const openDrawer = () => {
+      if (!mobileDrawer || !mobileToggle) return;
+      drawerOpen = true;
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      mobileToggle.setAttribute('aria-label', 'Menüyü Kapat');
+      mobileDrawer.classList.remove('hidden');
+      (window as any).__smScrollLock.lock('mobile-nav');
+      requestAnimationFrame(() => {
+        mobileDrawer.classList.remove('opacity-0', 'translate-y-4');
+        mobileDrawer.classList.add('opacity-100', 'translate-y-0');
+      });
+    };
+
+    (window as any).__closeMobileNav = closeDrawer;
+
+    let scrollTicking = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > 24) {
+        pill.classList.remove('h-16', 'min-h-[64px]');
+        pill.classList.add('h-14', 'min-h-[56px]', 'bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
+      } else {
+        pill.classList.remove('h-14', 'min-h-[56px]', 'bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
+        pill.classList.add('h-16', 'min-h-[64px]');
+      }
+
+      if (scrollProgress) {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = total > 0 ? Math.min(Math.max(y / total, 0), 1) : 0;
+        scrollProgress.style.transform = `scaleX(${ratio})`;
+      }
+      scrollTicking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(onScroll);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    onScroll();
+
+    const movePill = (targetEl: Element | null) => {
+      if (!targetEl || !navList || !navPill) return;
+      const navRect = navList.getBoundingClientRect();
+      const targetRect = targetEl.getBoundingClientRect();
+      if (targetRect.width === 0) return;
+
+      const left = targetRect.left - navRect.left;
+      const top = targetRect.top - navRect.top;
+
+      navPill.style.width = `${Math.round(targetRect.width)}px`;
+      navPill.style.height = `${Math.round(targetRect.height)}px`;
+      navPill.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+      navPill.style.opacity = '1';
+    };
+
+    const resetPill = () => {
+      if (!navList || !navPill) return;
+      const activeEl = navList.querySelector('[aria-current="page"], .nav-link-active');
+      if (activeEl) {
+        movePill(activeEl);
+      } else {
+        navPill.style.opacity = '0';
+      }
+    };
+
+    const syncNavState = () => {
+      closeMega();
+      closeDrawer();
+      const path = window.location.pathname.replace(/\/$/, '') || '/';
+      document.querySelectorAll('.nav-link-item, .mobile-drawer-link').forEach((el) => {
+        const href = el.getAttribute('href');
+        if (!href) return;
+        const cleanHref = href.replace(/\/$/, '') || '/';
+        const isCurrent = cleanHref === path || (cleanHref !== '/' && path.startsWith(cleanHref));
+        if (isCurrent) {
+          el.setAttribute('aria-current', 'page');
+          if (el.classList.contains('nav-link-item')) el.classList.add('nav-link-active');
+        } else {
+          el.removeAttribute('aria-current');
+          if (el.classList.contains('nav-link-item')) el.classList.remove('nav-link-active');
+        }
+      });
+      resetPill();
+    };
+
+    if (header.dataset.navBound === 'true') {
+      syncNavState();
+      return;
+    }
+    header.dataset.navBound = 'true';
+
+    if (navList && navPill) {
+      navList.querySelectorAll('.nav-link-item').forEach((el) => {
+        el.addEventListener('mouseenter', () => movePill(el));
+        el.addEventListener('focus', () => movePill(el));
+      });
+      navList.addEventListener('mouseleave', resetPill);
+      requestAnimationFrame(() => setTimeout(resetPill, 60));
+    }
+
+    megaTriggers.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        clearTimeout(megaTimeout);
+        megaTimeout = setTimeout(openMega, 120);
+      });
+      btn.addEventListener('mouseleave', () => {
+        clearTimeout(megaTimeout);
+        megaTimeout = setTimeout(() => {
+          if (!megaPanel?.matches(':hover')) closeMega();
+        }, 180);
+      });
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        megaOpen ? closeMega() : openMega();
+      });
+    });
+
+    if (megaPanel) {
+      megaPanel.addEventListener('mouseenter', () => clearTimeout(megaTimeout));
+      megaPanel.addEventListener('mouseleave', () => {
+        clearTimeout(megaTimeout);
+        megaTimeout = setTimeout(closeMega, 180);
+      });
+    }
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        drawerOpen ? closeDrawer() : openDrawer();
+      });
+    }
+
+    drawerLinks.forEach((a) => {
+      a.addEventListener('click', () => {
+        if (drawerOpen) closeDrawer();
+      });
+    });
+
+    subToggles.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const targetId = btn.getAttribute('aria-controls');
+        const targetPanel = targetId ? document.getElementById(targetId) : null;
+        const icon = btn.querySelector('.sub-chevron') as HTMLElement | null;
+        const isExp = btn.getAttribute('aria-expanded') === 'true';
+
+        if (isExp) {
+          btn.setAttribute('aria-expanded', 'false');
+          targetPanel?.classList.add('hidden');
+          if (icon) icon.style.transform = '';
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          targetPanel?.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (megaOpen) closeMega();
+        if (drawerOpen) {
+          closeDrawer();
+          mobileToggle?.focus();
+        }
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node | null;
+      if (megaOpen && t && !megaPanel?.contains(t) && !Array.from(megaTriggers).some((b) => b.contains(t))) {
+        closeMega();
+      }
+    });
+
+    const annDismiss = document.getElementById('announcement-dismiss');
+    const annBar = document.getElementById('site-announcement');
+    if (annDismiss && annBar) {
+      annDismiss.addEventListener('click', () => {
+        annBar.style.display = 'none';
+        document.documentElement.style.setProperty('--announce-h', '0px');
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', initHeader);
+  initHeader();
 </script>
