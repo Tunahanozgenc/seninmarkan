@@ -51,7 +51,7 @@ export const SITE_URL = 'https://seninmarkan.vercel.app';
 export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
 
 // Stüdyo Durumu ve Opsiyonel Üst Duyuru Barı
-export const AVAILABLE_FOR_PROJECTS: boolean = true;
+export const AVAILABLE_FOR_PROJECTS: boolean = false;
 export const ANNOUNCEMENT: { text: string; href: string } | null = null;
 export const WHATSAPP_URL: string = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba, web projesi hakkında bilgi almak istiyorum.')}`;
 
@@ -101,7 +101,7 @@ export const SITE_CONFIG: SiteConfig = {
 
   // Operasyon Durumu
   supportHours: 'Pazartesi – Cumartesi: 09:00 – 19:00',
-  statusBadge: 'Yeni Proje Görüşmelerine Açık'
+  statusBadge: ''
 };
 
 /**

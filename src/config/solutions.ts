@@ -167,13 +167,13 @@ export const SERVICE_SCENES: ServiceScene[] = [
     badge: 'MODERN WEB SİTESİ',
     title: 'İşletmenizi ilk bakışta güçlü gösterin.',
     lead: 'Ziyaretçiniz sizi Google’da, Instagram’da veya tavsiye üzerine aradığında karşısına hızlı ve güven veren bir deneyim çıkar.',
-    description: 'İşletmenizin ciddiyetini ve kalitesini doğrudan ekrana yansıtan; telefon, tablet ve bilgisayarda kusursuz çalışan modern dijital vitrin.',
+    description: 'İşletmenizin ciddiyetini ve kalitesini doğrudan ekrana yansıtan; telefon, tablet ve bilgisayarda uyumlu ve akıcı çalışan modern dijital vitrin.',
     whyNeeded: 'İlk izlenim saniyeler içinde oluşur. Yavaş veya eski siteler işletmenizi olduğundan küçük ve güvensiz gösterir.',
     targetAudience: 'Dijitalde kurumsal ve profesyonel görünmek isteyen tüm işletmeler.',
     coreFeatures: [
       'Özgün arayüz tasarımı',
       'Mobil-first ve akıcı kod mimarisi',
-      'Ultra hızlı sayfa açılışı',
+      'Optimize edilmiş hızlı sayfa açılışı',
       'Google yerel SEO temel standartları',
       'Google Haritalar & doğrudan yol tarifi',
       'WhatsApp hızlı iletişim butonu',
@@ -250,7 +250,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
     badge: 'RANDEVU & REZERVASYON',
     title: 'Randevularınızı telefon trafiğinden çıkarın.',
     lead: 'Müşteriniz hizmeti, uzmanı ve takviminizdeki boş saat dilimlerini görerek 7/24 randevu veya masa rezervasyonu oluştursun.',
-    description: 'Hizmet süresini, çalışan bazlı müsaitliği ve randevu aralıklarını siz belirlersiniz. Gelen talepler panelinize ve WhatsApp hattınıza anında iletilir.',
+    description: 'Hizmet süresi, çalışan bazlı müsaitlik ve randevu aralıkları sizin kontrolünüzdedir. Gelen talepler panelinize ve WhatsApp hattınıza anında iletilir.',
     whyNeeded: 'Telefon meşgulken veya dükkan kapalıyken bile müşteri kaybetmenizi önler.',
     targetAudience: 'Berber, kuaför, klinik, güzellik merkezi, restoran ve danışmanlık işletmeleri.',
     coreFeatures: [
@@ -330,7 +330,7 @@ export const PACKAGES: PackageScope[] = [
   {
     id: 'vitrin',
     name: 'Dijital Vitrin',
-    badge: 'Hızlı Başlangıç',
+    badge: 'Hızlı başlangıç',
     shortDesc: 'İşletmesini dijitalde profesyonelce temsil etmek ve müşteriyi doğrudan WhatsApp hattına bağlamak isteyenler için.',
     idealFor: 'Yerel dükkanlar, butik hizmetler, danışmanlar, atölyeler ve kurumsal ilk adım.',
     whatProblemSolves: 'İşletmenizin internetteki dağınık veya eksik görüntüsünü bitirir; müşteriye güven veren, hızlı ve modern bir kurumsal varlık kazandırır.',
@@ -339,7 +339,7 @@ export const PACKAGES: PackageScope[] = [
     scopeNote: 'Tüm temel bileşenleri kapsayan anahtar teslim kurulum.',
     core: [
       'Özel kurumsal responsive web tasarımı',
-      'Mobil-first ultra hızlı mimari',
+      'Mobil öncelikli hızlı mimari',
       'Google SEO temel altyapısı & Harita kaydı',
       'Google Haritalar & Yol Tarifi',
       'Kurumsal işletme tanıtımı & Galeri'
@@ -383,7 +383,7 @@ export const PACKAGES: PackageScope[] = [
       'Google SEO temel altyapısı & Harita kaydı',
       'Doğrudan WhatsApp iletişim köprüsü',
       'Hızlı iletişim ve teklif formu',
-      'Mobil-first ultra hızlı kodlama mimarisi'
+      'Mobil öncelikli hızlı kodlama mimarisi'
     ],
     optional: [
       'Çoklu dil seçeneği (İngilizce/Arapça)',
@@ -396,7 +396,7 @@ export const PACKAGES: PackageScope[] = [
       'Online ödeme altyapısı (Ek kapsam olarak tek sağlayıcı ile planlanabilir)',
       'Native mobil uygulama (Ek kapsam olarak bağımsız mobil proje şeklinde planlanabilir)'
     ],
-    mobileAppStatus: 'Web siteniz %100 mobil uyumludur. Play Store / App Store için native mobil uygulama bu pakete dahil değildir; ayrı bir geliştirme seçeneğidir.',
+    mobileAppStatus: 'Web siteniz mobil uyumludur. Play Store / App Store için native mobil uygulama bu pakete dahil değildir; ayrı bir geliştirme seçeneğidir.',
     paymentStatus: 'Bu pakette online ödeme altyapısı bulunmaz; müşteri talepleri doğrudan WhatsApp ve iletişim formu üzerinden yürütülür.',
     sampleDemoRoute: '/demolar',
     sampleDemoLabel: 'Demoları İncele',
@@ -405,7 +405,7 @@ export const PACKAGES: PackageScope[] = [
   {
     id: 'katalog',
     name: 'Katalog & Yönetim',
-    badge: 'En Çok Tercih Edilen',
+    badge: 'Katalog ve satış',
     shortDesc: 'Ürün veya hizmetlerini kategorilerle sergilemek, fiyatlarını ve stoklarını telefonundan kolayca güncellemek isteyenler için.',
     idealFor: 'Kuyumcu, şarküteri, emlak ofisi, butik üretici ve zengin ürün gamına sahip işletmeler.',
     whatProblemSolves: 'Ürünlerinizi sosyal medya karmaşasından kurtarır; fotoğrafları, fiyatları, kategorileri ve stok durumunu kendi kontrol edebileceğiniz organize bir dijital vitrine dönüştürür.',
@@ -473,7 +473,7 @@ export const PACKAGES: PackageScope[] = [
       'Harici ERP / Muhasebe derin API köprüsü (Ek kapsam olarak Özel Sistem paketinde planlanabilir)',
       'Native mobil uygulama (Ek kapsam olarak bağımsız mobil proje şeklinde planlanabilir)'
     ],
-    mobileAppStatus: 'Web siteniz ve yönetim paneliniz telefonda kusursuz çalışır. Play Store / App Store için native mobil uygulama ayrı bir geliştirme seçeneğidir.',
+    mobileAppStatus: 'Web siteniz ve yönetim paneliniz telefonda akıcı çalışır. Play Store / App Store için native mobil uygulama ayrı bir geliştirme seçeneğidir.',
     paymentStatus: 'Standart olarak sepetsiz WhatsApp sipariş akışı kuruludur. İsteğe bağlı olarak tek bir ödeme sağlayıcısı (Shopier veya iyzico) entegre edilebilir.',
     sampleDemoRoute: '/demolar/kuyumcu',
     sampleDemoLabel: 'Kuyumcu & Yöresel Ürünler Demosu',
@@ -482,7 +482,7 @@ export const PACKAGES: PackageScope[] = [
   {
     id: 'isletme',
     name: 'İşletme Araçları',
-    badge: 'Operasyonel Çözüm',
+    badge: 'Operasyon',
     shortDesc: 'Randevu, masa rezervasyonu ve operasyonel iş akışlarını dijitale taşımak isteyen hizmet işletmeleri için.',
     idealFor: 'Berber, kuaför salonu, klinik, restoran, kafe ve rezervasyonlu çalışanlar.',
     whatProblemSolves: 'Sürekli çalan telefon trafiğini, kaçan randevuları ve çakışan masa rezervasyonlarını organize bir dijital takvim sistemine dönüştürür.',
@@ -558,7 +558,7 @@ export const PACKAGES: PackageScope[] = [
   {
     id: 'ozel',
     name: 'Özel Sistem',
-    badge: 'Maksimum Esneklik',
+    badge: 'Özel mimari',
     shortDesc: 'Standart hazır çözümlerin yetersiz kaldığı, özel iş akışları ve entegrasyonlar gerektiren işletmeler için sıfırdan mimari.',
     idealFor: 'Büyüyen markalar, çok şubeli işletmeler, özel sadakat veya özel CRM ihtiyacı olanlar.',
     whatProblemSolves: 'Hazır hiçbir paketin ve şablonun tam karşılayamadığı özgün iş süreçlerinizi dijitalleştirir, operasyonel iş yükünüzü hafifletir.',
@@ -908,7 +908,7 @@ export const EXCLUSIVE_GROUPS: Record<string, ExclusiveOption[]> = {
     {
       id: 'mobile-none',
       label: 'Mobil Uygulama İstemiyorum',
-      desc: 'Web sitesi zaten tüm telefonlarda %100 mobil uyumlu çalışır.',
+      desc: 'Web sitesi tüm telefonlarda mobil uyumlu çalışır.',
       group: 'mobile-platform'
     },
     {
@@ -1139,7 +1139,7 @@ export const PROJECT_WORKFLOW_7_STEPS: WorkflowStep7[] = [
   { num: '02', title: 'Kapsamı Planlıyoruz', subtitle: 'Şeffaf Çerçeve', desc: 'Hangi modüllerin pakete dahil olduğunu, nelerin sonradan eklenebileceğini belirleyip net bir proje çerçevesi çıkarıyoruz.', highlight: 'Sıfır Belirsizlik' },
   { num: '03', title: 'Deneyimi Tasarlıyoruz', subtitle: 'Özgün UI/UX', desc: 'Markanıza yakışan, mobil öncelikli, modern ve akıcı arayüz dilini kurguluyoruz. Tasarım şablon değil, işletmenize özeldir.', highlight: 'Mobil Öncelikli Tasarım' },
   { num: '04', title: 'Geliştiriyoruz', subtitle: 'Temiz & Hızlı Kod', desc: 'Web sitenizi, dinamik kataloğunuzu, randevu motorunuzu ve Türkçe sade yönetim panelinizi eksiksiz kodluyoruz.', highlight: 'Yüksek Performans' },
-  { num: '05', title: 'Test Ediyoruz', subtitle: 'Kalite Kontrol', desc: 'Farklı telefon, tablet ve masaüstü tarayıcılarda hız, form, buton ve kullanıcı akışlarını titizlikle test ediyoruz.', highlight: 'Kusursuz Akış' },
+  { num: '05', title: 'Test Ediyoruz', subtitle: 'Kalite Kontrol', desc: 'Farklı telefon, tablet ve masaüstü tarayıcılarda hız, form, buton ve kullanıcı akışlarını titizlikle test ediyoruz.', highlight: 'Test Edilmiş Akış' },
   { num: '06', title: 'Yayına Hazırlıyoruz', subtitle: 'Canlıya Geçiş', desc: 'Alan adı yönlendirmeleri, SSL güvenlik sertifikası ve temel Google indeksleme hazırlıklarını tamamlıyoruz.', highlight: 'Anahtar Teslim Yayın' },
   { num: '07', title: 'Teslim Ediyoruz', subtitle: 'Kullanım & Güvence', desc: 'Sistemi size çalışır vaziyette teslim ediyoruz; panelin kullanımını sade şekilde anlatıyor, teknik destekle yanınızda kalıyoruz.', highlight: 'Güvenilir Ortaklık' }
 ];
@@ -1194,7 +1194,7 @@ export const RESPONSIVE_VS_NATIVE = {
     badge: 'Tüm Paketlerde Standart',
     items: [
       'Tarayıcı üzerinden çalışır (Safari, Chrome vb.)',
-      'Telefon, tablet, dizüstü ve masaüstünde kusursuz açılır',
+      'Telefon, tablet, dizüstü ve masaüstünde tam uyumlu açılır',
       'Kullanıcının marketten uygulama indirmesi gerekmez',
       'Google aramalarında doğrudan görünür ve indekslenir',
       'Güncellemeler anında tüm ziyaretçilere yansır'

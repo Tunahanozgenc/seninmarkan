@@ -12,34 +12,34 @@ const workflowSteps = [
   {
     num: '01',
     title: 'İhtiyaç Analizi & Planlama',
-    desc: 'İşletmenizin çalışma şeklini, müşteri profilinizi ve beklentinizi kısa bir görüşmeyle dinleriz. Sektörünüze en uygun özellikleri belirleyip net bir kapsam ve teslim takvimi çıkarırız.',
-    duration: '1. Gün'
+    desc: 'İşletmenizin çalışma şeklini, müşteri profilinizi ve beklentinizi kısa bir görüşmeyle dinleriz. Sektörünüze en uygun özellikleri belirleyip net bir kapsam ve çalışma planı çıkarırız.',
+    duration: '1. Aşama'
   },
   {
     num: '02',
     title: 'Özel Arayüz Tasarımı',
     desc: 'Hazır şablonlar yerine markanızın kurumsal renklerine, logo yapısına ve ürünlerinize özel mobil öncelikli arayüz tasarlarız. Ziyaretçiyi doğrudan WhatsApp veya randevuya ulaştıran akışı kurarız.',
-    duration: '2-4. Gün'
+    duration: '2. Aşama'
   },
   {
     num: '03',
     title: 'Kodlama & Panel Entegrasyonu',
     desc: 'Hızlı açılan, temiz kod mimarisiyle sitenizi hayata geçiririz. Ürün, fiyat, çalışma saatleri ve fotoğraflarınızı telefonunuzdan kolayca güncelleyebileceğiniz Türkçe yönetim panelini bağlarız.',
-    duration: '4-6. Gün'
+    duration: '3. Aşama'
   },
   {
     num: '04',
     title: 'Test & Canlıya Alma',
     desc: 'Domain, güvenli SSL sertifikası ve hosting kurulumlarını sizin adınıza tamamlarız. Tüm cihazlarda hız, form ve WhatsApp akış testlerini yapıp sitenizi anahtar teslim yayına alırız.',
-    duration: '5-7. Gün'
+    duration: '4. Aşama'
   }
 ];
 
-const packageTimes = [
-  { name: 'Dijital Vitrin', time: '5–7 İş Günü', desc: 'Kurumsal tanıtım, harita kaydı ve doğrudan WhatsApp iletişimi.' },
-  { name: 'Katalog & Yönetim', time: '10–14 İş Günü', desc: 'Dinamik ürün kataloğu, arama filtreleri ve yönetim paneli.' },
-  { name: 'İşletme Araçları', time: '14–21 İş Günü', desc: '7/24 online randevu motoru, takvim ve masa rezervasyonu.' },
-  { name: 'Özel Sistem', time: 'İhtiyaca Göre', desc: 'Özel mimari, çoklu şube ve harici yazılım entegrasyonları.' }
+const packageFocus = [
+  { name: 'Dijital Vitrin', tag: 'Hızlı Başlangıç', desc: 'Kurumsal tanıtım, harita kaydı ve doğrudan WhatsApp iletişimi.' },
+  { name: 'Katalog & Yönetim', tag: 'Katalog ve Satış', desc: 'Dinamik ürün kataloğu, arama filtreleri ve yönetim paneli.' },
+  { name: 'İşletme Araçları', tag: 'Operasyon', desc: '7/24 online randevu motoru, takvim ve masa rezervasyonu.' },
+  { name: 'Özel Sistem', tag: 'Özel Mimari', desc: 'Özel mimari, çoklu şube ve harici yazılım entegrasyonları.' }
 ];
 
 const clientRequirements = [
@@ -60,7 +60,7 @@ const postDelivery = [
 
 <Layout
   title={`Nasıl Çalışıyoruz? | ${SITE_CONFIG.siteName}`}
-  description="İşletmenizin web sitesi sürecini 4 şeffaf adımda tamamlıyoruz. Sizden gerekenler, teslim süreleri ve teslim sonrası güvenceler."
+  description="İşletmenizin web sitesi sürecini 4 şeffaf adımda tamamlıyoruz. Sizden gerekenler, çalışma planı ve teslim sonrası güvenceler."
   canonical={`${SITE_CONFIG.siteUrl}/surec`}
 >
   <Header />
@@ -88,8 +88,8 @@ const postDelivery = [
                     {step.title}
                   </h2>
                 </div>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-mono text-blue-300 w-fit">
-                  <Icon name="clock" class="h-3 w-3" />
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300 w-fit">
+                  <Icon name="check" class="h-3 w-3" />
                   {step.duration}
                 </span>
               </div>
@@ -100,20 +100,20 @@ const postDelivery = [
           ))}
         </div>
 
-        <!-- Paket Teslim Süreleri -->
+        <!-- Paket Kapsam ve Çalışma Planı -->
         <div class="mt-14 max-w-4xl mx-auto rounded-3xl border border-white/10 bg-slate-900/40 p-6 sm:p-8">
           <h2 class="text-base sm:text-lg font-bold text-white mb-2">
-            Paket Bazlı Ortalama Teslim Süreleri
+            Paket Bazlı Kapsam ve Çalışma Planı
           </h2>
           <p class="text-xs text-slate-400 mb-6">
-            Kapsam netleştikten sonra size kesin bir teslim tarihi taahhüt ederiz.
+            Net takvim, ücretsiz ön analizin ardından belirlenir. Kapsam netleştikten sonra şeffaf bir proje planı sunulur.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {packageTimes.map((pkg) => (
+            {packageFocus.map((pkg) => (
               <div class="rounded-2xl border border-white/8 bg-slate-950/60 p-4">
                 <span class="text-xs font-bold text-white block">{pkg.name}</span>
-                <span class="text-sm font-extrabold text-blue-400 font-mono mt-1 block">{pkg.time}</span>
+                <span class="text-xs font-semibold text-blue-400 mt-1 block">{pkg.tag}</span>
                 <span class="text-[11px] text-slate-400 mt-1.5 block leading-snug">{pkg.desc}</span>
               </div>
             ))}

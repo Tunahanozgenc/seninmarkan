@@ -67,7 +67,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
           İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve teslim süresini anında netleştirelim.
+          Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve kapsam detaylarını anında netleştirelim.
         </p>
       </div>
     )}
@@ -170,8 +170,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
             <div class="text-sm font-bold text-white" id="selected-package-title">Katalog & Yönetim</div>
             <div class="text-[11px] text-slate-300" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.</div>
           </div>
-          <span class="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-mono text-slate-300 shrink-0" id="selected-package-time">
-            10-14 iş günü
+          <span class="inline-flex items-center gap-1 rounded-md border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 shrink-0" id="selected-package-time">
+            Ön Analizle Netleşir
           </span>
         </div>
       </div>
@@ -254,8 +254,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
               <span class="text-blue-400 font-semibold text-sm" id="summary-package">Katalog & Yönetim</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[11px]">Tahmini Teslim Süresi</span>
-              <span class="text-white font-medium" id="summary-delivery">10-14 iş günü</span>
+              <span class="text-slate-400 block text-[11px]">Proje Takvimi</span>
+              <span class="text-white font-medium" id="summary-delivery">Ön analiz sonrası netleşir</span>
             </div>
             <div>
               <span class="text-slate-400 block text-[11px]">Ek Seçilen Modüller</span>
@@ -324,14 +324,14 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       sectorName: 'Kuyumcu & Mücevherat',
       packageId: 'katalog',
       packageName: 'Katalog & Yönetim',
-      deliveryTime: '10-14 iş günü',
+      deliveryTime: 'Ön analiz sonrası netleşir',
       addons: [] as string[]
     };
 
     const packageData: Record<string, { name: string; time: string; desc: string }> = {
-      vitrin: { name: 'Dijital Vitrin', time: '5-7 iş günü', desc: 'Kurumsal görünüm, Google Harita kaydı ve doğrudan WhatsApp hattı.' },
-      katalog: { name: 'Katalog & Yönetim', time: '10-14 iş günü', desc: 'Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.' },
-      isletme: { name: 'İşletme Araçları', time: '14-21 iş günü', desc: '7/24 randevu veya masa rezervasyonu motoru.' },
+      vitrin: { name: 'Dijital Vitrin', time: 'Ön analizle netleşir', desc: 'Kurumsal görünüm, Google Harita kaydı ve doğrudan WhatsApp hattı.' },
+      katalog: { name: 'Katalog & Yönetim', time: 'Ön analizle netleşir', desc: 'Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.' },
+      isletme: { name: 'İşletme Araçları', time: 'Ön analizle netleşir', desc: '7/24 randevu veya masa rezervasyonu motoru.' },
       ozel: { name: 'Özel Sistem', time: 'Kapsama göre', desc: 'Özel mimari ve işletmenize özel entegrasyonlar.' }
     };
 
@@ -511,7 +511,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
     const copyText = document.getElementById('copy-btn-text');
     if (copyBtn && copyText) {
       copyBtn.addEventListener('click', async () => {
-        const textToCopy = `Senin Markan Teklif Özeti:\nSektör: ${state.sectorName}\nPaket: ${state.packageName}\nEk Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'}\nTeslim Süresi: ${state.deliveryTime}`;
+        const textToCopy = `Senin Markan Teklif Özeti:\nSektör: ${state.sectorName}\nPaket: ${state.packageName}\nEk Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'}\nProje Takvimi: ${state.deliveryTime}`;
         try {
           await navigator.clipboard.writeText(textToCopy);
           copyText.textContent = 'Kopyalandı!';
