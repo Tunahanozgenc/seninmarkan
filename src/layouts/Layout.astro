@@ -103,9 +103,8 @@ const jsonLdString = JSON.stringify({
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Preload Variable Fonts -->
+    <!-- Preload Primary Variable Font -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 
 
 
@@ -208,12 +207,16 @@ const jsonLdString = JSON.stringify({
 
     <!-- Vercel Analytics & Cookie-Free Event Tracking -->
     <script is:inline>
-      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const s = document.createElement('script');
-        s.defer = true;
-        s.src = '/_vercel/insights/script.js';
-        document.head.appendChild(s);
-      }
+      window.addEventListener('load', function() {
+        if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+          setTimeout(function() {
+            var s = document.createElement('script');
+            s.defer = true;
+            s.src = '/_vercel/insights/script.js';
+            document.head.appendChild(s);
+          }, 1500);
+        }
+      });
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       document.addEventListener('click', function(e) {
         var target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], [data-cta]') : null;
