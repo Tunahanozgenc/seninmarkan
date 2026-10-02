@@ -4,19 +4,40 @@ import Icon from './Icon.astro';
 import {
   BUSINESS_TYPES,
   PACKAGES,
-  MODULE_ITEMS,
-  EXCLUSIVE_GROUPS
+  MODULE_ITEMS
 } from '../config/solutions';
 import { buildWhatsAppUrl, SITE_CONFIG } from '../config/site';
 
-// Modül kategorilerini filtreleyelim
-const webModules = MODULE_ITEMS.filter(m => m.category === 'web');
-const commerceModules = MODULE_ITEMS.filter(m => m.category === 'commerce');
-const contactModules = MODULE_ITEMS.filter(m => m.category === 'contact');
-const operationsModules = MODULE_ITEMS.filter(m => m.category === 'operations');
-const marketingModules = MODULE_ITEMS.filter(m => m.category === 'marketing');
-const managementModules = MODULE_ITEMS.filter(m => m.category === 'management');
-const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration');
+const GOALS = [
+  {
+    id: 'vitrin',
+    title: 'Kurumsal Görünüm & WhatsApp İletişimi',
+    desc: 'Hızlı açılan prestijli vitrin, Google Harita kaydı ve doğrudan WhatsApp hattı.',
+    packageId: 'vitrin'
+  },
+  {
+    id: 'katalog',
+    title: 'Ürün Kataloğu & Telefondan Yönetim',
+    desc: 'Fiyat ve ürünleri kendiniz güncelleyin, ürün bazlı WhatsApp siparişi alın.',
+    packageId: 'katalog'
+  },
+  {
+    id: 'isletme',
+    title: '7/24 Online Randevu & Rezervasyon',
+    desc: 'Uzman/hizmet seçimi, müsait takvim ve otomatik randevu bildirimi.',
+    packageId: 'isletme'
+  },
+  {
+    id: 'ozel',
+    title: 'Özel İş Akışı & Harici Entegrasyon',
+    desc: 'Özel yazılım mimarisi, çoklu şube veya özel API gerektiren süreçler.',
+    packageId: 'ozel'
+  }
+];
+
+const ADDON_MODULES = MODULE_ITEMS.filter(m => 
+  ['coklu-dil', 'blog-haber', 'sepet', 'sms-bildirim', 'ozel-raporlama', 'gelismis-seo'].includes(m.id)
+);
 ---
 
 <section
@@ -30,1324 +51,488 @@ const integrationModules = MODULE_ITEMS.filter(m => m.category === 'integration'
     <div class="mx-auto max-w-3xl text-center">
       <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
         <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-        İNTERAKTİF ÇÖZÜM MİMARI
+        HIZLI TEKLİF SİHİRBAZI
       </span>
       <h2
         id="teklif-title"
         class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
       >
-        İşletmenizin İhtiyaç Duyduğu Kapsamı Oluşturun
+        İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin
       </h2>
       <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        6 adımlı çözüm sihirbazı ile sektörünüzü, ana paketinizi ve modüllerinizi belirleyin. Fiyat baskısı olmadan işletmenize en uygun dijital kapsamı birlikte hazırlayalım.
+        Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve teslim süresini anında netleştirelim.
       </p>
     </div>
 
-    <!-- 6-ADIMLI PREMİUM WIZARD KONTEYNIRI -->
+    <!-- 4-ADIMLI SİHİRBAZ KUTUSU -->
     <div class="mt-12 sm:mt-16 max-w-4xl mx-auto rounded-3xl border border-white/12 bg-slate-900/90 p-5 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md relative overflow-hidden">
       
-      <!-- Wizard Üst Barı: İlerleme Çubuğu & Sayaç -->
+      <!-- Wizard Üst Bar: İlerleme & Sayaç -->
       <div class="border-b border-white/10 pb-5 mb-6">
         <div class="flex items-center justify-between gap-3 text-xs mb-3">
           <div class="flex items-center gap-2">
             <span class="font-mono text-sm font-bold text-blue-400" id="wizard-step-counter">01</span>
-            <span class="font-mono text-xs text-slate-400">/ 06</span>
+            <span class="font-mono text-xs text-slate-400">/ 04</span>
             <span class="h-3 w-px bg-white/15"></span>
-            <span class="font-medium text-slate-300" id="wizard-step-name">İşletmeniz</span>
+            <span class="font-medium text-slate-300" id="wizard-step-name">Sektörünüz</span>
           </div>
 
-          <!-- Seçimleri Temizle Düğmesi (Inline confirmation ile) -->
-          <div class="relative">
-            <button
-              type="button"
-              id="wizard-reset-btn"
-              class="text-xs text-slate-400 hover:text-rose-400 transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <Icon name="refresh-cw" class="h-3.5 w-3.5" />
-              <span>Seçimleri Sıfırla</span>
-            </button>
-
-            <!-- Inline Reset Onay Kutusu -->
-            <div
-              id="wizard-reset-confirm"
-              class="hidden absolute right-0 top-7 z-20 w-64 rounded-xl border border-rose-500/30 bg-slate-950 p-3 shadow-2xl text-xs space-y-2 text-left"
-            >
-              <p class="text-slate-300 text-[11px]">Tüm seçimleriniz sıfırlanacak. Onaylıyor musunuz?</p>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  id="wizard-reset-confirm-yes"
-                  class="rounded-md bg-rose-600 px-3 py-1 font-semibold text-white text-[11px] hover:bg-rose-500 cursor-pointer"
-                >
-                  Evet, Sıfırla
-                </button>
-                <button
-                  type="button"
-                  id="wizard-reset-confirm-no"
-                  class="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-slate-300 text-[11px] hover:bg-white/10 cursor-pointer"
-                >
-                  Vazgeç
-                </button>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            id="wizard-reset-btn"
+            class="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+          >
+            <Icon name="refresh-cw" class="h-3.5 w-3.5" />
+            <span>Sıfırla</span>
+          </button>
         </div>
 
-        <!-- İlerleme Çubuğu (scaleX tabanlı, 60fps) -->
+        <!-- İlerleme Çubuğu -->
         <div class="h-1.5 w-full rounded-full bg-slate-950 overflow-hidden">
           <div
             id="wizard-progress-bar"
-            class="h-full w-full bg-gradient-to-r from-blue-600 to-blue-400 origin-left transition-transform duration-300 ease-out"
-            style="transform: scaleX(0.1666);"
+            class="h-full w-1/4 bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-300 ease-out"
           ></div>
         </div>
       </div>
 
-      <!-- KAPSAM AKTARIM BİLGİLENDİRME BANNERI (Hizmet/Demo'dan gelen bağlam) -->
-      <div
-        id="wizard-context-banner"
-        class="hidden mb-6 rounded-2xl border border-blue-500/30 bg-blue-950/40 p-4 text-xs text-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
-      >
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 font-bold shrink-0">
-            <Icon name="check" class="h-3.5 w-3.5" />
+      <!-- ADIM 1: SEKTÖR SEÇİMİ -->
+      <div id="step-1" class="wizard-step space-y-6">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">İşletmenizin sektörü nedir?</h3>
+          <p class="text-xs text-slate-400 mt-1">İşletme türünüze göre en verimli araçları eşleştirelim.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {BUSINESS_TYPES.map((sector) => (
+            <button
+              type="button"
+              data-sector-id={sector.id}
+              data-suggested-pkg={sector.suggestedPackageId}
+              class="sector-option-btn group relative flex flex-col items-start p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-blue-500/50 hover:bg-slate-900 transition-all text-left cursor-pointer"
+            >
+              <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors mb-3">
+                <Icon name={sector.icon as any} class="h-4 w-4" />
+              </div>
+              <span class="text-xs font-bold text-white group-hover:text-blue-200 transition-colors">
+                {sector.name}
+              </span>
+              <span class="text-[10px] text-slate-400 mt-1 line-clamp-1">
+                {sector.badge}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- ADIM 2: HEDEF VE ÖNERİLEN PAKET -->
+      <div id="step-2" class="wizard-step hidden space-y-6">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Temel dijital hedefiniz nedir?</h3>
+          <p class="text-xs text-slate-400 mt-1">Hedefinize göre en uygun paket otomatik önerilir, dilerseniz değiştirebilirsiniz.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {GOALS.map((goal) => (
+            <button
+              type="button"
+              data-goal-id={goal.id}
+              data-target-package={goal.packageId}
+              class="goal-option-btn group flex flex-col items-start p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-blue-500/50 hover:bg-slate-900 transition-all text-left cursor-pointer"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
+                  {goal.title}
+                </span>
+                <span class="goal-radio h-4 w-4 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                  <span class="h-2 w-2 rounded-full bg-blue-400 hidden"></span>
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                {goal.desc}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <!-- Seçilen Paket Özeti -->
+        <div class="rounded-xl border border-blue-500/30 bg-blue-950/20 p-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Önerilen Paket</div>
+            <div class="text-sm font-bold text-white" id="selected-package-title">Katalog & Yönetim</div>
+            <div class="text-[11px] text-slate-300" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.</div>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-mono text-slate-300 shrink-0" id="selected-package-time">
+            10-14 iş günü
           </span>
-          <span id="wizard-context-text">Seçtiğiniz çözüm kapsamı teklif sihirbazına aktarıldı. Tercihlerinizi özgürce değiştirebilirsiniz.</span>
         </div>
-        <button
-          type="button"
-          id="wizard-context-dismiss"
-          class="text-[11px] text-blue-400 hover:text-white transition-colors underline shrink-0 cursor-pointer self-end sm:self-auto"
-        >
-          Anladım
-        </button>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- SLIDE TRACK: ADIMLAR ARASI YATAY KAYMA (CSS TRANSFORM)                -->
-      <!-- ===================================================================== -->
-      <div class="overflow-hidden w-full relative">
-        <div
-          id="wizard-steps-track"
-          class="flex w-full transition-transform duration-300 ease-out items-start"
-          style="transform: translateX(0%);"
-        >
+      <!-- ADIM 3: KAPSAM & ÖZELLEŞTİRME -->
+      <div id="step-3" class="wizard-step hidden space-y-6">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Kapsamı Özelleştirin</h3>
+          <p class="text-xs text-slate-400 mt-1">Ana paketinizin teslimatları dahildir. İhtiyacınıza göre ek modüller seçebilirsiniz.</p>
+        </div>
 
-          <!-- ===================================================================== -->
-          <!-- STEP 01: İŞLETMENİZ (Sektör Seçimi)                                   -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-1" class="wizard-step-content w-full shrink-0 min-w-full space-y-4">
-            <div>
-              <h3 id="wizard-step-title-1" class="text-lg font-bold text-white focus:outline-none">
-                İşletmenizin Sektörünü Seçin
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                İşletmenizin iş modeline uygun özellik ve entegrasyonları ön plana çıkaracağız.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2" id="scope-biz-types">
-              {BUSINESS_TYPES.map((biz, idx) => (
-                <button
-                  type="button"
-                  data-biz-id={biz.id}
-                  data-biz-name={biz.name}
-                  data-suggested-pkg={biz.suggestedPackageId}
-                  class:list={[
-                    'scope-biz-btn rounded-xl border p-4 text-left transition-all cursor-pointer flex items-start gap-3.5 group',
-                    idx === 0
-                      ? 'border-blue-500 bg-blue-600/20 text-white is-active'
-                      : 'border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/20 hover:bg-white/5'
-                  ]}
-                >
-                  <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0 group-hover:bg-blue-500/20 transition-colors">
-                    <Icon name={biz.icon as any} class="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold block text-white">{biz.name}</span>
-                    <span class="text-[11px] text-slate-400 mt-0.5 block leading-snug">{biz.description}</span>
-                    <span class="mt-2 inline-block rounded bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
-                      {biz.badge}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <!-- MİKRO İHTİYAÇ VE KARAR SORULARI -->
-            <div class="mt-6 pt-5 border-t border-white/10 space-y-5">
-              <!-- Soru 1: Mevcut Web Sitesi -->
-              <div>
-                <label class="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">
-                  1. Şu anda aktif bir web siteniz var mı?
-                </label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="wizard-has-website-group">
-                  <button
-                    type="button"
-                    data-has-website="no"
-                    data-has-website-label="Hayır (Sıfırdan Başlangıç)"
-                    class="has-website-btn rounded-xl border border-blue-500 bg-blue-600/20 text-white p-3 text-left text-xs transition-all cursor-pointer flex items-center justify-between is-active"
-                  >
-                    <div>
-                      <span class="font-bold block">Hayır, yeni başlıyorum</span>
-                      <span class="text-[11px] text-slate-400 mt-0.5 block">Sıfırdan modern bir başlangıç yapılacak.</span>
-                    </div>
-                    <span class="has-website-check h-4 w-4 rounded-full border border-blue-400 bg-blue-500 flex items-center justify-center text-[10px] text-white">
-                      <Icon name="check" class="h-2.5 w-2.5" />
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-has-website="yes"
-                    data-has-website-label="Evet (Yenileme)"
-                    class="has-website-btn rounded-xl border border-white/10 bg-slate-950/60 text-slate-300 p-3 text-left text-xs transition-all cursor-pointer flex items-center justify-between hover:border-white/20 hover:bg-white/5"
-                  >
-                    <div>
-                      <span class="font-bold block">Evet, yenilemek istiyorum</span>
-                      <span class="text-[11px] text-slate-400 mt-0.5 block">Mevcut sitem yetersiz kalıyor, modernize edilecek.</span>
-                    </div>
-                    <span class="has-website-check h-4 w-4 rounded-full border border-white/20 flex items-center justify-center text-[10px] text-transparent">
-                      <Icon name="check" class="h-2.5 w-2.5" />
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Soru 2: Birincil Hedef -->
-              <div>
-                <label class="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">
-                  2. Birincil dijital hedefiniz nedir?
-                </label>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="wizard-primary-goal-group">
-                  {[
-                    { id: 'gorunurluk', label: 'Dijital Görünürlük', desc: 'Google ve haritalarda güven' },
-                    { id: 'talep', label: 'Daha Fazla Talep', desc: 'Telefon & WhatsApp çağrısı' },
-                    { id: 'sergileme', label: 'Ürün Sergileme', desc: 'Zengin vitrin & katalog' },
-                    { id: 'randevu', label: 'Randevu & Rezervasyon', desc: '7/24 online takvim' },
-                    { id: 'satis', label: 'Online Sipariş / Satış', desc: 'Sepet veya ödeme ile satış' },
-                    { id: 'operasyon', label: 'Operasyon Yönetimi', desc: 'Şubeli, çok personelli süreç' }
-                  ].map((goal, gIdx) => (
-                    <button
-                      type="button"
-                      data-goal-id={goal.id}
-                      data-goal-label={goal.label}
-                      class:list={[
-                        'primary-goal-btn rounded-xl border p-2.5 sm:p-3 text-left text-xs transition-all cursor-pointer',
-                        gIdx === 1
-                          ? 'border-blue-500 bg-blue-600/20 text-white is-active'
-                          : 'border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/20 hover:bg-white/5'
-                      ]}
-                    >
-                      <span class="font-bold block text-xs">{goal.label}</span>
-                      <span class="text-[10px] text-slate-400 block mt-0.5 leading-snug">{goal.desc}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <!-- Dahil Olan Temel Özellikler -->
+        <div class="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-4">
+          <div class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5 mb-2">
+            <Icon name="check-circle" class="h-4 w-4" />
+            <span>Paketinize Dahil Olan Standartlar:</span>
           </div>
+          <p class="text-xs text-slate-300" id="included-deliverables-text">
+            Özel kurumsal tasarım, mobil-first kodlama, Türkçe yönetim paneli, WhatsApp bağlantısı ve temel Google SEO altyapısı.
+          </p>
+        </div>
 
-          <!-- ===================================================================== -->
-          <!-- STEP 02: ANA ÇÖZÜM (Paket Kapsamı Seçimi)                             -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-2" class="wizard-step-content w-full shrink-0 min-w-full space-y-4">
-            <div>
-              <h3 id="wizard-step-title-2" class="text-lg font-bold text-white focus:outline-none">
-                Ana Çözüm Kapsamınızı Belirleyin
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Başlangıç seviyenizi seçin; sonraki adımlarda dilediğiniz modülleri ekleyebilirsiniz.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2" id="scope-packages-group">
-              {PACKAGES.map((pkg, idx) => (
-                <button
-                  type="button"
-                  data-package-id={pkg.id}
-                  data-package-name={pkg.name}
-                  class:list={[
-                    'scope-pkg-btn rounded-2xl border p-5 text-left transition-all cursor-pointer space-y-3',
-                    idx === 1
-                      ? 'border-blue-500 bg-blue-600/20 text-white is-active'
-                      : 'border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/20 hover:bg-white/5'
-                  ]}
-                >
-                  <div class="flex items-center justify-between">
-                    <span class="text-base font-bold text-white">{pkg.name}</span>
-                    <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-300">
-                      {pkg.badge}
-                    </span>
-                  </div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    {pkg.shortDesc}
-                  </p>
-                  <div class="pt-2 border-t border-white/8 text-[11px] text-slate-400">
-                    <strong class="text-blue-400">Temel Kapsam:</strong> {pkg.core.slice(0, 3).join(', ')}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <!-- ===================================================================== -->
-          <!-- STEP 03: İHTİYAÇLAR (Kategorize Modül Seçimi)                         -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-3" class="wizard-step-content w-full shrink-0 min-w-full space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 id="wizard-step-title-3" class="text-lg font-bold text-white focus:outline-none">
-                  İşletmenizin İhtiyaç Duyduğu Modüller
-                </h3>
-                <p class="text-xs text-slate-400 mt-0.5">
-                  İhtiyaçlarınıza uygun modülleri seçin; üstte anlık seçilenler listelenecektir.
-                </p>
-              </div>
-              <span id="wizard-selected-modules-badge" class="rounded-lg bg-blue-600/20 border border-blue-500/30 px-3 py-1 text-xs font-mono text-blue-300 whitespace-nowrap">
-                4 modül seçili
-              </span>
-            </div>
-
-            <!-- Kategori Accordion / Boxes -->
-            <div class="space-y-3 pt-2" id="modules-category-accordion">
-              
-              <!-- Kategori: Web & İçerik -->
-              <div class="rounded-2xl border border-white/8 bg-slate-950/60 overflow-hidden">
-                <div class="px-4 py-3 bg-white/[0.02] border-b border-white/6 flex items-center justify-between">
-                  <span class="text-xs font-bold text-white uppercase tracking-wider">A — Web & İçerik</span>
-                  <span class="text-[10px] text-slate-400">Temel vitrin modülleri</span>
+        <!-- Akordeon: Ek Modüller -->
+        <details class="group/addons rounded-xl border border-white/10 bg-slate-950/40 p-4" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-white select-none">
+            <span>İsteğe Bağlı Ek Modüller</span>
+            <Icon name="chevron-down" class="h-3.5 w-3.5 text-slate-400 transition-transform group-open/addons:rotate-180" />
+          </summary>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/5">
+            {ADDON_MODULES.map((mod) => (
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-white/5 bg-slate-900/60 hover:border-white/20 transition-all cursor-pointer">
+                <input
+                  type="checkbox"
+                  value={mod.name}
+                  class="addon-checkbox mt-0.5 rounded border-white/20 bg-slate-800 text-blue-600 focus:ring-0"
+                />
+                <div>
+                  <div class="text-xs font-medium text-white">{mod.name}</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">{mod.desc}</div>
                 </div>
-                <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {webModules.map((m) => (
-                    <label class="wizard-mod-label flex items-start gap-2.5 rounded-xl border border-white/8 p-3 hover:bg-white/5 cursor-pointer has-checked:border-blue-500/60 has-checked:bg-blue-950/25 transition-all">
-                      <input
-                        type="checkbox"
-                        name="wizard-modules"
-                        value={m.id}
-                        data-module-name={m.name}
-                        checked={m.id === 'kurumsal-web'}
-                        class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 text-blue-600 focus:ring-blue-500"
-                      />
-                      <div class="text-xs">
-                        <span class="font-semibold text-white block">{m.name}</span>
-                        <span class="text-[11px] text-slate-400 block mt-0.5">{m.benefit}</span>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Kategori: Ürün & Ticaret -->
-              <div class="rounded-2xl border border-white/8 bg-slate-950/60 overflow-hidden">
-                <div class="px-4 py-3 bg-white/[0.02] border-b border-white/6 flex items-center justify-between">
-                  <span class="text-xs font-bold text-white uppercase tracking-wider">B — Ürün & Ticaret</span>
-                  <span class="text-[10px] text-slate-400">Katalog, sepet ve sipariş araçları</span>
-                </div>
-                <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {commerceModules.map((m) => (
-                    <label class="wizard-mod-label flex items-start gap-2.5 rounded-xl border border-white/8 p-3 hover:bg-white/5 cursor-pointer has-checked:border-blue-500/60 has-checked:bg-blue-950/25 transition-all">
-                      <input
-                        type="checkbox"
-                        name="wizard-modules"
-                        value={m.id}
-                        data-module-name={m.name}
-                        checked={m.id === 'urun-katalogu'}
-                        class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 text-blue-600 focus:ring-blue-500"
-                      />
-                      <div class="text-xs">
-                        <span class="font-semibold text-white block">{m.name}</span>
-                        <span class="text-[11px] text-slate-400 block mt-0.5">{m.benefit}</span>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Kategori: İletişim & Operasyon & Yönetim -->
-              <div class="rounded-2xl border border-white/8 bg-slate-950/60 overflow-hidden">
-                <div class="px-4 py-3 bg-white/[0.02] border-b border-white/6 flex items-center justify-between">
-                  <span class="text-xs font-bold text-white uppercase tracking-wider">C — İletişim, Randevu & Yönetim</span>
-                  <span class="text-[10px] text-slate-400">WhatsApp, randevu motoru ve panel</span>
-                </div>
-                <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {[...contactModules, ...operationsModules, ...managementModules].map((m) => (
-                    <label class="wizard-mod-label flex items-start gap-2.5 rounded-xl border border-white/8 p-3 hover:bg-white/5 cursor-pointer has-checked:border-blue-500/60 has-checked:bg-blue-950/25 transition-all">
-                      <input
-                        type="checkbox"
-                        name="wizard-modules"
-                        value={m.id}
-                        data-module-name={m.name}
-                        checked={m.id === 'whatsapp-entegrasyon' || m.id === 'admin-paneli'}
-                        class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 text-blue-600 focus:ring-blue-500"
-                      />
-                      <div class="text-xs">
-                        <span class="font-semibold text-white block">{m.name}</span>
-                        <span class="text-[11px] text-slate-400 block mt-0.5">{m.benefit}</span>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- ===================================================================== -->
-          <!-- STEP 04: ENTEGRASYONLAR & ONLINE ÖDEME (Mutually Exclusive Sağlayıcı)  -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-4" class="wizard-step-content w-full shrink-0 min-w-full space-y-6">
-            <div>
-              <h3 id="wizard-step-title-4" class="text-lg font-bold text-white focus:outline-none">
-                Entegrasyonlar & Ödeme Altyapısı
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Ödeme sağlayıcısı ve harici servis bağlantılarınızı yapılandırın.
-              </p>
-            </div>
-
-            <!-- KRİTİK: MUTUALLY EXCLUSIVE ONLINE ÖDEME ALTYAPISI SEÇİMİ -->
-            <div class="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <Icon name="credit-card" class="h-4 w-4 text-amber-400" />
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
-                    Online Ödeme Altyapısı (Tek Seçim)
-                  </span>
-                </div>
-                <span class="text-[10px] text-amber-400 font-medium">Mutually Exclusive</span>
-              </div>
-
-              <p class="text-[11px] text-slate-300 leading-relaxed">
-                Web siteniz üzerinden ödeme veya kapora alabilmek için seçtiğiniz tek bir sağlayıcı ile entegrasyon planlanır. Ödeme sağlayıcısı seçimi tek bir altyapı üzerinden yürütülür; aynı anda iki farklı ödeme geçidi bağlanmaz.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1" id="payment-exclusive-group">
-                {EXCLUSIVE_GROUPS.paymentProvider.map((p, idx) => (
-                  <label class="payment-radio-label flex items-start gap-3 rounded-xl border border-white/10 bg-slate-950/80 p-3.5 hover:bg-white/5 cursor-pointer transition-all has-checked:border-amber-400/70 has-checked:bg-amber-950/30">
-                    <input
-                      type="radio"
-                      name="exclusive-payment"
-                      value={p.id}
-                      data-payment-name={p.label}
-                      checked={idx === 0}
-                      class="mt-1 h-4 w-4 border-white/20 bg-slate-900 text-amber-500 focus:ring-amber-400"
-                    />
-                    <div class="text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-white">
-                        <Icon name="credit-card" class="h-3.5 w-3.5 text-amber-400" />
-                        <span>{p.label}</span>
-                      </div>
-                      <span class="text-[11px] text-slate-400 block mt-0.5 leading-snug">{p.desc}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-
-              <!-- Bağımlılık ve Durum Bilgilendirme Notu -->
-              <div id="payment-feedback-banner" class="pt-2 border-t border-amber-500/20 text-[11px] text-amber-200/90 flex items-start gap-1.5">
-                <Icon name="lightbulb" class="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span id="payment-feedback-text">Online ödeme altyapısı seçilmedi. Müşteri talepleri doğrudan WhatsApp ve telefon üzerinden tamamlanır.</span>
-              </div>
-            </div>
-
-            <!-- Diğer Kanal Entegrasyonları -->
-            <div class="space-y-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                Diğer Harici Bağlantılar & Kanallar
-              </span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {integrationModules.map((m) => (
-                  <label class="wizard-mod-label flex items-start gap-2.5 rounded-xl border border-white/8 bg-slate-950/60 p-3 hover:bg-white/5 cursor-pointer has-checked:border-blue-500/60 has-checked:bg-blue-950/25 transition-all">
-                    <input
-                      type="checkbox"
-                      name="wizard-modules"
-                      value={m.id}
-                      data-module-name={m.name}
-                      checked={m.id === 'google-maps'}
-                      class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 text-blue-600 focus:ring-blue-500"
-                    />
-                    <div class="text-xs">
-                      <span class="font-semibold text-white block">{m.name}</span>
-                      <span class="text-[11px] text-slate-400 block mt-0.5">{m.benefit}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <!-- ===================================================================== -->
-          <!-- STEP 05: EK GELİŞTİRMELER & MOBİL UYGULAMA (Ayrı Geliştirme)          -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-5" class="wizard-step-content w-full shrink-0 min-w-full space-y-6">
-            <div>
-              <h3 id="wizard-step-title-5" class="text-lg font-bold text-white focus:outline-none">
-                Ek Geliştirmeler & Native Mobil Uygulama
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Pazarlama, çoklu dil ve web sitesinden bağımsız mobil uygulama seçenekleri.
-              </p>
-            </div>
-
-            <!-- KRİTİK: NATIVE MOBİL UYGULAMA (MUTUALLY EXCLUSIVE) -->
-            <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <Icon name="smartphone" class="h-4 w-4 text-indigo-400" />
-                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                    Native Flutter Mobil Uygulama (Tek Seçim)
-                  </span>
-                </div>
-                <span class="text-[10px] text-indigo-400 font-medium">Ayrı Geliştirme</span>
-              </div>
-
-              <p class="text-[11px] text-slate-300 leading-relaxed">
-                Web sitenizi telefonda açmakla, Google Play ve App Store'da yayınlanan bağımsız bir mobil uygulama sahibi olmak birbirinden farklıdır. Native Flutter mobil uygulama hiçbir paketin standart parçası değildir; talep eden işletmeler için sıfırdan kodlanır.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1" id="mobile-exclusive-group">
-                {EXCLUSIVE_GROUPS.mobilePlatform.map((m, idx) => (
-                  <label class="mobile-radio-label flex items-start gap-3 rounded-xl border border-white/10 bg-slate-950/80 p-3.5 hover:bg-white/5 cursor-pointer transition-all has-checked:border-indigo-400/70 has-checked:bg-indigo-950/30">
-                    <input
-                      type="radio"
-                      name="exclusive-mobile"
-                      value={m.id}
-                      data-mobile-name={m.label}
-                      checked={idx === 0}
-                      class="mt-1 h-4 w-4 border-white/20 bg-slate-900 text-indigo-500 focus:ring-indigo-400"
-                    />
-                    <div class="text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-white">
-                        <Icon name="smartphone" class="h-3.5 w-3.5 text-indigo-400" />
-                        <span>{m.label}</span>
-                      </div>
-                      <span class="text-[11px] text-slate-400 block mt-0.5 leading-snug">{m.desc}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-
-              <!-- Mobil Uygulama Durum Bildirimi -->
-              <div id="mobile-feedback-banner" class="pt-2 border-t border-indigo-500/20 text-[11px] text-indigo-200/90 flex items-start gap-1.5">
-                <Icon name="smartphone" class="h-3.5 w-3.5 text-indigo-400 shrink-0 mt-0.5" />
-                <span id="mobile-feedback-text">Web siteniz tüm telefonlarda %100 mobil uyumlu çalışır. Play Store / App Store için native mobil uygulama seçilmedi.</span>
-              </div>
-            </div>
-
-            <!-- Pazarlama ve İleri Geliştirmeler -->
-            <div class="space-y-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                Pazarlama, SEO & Çoklu Dil Opsiyonları
-              </span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {marketingModules.map((m) => (
-                  <label class="wizard-mod-label flex items-start gap-2.5 rounded-xl border border-white/8 bg-slate-950/60 p-3 hover:bg-white/5 cursor-pointer has-checked:border-blue-500/60 has-checked:bg-blue-950/25 transition-all">
-                    <input
-                      type="checkbox"
-                      name="wizard-modules"
-                      value={m.id}
-                      data-module-name={m.name}
-                      checked={m.id === 'yerel-seo'}
-                      class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 text-blue-600 focus:ring-blue-500"
-                    />
-                    <div class="text-xs">
-                      <span class="font-semibold text-white block">{m.name}</span>
-                      <span class="text-[11px] text-slate-400 block mt-0.5">{m.benefit}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <!-- Soru 3: İletişim Tercihi -->
-            <div class="mt-6 pt-5 border-t border-white/10 space-y-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-300 block">
-                3. Size nasıl ulaşmamızı tercih edersiniz?
               </label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="wizard-contact-channel-group">
-                {[
-                  { id: 'whatsapp', label: 'WhatsApp', desc: 'Hızlı mesajlaşma ve dosya paylaşımı', iconName: 'whatsapp' },
-                  { id: 'telefon', label: 'Telefon Görüşmesi', desc: 'Doğrudan sesli görüşme ile planlama', iconName: 'phone' },
-                  { id: 'eposta', label: 'E-posta', desc: 'Yazılı kapsam ve detaylı doküman', iconName: 'mail' }
-                ].map((contact, cIdx) => (
-                  <button
-                    type="button"
-                    data-contact-id={contact.id}
-                    data-contact-label={contact.label}
-                    class:list={[
-                      'contact-channel-btn rounded-xl border p-3 text-left text-xs transition-all cursor-pointer flex items-start gap-2.5',
-                      cIdx === 0
-                        ? 'border-emerald-500 bg-emerald-600/20 text-white is-active'
-                        : 'border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/20 hover:bg-white/5'
-                    ]}
-                  >
-                    <div class="h-8 w-8 flex items-center justify-center rounded-lg bg-white/5 text-emerald-400 shrink-0">
-                      <Icon name={contact.iconName as any} class="h-4 w-4" />
-                    </div>
-                    <div>
-                      <span class="font-bold block text-white">{contact.label}</span>
-                      <span class="text-[11px] text-slate-400 block mt-0.5 leading-snug">{contact.desc}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
+            ))}
+          </div>
+        </details>
+
+        <!-- Akordeon: Gelişmiş Tercihler -->
+        <details class="group/advanced rounded-xl border border-white/10 bg-slate-950/40 p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-slate-300 select-none">
+            <span>Gelişmiş Seçenekler (Mobil & Ödeme)</span>
+            <Icon name="chevron-down" class="h-3.5 w-3.5 text-slate-400 transition-transform group-open/advanced:rotate-180" />
+          </summary>
+          <div class="mt-4 space-y-3 pt-2 border-t border-white/5 text-xs text-slate-300">
+            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-slate-900/40">
+              <span>Mobil Görünüm</span>
+              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">Mobil Uyumlu & PWA (Dahil)</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-slate-900/40">
+              <span>Ödeme Modeli</span>
+              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">WhatsApp Sipariş (Dahil) / Opsiyonel Shopier</span>
             </div>
           </div>
+        </details>
+      </div>
 
-          <!-- ===================================================================== -->
-          <!-- STEP 06: ÖZET & TEKLİF KAPSAMI (Fiyatsız Şeffaf Proje Çerçevesi)      -->
-          <!-- ===================================================================== -->
-          <div id="wizard-step-6" class="wizard-step-content w-full shrink-0 min-w-full space-y-6">
+      <!-- ADIM 4: ÖZET VE İLETİŞİM -->
+      <div id="step-4" class="wizard-step hidden space-y-6">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Kapsam Özeti Hazır</h3>
+          <p class="text-xs text-slate-400 mt-1">Talebinizi doğrudan WhatsApp üzerinden iletebilir veya kopyalayabilirsiniz.</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-white/8 text-xs">
             <div>
-              <span class="inline-flex items-center gap-1.5 rounded bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400 uppercase">
-                <Icon name="check-circle" class="h-3.5 w-3.5" />
-                <span>Kapsam Belirlendi</span>
-              </span>
-              <h3 id="wizard-step-title-6" class="text-xl sm:text-2xl font-bold text-white mt-2 focus:outline-none">
-                Proje Kapsamınız Hazır.
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                İşletmeniz için seçtiğiniz tüm bileşenler, ödeme altyapısı ve iletişim tercihiniz aşağıda derlenmiştir.
-              </p>
+              <span class="text-slate-400 block text-[11px]">Seçilen Sektör</span>
+              <span class="text-white font-semibold text-sm" id="summary-sector">–</span>
             </div>
-
-            <!-- Özet Kartları Kutusu ("Ne Seçtim?" Tam Şeffaflık) -->
-            <div class="rounded-2xl border border-white/10 bg-slate-950/90 p-5 sm:p-6 space-y-5">
-              <!-- Üst 4'lü Temel Bilgi Grid'i -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-4 border-b border-white/8 text-xs">
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">İşletme Sektörü</span>
-                  <span id="summary-biz-type" class="font-bold text-white text-xs sm:text-sm block mt-0.5">Kuyumcu & Mücevherat</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Mevcut Web Sitesi</span>
-                  <span id="summary-website" class="font-bold text-slate-200 text-xs sm:text-sm block mt-0.5">Hayır (Sıfırdan Başlangıç)</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Temel Hedef</span>
-                  <span id="summary-goal" class="font-bold text-blue-300 text-xs sm:text-sm block mt-0.5">Daha Fazla Talep</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Seçilen Ana Çözüm</span>
-                  <span id="summary-pkg-type" class="font-bold text-blue-400 text-xs sm:text-sm block mt-0.5">Katalog + Yönetim</span>
-                </div>
-              </div>
-
-              <!-- Orta 3'lü Altyapı Grid'i -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4 border-b border-white/8 text-xs">
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Ödeme Altyapısı</span>
-                  <span id="summary-payment" class="font-semibold text-amber-300 block mt-0.5">Online ödeme istemiyorum</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Mobil Uygulama</span>
-                  <span id="summary-mobile" class="font-semibold text-indigo-300 block mt-0.5">Mobil uygulama istemiyorum</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase tracking-wider">İletişim Tercihi</span>
-                  <span id="summary-contact-pref" class="font-semibold text-emerald-300 block mt-0.5">WhatsApp</span>
-                </div>
-              </div>
-
-              <!-- Alt: Seçilen Modüller -->
-              <div>
-                <span class="text-slate-400 block text-[11px] uppercase tracking-wider mb-2">
-                  Seçilen Modüller & Entegrasyonlar (<span id="summary-module-count">4</span>)
-                </span>
-                <div id="summary-modules-list" class="flex flex-wrap gap-1.5">
-                  <!-- JS dinamik dolduracak -->
-                </div>
-              </div>
-
-              <!-- Fiyat Politikası Hatırlatması -->
-              <div class="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-[11px] text-slate-400 flex items-start gap-2">
-                <Icon name="lightbulb" class="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif:</strong> Her işletmenin kapsam ve gereksinimleri farklıdır; bu net çerçeve doğrultusunda şeffaf bir değerlendirme ve çalışma takvimi planlanır.
-                </span>
-              </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Seçilen Paket</span>
+              <span class="text-blue-400 font-semibold text-sm" id="summary-package">Katalog & Yönetim</span>
             </div>
-
-            <!-- İletişim & CTA Köprüsü -->
-            <div class="rounded-2xl border border-blue-500/25 bg-blue-950/20 p-5 space-y-4">
-              <div class="flex items-center gap-2 text-blue-300 text-xs font-bold uppercase tracking-wider">
-                <Icon name="shield-check" class="h-4 w-4 text-blue-300" />
-                <span>Bu Kapsamla Projenizi Konuşalım</span>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Seçtiğiniz bu modüller ve hedefler doğrultusunda işletmenize özel teslim takvimi ve proje planı oluşturacağız.
-              </p>
-
-              <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
-                <a
-                  id="wizard-whatsapp-cta"
-                  href={buildWhatsAppUrl('Merhaba, Senin Markan üzerinden proje teklifi almak istiyorum.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-950/40"
-                >
-                  <Icon name="whatsapp" class="h-4 w-4" />
-                  <span>Bu Kapsamı Konuşalım</span>
-                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
-                </a>
-
-                <!-- Özeti Kopyala Butonu -->
-                <button
-                  type="button"
-                  id="wizard-copy-summary-btn"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Icon name="layout" class="h-4 w-4" />
-                  <span>Özeti Kopyala</span>
-                </button>
-
-                <a
-                  href="/iletisim"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-5 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
-                >
-                  <span>İletişim Formuna Aktar</span>
-                </a>
-              </div>
-
-              <!-- Kopyalama Bildirim Rozeti -->
-              <div id="wizard-copy-feedback" class="hidden text-xs text-emerald-400 font-semibold flex items-center gap-1.5 pt-1">
-                <Icon name="check" class="h-4 w-4 text-emerald-400" />
-                <span>Kapsam özeti panoya kopyalandı! Dilediğiniz mesaja veya e-postaya yapıştırabilirsiniz.</span>
-              </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Tahmini Teslim Süresi</span>
+              <span class="text-white font-medium" id="summary-delivery">10-14 iş günü</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Ek Seçilen Modüller</span>
+              <span class="text-slate-200" id="summary-addons">Standart Paket</span>
             </div>
           </div>
 
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              id="wizard-whatsapp-btn"
+              href={buildWhatsAppUrl('Merhaba, web sitesi teklifi almak istiyorum.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 hover:bg-emerald-500 transition-all gap-2"
+            >
+              <Icon name="whatsapp" class="h-4 w-4" />
+              <span>WhatsApp İle Gönder</span>
+            </a>
+
+            <button
+              type="button"
+              id="wizard-copy-btn"
+              class="inline-flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all gap-2 cursor-pointer"
+            >
+              <Icon name="check" class="h-4 w-4" />
+              <span id="copy-btn-text">Özeti Kopyala</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- ===================================================================== -->
-      <!-- WIZARD ALT NAVİGASYON ÇUBUĞU (Geri / İleri Butonları - Desktop/Tablet) -->
-      <!-- ===================================================================== -->
-      <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+      <!-- Alt Gezinme Butonları (Geri / İleri) -->
+      <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
         <button
           type="button"
           id="wizard-prev-btn"
-          class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:border-white/20 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-          disabled
+          class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
         >
-          <Icon name="arrow-left" class="h-4 w-4" />
-          <span>Önceki Adım</span>
+          <Icon name="arrow-left" class="h-3.5 w-3.5" />
+          <span>Geri</span>
         </button>
 
-        <button
-          type="button"
-          id="wizard-next-btn"
-          class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-blue-500 transition-colors shadow-md shadow-blue-900/30 cursor-pointer"
-        >
-          <span id="wizard-next-label">Sonraki Adım</span>
-          <Icon name="arrow-right" class="h-4 w-4" />
-        </button>
+        <div class="ml-auto">
+          <button
+            type="button"
+            id="wizard-next-btn"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+          >
+            <span>Devam Et</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
 
     </div>
-
-    <!-- MOBİLDE SABİT ALT AKSİYON ÇUBUĞU (Safe-Area Uyumlu) -->
-    <div
-      id="wizard-mobile-sticky-bar"
-      class="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-slate-950/95 backdrop-blur-md px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden flex items-center justify-between gap-3 shadow-2xl transition-transform duration-300"
-    >
-      <button
-        type="button"
-        id="wizard-mobile-prev-btn"
-        class="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
-        disabled
-      >
-        <Icon name="arrow-left" class="h-4 w-4" />
-        <span>Geri</span>
-      </button>
-
-      <button
-        type="button"
-        id="wizard-mobile-next-btn"
-        class="flex-1 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 cursor-pointer"
-      >
-        <span id="wizard-mobile-next-label">Sonraki Adım</span>
-        <Icon name="arrow-right" class="h-4 w-4" />
-      </button>
-    </div>
-
   </Container>
 </section>
 
-<!-- ========================================================================= -->
-<!-- 6-ADIMLI SİHİRBAZ İSTEMCİ SCRİPTİ                                         -->
-<!-- ========================================================================= -->
 <script>
-  function setupQuoteWizard() {
+  const initQuoteWizard = () => {
     let currentStep = 1;
-    const totalSteps = 6;
+    const totalSteps = 4;
 
-    // State
     const state = {
-      bizId: 'kuyumcu',
-      bizName: 'Kuyumcu & Mücevherat',
-      hasWebsite: 'Hayır (Sıfırdan Başlangıç)',
-      primaryGoal: 'Daha Fazla Talep',
+      sectorId: 'kuyumcu',
+      sectorName: 'Kuyumcu & Mücevherat',
       packageId: 'katalog',
-      packageName: 'Katalog + Yönetim',
-      modules: new Set<string>(['kurumsal-web', 'urun-katalogu', 'whatsapp-entegrasyon', 'admin-paneli']),
-      paymentId: 'payment-none',
-      paymentName: 'Online ödeme istemiyorum',
-      mobileId: 'mobile-none',
-      mobileName: 'Mobil uygulama istemiyorum',
-      contactPref: 'WhatsApp'
+      packageName: 'Katalog & Yönetim',
+      deliveryTime: '10-14 iş günü',
+      addons: [] as string[]
     };
 
-    const stepNames = [
-      'İşletmeniz & İhtiyaç',
-      'Ana Çözüm',
-      'İhtiyaçlar',
-      'Entegrasyon & Ödeme',
-      'Ek Geliştirmeler & Tercih',
-      'Kapsam Özeti'
-    ];
+    const packageData: Record<string, { name: string; time: string; desc: string }> = {
+      vitrin: { name: 'Dijital Vitrin', time: '5-7 iş günü', desc: 'Kurumsal görünüm, Google Harita kaydı ve doğrudan WhatsApp hattı.' },
+      katalog: { name: 'Katalog & Yönetim', time: '10-14 iş günü', desc: 'Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.' },
+      isletme: { name: 'İşletme Araçları', time: '14-21 iş günü', desc: '7/24 randevu veya masa rezervasyonu motoru.' },
+      ozel: { name: 'Özel Sistem', time: 'Kapsama göre', desc: 'Özel mimari ve işletmenize özel entegrasyonlar.' }
+    };
 
-    // DOM Elements
-    const counterDisplay = document.getElementById('wizard-step-counter');
-    const nameDisplay = document.getElementById('wizard-step-name');
+    const stepCounter = document.getElementById('wizard-step-counter');
+    const stepName = document.getElementById('wizard-step-name');
     const progressBar = document.getElementById('wizard-progress-bar');
-    const track = document.getElementById('wizard-steps-track');
-    const prevBtn = document.getElementById('wizard-prev-btn') as HTMLButtonElement | null;
-    const nextBtn = document.getElementById('wizard-next-btn') as HTMLButtonElement | null;
-    const nextLabel = document.getElementById('wizard-next-label');
-    const mobilePrevBtn = document.getElementById('wizard-mobile-prev-btn') as HTMLButtonElement | null;
-    const mobileNextBtn = document.getElementById('wizard-mobile-next-btn') as HTMLButtonElement | null;
-    const mobileNextLabel = document.getElementById('wizard-mobile-next-label');
-    const mobileStickyBar = document.getElementById('wizard-mobile-sticky-bar');
-    const badgeCount = document.getElementById('wizard-selected-modules-badge');
-    const contextBanner = document.getElementById('wizard-context-banner');
-    const contextText = document.getElementById('wizard-context-text');
-    const contextDismiss = document.getElementById('wizard-context-dismiss');
-    const paymentFeedback = document.getElementById('payment-feedback-text');
-    const mobileFeedback = document.getElementById('mobile-feedback-text');
-    const sectionEl = document.getElementById('teklif-hesapla');
+    const prevBtn = document.getElementById('wizard-prev-btn');
+    const nextBtn = document.getElementById('wizard-next-btn');
+    const resetBtn = document.getElementById('wizard-reset-btn');
 
-    // Pop Animation & Haptic Feedback
-    function triggerCardPop(el: HTMLElement) {
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try {
-          navigator.vibrate(10);
-        } catch (_) {}
-      }
-      el.classList.remove('card-pop');
-      void el.offsetWidth; // Reflow
-      el.classList.add('card-pop');
-      setTimeout(() => el.classList.remove('card-pop'), 220);
-    }
+    const stepNames = ['Sektörünüz', 'Hedefiniz & Paket', 'Kapsam & Modüller', 'Teklif Özeti'];
 
-    // 1. Adım Değiştirme Fonksiyonu
-    function renderStep(step: number) {
-      currentStep = step;
-
-      // Yatay kaydırma geçişi (CSS transform)
-      if (track) {
-        track.style.transform = `translateX(-${(currentStep - 1) * 100}%)`;
+    function updateView() {
+      // Hide all steps
+      for (let i = 1; i <= totalSteps; i++) {
+        const el = document.getElementById(`step-${i}`);
+        if (el) {
+          if (i === currentStep) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
       }
 
-      // Sayaç & Başlık
-      if (counterDisplay) counterDisplay.textContent = `0${currentStep}`;
-      if (nameDisplay) nameDisplay.textContent = stepNames[currentStep - 1];
+      // Counter & Progress
+      if (stepCounter) stepCounter.textContent = `0${currentStep}`;
+      if (stepName) stepName.textContent = stepNames[currentStep - 1];
+      if (progressBar) progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
 
-      // İlerleme Çubuğu (scaleX)
-      if (progressBar) {
-        const scaleVal = currentStep / totalSteps;
-        progressBar.style.transform = `scaleX(${scaleVal})`;
-      }
-
-      // Desktop Buton Durumları
+      // Buttons
       if (prevBtn) {
-        prevBtn.disabled = currentStep === 1;
+        if (currentStep === 1) {
+          prevBtn.classList.add('hidden');
+        } else {
+          prevBtn.classList.remove('hidden');
+        }
       }
-      if (nextBtn && nextLabel) {
+
+      if (nextBtn) {
         if (currentStep === totalSteps) {
           nextBtn.classList.add('hidden');
         } else {
           nextBtn.classList.remove('hidden');
-          nextLabel.textContent = currentStep === totalSteps - 1 ? 'Özeti Gör' : 'Sonraki Adım';
+          nextBtn.querySelector('span')!.textContent = currentStep === 3 ? 'Özeti Gör' : 'Devam Et';
         }
       }
 
-      // Mobil Buton Durumları
-      if (mobilePrevBtn) {
-        mobilePrevBtn.disabled = currentStep === 1;
-      }
-      if (mobileNextBtn && mobileNextLabel) {
-        if (currentStep === totalSteps) {
-          mobileNextLabel.textContent = 'WhatsApp Görüşmesi';
-          mobileNextBtn.onclick = () => {
-            const waBtn = document.getElementById('wizard-whatsapp-cta') as HTMLAnchorElement | null;
-            if (waBtn) waBtn.click();
-          };
-        } else {
-          mobileNextBtn.onclick = () => {
-            if (currentStep < totalSteps) renderStep(currentStep + 1);
-          };
-          mobileNextLabel.textContent = currentStep === totalSteps - 1 ? 'Özeti Gör' : 'Sonraki Adım';
-        }
-      }
-
-      // Erişilebilirlik: Adım değişince odağı adım başlığına taşı
-      const activeHeading = document.getElementById(`wizard-step-title-${currentStep}`);
-      if (activeHeading) {
-        activeHeading.setAttribute('tabindex', '-1');
-        activeHeading.focus({ preventScroll: true });
-      }
-
-      // Eğer 6. adıma geldiysek özeti derle
-      if (currentStep === 6) {
-        compileSummary();
+      // If Step 4, update summary
+      if (currentStep === 4) {
+        updateSummary();
       }
     }
 
-    // 2. Özet Derleme, Kopyalama ve WhatsApp Link Hazırlığı
-    function compileSummary() {
-      const summaryBiz = document.getElementById('summary-biz-type');
-      const summaryWeb = document.getElementById('summary-website');
-      const summaryGoal = document.getElementById('summary-goal');
-      const summaryPkg = document.getElementById('summary-pkg-type');
-      const summaryPayment = document.getElementById('summary-payment');
-      const summaryMobile = document.getElementById('summary-mobile');
-      const summaryContact = document.getElementById('summary-contact-pref');
-      const summaryList = document.getElementById('summary-modules-list');
-      const summaryCount = document.getElementById('summary-module-count');
-      const whatsappBtn = document.getElementById('wizard-whatsapp-cta') as HTMLAnchorElement | null;
-      const copyBtn = document.getElementById('wizard-copy-summary-btn') as HTMLButtonElement | null;
-      const copyFeedback = document.getElementById('wizard-copy-feedback');
+    function updateSummary() {
+      const summarySector = document.getElementById('summary-sector');
+      const summaryPackage = document.getElementById('summary-package');
+      const summaryDelivery = document.getElementById('summary-delivery');
+      const summaryAddons = document.getElementById('summary-addons');
+      const whatsappBtn = document.getElementById('wizard-whatsapp-btn') as HTMLAnchorElement;
 
-      if (summaryBiz) summaryBiz.textContent = state.bizName;
-      if (summaryWeb) summaryWeb.textContent = state.hasWebsite;
-      if (summaryGoal) summaryGoal.textContent = state.primaryGoal;
-      if (summaryPkg) summaryPkg.textContent = state.packageName;
-      if (summaryPayment) summaryPayment.textContent = state.paymentName;
-      if (summaryMobile) summaryMobile.textContent = state.mobileName;
-      if (summaryContact) summaryContact.textContent = state.contactPref;
+      if (summarySector) summarySector.textContent = state.sectorName;
+      if (summaryPackage) summaryPackage.textContent = state.packageName;
+      if (summaryDelivery) summaryDelivery.textContent = state.deliveryTime;
+      if (summaryAddons) {
+        summaryAddons.textContent = state.addons.length > 0 ? state.addons.join(', ') : 'Standart Paket Teslimatları';
+      }
 
-      // Modül listesini DOM'dan topla
-      const moduleNames: string[] = [];
-      const checkedBoxes = document.querySelectorAll<HTMLInputElement>('input[name="wizard-modules"]:checked');
+      const msg = `Merhaba Senin Markan, teklif almak istiyorum:\n• Sektör: ${state.sectorName}\n• Tercih Edilen Paket: ${state.packageName}\n• Ek Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'}\n• Tahmini Teslim: ${state.deliveryTime}`;
       
-      if (summaryList) {
-        summaryList.innerHTML = '';
-        checkedBoxes.forEach((cb) => {
-          const modName = cb.getAttribute('data-module-name') || cb.value;
-          moduleNames.push(modName);
+      const section = document.getElementById('teklif-hesapla');
+      const rawNumber = section?.getAttribute('data-whatsapp-number') || '';
+      const isPlaceholder = !rawNumber || rawNumber.includes('X');
 
-          const badge = document.createElement('span');
-          badge.className = 'rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300 inline-flex items-center gap-1';
-          badge.innerHTML = `<span class="text-blue-400 font-bold">•</span><span>${modName}</span>`;
-          summaryList.appendChild(badge);
-        });
-      }
-
-      if (summaryCount) {
-        summaryCount.textContent = moduleNames.length.toString();
-      }
-
-      // Formatlı Metin (Hem Kopyalama hem WhatsApp için)
-      let plainSummary = `SENİN MARKAN — PROJE KAPSAM ÖZETİ\n`;
-      plainSummary += `====================================\n`;
-      plainSummary += `* İşletme Sektörü: ${state.bizName}\n`;
-      plainSummary += `* Mevcut Web Sitesi: ${state.hasWebsite}\n`;
-      plainSummary += `* Birincil Hedef: ${state.primaryGoal}\n`;
-      plainSummary += `* Ana Çözüm Paketi: ${state.packageName}\n`;
-      plainSummary += `* Ödeme Altyapısı: ${state.paymentName}\n`;
-      plainSummary += `* Mobil Uygulama: ${state.mobileName}\n`;
-      plainSummary += `* İletişim Tercihi: ${state.contactPref}\n\n`;
-      plainSummary += `Seçilen Modüller & Entegrasyonlar:\n`;
-      moduleNames.forEach((m) => {
-        plainSummary += `- ${m}\n`;
-      });
-      plainSummary += `\nNot: Ücretsiz ön analiz • 24 saat içinde dönüş • Kapsama göre net teklif.`;
-
-      // WhatsApp mesajını bağla
       if (whatsappBtn) {
-        let msg = `Merhaba, Senin Markan çözüm sihirbazında bir proje kapsamı hazırladım:\n\n`;
-        msg += `* Sektör: ${state.bizName}\n`;
-        msg += `* Mevcut Site: ${state.hasWebsite}\n`;
-        msg += `* Hedef: ${state.primaryGoal}\n`;
-        msg += `* Ana Çözüm: ${state.packageName}\n`;
-        msg += `* Ödeme: ${state.paymentName}\n`;
-        msg += `* Mobil: ${state.mobileName}\n`;
-        msg += `* İletişim Tercihi: ${state.contactPref}\n\n`;
-        msg += `Modüller:\n`;
-        moduleNames.forEach((m) => {
-          msg += `- ${m}\n`;
-        });
-        msg += `\nBu kapsam için görüşme ve detaylı teklif alabilir miyim?`;
-
-        const waNum = (document.getElementById('teklif-hesapla')?.getAttribute('data-whatsapp-number') || '905XXXXXXXXX');
-        whatsappBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-      }
-
-      // Kopyalama butonu işlevi
-      if (copyBtn) {
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(plainSummary).then(() => {
-            if (copyFeedback) {
-              copyFeedback.classList.remove('hidden');
-              setTimeout(() => {
-                copyFeedback.classList.add('hidden');
-              }, 4000);
-            }
-          });
-        };
+        if (isPlaceholder) {
+          whatsappBtn.href = '/iletisim';
+        } else {
+          whatsappBtn.href = `https://wa.me/${rawNumber.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
+        }
       }
     }
 
-    // 3. Sektör Seçimi Dinleyicileri
-    const bizButtons = document.querySelectorAll<HTMLButtonElement>('.scope-biz-btn');
-    bizButtons.forEach((btn) => {
+    // Step 1: Sector selection
+    const sectorBtns = document.querySelectorAll('.sector-option-btn');
+    sectorBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        triggerCardPop(btn);
-        bizButtons.forEach(b => {
-          b.classList.remove('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-          b.classList.add('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-        });
-        btn.classList.add('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-        btn.classList.remove('border-white/10', 'bg-slate-950/60', 'text-slate-300');
+        sectorBtns.forEach(b => b.classList.remove('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50'));
+        btn.classList.add('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50');
 
-        state.bizId = btn.getAttribute('data-biz-id') || 'kuyumcu';
-        state.bizName = btn.getAttribute('data-biz-name') || 'Kuyumcu & Mücevherat';
+        state.sectorId = btn.getAttribute('data-sector-id') || 'diger';
+        state.sectorName = btn.querySelector('span.font-bold')?.textContent?.trim() || 'İşletme';
+        
+        const suggestedPkg = btn.getAttribute('data-suggested-pkg') || 'katalog';
+        selectPackage(suggestedPkg);
+
+        currentStep = 2;
+        updateView();
       });
     });
 
-    // 4. Mikro Soru 1: Mevcut Web Sitesi Dinleyicileri
-    const websiteButtons = document.querySelectorAll<HTMLButtonElement>('.has-website-btn');
-    websiteButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        triggerCardPop(btn);
-        websiteButtons.forEach(b => {
-          b.classList.remove('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-          b.classList.add('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-          const check = b.querySelector('.has-website-check');
-          if (check) {
-            check.classList.remove('border-blue-400', 'bg-blue-500', 'text-white');
-            check.classList.add('border-white/20', 'text-transparent');
-          }
-        });
-        btn.classList.add('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-        btn.classList.remove('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-        const activeCheck = btn.querySelector('.has-website-check');
-        if (activeCheck) {
-          activeCheck.classList.add('border-blue-400', 'bg-blue-500', 'text-white');
-          activeCheck.classList.remove('border-white/20', 'text-transparent');
-        }
+    function selectPackage(pkgId: string) {
+      state.packageId = pkgId;
+      const data = packageData[pkgId] || packageData['katalog'];
+      state.packageName = data.name;
+      state.deliveryTime = data.time;
 
-        state.hasWebsite = btn.getAttribute('data-has-website-label') || 'Hayır (Sıfırdan Başlangıç)';
-      });
-    });
+      const titleEl = document.getElementById('selected-package-title');
+      const descEl = document.getElementById('selected-package-desc');
+      const timeEl = document.getElementById('selected-package-time');
 
-    // 5. Mikro Soru 2: Birincil Hedef Dinleyicileri
-    const goalButtons = document.querySelectorAll<HTMLButtonElement>('.primary-goal-btn');
-    goalButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        triggerCardPop(btn);
-        goalButtons.forEach(b => {
-          b.classList.remove('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-          b.classList.add('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-        });
-        btn.classList.add('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-        btn.classList.remove('border-white/10', 'bg-slate-950/60', 'text-slate-300');
+      if (titleEl) titleEl.textContent = data.name;
+      if (descEl) descEl.textContent = data.desc;
+      if (timeEl) timeEl.textContent = data.time;
 
-        state.primaryGoal = btn.getAttribute('data-goal-label') || 'Daha Fazla Talep';
-      });
-    });
-
-    // 6. Paket Seçimi Dinleyicileri
-    const pkgButtons = document.querySelectorAll<HTMLButtonElement>('.scope-pkg-btn');
-    pkgButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        triggerCardPop(btn);
-        pkgButtons.forEach(b => {
-          b.classList.remove('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-          b.classList.add('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-        });
-        btn.classList.add('border-blue-500', 'bg-blue-600/20', 'text-white', 'is-active');
-        btn.classList.remove('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-
-        state.packageId = btn.getAttribute('data-package-id') || 'katalog';
-        state.packageName = btn.getAttribute('data-package-name') || 'Katalog + Yönetim';
-      });
-    });
-
-    // 7. Mutually Exclusive Ödeme Sağlayıcısı Dinleyicisi
-    const paymentRadios = document.querySelectorAll<HTMLInputElement>('input[name="exclusive-payment"]');
-    paymentRadios.forEach((radio) => {
-      radio.addEventListener('change', () => {
-        if (radio.checked) {
-          triggerCardPop(radio.closest('label') as HTMLElement || radio);
-          state.paymentId = radio.value;
-          state.paymentName = radio.getAttribute('data-payment-name') || radio.value;
-
-          if (paymentFeedback) {
-            if (radio.value === 'payment-none') {
-              paymentFeedback.textContent = 'Online ödeme seçilmedi. Müşteri siparişleri ve talepleri doğrudan WhatsApp ve telefon üzerinden tamamlanır.';
-            } else {
-              paymentFeedback.textContent = `Online ödeme altyapısı seçildi (${state.paymentName}). Online ödeme akışı için sipariş veya ödeme senaryosunun ayrıca planlanması gerekebilir.`;
-            }
-          }
+      // Update goal radio dots
+      document.querySelectorAll('.goal-option-btn').forEach((gBtn) => {
+        const isMatch = gBtn.getAttribute('data-target-package') === pkgId;
+        const dot = gBtn.querySelector('.goal-radio span');
+        if (isMatch) {
+          gBtn.classList.add('border-blue-500', 'bg-slate-900');
+          dot?.classList.remove('hidden');
+        } else {
+          gBtn.classList.remove('border-blue-500', 'bg-slate-900');
+          dot?.classList.add('hidden');
         }
       });
-    });
+    }
 
-    // 8. Mutually Exclusive Mobil Platform Dinleyicisi
-    const mobileRadios = document.querySelectorAll<HTMLInputElement>('input[name="exclusive-mobile"]');
-    mobileRadios.forEach((radio) => {
-      radio.addEventListener('change', () => {
-        if (radio.checked) {
-          triggerCardPop(radio.closest('label') as HTMLElement || radio);
-          state.mobileId = radio.value;
-          state.mobileName = radio.getAttribute('data-mobile-name') || radio.value;
-
-          if (mobileFeedback) {
-            if (radio.value === 'mobile-none') {
-              mobileFeedback.textContent = 'Web siteniz tüm telefonlarda %100 mobil uyumlu çalışır. Play Store / App Store için native mobil uygulama seçilmedi.';
-            } else {
-              mobileFeedback.textContent = `Flutter ile bağımsız ${state.mobileName} seçildi. Kullanıcılarınıza anlık bildirim göndermek için Push Notification modülünü de ekleyebilirsiniz.`;
-            }
-          }
-        }
-      });
-    });
-
-    // 9. Mikro Soru 3: İletişim Tercihi Dinleyicileri
-    const contactButtons = document.querySelectorAll<HTMLButtonElement>('.contact-channel-btn');
-    contactButtons.forEach((btn) => {
+    // Step 2: Goal selection
+    document.querySelectorAll('.goal-option-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        triggerCardPop(btn);
-        contactButtons.forEach(b => {
-          b.classList.remove('border-emerald-500', 'bg-emerald-600/20', 'text-white', 'is-active');
-          b.classList.add('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-        });
-        btn.classList.add('border-emerald-500', 'bg-emerald-600/20', 'text-white', 'is-active');
-        btn.classList.remove('border-white/10', 'bg-slate-950/60', 'text-slate-300');
-
-        state.contactPref = btn.getAttribute('data-contact-label') || 'WhatsApp';
+        const pkgId = btn.getAttribute('data-target-package') || 'katalog';
+        selectPackage(pkgId);
       });
     });
 
-    // 10. Modül Seçim Sayacı Dinleyicisi
-    const moduleCheckboxes = document.querySelectorAll<HTMLInputElement>('input[name="wizard-modules"]');
-    moduleCheckboxes.forEach((cb) => {
+    // Step 3: Addons checkboxes
+    document.querySelectorAll('.addon-checkbox').forEach((cb) => {
       cb.addEventListener('change', () => {
-        const count = document.querySelectorAll('input[name="wizard-modules"]:checked').length;
-        if (badgeCount) {
-          badgeCount.textContent = `${count} modül seçili`;
-        }
+        const checked = Array.from(document.querySelectorAll('.addon-checkbox:checked')) as HTMLInputElement[];
+        state.addons = checked.map(c => c.value);
       });
     });
 
-    // 11. İleri / Geri Buton Dinleyicileri (Desktop & Mobil)
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (currentStep < totalSteps) {
-          renderStep(currentStep + 1);
-        }
-      });
-    }
-
+    // Prev / Next
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         if (currentStep > 1) {
-          renderStep(currentStep - 1);
+          currentStep--;
+          updateView();
         }
       });
     }
 
-    if (mobilePrevBtn) {
-      mobilePrevBtn.addEventListener('click', () => {
-        if (currentStep > 1) {
-          renderStep(currentStep - 1);
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+          currentStep++;
+          updateView();
         }
       });
     }
 
-    // 12. Sıfırla (Reset) Butonu ve Inline Onay Mekanizması
-    const resetBtn = document.getElementById('wizard-reset-btn');
-    const resetBox = document.getElementById('wizard-reset-confirm');
-    const resetYes = document.getElementById('wizard-reset-confirm-yes');
-    const resetNo = document.getElementById('wizard-reset-confirm-no');
-
-    if (resetBtn && resetBox) {
-      resetBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        resetBox.classList.toggle('hidden');
+    // Reset
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        currentStep = 1;
+        state.addons = [];
+        document.querySelectorAll('.addon-checkbox').forEach((c) => ((c as HTMLInputElement).checked = false));
+        updateView();
       });
+    }
 
-      if (resetNo) {
-        resetNo.addEventListener('click', () => {
-          resetBox.classList.add('hidden');
-        });
-      }
-
-      if (resetYes) {
-        resetYes.addEventListener('click', () => {
-          resetBox.classList.add('hidden');
-          // Sektörü ilkine al
-          bizButtons[0]?.click();
-          // Web sitesi sorusunu ilkine al
-          websiteButtons[0]?.click();
-          // Hedefi 2. seçeneğe al
-          goalButtons[1]?.click();
-          // Paketi 2. önerilene al
-          pkgButtons[1]?.click();
-          // Ödemeyi 'none' al
-          if (paymentRadios[0]) paymentRadios[0].checked = true;
-          state.paymentId = 'payment-none';
-          state.paymentName = 'Online ödeme istemiyorum';
-          if (paymentFeedback) {
-            paymentFeedback.textContent = 'Online ödeme seçilmedi. Müşteri siparişleri ve talepleri doğrudan WhatsApp ve telefon üzerinden tamamlanır.';
-          }
-          // Mobili 'none' al
-          if (mobileRadios[0]) mobileRadios[0].checked = true;
-          state.mobileId = 'mobile-none';
-          state.mobileName = 'Mobil uygulama istemiyorum';
-          if (mobileFeedback) {
-            mobileFeedback.textContent = 'Web siteniz tüm telefonlarda %100 mobil uyumlu çalışır. Play Store / App Store için native mobil uygulama seçilmedi.';
-          }
-          // İletişimi WhatsApp'a al
-          contactButtons[0]?.click();
-          // Modülleri sıfırla
-          moduleCheckboxes.forEach((cb) => {
-            cb.checked = (cb.value === 'kurumsal-web' || cb.value === 'urun-katalogu' || cb.value === 'whatsapp-entegrasyon' || cb.value === 'admin-paneli');
-          });
-          const count = document.querySelectorAll('input[name="wizard-modules"]:checked').length;
-          if (badgeCount) badgeCount.textContent = `${count} modül seçili`;
-          if (contextBanner) contextBanner.classList.add('hidden');
-          // İlk adıma dön
-          renderStep(1);
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        if (!resetBox.contains(e.target as Node) && e.target !== resetBtn) {
-          resetBox.classList.add('hidden');
+    // Copy Button
+    const copyBtn = document.getElementById('wizard-copy-btn');
+    const copyText = document.getElementById('copy-btn-text');
+    if (copyBtn && copyText) {
+      copyBtn.addEventListener('click', async () => {
+        const textToCopy = `Senin Markan Teklif Özeti:\nSektör: ${state.sectorName}\nPaket: ${state.packageName}\nEk Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'}\nTeslim Süresi: ${state.deliveryTime}`;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          copyText.textContent = 'Kopyalandı!';
+          setTimeout(() => {
+            copyText.textContent = 'Özeti Kopyala';
+          }, 2000);
+        } catch {
+          copyText.textContent = 'Kopyalanamadı';
         }
       });
     }
 
-    if (contextDismiss && contextBanner) {
-      contextDismiss.addEventListener('click', () => {
-        contextBanner.classList.add('hidden');
-      });
-    }
-
-    // 13. URL PARAMETRE VE BAĞLAM (CONTEXT) İNCELEME
-    function checkUrlContext() {
-      let searchStr = window.location.search;
-      if (!searchStr && window.location.hash.includes('?')) {
-        searchStr = window.location.hash.substring(window.location.hash.indexOf('?'));
+    // Listen to external package select events (from PackagesExperience cards)
+    window.addEventListener('select-wizard-package', ((e: CustomEvent) => {
+      const pkgId = e.detail?.packageId;
+      if (pkgId && packageData[pkgId]) {
+        selectPackage(pkgId);
+        currentStep = 3;
+        updateView();
+        const section = document.getElementById('teklif-hesapla');
+        section?.scrollIntoView({ behavior: 'smooth' });
       }
-      if (!searchStr) return;
+    }) as EventListener);
 
-      const params = new URLSearchParams(searchStr);
-      const pkgParam = params.get('package');
-      const bizParam = params.get('biz');
-      const serviceParam = params.get('service');
-      let contextApplied = false;
-      const contextParts: string[] = [];
+    // Initial setup
+    selectPackage('katalog');
+    updateView();
+  };
 
-      if (bizParam) {
-        const targetBizBtn = document.querySelector<HTMLButtonElement>(`.scope-biz-btn[data-biz-id="${bizParam}"]`);
-        if (targetBizBtn) {
-          targetBizBtn.click();
-          contextApplied = true;
-          contextParts.push(targetBizBtn.getAttribute('data-biz-name') || bizParam);
-        }
-      }
-
-      if (pkgParam) {
-        const targetPkgBtn = document.querySelector<HTMLButtonElement>(`.scope-pkg-btn[data-package-id="${pkgParam}"]`);
-        if (targetPkgBtn) {
-          targetPkgBtn.click();
-          contextApplied = true;
-          contextParts.push(targetPkgBtn.getAttribute('data-package-name') || pkgParam);
-        }
-      }
-
-      if (serviceParam) {
-        contextApplied = true;
-        if (serviceParam === 'randevu') {
-          const cb = document.querySelector<HTMLInputElement>('input[value="online-randevu"]');
-          if (cb) cb.checked = true;
-          contextParts.push('Randevu Sistemi');
-        } else if (serviceParam === 'katalog') {
-          const cb = document.querySelector<HTMLInputElement>('input[value="urun-katalogu"]');
-          if (cb) cb.checked = true;
-          contextParts.push('Ürün Kataloğu');
-        } else if (serviceParam === 'whatsapp') {
-          const cb = document.querySelector<HTMLInputElement>('input[value="whatsapp-entegrasyon"]');
-          if (cb) cb.checked = true;
-          contextParts.push('WhatsApp Entegrasyonu');
-        } else if (serviceParam === 'admin') {
-          const cb = document.querySelector<HTMLInputElement>('input[value="admin-paneli"]');
-          if (cb) cb.checked = true;
-          contextParts.push('Yönetim Paneli');
-        } else if (serviceParam === 'custom') {
-          contextParts.push('Özel Dijital Sistem');
-        }
-      }
-
-      if (contextApplied) {
-        if (contextBanner && contextText) {
-          const summaryStr = contextParts.join(' + ');
-          contextText.textContent = `Seçtiğiniz ${summaryStr ? `"${summaryStr}" ` : ''}kapsamı teklif sihirbazına aktarıldı. Dilediğiniz adımı ve modülü serbestçe değiştirebilirsiniz.`;
-          contextBanner.classList.remove('hidden');
-        }
-        const count = document.querySelectorAll('input[name="wizard-modules"]:checked').length;
-        if (badgeCount) badgeCount.textContent = `${count} modül seçili`;
-      }
-    }
-
-    // 14. Mobil Sticky Bar Visibility (IntersectionObserver ile yönetilir)
-    if (mobileStickyBar && sectionEl && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              mobileStickyBar.style.transform = 'translateY(0)';
-            } else {
-              mobileStickyBar.style.transform = 'translateY(120%)';
-            }
-          });
-        },
-        { rootMargin: '0px 0px 0px 0px', threshold: 0.05 }
-      );
-      observer.observe(sectionEl);
-    }
-
-    // Başlangıç durumu
-    renderStep(1);
-    checkUrlContext();
-    window.addEventListener('hashchange', checkUrlContext);
-  }
-
-  setupQuoteWizard();
-  document.addEventListener('astro:page-load', setupQuoteWizard);
+  initQuoteWizard();
+  document.addEventListener('astro:page-load', initQuoteWizard);
 </script>
-
-<style>
-  @keyframes pop-card {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.03); }
-    100% { transform: scale(1); }
-  }
-  .card-pop {
-    animation: pop-card 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card-pop {
-      animation: none !important;
-    }
-    #wizard-steps-track,
-    #wizard-progress-bar {
-      transition: none !important;
-    }
-  }
-</style>

@@ -3,44 +3,32 @@ import Container from './Container.astro';
 
 const faqs = [
   {
-    q: 'Web sitesi ne kadar sürede hazırlanır?',
-    a: 'Dijital Vitrin projeleri ortalama 5–7 iş günü, Katalog + Yönetim projeleri 10–14 iş günü, İşletme Araçları (randevu/takvim dahil) projeleri 14–21 iş günü içinde teslim edilir. Özel Sistem projeleri kapsamına göre değerlendirilir. Kapsam netleştikten sonra size net bir teslim takvimi verilir.'
+    q: 'Web sitesi ne kadar sürede hazırlanır ve teslim edilir?',
+    a: 'Dijital Vitrin projeleri ortalama 5–7 iş günü, Katalog & Yönetim projeleri 10–14 iş günü, İşletme Araçları (randevu ve rezervasyon dahil) projeleri 14–21 iş günü içinde tamamlanır. Özel Sistem projeleri ise ihtiyaç analizine göre planlanır.'
   },
   {
-    q: 'İçerikleri sonradan kendim değiştirebilir miyim?',
-    a: 'Evet. Size teslim edeceğimiz Türkçe ve sade yönetim paneli sayesinde ürünlerinizi, fiyatlarınızı, fotoğraflarınızı ve çalışma saatlerinizi telefonunuzdan dahi saniyeler içinde güncelleyebilirsiniz.'
+    q: 'Sonradan paketimi büyütebilir veya yeni özellikler ekleyebilir miyim?',
+    a: 'Evet. Tüm altyapımız modüler ve genişletilebilir şekilde kodlanır. Örneğin Dijital Vitrin ile başlayıp ileride dilediğiniz zaman ürün kataloğu, 7/24 online randevu veya çoklu dil seçeneklerini kolayca entegre edebilirsiniz.'
   },
   {
-    q: 'Yönetim paneli teknik olarak nasıl çalışır?',
-    a: 'Yönetim paneli, projenizin kapsamına göre Headless CMS (içerik yönetim sistemi) veya özel admin arayüzü şeklinde sunulur. Basit vitrin projelerinde statik site üzerine bağlanan Türkçe bir içerik editörüyle çalışırken, katalog veya randevu gibi dinamik modüllerde verileri güvenli şekilde saklayan ve yöneten bir altyapı kurulur. Her iki durumda da teknik bilgi gerekmez; telefonunuzdan bile kullanabilirsiniz.'
+    q: 'Mobil uygulama (App Store / Google Play) dahil mi?',
+    a: 'Web siteniz ve yönetim paneliniz tüm akıllı telefonlarda mobil uygulama akıcılığında (PWA) çalışır. Google Play ve App Store mağazalarında yer alacak native mobil uygulama ihtiyacınız varsa, bu bağımsız bir geliştirme seçeneği olarak planlanır.'
   },
   {
-    q: 'Yönetim paneli pakete dahil mi?',
-    a: 'Evet, tüm çözümlerimizde kendi içeriklerinizi bağımsızca yönetebileceğiniz bir panel standart olarak sunulur. Küçük bir metin veya fotoğraf değişikliği için her seferinde bize bağımlı kalmazsınız.'
+    q: 'Online ödeme sistemi nasıl çalışır?',
+    a: 'Standart olarak sepetsiz doğrudan WhatsApp sipariş akışı kurulur. Müşterilerinizden kredi kartı veya havale ile online ödeme almak isterseniz, tek bir ödeme sağlayıcı (Shopier veya iyzico) sitenize güvenle entegre edilir.'
   },
   {
-    q: 'Mobil uygulama (PWA) yapıyor musunuz?',
-    a: 'Evet. Web sitenizi müşterilerinizin telefonunun ana ekranına tek dokunuşla eklenebilen mobil web uygulaması (PWA) formatında yapılandırabiliyoruz.'
+    q: 'İçerikleri ve fiyatları sonradan kendim değiştirebilir miyim?',
+    a: 'Evet. Size teslim edeceğimiz Türkçe ve sade yönetim paneli sayesinde ürünlerinizi, fiyatlarınızı, fotoğraflarınızı ve çalışma saatlerinizi telefonunuzdan bile saniyeler içinde güncelleyebilirsiniz. Yazılımcıya bağımlı kalmazsınız.'
   },
   {
-    q: 'Domain ve hosting yıllık maliyeti kime ait? Teslimden sonra aylık zorunlu ücret var mı?',
-    a: 'Alan adı (domain) ve hosting hesapları sizin adınıza açılır, mülkiyet tamamen size aittir. Yıllık domain ücreti (ortalama 150–400 ₺) ve barındırma maliyeti siz ödersiniz. Teslim sonrası zorunlu aylık ücretimiz yoktur. Bakım, güncelleme veya geliştirme desteği isterseniz isteğe bağlı destek paketi sunabiliriz, ancak bu zorunlu değildir.'
-  },
-  {
-    q: 'Alan adı (domain) ve hosting süreci nasıl ilerliyor?',
-    a: 'Mevcut bir alan adınız varsa onu sorunsuz şekilde bağlıyoruz. Eğer henüz alan adınız yoksa markanıza en uygun seçimi yapmanızda yardımcı oluyor ve yüksek hızlı, güvenli barındırma altyapısını kuruyoruz.'
-  },
-  {
-    q: 'Mevcut eski web sitem yenilenebilir mi?',
-    a: 'Kesinlikle. Eski veya mobil uyumsuz sitenizi güncel Google standartlarına, modern tasarıma ve hızlı açılan altyapıya taşıyarak tamamen baştan yenileyebiliyoruz.'
+    q: 'Domain ve hosting maliyeti kime ait? Zorunlu aylık ücret var mı?',
+    a: 'Alan adı (domain) ve hosting hesapları tamamen sizin adınıza açılır, mülkiyet ve erişimler sizindir. Teslimden sonra zorunlu aylık ücretimiz yoktur; sadece domain ve barındırma yenilemelerini kendi adınıza ödersiniz.'
   },
   {
     q: 'WhatsApp entegrasyonu nasıl çalışıyor?',
-    a: 'Ziyaretçileriniz sitenizdeki ürün veya hizmet sayfalarındayken doğrudan o ürünün adıyla tek tıkla WhatsApp hattınıza bağlanır. Böylece hangi ürünle ilgilendiğini baştan bilir, hızlıca siparişe dönüştürürsünüz.'
-  },
-  {
-    q: 'İleride sitemize özel yeni özellikler isteyebilir miyiz?',
-    a: 'Evet. Sitenizin altyapısı genişletilebilir şekilde kodlanır. İşletmeniz büyüdükçe çoklu dil, online randevu, ödeme altyapısı veya özel entegrasyonları istediğiniz zaman ekleyebiliriz.'
+    a: 'Ziyaretçiniz ürün detayında veya randevu adımındayken tek tıkla hattınıza bağlanır. İlgilendiği ürünün adı veya randevu saati mesaja otomatik eklenir; böylece müşterinizi tanıyarak doğrudan sohbete başlarsınız.'
   }
 ];
 
@@ -61,7 +49,7 @@ const faqSchema = JSON.stringify({
 <section
   id="sss"
   aria-labelledby="sss-title"
-  class="is-revealed relative border-b border-white/8 py-20 sm:py-28 lg:py-32 bg-[#090d19] overflow-hidden"
+  class="is-revealed relative border-b border-white/8 py-12 sm:py-20 lg:py-24 bg-[#090d19] overflow-hidden"
 >
   <Container>
     <!-- Section Başlık Alanı -->
@@ -77,15 +65,15 @@ const faqSchema = JSON.stringify({
         Sıkça Sorulan Sorular
       </h2>
       <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        Yerel işletmelerin aklına takılan en yaygın sorular ve dürüst, net cevaplarımız.
+        Yerel işletmelerin aklına takılan en yaygın sorular ve net cevaplarımız.
       </p>
     </div>
 
-    <!-- SSS Akordeon Listesi -->
-    <div class="mt-14 sm:mt-18 max-w-3xl mx-auto space-y-4">
-      {faqs.map((item, idx) => (
+    <!-- SSS 7 Kapalı Akordeon -->
+    <div class="mt-12 sm:mt-16 max-w-3xl mx-auto space-y-3.5">
+      {faqs.map((item) => (
         <details class="group rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition-colors hover:border-white/20 hover:bg-slate-900">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden select-none">
             <span>{item.q}</span>
             <span class="shrink-0 font-mono text-blue-400 transition-transform duration-300 group-open:rotate-45 text-lg">
               +
@@ -99,6 +87,6 @@ const faqSchema = JSON.stringify({
     </div>
   </Container>
 
-  <!-- FAQPage JSON-LD Yapılandırılmış Veri -->
+  <!-- Schema.org JSON-LD Structured Data for FAQ -->
   <script type="application/ld+json" set:html={faqSchema} />
 </section>

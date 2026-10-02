@@ -624,7 +624,7 @@ html.js-ready .reveal.is-revealed {
 #sss,
 #iletisim-cta {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 800px;
+  contain-intrinsic-size: 1px 450px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -640,4 +640,26 @@ html.js-ready .reveal.is-revealed {
 ::view-transition-new(root) {
   animation-duration: 250ms;
   animation-timing-function: var(--ease-out);
+}
+
+/* Hero Telefon Hafif Süzülme Animasyonu (±4px) */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-phone-float {
+  animation: heroFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone-float {
+    animation: none !important;
+    transform: none !important;
+  }
 }

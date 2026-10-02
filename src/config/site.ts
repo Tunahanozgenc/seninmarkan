@@ -20,14 +20,14 @@ export interface SiteConfig {
   };
   favicon: string;
   ogImage: string;
-  
+
   // Canlı İletişim Bilgileri (Uydurma veri girilmez; boşsa UI dürüstçe alternatif sunar)
   whatsappNumber: string; // Örn: '905XXXXXXXXX'
   email: string; // Örn: 'merhaba@seninmarkan.tr' veya ''
   location: string; // Örn: 'İstanbul, Türkiye' veya ''
   instagram: string; // Örn: 'https://instagram.com/seninmarkan' veya ''
   linkedin: string; // Örn: 'https://linkedin.com/company/seninmarkan' veya ''
-  
+
   // Stüdyo & Kurucu Bilgisi (Gerçek isim yoksa stüdyo unvanı kullanılır)
   founderName: string; // Gerçek isim verilmemişse '' bırakılır
   founderTitle: string;
@@ -43,16 +43,16 @@ export interface SiteConfig {
  * Aşağıdaki değerleri canlıya almadan önce doldurun.
  * Tüm bileşenler bu sabitleri kullanır.
  */
-export const WHATSAPP_NUMBER = '905XXXXXXXXX'; // TODO: Gerçek numara girin (ör: 905301234567)
-export const EMAIL = 'ornek@mail.com'; // TODO: Gerçek e-posta girin
-export const PHONE_DISPLAY = '0530 123 45 67'; // TODO: Görüntülenen telefon formatı
-export const PHONE_TEL = '+905301234567'; // TODO: tel: linki için
+export const WHATSAPP_NUMBER = '905538119961'; // TODO: Gerçek numara girin (ör: 905301234567)
+export const EMAIL = 'ozgenctunahan@gmail.com'; // TODO: Gerçek e-posta girin
+export const PHONE_DISPLAY = '0553 811 99 61'; // TODO: Görüntülenen telefon formatı
+export const PHONE_TEL = '+905538119961'; // TODO: tel: linki için
 export const SITE_URL = 'https://seninmarkan.vercel.app';
 export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
 
 // Web3Forms — ücretsiz iletişim formu servisi (https://web3forms.com)
 // Ortam değişkeni yoksa form güvenli bir şekilde WhatsApp/mailto fallback'ine geçer.
-export const WEB3FORMS_KEY = (typeof process !== 'undefined' && process.env?.WEB3FORMS_ACCESS_KEY) || 
+export const WEB3FORMS_KEY = (typeof process !== 'undefined' && process.env?.WEB3FORMS_ACCESS_KEY) ||
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.WEB3FORMS_ACCESS_KEY) || '';
 
 /**
@@ -81,7 +81,7 @@ export const SITE_CONFIG: SiteConfig = {
   },
   favicon: '/favicon.svg',
   ogImage: '/og-image.png',
-  
+
   // İletişim — Tek kaynak sabitleri kullan
   whatsappNumber: WHATSAPP_NUMBER,
   email: EMAIL,
@@ -118,7 +118,20 @@ export interface WhatsAppMessagePayload {
  * 2. Gerçek numara yoksa (whatsappNumber === '') doğrudan numarasız güvenli protokole
  *    (https://wa.me/?text=...) veya sayfa içi `#teklif-hesapla` / `/iletisim` rotasına yönlendirir.
  */
+export function isPlaceholderWhatsApp(num: string = WHATSAPP_NUMBER): boolean {
+  if (!num) return true;
+  const cleaned = num.replace(/\D/g, '');
+  return num.includes('X') || num === '905XXXXXXXXX' || cleaned.length < 10;
+}
+
 export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): string {
+  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
+
+  // Güvenli fallback: Placeholder numara ('905XXXXXXXXX') asla canlıya gitmez, form sayfasına yönlendirir
+  if (isPlaceholderWhatsApp(number)) {
+    return '/iletisim';
+  }
+
   let message = '';
 
   if (typeof payload === 'string') {
@@ -152,8 +165,6 @@ export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): stri
   }
 
   const encoded = encodeURIComponent(message);
-  
-  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
   return `https://wa.me/${number}?text=${encoded}`;
 }
 
@@ -161,5 +172,6 @@ export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): stri
  * Gerçek WhatsApp numarasının tanımlı olup olmadığını döndürür
  */
 export function hasDirectWhatsApp(): boolean {
-  return Boolean(SITE_CONFIG.whatsappNumber && SITE_CONFIG.whatsappNumber.trim().length > 0);
+  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
+  return Boolean(number && !isPlaceholderWhatsApp(number));
 }

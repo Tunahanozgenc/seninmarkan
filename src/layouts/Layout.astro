@@ -29,7 +29,7 @@ const {
 const canonicalURL = canonical || (Astro.url ? Astro.url.href : `${SITE_CONFIG.siteUrl}/`);
 const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl}${ogImage}`;
 
-// Doğrulanabilir Schema / JSON-LD Altyapısı (Uydurma veri yok)
+// Standart Yapılandırılmış Schema / JSON-LD Altyapısı
 const schemaGraph: any[] = [
   {
     '@type': 'ProfessionalService',

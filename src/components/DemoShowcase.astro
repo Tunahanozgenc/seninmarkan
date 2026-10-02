@@ -1,14 +1,13 @@
 ---
 import Container from './Container.astro';
 import Icon from './Icon.astro';
-import { SITE_CONFIG } from '../config/site';
 import { DEMO_ITEMS } from '../config/solutions';
 ---
 
 <section
   id="demolar"
   aria-labelledby="demolar-title"
-  class="is-revealed relative border-b border-white/8 py-20 sm:py-28 lg:py-32 bg-[#090d18]"
+  class="is-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#090d18]"
 >
   <Container>
     <!-- Section Başlık Alanı -->
@@ -21,31 +20,24 @@ import { DEMO_ITEMS } from '../config/solutions';
         id="demolar-title"
         class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
       >
-        Gerçekte nasıl göründüğünü görün.
+        Gerçekte nasıl çalıştığını görün.
       </h2>
-      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        Farklı sektörlerdeki yerel işletmeler için tasarladığımız 6 canlı demo deneyimini inceleyin; kendi markanızın vitrinini nasıl dönüştürebileceğimizi keşfedin.
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+        Farklı sektörlerdeki yerel işletmeler için tasarladığımız 6 canlı demo deneyimini inceleyin.
       </p>
 
-      <!-- Kategori Filtreleme Butonları -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs" role="group" aria-label="Demo kategori filtreleri">
+      <!-- Sade Filtre Sekmeleri: Tümü / Katalog / Randevu -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs" role="group" aria-label="Demo kategori filtreleri">
         <button
           type="button"
           data-demo-filter="all"
           class="demo-filter-btn rounded-xl border border-blue-500 bg-blue-600/20 px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-blue-500/20"
         >
-          Tüm Demolar (6)
+          Tümü (6)
         </button>
         <button
           type="button"
-          data-demo-filter="vitrin"
-          class="demo-filter-btn rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer"
-        >
-          Dijital Vitrin & Lüks
-        </button>
-        <button
-          type="button"
-          data-demo-filter="ticaret"
+          data-demo-filter="katalog"
           class="demo-filter-btn rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer"
         >
           Katalog & Sipariş
@@ -57,129 +49,69 @@ import { DEMO_ITEMS } from '../config/solutions';
         >
           Randevu & Hizmet
         </button>
-        <button
-          type="button"
-          data-demo-filter="kurumsal"
-          class="demo-filter-btn rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer"
-        >
-          Portföy & Gayrimenkul
-        </button>
       </div>
     </div>
 
-    <!-- 6 Canlı Demo Kartı (Mobilde Yatay Kaydırmalı ~85vw snap-x, Desktop Grid) -->
-    <div class="mt-12 sm:mt-16 flex overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8" id="demo-showcase-grid">
-      {DEMO_ITEMS.map((item, idx) => {
-        const isFeatured = idx < 2;
+    <!-- 6 Canlı Demo Kartı: Mobilde Yatay Kaydırmalı, Desktopta 3'lü Grid -->
+    <div
+      class="mt-12 flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-5 pb-3 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6"
+      id="demo-showcase-grid"
+    >
+      {DEMO_ITEMS.map((item) => {
+        const filterGroup = (item.category === 'ticaret' || item.category === 'vitrin' || item.category === 'kurumsal')
+          ? 'katalog'
+          : 'randevu';
+
         return (
           <article
-            class:list={[
-              'demo-showcase-card group rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-white/25 hover:bg-slate-900 hover:-translate-y-1 shadow-xl shadow-black/40 min-w-0 w-[85vw] max-w-sm shrink-0 snap-center md:w-auto md:max-w-none md:shrink',
-              isFeatured ? 'lg:col-span-6 ring-1 ring-blue-500/20' : 'lg:col-span-6 xl:col-span-3'
-            ]}
-            data-category={item.category}
+            class="demo-showcase-card group rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:border-white/25 hover:bg-slate-900 hover:-translate-y-1 shadow-lg shadow-black/30 min-w-0 w-[82vw] max-w-xs shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+            data-category={filterGroup}
           >
-            <div class="min-w-0">
-              {isFeatured && (
-                <div class="mb-3.5 flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-400">
-                    <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-                    Öne Çıkan Sektör Deneyimi
-                  </span>
-                  <span class="text-[10px] text-slate-400 font-mono">Flagship Demo</span>
-                </div>
-              )}
-
-              <!-- Tarayıcı Mockup Görünümü (Gerçek AVIF/WebP Demo Ekran Görüntüsü) -->
-              <div class="rounded-2xl border border-white/10 bg-slate-950 overflow-hidden mb-5 shadow-inner min-w-0">
-                <div class="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2 text-xs bg-slate-950/80 min-w-0">
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2 w-2 rounded-full bg-amber-500/80"></span>
-                    <span class="h-2 w-2 rounded-full bg-emerald-500/80"></span>
-                  </div>
-                  <span class="font-mono text-[10px] text-slate-400 truncate min-w-0 text-center">{SITE_CONFIG.domain}{item.route}</span>
-                  <span class="text-[9px] text-amber-400 font-medium shrink-0 whitespace-nowrap">Örnek Demo</span>
-                </div>
-
-                <div class="relative overflow-hidden aspect-[16/10] bg-slate-900 group-hover:scale-[1.02] transition-transform duration-300">
-                  <picture>
-                    <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.avif`} type="image/avif" />
-                    <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.webp`} type="image/webp" />
-                    <source srcset={`/demos/${item.id}-desktop.avif`} type="image/avif" />
-                    <source srcset={`/demos/${item.id}-desktop.webp`} type="image/webp" />
-                    <img
-                      src={`/demos/${item.id}-desktop.webp`}
-                      alt={`${item.title} Demo Canlı Önizleme`}
-                      width="640"
-                      height="400"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover object-top"
-                    />
-                  </picture>
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
-                  <div class="absolute bottom-2.5 left-3 flex items-center gap-2">
-                    <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900/90 border border-white/15 text-blue-400 backdrop-blur-sm shadow-sm">
-                      <Icon name={item.icon as any} class="h-4 w-4" />
-                    </div>
-                    <span class="text-xs font-semibold text-white drop-shadow-md">{item.title}</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Üst Rozet & Sektör & Kurgusal Bildirimi -->
-              <div class="flex items-center justify-between">
-                <span class:list={['rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide', item.badgeColor]}>
-                  {item.badge}
+            <div>
+              <!-- Görsel Mockup -->
+              <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-slate-950 border border-white/10">
+                <picture>
+                  <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.avif`} type="image/avif" />
+                  <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.webp`} type="image/webp" />
+                  <source srcset={`/demos/${item.id}-desktop.avif`} type="image/avif" />
+                  <source srcset={`/demos/${item.id}-desktop.webp`} type="image/webp" />
+                  <img
+                    src={`/demos/${item.id}-desktop.webp`}
+                    alt={`${item.title} Demo Canlı Önizleme`}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                </picture>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute bottom-2 left-2 text-[10px] font-mono text-slate-300 bg-slate-950/80 px-2 py-0.5 rounded border border-white/10 backdrop-blur-xs">
+                  Örnek Demo
                 </span>
-                <span class="text-[10px] text-slate-400 font-mono">Örnek Demo — kurgusal işletme</span>
               </div>
 
-              <!-- Başlık ve Açıklama -->
-              <h3 class:list={[
-                'font-bold text-white group-hover:text-blue-400 transition-colors',
-                isFeatured ? 'mt-3.5 text-xl' : 'mt-3 text-lg'
-              ]}>
+              <!-- İşletme Adı -->
+              <h3 class="mt-3.5 text-base sm:text-lg font-bold text-white group-hover:text-blue-400 transition-colors truncate">
                 {item.title}
               </h3>
-              <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+
+              <!-- Tek Satır Açıklama -->
+              <p class="mt-1 text-xs text-slate-300 line-clamp-1">
                 {item.description}
               </p>
-
-              <!-- Öne Çıkan Özellikler -->
-              <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-                {item.highlights.map((feat) => (
-                  <span class="inline-flex items-center gap-1 rounded-md border border-white/8 bg-white/4 px-2 py-0.5 text-slate-300">
-                    <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-                    {feat}
-                  </span>
-                ))}
-              </div>
-
-              <!-- "Bu Demoda" Blok Kutusu -->
-              <div class="mt-4 rounded-xl border border-white/8 bg-slate-950/60 p-3 text-xs space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                  Bu Demoda Ne Deneyimlersiniz?
-                </span>
-                {item.featuresInDemo.map((f) => (
-                  <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
-                    <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                    <span>{f}</span>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            <!-- Alt Buton Çubuğu (Hover Arrow Move Destekli) -->
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-              <span class="text-[11px] text-slate-400">Canlı Test Et</span>
+            <!-- Alt Link: İncele → -->
+            <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-400">{item.badge}</span>
               <a
                 href={item.route}
-                class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-900/30 transition-all hover:bg-blue-500"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors"
+                aria-label={`${item.title} demosunu incele`}
               >
-                <span>Deneyimi Aç</span>
-                <Icon name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>İncele</span>
+                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
               </a>
             </div>
           </article>
@@ -187,28 +119,15 @@ import { DEMO_ITEMS } from '../config/solutions';
       })}
     </div>
 
-    <!-- Demo Hub Link Banner -->
-    <div class="mt-14 text-center rounded-2xl border border-white/10 bg-slate-900/40 p-6">
-      <p class="text-xs sm:text-sm text-slate-300 mb-2">
-        İşletmeniz için bu deneyimlerden esinlenerek özel bir çözüm tasarlayalım.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="/demolar"
-          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-        >
-          <span>Tüm demo merkezini ayrıntılı inceleyin</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <span class="text-slate-600 hidden sm:inline">•</span>
-        <a
-          href="/#teklif-hesapla"
-          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white hover:text-blue-300 transition-colors"
-        >
-          <span>Teklif Kapsamınızı Belirleyin</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
+    <!-- Alt Link -->
+    <div class="mt-10 text-center">
+      <a
+        href="/demolar"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+      >
+        <span>Tüm demoları ve sektörel özellikleri detaylı inceleyin</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </Container>
 </section>

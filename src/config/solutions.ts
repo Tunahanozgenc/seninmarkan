@@ -1153,7 +1153,7 @@ export const POST_DELIVERY_RELATIONSHIP = [
   { title: 'Yeni Modüller ile Büyütme', desc: 'İşletmeniz büyüdükçe kataloğunuza online ödeme, randevu motoru veya mobil uygulama ekleyebilirsiniz.', icon: 'zap' }
 ];
 
-// 11. MÜŞTERİ İÇİN KARAR REHBERİ (Manipülasyonsuz Eşleştirme)
+// 11. MÜŞTERİ İÇİN KARAR REHBERİ (İhtiyaca Göre Eşleştirme)
 export const DECISION_GUIDE_ITEMS = [
   {
     targetNeed: 'Kurumsal bir ilk adım ve Google aramalarında profesyonel görünmek istiyorsanız',

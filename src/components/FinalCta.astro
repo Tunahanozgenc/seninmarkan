@@ -5,18 +5,18 @@ import Container from './Container.astro';
 <section
   id="iletisim-cta"
   aria-labelledby="final-cta-title"
-  class="relative overflow-hidden border-b border-white/8 py-20 sm:py-28 lg:py-32"
+  class="relative overflow-hidden border-b border-white/8 py-10 sm:py-16 lg:py-20"
 >
-  <!-- Arka plan için çok hafif, derinlik veren ışıma efekti -->
+  <!-- Arka plan için çok hafif ışıma -->
   <div
-    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-96 w-[36rem] rounded-full bg-blue-600/10 blur-[120px]"
+    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-80 w-[30rem] rounded-full bg-blue-600/10 blur-[100px]"
     aria-hidden="true"
   ></div>
 
   <Container>
-    <div class="relative mx-auto max-w-4xl rounded-2xl border border-white/12 bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center backdrop-blur-sm sm:p-12 md:p-16">
+    <div class="relative mx-auto max-w-3xl rounded-2xl border border-white/12 bg-gradient-to-b from-white/[0.04] to-transparent p-6 text-center backdrop-blur-sm sm:p-10 md:p-12">
       <!-- Küçük Üst Etiket -->
-      <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+      <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-0.5 text-xs font-semibold tracking-wider uppercase text-blue-400">
         <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
         BİRLİKTE BAŞLAYALIM
       </div>
@@ -24,22 +24,22 @@ import Container from './Container.astro';
       <!-- Ana Başlık -->
       <h2
         id="final-cta-title"
-        class="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+        class="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
       >
         İşletmeniz için ne yapabileceğimizi konuşalım.
       </h2>
 
       <!-- Açıklama -->
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-        Nasıl bir sistem istediğinizi anlatın. İhtiyacınıza uygun dijital deneyimi birlikte tasarlayalım.
+      <p class="mx-auto mt-3 max-w-xl text-xs sm:text-base leading-relaxed text-slate-300">
+        Nasıl bir sistem istediğinizi anlatın. İhtiyacınıza uygun dijital deneyimi birlikte kuralım.
       </p>
 
       <!-- Aksiyon Butonları -->
-      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
           href="#teklif-hesapla"
           data-cta="final-cta-quote"
-          class="btn-primary-interaction inline-flex h-12 w-full items-center justify-center rounded-lg bg-blue-600 px-8 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:w-auto"
+          class="btn-primary-interaction inline-flex h-11 w-full items-center justify-center rounded-xl bg-blue-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition-all hover:bg-blue-500 sm:w-auto"
         >
           Projemi Konuşalım
         </a>
@@ -47,15 +47,15 @@ import Container from './Container.astro';
         <a
           href="/demolar"
           data-cta="final-cta-demos"
-          class="btn-secondary-interaction inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-7 text-sm font-semibold text-slate-200 transition-all hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 sm:w-auto"
+          class="btn-secondary-interaction inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 transition-all hover:bg-white/10 hover:text-white sm:w-auto"
         >
-          Demosuna Göz At
+          Demolara Göz At
         </a>
       </div>
 
-      <!-- Bilgilendirici İpucu -->
-      <p class="mt-6 text-xs text-slate-400">
-        Ön görüşme ve analiz sürecinde hiçbir bağlayıcılık yoktur. Projenizi birlikte netleştiririz.
+      <!-- İpucu -->
+      <p class="mt-4 text-[11px] text-slate-400">
+        Ön görüşme ve analiz sürecinde hiçbir bağlayıcılık yoktur.
       </p>
     </div>
   </Container>
