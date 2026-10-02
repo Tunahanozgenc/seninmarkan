@@ -10,7 +10,7 @@
  * - Ref-count scroll kilidi ve View Transitions tam uyumu
  */
 import { NAV_ORDER, SERVICES, SECTORS } from '../config/nav';
-import { SITE_CONFIG, ANNOUNCEMENT, WHATSAPP_URL, PHONE_TEL } from '../config/site';
+import { SITE_CONFIG, ANNOUNCEMENT } from '../config/site';
 import Icon from './Icon.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -193,18 +193,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
         </span>
       </button>
 
-      <!-- (b) WhatsApp Butonu: 40x40, radius 12px (daire değil!), yeşil ikon + 1px kenarlık -->
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp'tan yaz"
-        class="inline-flex items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-md hover:shadow-[#25D366]/20 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#25D366] shrink-0"
-      >
-        <Icon name="whatsapp" size={19} />
-      </a>
-
-      <!-- (c) Teklif Al Butonu: 40px, padding 0 16px, radius 12px, gradient, 14px/600, ok 16px -->
+      <!-- Teklif Al Butonu: 40px, padding 0 16px, radius 12px, gradient, 14px/600, ok 16px -->
       <a
         href="/teklif"
         data-cta="header-quote-desktop"
@@ -270,7 +259,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       <!-- Sağ Sütun: Sektörler & Demolar (5 Sütun) -->
       <div class="md:col-span-5 flex flex-col space-y-2 border-t md:border-t-0 md:border-l border-white/8 pt-3 md:pt-0 md:pl-5">
         <div class="flex items-center justify-between pb-1 border-b border-white/8">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Canlı Demolar</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Örnek Demolar</span>
           <a href="/demolar" class="text-[11px] font-medium text-blue-400 hover:text-blue-300">Tüm Demolar →</a>
         </div>
         <div class="grid grid-cols-1 gap-1 pt-1">
@@ -413,20 +402,13 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     </a>
 
     <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mobile-drawer-link flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/20"
+      href="/iletisim"
+      data-cta="mobile-drawer-contact"
+      class="mobile-drawer-link flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/[0.08]"
     >
-      <Icon name="whatsapp" size={18} />
-      <span>WhatsApp'tan Yaz</span>
+      <Icon name="mail" size={17} />
+      <span>İletişim Formu</span>
     </a>
-
-    <!-- İletişim Bilgileri -->
-    <div class="pt-2 flex items-center justify-between text-xs text-slate-400">
-      <span>{SITE_CONFIG.supportHours}</span>
-      <a href={`tel:${PHONE_TEL}`} class="hover:text-white font-medium">{PHONE_TEL}</a>
-    </div>
   </div>
 </div>
 

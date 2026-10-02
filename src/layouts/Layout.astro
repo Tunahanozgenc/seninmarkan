@@ -39,10 +39,7 @@ const schemaGraph: any[] = [
     'url': SITE_CONFIG.siteUrl,
     'logo': `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.mark}`,
     'description': SITE_CONFIG.description,
-    'areaServed': { '@type': 'Country', 'name': 'TR' },
-    ...(SITE_CONFIG.location ? { 'address': { '@type': 'PostalAddress', 'addressCountry': 'TR', 'addressLocality': SITE_CONFIG.location } } : {}),
-    ...(SITE_CONFIG.email ? { 'email': SITE_CONFIG.email } : {}),
-    ...(SITE_CONFIG.whatsappNumber ? { 'telephone': `+${SITE_CONFIG.whatsappNumber}` } : {})
+    'areaServed': { '@type': 'Country', 'name': 'TR' }
   },
   {
     '@type': 'WebSite',
@@ -88,7 +85,6 @@ const jsonLdString = JSON.stringify({
     <!-- Karakter Kümesi ve Görüntü Alanı -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark" />
 
     <!-- Temel SEO Metadata -->
@@ -205,13 +201,9 @@ const jsonLdString = JSON.stringify({
       });
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       document.addEventListener('click', function(e) {
-        var target = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], [data-cta]') : null;
+        var target = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
         if (!target) return;
-        if (target.matches('a[href*="wa.me"]')) {
-          window.va('event', { name: 'whatsapp_click', data: { url: target.href } });
-        } else if (target.matches('[data-cta]')) {
-          window.va('event', { name: 'cta_click', data: { cta: target.getAttribute('data-cta') } });
-        }
+        window.va('event', { name: 'cta_click', data: { cta: target.getAttribute('data-cta') } });
       });
       document.addEventListener('submit', function(e) {
         if (e.target && e.target.tagName === 'FORM') {

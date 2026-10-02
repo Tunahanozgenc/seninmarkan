@@ -1,9 +1,8 @@
 /**
  * SENİN MARKAN — MERKEZİ MARKA & SİTE KONFİGÜRASYONU
  * 
- * Tüm marka kimliği, domain, iletişim ve WhatsApp entegrasyonu
- * tek bir merkezden yönetilir. Canlıya geçişte sadece bu dosyadaki
- * ilgili değişkenler güncellenir.
+ * Tüm marka kimliği, domain, form ve hizmet alanları tek bir merkezden yönetilir.
+ * Kişisel telefon, WhatsApp veya e-posta açığı verilmez; iletişim bayrak tabanlıdır.
  */
 
 export interface SiteConfig {
@@ -21,49 +20,69 @@ export interface SiteConfig {
   favicon: string;
   ogImage: string;
 
-  // Canlı İletişim Bilgileri (Uydurma veri girilmez; boşsa UI dürüstçe alternatif sunar)
-  whatsappNumber: string; // Örn: '905301234567'
-  email: string; // Örn: 'merhaba@seninmarkan.tr' veya ''
-  location: string; // Örn: 'İstanbul, Türkiye' veya ''
-  instagram: string; // Örn: 'https://instagram.com/seninmarkan' veya ''
-  linkedin: string; // Örn: 'https://linkedin.com/company/seninmarkan' veya ''
+  // Bayrak Tabanlı İletişim Alanları (Boşsa UI render edilmez)
+  whatsappNumber: string;
+  phone: string;
+  email: string;
+  city: string;
+  serviceArea: string;
+  businessHours: string;
+  contactFormEnabled: boolean;
 
-  // Stüdyo & Kurucu Bilgisi (Gerçek isim yoksa stüdyo unvanı kullanılır)
-  founderName: string; // Gerçek isim verilmemişse '' bırakılır
+  instagram: string;
+  linkedin: string;
+
+  // Stüdyo & Kurucu Bilgisi
+  founderName: string;
   founderTitle: string;
   founderRole: string;
 
-  // Destek Bilgileri
-  supportHours: string;
   statusBadge: string;
 }
 
 /**
- * ─── TEK KAYNAK SABİTLER ───
- * Aşağıdaki değerleri canlıya almadan önce doldurun.
- * Tüm bileşenler bu sabitleri kullanır.
+ * ─── BAYRAK TABANLI İLETİŞİM SABİTLERİ ───
+ * Şahsi telefon, WhatsApp ve e-posta tamamen temizlenmiştir.
+ * Talepler form + e-posta (Web3Forms) altyapısı üzerinden toplanır.
  */
-export const WHATSAPP_NUMBER = '905538119961'; // TODO: Gerçek numara girin (ör: 905301234567)
-export const EMAIL = 'ozgenctunahan@gmail.com'; // TODO: Gerçek e-posta girin
-export const PHONE_DISPLAY = '0553 811 99 61'; // TODO: Görüntülenen telefon formatı
-export const PHONE_TEL = '+905538119961'; // TODO: tel: linki için
+export const WHATSAPP_NUMBER: string = ''; // Şahsi numara kaldırıldı
+export const PHONE: string = ''; // Şahsi telefon kaldırıldı
+export const PHONE_DISPLAY: string = '';
+export const PHONE_TEL: string = '';
+export const PUBLIC_CONTACT_EMAIL: string = ''; // Düz metin e-posta gösterilmez
+export const EMAIL: string = '';
+export const CONTACT_FORM_ENABLED: boolean = true;
+
+// Şehir ve Hizmet Kapsamı
+export const CITY: string = ''; // Boşsa UI gizlenir
+export const SERVICE_AREA_TEXT: string = 'Türkiye genelinde uzaktan hizmet';
+export const BUSINESS_HOURS: string = ''; // Boşsa UI gizlenir
+
 export const SITE_URL = 'https://seninmarkan.vercel.app';
 export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
+export const CURRENT_YEAR = new Date().getFullYear();
 
 // Stüdyo Durumu ve Opsiyonel Üst Duyuru Barı
 export const AVAILABLE_FOR_PROJECTS: boolean = false;
 export const ANNOUNCEMENT: { text: string; href: string } | null = null;
-export const WHATSAPP_URL: string = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba, web projesi hakkında bilgi almak istiyorum.')}`;
 
-// Web3Forms — ücretsiz iletişim formu servisi (https://web3forms.com)
-// Ortam değişkeni yoksa form güvenli bir şekilde WhatsApp/mailto fallback'ine geçer.
-export const WEB3FORMS_KEY = (typeof process !== 'undefined' && process.env?.WEB3FORMS_ACCESS_KEY) ||
-  (typeof import.meta !== 'undefined' && (import.meta as any).env?.WEB3FORMS_ACCESS_KEY) || '';
+/**
+ * Web3Forms Erişim Anahtarı (Client-side güvenli Astro ortam değişkeni)
+ * Web3Forms anahtarı halka açık form altyapısı olarak tasarlanmıştır.
+ */
+export const PUBLIC_WEB3FORMS_ACCESS_KEY = 
+  (typeof process !== 'undefined' && (process.env?.PUBLIC_WEB3FORMS_ACCESS_KEY || process.env?.WEB3FORMS_ACCESS_KEY)) ||
+  (typeof import.meta !== 'undefined' && ((import.meta as any).env?.PUBLIC_WEB3FORMS_ACCESS_KEY || (import.meta as any).env?.WEB3FORMS_ACCESS_KEY)) ||
+  '';
+
+// Cloudflare Turnstile İsteğe Bağlı Site Anahtarı
+export const PUBLIC_TURNSTILE_SITE_KEY =
+  (typeof process !== 'undefined' && process.env?.PUBLIC_TURNSTILE_SITE_KEY) ||
+  (typeof import.meta !== 'undefined' && (import.meta as any).env?.PUBLIC_TURNSTILE_SITE_KEY) ||
+  '';
 
 /**
  * Paket Başlangıç Fiyatları (Opsiyonel)
- * Fiyat netleştiğinde buraya yazılabilir (ör: '₺14.500').
- * Boş / undefined bırakıldığında buton ve kartlarda "Başlangıç Fiyatı İçin Görüşelim" gösterilir.
  */
 export const PACKAGE_STARTING_PRICES: Record<string, string | undefined> = {
   vitrin: undefined,
@@ -87,96 +106,59 @@ export const SITE_CONFIG: SiteConfig = {
   favicon: '/favicon.svg',
   ogImage: '/og-image.png',
 
-  // İletişim — Tek kaynak sabitleri kullan
+  // İletişim Bayrakları (Boş bırakıldığında ilgili UI elemanları hiç render edilmez)
   whatsappNumber: WHATSAPP_NUMBER,
-  email: EMAIL,
-  location: 'İstanbul, Türkiye',
+  phone: PHONE,
+  email: PUBLIC_CONTACT_EMAIL,
+  city: CITY,
+  serviceArea: SERVICE_AREA_TEXT,
+  businessHours: BUSINESS_HOURS,
+  contactFormEnabled: CONTACT_FORM_ENABLED,
+
   instagram: '',
   linkedin: '',
 
-  // Kurucu & Stüdyo Yapısı
+  // Kurumsal Yapı
   founderName: '',
   founderTitle: 'Dijital Ürün Geliştirici & Tasarımcı',
   founderRole: 'Stüdyo Kurucusu',
 
-  // Operasyon Durumu
-  supportHours: 'Pazartesi – Cumartesi: 09:00 – 19:00',
   statusBadge: ''
 };
 
 /**
- * WhatsApp Mesaj Seçenekleri
+ * Tek Yetkili İletişim Link Üreticisi
+ * Yalnızca ilgili bayrak doluysa link üretir; aksi halde null döner.
  */
-export interface WhatsAppMessagePayload {
-  context?: string; // Örn: 'Teklif Talebi', 'Kuyumcu Vitrini', 'Randevu'
-  businessType?: string; // Örn: 'Kuyumcu', 'Restoran', 'Berber'
-  modules?: string[]; // Örn: ['Kurumsal Web', 'Ürün Kataloğu']
-  details?: Record<string, string>; // Örn: { 'İsim': 'Ahmet', 'Saat': '14:00' }
-  customMessage?: string;
+export function buildContactLinks() {
+  return {
+    whatsapp: WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : null,
+    phone: PHONE_TEL ? `tel:${PHONE_TEL}` : null,
+    email: PUBLIC_CONTACT_EMAIL ? `mailto:${PUBLIC_CONTACT_EMAIL}` : null,
+    form: '/iletisim',
+    quote: '/teklif'
+  };
+}
+
+export function hasDirectWhatsApp(): boolean {
+  return Boolean(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length > 0);
+}
+
+export function hasDirectPhone(): boolean {
+  return Boolean(PHONE_TEL && PHONE_TEL.trim().length > 0);
+}
+
+export function hasDirectEmail(): boolean {
+  return Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().length > 0);
 }
 
 /**
- * WhatsApp URL Üreticisi
- * 
- * Güvenlik & Dönüşüm İlkeleri:
- * 1. URL injection veya XSS riski oluşturmamak için encodeURIComponent kullanılır.
- * 2. Gerçek numara yoksa (whatsappNumber === '') doğrudan numarasız güvenli protokole
- *    (https://wa.me/?text=...) veya sayfa içi `#teklif-hesapla` / `/iletisim` rotasına yönlendirir.
+ * buildWhatsAppUrl: Yalnızca numara varsa wa.me linki üretir.
+ * Numara yoksa daima güvenli form sayfasına (/iletisim veya /teklif) yönlendirir.
  */
-export function isPlaceholderWhatsApp(num: string = WHATSAPP_NUMBER): boolean {
-  if (!num) return true;
-  const cleaned = num.replace(/\D/g, '');
-  return cleaned.length < 10;
-}
-
-export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): string {
-  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
-
-  // Güvenli fallback: Geçerli numara yoksa form sayfasına yönlendirir
-  if (isPlaceholderWhatsApp(number)) {
+export function buildWhatsAppUrl(_payload?: any): string {
+  if (!hasDirectWhatsApp()) {
     return '/iletisim';
   }
-
-  let message = '';
-
-  if (typeof payload === 'string') {
-    message = payload.trim();
-  } else {
-    if (payload.customMessage) {
-      message = payload.customMessage.trim();
-    } else {
-      const parts: string[] = [];
-      parts.push(`Merhaba, Senin Markan üzerinden bir dijital proje hakkında görüşmek istiyorum.`);
-
-      if (payload.context) {
-        parts.push(`\nKonu: ${payload.context}`);
-      }
-
-      if (payload.businessType) {
-        parts.push(`İşletme Türü: ${payload.businessType}`);
-      }
-
-      if (payload.modules && payload.modules.length > 0) {
-        parts.push(`\nTalep Edilen Kapsam:\n${payload.modules.map(m => `* ${m}`).join('\n')}`);
-      }
-
-      if (payload.details && Object.keys(payload.details).length > 0) {
-        parts.push(`\nDetaylar:\n${Object.entries(payload.details).map(([k, v]) => `* ${k}: ${v}`).join('\n')}`);
-      }
-
-      parts.push(`\nBu kapsam hakkında detaylı bilgi ve teklif almak istiyorum.`);
-      message = parts.join('\n');
-    }
-  }
-
-  const encoded = encodeURIComponent(message);
-  return `https://wa.me/${number}?text=${encoded}`;
-}
-
-/**
- * Gerçek WhatsApp numarasının tanımlı olup olmadığını döndürür
- */
-export function hasDirectWhatsApp(): boolean {
-  const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
-  return Boolean(number && !isPlaceholderWhatsApp(number));
+  return `https://wa.me/${WHATSAPP_NUMBER}`;
 }
