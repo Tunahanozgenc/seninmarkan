@@ -22,7 +22,7 @@ export interface SiteConfig {
   ogImage: string;
 
   // Canlı İletişim Bilgileri (Uydurma veri girilmez; boşsa UI dürüstçe alternatif sunar)
-  whatsappNumber: string; // Örn: '905XXXXXXXXX'
+  whatsappNumber: string; // Örn: '905301234567'
   email: string; // Örn: 'merhaba@seninmarkan.tr' veya ''
   location: string; // Örn: 'İstanbul, Türkiye' veya ''
   instagram: string; // Örn: 'https://instagram.com/seninmarkan' veya ''
@@ -121,13 +121,13 @@ export interface WhatsAppMessagePayload {
 export function isPlaceholderWhatsApp(num: string = WHATSAPP_NUMBER): boolean {
   if (!num) return true;
   const cleaned = num.replace(/\D/g, '');
-  return num.includes('X') || num === '905XXXXXXXXX' || cleaned.length < 10;
+  return cleaned.length < 10;
 }
 
 export function buildWhatsAppUrl(payload: string | WhatsAppMessagePayload): string {
   const number = SITE_CONFIG.whatsappNumber || WHATSAPP_NUMBER;
 
-  // Güvenli fallback: Placeholder numara ('905XXXXXXXXX') asla canlıya gitmez, form sayfasına yönlendirir
+  // Güvenli fallback: Geçerli numara yoksa form sayfasına yönlendirir
   if (isPlaceholderWhatsApp(number)) {
     return '/iletisim';
   }

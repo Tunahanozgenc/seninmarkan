@@ -198,7 +198,7 @@ const defaultWaUrl = buildWhatsAppUrl({
                     id="contact-info"
                     name="contactInfo"
                     required
-                    placeholder="05XX XXX XX XX veya e-posta"
+                    placeholder="Telefon numaranız veya e-postanız"
                     class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
@@ -329,8 +329,8 @@ const defaultWaUrl = buildWhatsAppUrl({
         const msgText = messageInput ? messageInput.value.trim() : '';
 
         const hasKey = form.querySelector('input[name="access_key"]')?.value;
-        const waNum = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
-        const contactEmail = form.getAttribute('data-email') || 'ornek@mail.com';
+        const waNum = form.getAttribute('data-whatsapp-number') || '';
+        const contactEmail = form.getAttribute('data-email') || '';
         const waMessage = `Merhaba, yeni proje talebi:\n• İsim: ${name}\n• İşletme: ${business}\n• İletişim: ${contactInfo}\n• Çözüm: ${solution}${msgText ? `\n• Not: ${msgText}` : ''}`;
         const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMessage)}`;
 

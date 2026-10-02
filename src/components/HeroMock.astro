@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="relative mx-auto w-full max-w-[420px] lg:max-w-none">
+  <!-- Cihaz / Browser Çerçevesi -->
+  <div class="overflow-hidden rounded-2xl border border-white/12 bg-slate-900 shadow-2xl shadow-black/50 ring-1 ring-white/10">
+    <!-- Browser Üst Başlık Çubuğu -->
+    <div class="flex items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 py-3 gap-2">
+      <!-- Pencere Butonları -->
+      <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+      </div>
+
+      <!-- Adres Çubuğu -->
+      <div class="flex items-center gap-1.5 rounded-md border border-white/8 bg-slate-900/90 px-3 py-1 text-[11px] text-slate-400 max-w-[200px] sm:max-w-none truncate">
+        <svg class="h-3 w-3 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+        <span class="font-mono text-slate-300 text-[11px] truncate">seninmarkan.vercel.app</span>
+      </div>
+
+      <!-- Belirgin "ÖRNEK ARAYÜZ" Rozeti -->
+      <div class="shrink-0">
+        <span class="inline-flex items-center rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-blue-400">
+          ÖRNEK ARAYÜZ
+        </span>
+      </div>
+    </div>
+
+    <!-- Browser İçi Örnek Yerel İşletme Web Sitesi -->
+    <div class="bg-gradient-to-b from-slate-900 to-slate-950 p-4 sm:p-5 text-white">
+      <!-- Örnek Site Mini Nav -->
+      <div class="flex items-center justify-between border-b border-white/8 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-[10px] font-bold text-white">
+            M
+          </span>
+          <span class="text-xs font-bold tracking-wide text-white">MİVA ARTISAN</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-400">
+          <span>Menü</span>
+          <span>Hakkımızda</span>
+          <span>Konum</span>
+        </div>
+
+        <span class="rounded-md bg-blue-600/20 border border-blue-500/30 px-2.5 py-1 text-[10px] font-medium text-blue-300">
+          Rezervasyon
+        </span>
+      </div>
+
+      <!-- Örnek Site İçerik Vitrini -->
+      <div class="mt-4 space-y-3.5">
+        <div>
+          <span class="text-[10px] font-semibold tracking-wider uppercase text-blue-400">
+            Kadıköy / Moda • Butik Kafe & Fırın
+          </span>
+          <h2 class="mt-1 text-sm sm:text-base font-bold text-white leading-snug">
+            Günün her anına özel taze lezzetler ve sakin bir atmosfer.
+          </h2>
+          <p class="mt-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+            Özel kavrum kahveler, ekşi mayalı fırın ürünleri ve anında masa rezervasyonu.
+          </p>
+        </div>
+
+        <!-- Örnek Aksiyon Butonları -->
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm">
+            Online QR Menü
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 text-[11px] font-medium text-emerald-300">
+            <Icon name="whatsapp" class="h-3 w-3 text-emerald-400" />
+            WhatsApp Sipariş
+          </span>
+        </div>
+
+        <!-- Örnek Modül Kartları (2 Kolon) -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1.5">
+          <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+            <span class="block text-[10px] text-slate-400">Çalışma Saatleri</span>
+            <span class="mt-0.5 block text-xs font-semibold text-white">08:30 – 23:00</span>
+          </div>
+
+          <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+            <span class="block text-[10px] text-slate-400">Sipariş &amp; Teslimat</span>
+            <span class="mt-0.5 block text-xs font-semibold text-emerald-400 flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Aktif &amp; Hızlı
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Showcase Alt Bilgilendirme Çubuğu -->
+    <div class="flex items-center justify-between border-t border-white/8 bg-slate-950 px-4 py-2.5 text-[11px] text-slate-400">
+      <span class="flex items-center gap-1.5 text-[10px] sm:text-[11px]">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+        SEO &amp; Google Haritalar Uyumlu
+      </span>
+      <span class="font-mono text-[10px] text-slate-400">Mobil / Tablet / Desktop</span>
+    </div>
+  </div>
+</div>

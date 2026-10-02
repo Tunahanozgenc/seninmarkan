@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const faqs = [
+  {
+    q: 'Web sitesi ne kadar sürede hazırlanır ve teslim edilir?',
+    a: 'Dijital Vitrin projeleri ortalama 5–7 iş günü, Katalog & Yönetim projeleri 10–14 iş günü, İşletme Araçları (randevu/rezervasyon motoru dahil) projeleri 14–21 iş günü içinde anahtar teslim tamamlanır. Özel Sistem projeleri analiz sonrası belirlenen takvime göre teslim edilir.'
+  },
+  {
+    q: 'Sonradan paketimi büyütebilir veya yeni özellikler ekleyebilir miyim?',
+    a: 'Evet. Tüm yazılım altyapımız modüler ve genişletilebilir standartta kodlanır. Örneğin basit bir Dijital Vitrin ile başlayıp, işletmeniz geliştikçe ürün kataloğu, 7/24 online randevu veya çoklu dil seçeneklerini sıfırdan site yaptırmadan kolayca ekleyebilirsiniz.'
+  },
+  {
+    q: 'Mobil uygulama (App Store / Google Play) pakete dahil mi?',
+    a: 'Web siteniz ve yönetim paneliniz tüm akıllı telefonlarda mobil uygulama akıcılığında (PWA) çalışır; ana ekrana uygulama gibi eklenebilir. Google Play ve App Store mağazalarında yer alacak native mobil uygulama ihtiyacınız varsa, bu bağımsız bir geliştirme seçeneği olarak planlanır.'
+  },
+  {
+    q: 'Online ödeme altyapısı nasıl çalışır?',
+    a: 'Standart çözümlerimizde müşterinizi sepetsiz olarak doğrudan WhatsApp hattınıza bağlayan hızlı sipariş akışı sunuyoruz. Online kredi kartı veya taksitli ödeme almak isterseniz, tek bir ödeme sağlayıcı (Shopier veya iyzico) sitenize güvenle entegre edilir.'
+  },
+  {
+    q: 'İçerikleri, ürünleri ve fiyatları sonradan kendim değiştirebilir miyim?',
+    a: 'Evet. Size teslim edeceğimiz Türkçe ve sade yönetim paneli sayesinde ürünlerinizi, fiyatlarınızı, fotoğraflarınızı ve çalışma saatlerinizi bilgisayara bile ihtiyaç duymadan akıllı telefonunuzdan saniyeler içinde güncelleyebilirsiniz. Her işlem için yazılımcıya bağımlı kalmazsınız.'
+  },
+  {
+    q: 'Domain (alan adı) ve hosting maliyeti kime ait? Zorunlu aylık ücret var mı?',
+    a: 'Alan adı (domain) ve hosting hesapları tamamen sizin adınıza açılır; mülkiyet ve şifreler size aittir. Yıllık domain ve barındırma yenileme ücretini doğrudan sağlayıcıya ödersiniz. Teslim sonrasında bizim tarafımızdan talep edilen zorunlu bir aylık veya yıllık bakım abonelik ücreti yoktur.'
+  },
+  {
+    q: 'Mevcut eski veya mobil uyumsuz web sitem yenilenebilir mi?',
+    a: 'Kesinlikle. Eski veya telefonlarda düzgün görünmeyen sitenizi modern tasarım çizgilerine, Google yerel SEO standartlarına ve yüksek hızlı bulut altyapısına taşıyarak tamamen baştan yeniliyoruz.'
+  },
+  {
+    q: 'WhatsApp entegrasyonu nasıl çalışıyor?',
+    a: 'Ziyaretçiniz ürün detayında veya randevu formundayken tek tıkla işletmenizin WhatsApp hattına bağlanır. İlgilendiği ürünün adı, kodu veya randevu saati mesaja otomatik eklenir; böylece zaman kaybetmeden müşterinizi tanıyarak doğrudan satışa geçersiniz.'
+  },
+  {
+    q: 'Arama motorlarında (Google) ve Haritalarda nasıl görünürüm?',
+    a: 'Tüm sitelerimizde Google Arama Konsolu (Search Console) ve Google Haritalar yerel SEO altyapısı standart olarak yapılandırılır. İşletme adınız, adresiniz ve telefonunuz bölgenizdeki aramalarda doğru bir şekilde indekslenir.'
+  }
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map(f => ({
+    '@type': 'Question',
+    'name': f.q,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': f.a
+    }
+  }))
+});
+---
+
+<Layout
+  title={`Sıkça Sorulan Sorular | ${SITE_CONFIG.siteName}`}
+  description="Yerel işletmelerin web sitesi, randevu ve dijital sistemler hakkında en çok merak ettiği sorular ve net cevaplarımız."
+  canonical={`${SITE_CONFIG.siteUrl}/sss`}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1">
+    <PageHero
+      title="Sıkça Sorulan Sorular"
+      description="İşletmenizin dijital süreçleri hakkında aklınıza takılan tüm sorular ve şeffaf cevaplarımız."
+      badge="MERAK EDİLENLER"
+      currentPage="Sıkça Sorulan Sorular"
+    />
+
+    <!-- SSS Akordeonları -->
+    <section class="py-14 sm:py-20 bg-[#090d19]">
+      <Container>
+        <div class="max-w-3xl mx-auto space-y-4">
+          {faqs.map((item) => (
+            <details class="group rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition-colors hover:border-white/20 hover:bg-slate-900">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden select-none">
+                <span>{item.q}</span>
+                <span class="shrink-0 font-mono text-blue-400 transition-transform duration-300 group-open:rotate-45 text-lg">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed pt-3 border-t border-white/6">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+
+        <!-- Farklı bir sorunuz mu var? -->
+        <div class="mt-14 max-w-2xl mx-auto text-center rounded-3xl border border-white/8 bg-slate-900/40 p-8 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-white">
+            Aklınızdaki soru burada yok mu?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            İşletmenizin özel durumunu konuşmak için bize doğrudan ulaşabilirsiniz.
+          </p>
+          <div class="pt-2 flex flex-wrap justify-center gap-3">
+            <a
+              href="/iletisim"
+              class="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-colors"
+            >
+              Bize Soru Sorun →
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={faqSchema} />
+</Layout>

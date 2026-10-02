@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteCalculator from '../components/QuoteCalculator.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  title={`Hızlı Teklif Sihirbazı | ${SITE_CONFIG.siteName}`}
+  description="İşletmenizin ihtiyacı olan web sitesi ve dijital sistem kapsamını 4 adımda belirleyin, net teklif ve süre özeti alın."
+  canonical={`${SITE_CONFIG.siteUrl}/teklif`}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1">
+    <PageHero
+      title="İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin"
+      description="Sektörünüzü ve hedefinizi seçin; işletmenize en uygun çözümü, nelerin dahil olduğunu ve teslim süresini anında netleştirelim."
+      badge="İNTERAKTİF TEKLİF SİHİRBAZI"
+      currentPage="Teklif Al"
+    />
+
+    <!-- Teklif Sihirbazı Bileşeni -->
+    <QuoteCalculator hideHeader={true} />
+  </main>
+
+  <Footer />
+</Layout>

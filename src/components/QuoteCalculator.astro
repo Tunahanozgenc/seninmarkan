@@ -35,6 +35,12 @@ const GOALS = [
   }
 ];
 
+interface Props {
+  hideHeader?: boolean;
+}
+
+const { hideHeader = false } = Astro.props;
+
 const ADDON_MODULES = MODULE_ITEMS.filter(m => 
   ['coklu-dil', 'blog-haber', 'sepet', 'sms-bildirim', 'ozel-raporlama', 'gelismis-seo'].includes(m.id)
 );
@@ -44,25 +50,27 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
   id="teklif-hesapla"
   data-whatsapp-number={SITE_CONFIG.whatsappNumber}
   aria-labelledby="teklif-title"
-  class="is-revealed relative border-b border-white/8 py-16 sm:py-24 lg:py-28 bg-[#080d19]"
+  class={`is-revealed relative border-b border-white/8 ${hideHeader ? 'pt-4 pb-16 sm:pb-24' : 'py-16 sm:py-24 lg:py-28'} bg-[#080d19]`}
 >
   <Container>
     <!-- Section Başlık Alanı -->
-    <div class="mx-auto max-w-3xl text-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-        HIZLI TEKLİF SİHİRBAZI
-      </span>
-      <h2
-        id="teklif-title"
-        class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
-      >
-        İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin
-      </h2>
-      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve teslim süresini anında netleştirelim.
-      </p>
-    </div>
+    {!hideHeader && (
+      <div class="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
+        <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+          HIZLI TEKLİF SİHİRBAZI
+        </span>
+        <h2
+          id="teklif-title"
+          class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+        >
+          İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve teslim süresini anında netleştirelim.
+        </p>
+      </div>
+    )}
 
     <!-- 4-ADIMLI SİHİRBAZ KUTUSU -->
     <div class="mt-12 sm:mt-16 max-w-4xl mx-auto rounded-3xl border border-white/12 bg-slate-900/90 p-5 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md relative overflow-hidden">
@@ -523,13 +531,33 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         selectPackage(pkgId);
         currentStep = 3;
         updateView();
-        const section = document.getElementById('teklif-hesapla');
-        section?.scrollIntoView({ behavior: 'smooth' });
       }
     }) as EventListener);
 
-    // Initial setup
-    selectPackage('katalog');
+    // URL Query parametrelerini kontrol et (ör: ?package=isletme veya ?service=online-randevu)
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramPkg = urlParams.get('package');
+    const paramSvc = urlParams.get('service');
+
+    const serviceToPackage: Record<string, string> = {
+      'kurumsal-vitrin': 'vitrin',
+      'urun-katalogu': 'katalog',
+      'online-randevu': 'isletme',
+      'qr-menu': 'katalog',
+      'whatsapp-kopru': 'vitrin',
+      'yonetim-paneli': 'katalog'
+    };
+
+    if (paramPkg && packageData[paramPkg]) {
+      selectPackage(paramPkg);
+      currentStep = 3;
+    } else if (paramSvc && serviceToPackage[paramSvc]) {
+      selectPackage(serviceToPackage[paramSvc]);
+      currentStep = 3;
+    } else {
+      selectPackage('katalog');
+    }
+
     updateView();
   };
 

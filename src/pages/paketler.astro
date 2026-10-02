@@ -1,0 +1,293 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_CONFIG, PACKAGE_STARTING_PRICES } from '../config/site';
+import {
+  PACKAGES,
+  PACKAGE_COMPARISON_MATRIX,
+  type MatrixRow
+} from '../config/solutions';
+
+const DELIVERY_TIMES: Record<string, string> = {
+  vitrin: '5-7 iş günü',
+  katalog: '10-14 iş günü',
+  isletme: '14-21 iş günü',
+  ozel: 'Kapsama göre planlanır'
+};
+
+const guideItems = [
+  {
+    target: 'Sadece kurumsal tanıtım, Google Harita kaydı ve doğrudan WhatsApp iletişimi istiyorsanız:',
+    packageName: 'Dijital Vitrin (5-7 iş günü)',
+    packageId: 'vitrin'
+  },
+  {
+    target: 'Ürün veya hizmetlerinizi fotoğraflarla sergilemek, fiyat ve stokları telefonunuzdan yönetmek istiyorsanız:',
+    packageName: 'Katalog & Yönetim (10-14 iş günü)',
+    packageId: 'katalog'
+  },
+  {
+    target: 'Müşterilerinizin 7/24 boş saat dilimlerini görerek online randevu veya masa ayırtmasını istiyorsanız:',
+    packageName: 'İşletme Araçları (14-21 iş günü)',
+    packageId: 'isletme'
+  },
+  {
+    target: 'Özel iş akışlarınız, çoklu şubeniz veya harici muhasebe/ERP yazılım bağlantılarınız varsa:',
+    packageName: 'Özel Sistem (İhtiyaca göre)',
+    packageId: 'ozel'
+  }
+];
+---
+
+<Layout
+  title={`Çözüm Paketleri | ${SITE_CONFIG.siteName}`}
+  description="İşletmenizin ihtiyacına uygun web paketleri: Dijital Vitrin, Katalog & Yönetim, İşletme Araçları ve Özel Sistemler."
+  canonical={`${SITE_CONFIG.siteUrl}/paketler`}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1">
+    <PageHero
+      title="Pakette Ne Var, Ne Yok? Tamamen Net."
+      description="Her paketimizde teslim edilen maddeleri, yönetim yeteneklerini ve teslim sürelerini açıkça listeliyoruz."
+      badge="ŞEFFAF KAPSAMLAR"
+      currentPage="Paketler"
+    />
+
+    <!-- 4 Paket Kartı -->
+    <section class="py-14 sm:py-20 bg-[#090d19]">
+      <Container>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+          {PACKAGES.map((pkg) => {
+            const isPopular = pkg.id === 'katalog';
+            const price = PACKAGE_STARTING_PRICES[pkg.id];
+            const deliveryTime = DELIVERY_TIMES[pkg.id] || '5-7 iş günü';
+            const topDeliverables = pkg.deliverables.slice(0, 5);
+
+            return (
+              <div
+                id={`paket-${pkg.id}`}
+                class={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:border-blue-500/40 ${
+                  isPopular
+                    ? 'border-blue-500/50 bg-gradient-to-b from-blue-950/30 to-slate-900/90 shadow-xl shadow-blue-950/50 ring-1 ring-blue-500/30'
+                    : 'border-white/10 bg-slate-900/60'
+                }`}
+              >
+                {isPopular && (
+                  <div class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-md">
+                    En Çok Tercih Edilen
+                  </div>
+                )}
+
+                <div>
+                  <!-- Kart Başlık & Rozet -->
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">
+                      {pkg.badge}
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-mono text-slate-300">
+                      <Icon name="clock" class="h-3 w-3 text-blue-400" />
+                      {deliveryTime}
+                    </span>
+                  </div>
+
+                  <h2 class="mt-2 text-xl font-bold text-white">
+                    {pkg.name}
+                  </h2>
+
+                  <!-- Kimler İçin -->
+                  <p class="mt-2.5 text-xs text-slate-300 leading-relaxed min-h-[2.5rem]">
+                    {pkg.idealFor}
+                  </p>
+
+                  <!-- Fiyat Alanı -->
+                  <div class="mt-5 pb-5 border-b border-white/8">
+                    {price ? (
+                      <div>
+                        <span class="text-xs text-slate-400">Başlangıç</span>
+                        <div class="text-2xl font-extrabold text-white">{price}</div>
+                      </div>
+                    ) : (
+                      <div class="text-xs font-medium text-slate-300 bg-white/5 rounded-lg py-2 px-3 border border-white/5 text-center">
+                        Başlangıç Fiyatı İçin Görüşelim
+                      </div>
+                    )}
+                  </div>
+
+                  <!-- 5 Teslim Maddesi -->
+                  <div class="mt-5 space-y-2.5">
+                    <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-400">
+                      Neler Dahil?
+                    </div>
+                    <ul class="space-y-2">
+                      {topDeliverables.map((item) => (
+                        <li class="flex items-start gap-2 text-xs text-slate-200">
+                          <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span class="leading-tight">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-white/8 space-y-4">
+                  <!-- CTA Buton -->
+                  <a
+                    href={`/teklif?package=${pkg.id}`}
+                    class={`inline-flex h-11 w-full items-center justify-center rounded-xl text-xs font-semibold transition-all ${
+                      isPopular
+                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500'
+                        : 'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    Bu Paketle Teklif Hazırla
+                    <Icon name="arrow-right" class="h-3.5 w-3.5 ml-1.5" />
+                  </a>
+
+                  <!-- Tek Akordeon: Tüm Kapsam ve Detaylar -->
+                  <details class="group/details text-xs">
+                    <summary class="flex items-center justify-between cursor-pointer text-slate-400 hover:text-white transition-colors py-1 select-none list-none [&::-webkit-details-marker]:hidden font-medium">
+                      <span>Tüm kapsam ve detaylar</span>
+                      <Icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200 group-open/details:rotate-180" />
+                    </summary>
+
+                    <div class="mt-3 pt-3 border-t border-white/5 space-y-3.5 text-slate-300">
+                      <div>
+                        <div class="font-semibold text-white text-[11px] mb-1">Ne problemi çözer?</div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">{pkg.whatProblemSolves}</p>
+                      </div>
+
+                      <div>
+                        <div class="font-semibold text-white text-[11px] mb-1">Yönetim Kapsamı:</div>
+                        <ul class="space-y-1 text-[11px] text-slate-400">
+                          {pkg.managementScope.slice(0, 3).map((m) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-blue-400 shrink-0">•</span>
+                              <span>{m}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <div class="font-semibold text-white text-[11px] mb-1">Ayrı Planlananlar:</div>
+                        <ul class="space-y-1 text-[11px] text-slate-400">
+                          {pkg.excluded.slice(0, 3).map((ex) => (
+                            <li class="flex items-start gap-1.5">
+                              <span class="text-slate-500 shrink-0">–</span>
+                              <span>{ex}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <div class="font-semibold text-white text-[11px] mb-1">Mobil &amp; Ödeme:</div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">{pkg.mobileAppStatus}</p>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Hangi Paket Bana Uygun? (Kısa 4 Satır) -->
+        <div class="mt-14 max-w-4xl mx-auto rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
+              <Icon name="target" class="h-4 w-4" />
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Hangi Paket İşletmeniz İçin Uygun?
+            </h2>
+          </div>
+
+          <div class="space-y-3 pt-2 text-xs sm:text-sm text-slate-300">
+            {guideItems.map((guide) => (
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-white/5 bg-slate-950/40">
+                <span class="text-slate-300">{guide.target}</span>
+                <a
+                  href={`/teklif?package=${guide.packageId}`}
+                  class="font-semibold text-blue-400 hover:text-blue-300 shrink-0 inline-flex items-center gap-1"
+                >
+                  {guide.packageName} →
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Karşılaştırma Matrisi -->
+        <div class="mt-14 max-w-5xl mx-auto rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8">
+          <div class="mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              Tüm Paketleri Detaylı Karşılaştırın
+            </h2>
+            <p class="mt-1 text-xs text-slate-400">
+              Özelliklerin hangi pakette dahil veya opsiyonel olduğunu matriste inceleyin
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse min-w-[650px]">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-300">
+                  <th class="py-3 px-3 font-semibold">Özellik</th>
+                  <th class="py-3 px-3 text-center font-semibold">Dijital Vitrin</th>
+                  <th class="py-3 px-3 text-center font-semibold text-blue-400">Katalog &amp; Yönetim</th>
+                  <th class="py-3 px-3 text-center font-semibold">İşletme Araçları</th>
+                  <th class="py-3 px-3 text-center font-semibold">Özel Sistem</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                {PACKAGE_COMPARISON_MATRIX.map((row: MatrixRow) => (
+                  <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="py-3 px-3">
+                      <div class="font-medium text-white">{row.feature}</div>
+                      <div class="text-[11px] text-slate-400">{row.desc}</div>
+                    </td>
+                    {(['vitrin', 'katalog', 'isletme', 'ozel'] as const).map((col) => {
+                      const val = row[col];
+                      return (
+                        <td class="py-3 px-3 text-center">
+                          {val === 'included' && (
+                            <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                              <Icon name="check" class="h-3.5 w-3.5" />
+                              Dahil
+                            </span>
+                          )}
+                          {val === 'optional' && (
+                            <span class="text-amber-400/90 text-[11px] font-medium">
+                              Opsiyonel
+                            </span>
+                          )}
+                          {val === 'custom' && (
+                            <span class="text-blue-400 text-[11px] font-medium">
+                              Özel Mimari
+                            </span>
+                          )}
+                          {val === 'none' && (
+                            <span class="text-slate-600 font-mono text-sm">–</span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

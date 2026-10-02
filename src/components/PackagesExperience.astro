@@ -127,7 +127,7 @@ const DELIVERY_TIMES: Record<string, string> = {
             <div class="mt-6 pt-5 border-t border-white/8 space-y-4">
               <!-- CTA Buton -->
               <a
-                href={`#teklif-hesapla`}
+                href={`/teklif?package=${pkg.id}`}
                 data-package-select={pkg.id}
                 class={`inline-flex h-11 w-full items-center justify-center rounded-xl text-xs font-semibold transition-all ${
                   isPopular

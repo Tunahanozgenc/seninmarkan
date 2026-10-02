@@ -235,7 +235,7 @@ const menuHighlights = [
               name="phone"
               type="tel"
               required
-              placeholder="05XX XXX XX XX"
+              placeholder="0553 000 00 00"
               class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400"
             />
           </div>
@@ -319,7 +319,7 @@ const menuHighlights = [
         if (!name || !tel) return;
 
         const msg = `Merhaba, Riva Trattoria için masa rezervasyonu oluşturmak istiyorum:\n\nİsim: ${name}\nTelefon: ${tel}\nKişi Sayısı: ${guests}\nMasa Tercihi: ${table}\nTarih/Saat: ${date} ${time}\n\nMasa uygunluğunuzu teyit edebilir misiniz?`;
-        const waNum = form.getAttribute('data-whatsapp-number') || '905XXXXXXXXX';
+        const waNum = form.getAttribute('data-whatsapp-number') || '';
         transferBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
         statusBox.classList.remove('hidden');
         statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

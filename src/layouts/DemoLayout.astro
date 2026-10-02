@@ -185,7 +185,7 @@ const breadcrumbSchema = JSON.stringify({
 
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
-            href={`/?biz=${slug}&package=${suggestedPkg}#teklif-hesapla`}
+            href={`/teklif?biz=${slug}&package=${suggestedPkg}`}
             data-cta={`demo-adapt-${slug}`}
             class="rounded-xl bg-blue-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition-colors"
           >
@@ -212,11 +212,11 @@ const breadcrumbSchema = JSON.stringify({
           Bu demo sayfası; {sectorName} işletmelerinin dijital vitrin, ürün sergileme, WhatsApp sipariş ve randevu sistemlerini test etmesi amacıyla hazırlanmıştır.
         </p>
         <div class="pt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px]">
-          <a href="/#hizmetler" class="text-blue-400 hover:underline">Çözümlerimiz</a>
+          <a href="/hizmetler" class="text-blue-400 hover:underline">Hizmetlerimiz</a>
           <span class="text-slate-600">•</span>
-          <a href="/#paketler" class="text-blue-400 hover:underline">Paketler</a>
+          <a href="/paketler" class="text-blue-400 hover:underline">Paketler</a>
           <span class="text-slate-600">•</span>
-          <a href="/#teklif-hesapla" class="text-blue-400 hover:underline">Teklif Al</a>
+          <a href="/teklif" class="text-blue-400 hover:underline">Teklif Al</a>
           <span class="text-slate-600">•</span>
           <a href="/iletisim" class="text-blue-400 hover:underline">İletişim</a>
           <span class="text-slate-600">•</span>

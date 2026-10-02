@@ -1,0 +1,169 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const values = [
+  {
+    icon: 'sparkles' as const,
+    title: 'Özel Tasarım',
+    desc: 'Rastgele hazır şablonlar kullanmıyoruz. İşletmenizin sektörüne, kurumsal renklerine, vitrin zarafetine ve müşterinizin kullanım alışkanlığına özel arayüz inşa ediyoruz.'
+  },
+  {
+    icon: 'settings' as const,
+    title: 'Kolay Yönetim',
+    desc: 'Kodlama bilgisine ihtiyaç duymadan, ürünlerinizi, fiyatlarınızı ve fotoğraflarınızı telefonunuzdan bile kolayca güncelleyebileceğiniz sade Türkçe paneller teslim ediyoruz.'
+  },
+  {
+    icon: 'handshake' as const,
+    title: 'Şeffaf Süreç',
+    desc: 'Gizli maliyetler, karmaşık teknik sözleşmeler veya zorunlu aylık bakım abonelikleri yok. Neyin ne zaman teslim edileceğini baştan netleştirerek çalışıyoruz.'
+  }
+];
+
+const philosophy = [
+  {
+    step: '01',
+    title: 'Önce İhtiyacı Dinleriz',
+    desc: 'İşletmenizin gerçek problemini anlamadan tek satır kod yazmayız. Size gerekmeyen hiçbir modülü sürece dahil etmeyiz.'
+  },
+  {
+    step: '02',
+    title: 'Müşteri Odaklı Tasarlarız',
+    desc: 'Ziyaretçiyi uzun ve karmaşık menülerle boğmadan; doğrudan ürününüze, randevu takviminize veya WhatsApp hattınıza ulaştırırız.'
+  },
+  {
+    step: '03',
+    title: 'Sahiplik Tamamen Sizindir',
+    desc: 'Web siteniz, alan adınız ve yönetim erişimleriniz tamamen sizin mülkiyetinizde olur. Bir platforma bağımlı kalmazsınız.'
+  }
+];
+---
+
+<Layout
+  title={`Hakkımızda | ${SITE_CONFIG.siteName}`}
+  description="Senin Markan dijital ürün stüdyosu hakkında: yerel işletmeler için özel tasarım, kolay yönetim ve şeffaf çalışma anlayışımız."
+  canonical={`${SITE_CONFIG.siteUrl}/hakkimizda`}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1">
+    <PageHero
+      title="Esnafın ve Yerel İşletmelerin Dijital Ortağı"
+      description="Gereksiz teknik terimler ve hazır şablon siteler yerine; çalışan, güven veren ve doğrudan müşteriye bağlayan sistemler üretiyoruz."
+      badge="STÜDYO HİKAYESİ"
+      currentPage="Hakkımızda"
+    />
+
+    <!-- Hikaye ve Stüdyo Yaklaşımı -->
+    <section class="py-14 sm:py-20 bg-[#090d19]">
+      <Container>
+        <div class="max-w-4xl mx-auto space-y-12">
+          
+          <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-10 space-y-5">
+            <h2 class="text-xl sm:text-2xl font-bold text-white">
+              Neden Buradayız?
+            </h2>
+            <div class="space-y-4 text-xs sm:text-sm leading-relaxed text-slate-300">
+              <p>
+                Senin Markan; kalabalık ajans toplantıları, anlaşılmaz teknik terimler ve hazır şablon sitelerin yarattığı hayal kırıklıklarına karşı kuruldu. Türkiye’deki esnafın ve yerel işletmelerin dijitalde büyümesi için gereksiz süslere değil, çalışan ve güven veren sistemlere ihtiyacı var.
+              </p>
+              <p>
+                Biz bir "şablon satıcısı" değiliz. Bir kuyumcunun vitrin zarafetini, bir yöresel üreticinin doğallığını veya bir berberin randevu disiplinini doğrudan ekrana yansıtan butik bir dijital ürün stüdyosuyuz.
+              </p>
+              <p>
+                Hedefimiz çok net: Müşterilerinizin size internetten güvenle ulaşmasını sağlamak ve aracı komisyon platformlarına bağımlı kalmadan kendi markanızı büyütmenize destek olmak.
+              </p>
+            </div>
+
+            <!-- Stüdyo Kurucusu Bilgi Alanı (Fotoğrafsız / Metin Odaklı) -->
+            <div class="pt-4 border-t border-white/8 flex flex-wrap items-center gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-sm">
+                SM
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-white">{SITE_CONFIG.founderRole}</div>
+                <div class="text-xs text-slate-400">{SITE_CONFIG.founderTitle}</div>
+              </div>
+              <div class="hidden sm:block h-6 w-px bg-white/10 mx-2"></div>
+              <div class="flex items-center gap-1.5 text-xs text-emerald-400">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span>{SITE_CONFIG.statusBadge}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Temel Değerimiz -->
+          <div class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2 class="text-xl sm:text-2xl font-bold text-white">
+                Çalışma İlkelerimiz
+              </h2>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400">
+                Tüm projelerimizde taviz vermeden uyguladığımız 3 temel standart:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {values.map((val) => (
+                <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-6 space-y-3 hover:border-blue-500/30 transition-all">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
+                    <Icon name={val.icon} class="h-5 w-5" />
+                  </div>
+                  <h3 class="text-base font-bold text-white">{val.title}</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">{val.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Nasıl Çalışıyoruz Felsefesi -->
+          <div class="rounded-3xl border border-white/10 bg-slate-900/40 p-6 sm:p-10 space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-white text-center">
+              Üretim Felsefemiz
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+              {philosophy.map((item) => (
+                <div class="space-y-2">
+                  <span class="font-mono text-2xl font-bold text-blue-400 block">{item.step}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-white">{item.title}</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center pt-4">
+            <h2 class="text-xl font-bold text-white">İşletmeniz için ne yapabileceğimizi konuşalım</h2>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300">
+              Kısa bir tanışma görüşmesiyle işletmenize en uygun dijital adımı birlikte planlayalım.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href="/iletisim"
+                class="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+              >
+                İletişime Geçin
+              </a>
+              <a
+                href="/teklif"
+                class="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-colors"
+              >
+                Hızlı Ön Analiz Al →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

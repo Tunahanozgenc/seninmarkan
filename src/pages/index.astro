@@ -3,19 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
-import DemoShowcase from '../components/DemoShowcase.astro';
+import HeroMock from '../components/HeroMock.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
-import PackagesExperience from '../components/PackagesExperience.astro';
-import QuoteCalculator from '../components/QuoteCalculator.astro';
+import DemoShowcase from '../components/DemoShowcase.astro';
+import PackagesSummary from '../components/PackagesSummary.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import AboutStudio from '../components/AboutStudio.astro';
-import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 ---
 
 <Layout
-  title="Senin Markan | Yerel İşletmelere Özel Premium Web Siteleri ve Dijital Sistemler"
-  description="Türkiye'deki yerel işletmelere özel modern web siteleri, randevu sistemleri, WhatsApp entegrasyonu ve yönetim panelleri sunan dijital çözüm platformu."
+  title="Senin Markan | Yerel İşletmelere Özel Web Sitesi, Sipariş ve Randevu Sistemi"
+  description="Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar esnaf ve yerel işletmelere özel modern dijital sistemler."
 >
   <Header />
 
@@ -26,43 +25,43 @@ import FinalCta from '../components/FinalCta.astro';
       aria-labelledby="hero-title"
       class="relative overflow-hidden border-b border-white/8 py-10 sm:py-16 lg:py-20"
     >
-      <!-- Arka plan için çok hafif, dikkat dağıtmayan zarif zemin derinliği -->
+      <!-- Arka plan için çok hafif, dikkat dağıtmayan zemin derinliği -->
       <div
         class="pointer-events-none absolute -top-40 right-1/4 -z-10 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl"
         aria-hidden="true"
       ></div>
 
       <Container>
-        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-          <!-- Sol Kolon: Metin Hiyerarşisi ve CTA -->
-          <div
-            id="hero-content-col"
-            class="flex flex-col items-start lg:col-span-7 transition-opacity duration-150"
-            style="opacity: var(--scroll-opacity, 1);"
-          >
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Sol Kolon: Metin Hiyerarşisi ve Aksiyon Butonları -->
+          <div class="flex flex-col items-start lg:col-span-7">
             <!-- Üst Küçük Label -->
-            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400 hero-anim-label">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-              ESNAF VE YEREL İŞLETMELERE ÖZEL
+            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
+              ESNAF VE YEREL İŞLETMELER İÇİN
             </div>
 
-            <!-- Ana Başlık (Somut Vaat) -->
+            <!-- Ana Başlık (H1) -->
             <h1
               id="hero-title"
-              class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-5xl xl:text-[3.25rem] xl:leading-[1.12] hero-anim-title"
+              class="mt-4 font-extrabold tracking-tight text-white"
+              style="font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; max-width: 18ch;"
             >
-              Esnafın WhatsApp'a bağlı web sitesi. 5-7 iş gününde yayında.
+              İşletmenize özel web sitesi, sipariş ve randevu sistemi.
             </h1>
 
             <!-- Alt Açıklama (Max 2 Satır) -->
-            <p class="mt-4 text-sm sm:text-lg leading-relaxed text-slate-300 hero-anim-desc max-w-xl">
-              Aracı komisyonu ödemeden doğrudan WhatsApp'tan sipariş ve randevu alın. Hızlı ve modern web sitenizle müşterilerinize 7/24 profesyonelce ulaşın.
+            <p
+              class="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-slate-300"
+              style="max-width: 54ch;"
+            >
+              Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar işletmenizin ihtiyacına göre tasarlıyor ve kuruyoruz. Sistem sizin olur, aracı platforma bağımlı kalmazsınız.
             </p>
 
             <!-- Aksiyon Butonları (Primary & Secondary CTA) -->
-            <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 hero-anim-cta">
+            <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
               <a
-                href="#teklif-hesapla"
+                href="/teklif"
                 data-cta="hero-free-analysis"
                 class="btn-primary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-all"
               >
@@ -70,138 +69,60 @@ import FinalCta from '../components/FinalCta.astro';
               </a>
 
               <a
-                href="#demolar"
-                data-cta="hero-view-demos"
+                href="/hizmetler"
+                data-cta="hero-view-services"
                 class="btn-secondary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 transition-all"
               >
-                Demoları Gör
+                Neler Yapıyoruz
               </a>
             </div>
 
-            <!-- Tek Satır Bilgilendirme (Rozet ve kutu yok) -->
+            <!-- Tek Satır Bilgilendirme Metni -->
             <p class="mt-5 text-xs sm:text-sm font-medium text-slate-400">
-              5-7 iş gününde yayında • WhatsApp'a bağlı • Mobil uyumlu
+              Vitrin • Katalog • Sipariş • Randevu • Ödeme • Özel Sistem
             </p>
           </div>
 
-          <!-- Sağ Kolon: Sade Telefon Çerçevesi İçinde Demo -->
+          <!-- Sağ Kolon: MİVA ARTISAN HTML/CSS Mockup -->
           <div class="w-full lg:col-span-5 flex justify-center lg:justify-end">
-            <div
-              id="hero-mockup-parallax"
-              class="relative w-full max-w-[230px] sm:max-w-[270px] lg:max-w-[310px] hero-phone-float"
-            >
-              <!-- Telefon Çerçevesi (Sade, ince çerçeve, sıfır boşluk) -->
-              <div class="relative rounded-[40px] border-[4px] border-slate-700/80 bg-slate-950 p-1.5 shadow-2xl shadow-blue-950/40 ring-1 ring-white/10">
-                <!-- Üst Çentik / Hoparlör -->
-                <div class="relative z-20 flex justify-center pb-2 pt-1">
-                  <div class="h-3.5 w-20 rounded-full bg-slate-900 border border-white/10"></div>
-                </div>
-
-                <!-- Ekran Görseli (Eager AVIF/WebP, 390x844 oranında) -->
-                <div class="overflow-hidden rounded-[30px] bg-slate-900 aspect-[390/844] relative">
-                  <picture>
-                    <source srcset="/demos/hero-phone.avif" type="image/avif" />
-                    <source srcset="/demos/hero-phone.webp" type="image/webp" />
-                    <img
-                      src="/demos/hero-phone.webp"
-                      alt="Senin Markan WhatsApp Bağlantılı Mobil Web Sitesi Demosu"
-                      width="390"
-                      height="844"
-                      loading="eager"
-                      fetchpriority="high"
-                      decoding="async"
-                      class="h-full w-full object-cover object-top"
-                    />
-                  </picture>
-                </div>
-
-                <!-- Alt Çizgi / Home Bar -->
-                <div class="mt-2 flex justify-center pb-1">
-                  <div class="h-1 w-24 rounded-full bg-slate-700/80"></div>
-                </div>
-              </div>
-            </div>
+            <HeroMock />
           </div>
         </div>
       </Container>
     </section>
 
-    <!-- Hero Desktop Parallax Script (Vanilla, Passive, rAF, Reduced-Motion Safe) -->
-    <script>
-      const initHeroParallax = () => {
-        if (typeof window === 'undefined') return;
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-
-        if (prefersReducedMotion || !isDesktop) return;
-
-        const hero = document.getElementById('hero');
-        const parallaxMockup = document.getElementById('hero-mockup-parallax');
-        const contentCol = document.getElementById('hero-content-col');
-
-        if (!hero || !parallaxMockup) return;
-
-        let ticking = false;
-
-        const handleParallaxScroll = () => {
-          const rect = hero.getBoundingClientRect();
-          const heroHeight = rect.height;
-
-          if (rect.bottom > 0 && rect.top <= 0) {
-            const progress = Math.min(Math.max(-rect.top / heroHeight, 0), 1);
-            parallaxMockup.style.setProperty('--scroll-translate', `${progress * 24}px`);
-            if (contentCol) {
-              contentCol.style.setProperty('--scroll-opacity', `${1 - progress * 0.12}`);
-            }
-          } else if (rect.top > 0) {
-            parallaxMockup.style.setProperty('--scroll-translate', '0px');
-            if (contentCol) {
-              contentCol.style.setProperty('--scroll-opacity', '1');
-            }
-          }
-          ticking = false;
-        };
-
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (!ticking) {
-              window.requestAnimationFrame(handleParallaxScroll);
-              ticking = true;
-            }
-          },
-          { passive: true }
-        );
-      };
-
-      initHeroParallax();
-      document.addEventListener('astro:page-load', initHeroParallax);
-    </script>
-
-    <!-- SECTION 2: CANLI DEMO VİTRİNİ -->
-    <DemoShowcase />
-
-    <!-- SECTION 3: SEKTÖR / ÇÖZÜM ÖZETİ (6 Çözüm Tek Kompakt Grid / Akordeon) -->
+    <!-- SECTION 2: NELER YAPIYORUZ (6 Kompakt Çözüm Kartı) -->
     <ServicesStorytelling />
 
-    <!-- SECTION 4: PAKETLER DENEYİMİ -->
-    <PackagesExperience />
+    <!-- SECTION 3: DEMOLAR (6 Kart Yatay Kaydırmalı) -->
+    <DemoShowcase />
 
-    <!-- SECTION 5: SÜREÇ (4 Adımlı Yalın Akış) -->
+    <!-- SECTION 4: PAKETLER ÖZETİ (4 Kart) -->
+    <PackagesSummary />
+
+    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (4 Adım Kısa) -->
     <HowItWorks />
 
-    <!-- SECTION 6: HAKKIMIZDA & GÜVEN (Birleştirilmiş) -->
+    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (3-4 Cümle) -->
     <AboutStudio />
 
-    <!-- SECTION 7: TEKLİF HESAPLAMA & SİHİRBAZ (4 Adım) -->
-    <QuoteCalculator />
-
-    <!-- SECTION 8: SSS (SIKÇA SORULAN SORULAR) -->
-    <Faq />
-
-    <!-- SECTION 9: FINAL CTA -->
+    <!-- SECTION 7: FINAL CTA -->
     <FinalCta />
   </main>
 
   <Footer />
+
+  <!-- Eski hash linkleri için /teklif yönlendirmesi -->
+  <script is:inline>
+    (function () {
+      function checkLegacyHash() {
+        if (window.location.hash && window.location.hash.indexOf('teklif-hesapla') !== -1) {
+          var search = window.location.search || '';
+          window.location.replace('/teklif' + search);
+        }
+      }
+      checkLegacyHash();
+      window.addEventListener('hashchange', checkLegacyHash);
+    })();
+  </script>
 </Layout>
