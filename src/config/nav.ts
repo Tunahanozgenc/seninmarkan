@@ -269,7 +269,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     category: 'Hizmetler',
     href: '/hizmetler#kurumsal-vitrin',
     icon: 'layout',
-    keywords: ['kurumsal site', 'seo', 'hizli site', 'google harita']
+    keywords: ['sablon tasarim', 'kurumsal site', 'seo', 'hizli site']
   },
   {
     id: 's-katalog',
@@ -325,7 +325,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     category: 'Demolar',
     href: '/demolar/berber',
     icon: 'scissors',
-    keywords: ['kuafor', 'tras', 'sac']
+    keywords: ['ıslak tras', 'kuafor', 'sac']
   },
   {
     id: 'd-restoran',

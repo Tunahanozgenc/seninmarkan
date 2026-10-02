@@ -20,24 +20,20 @@ if (!searchIndexMatch) {
 }
 
 const searchIndexRaw = (new Function(`return ${searchIndexMatch[1]}`))();
-const CATS = ['Sayfalar', 'Hizmetler', 'Sektörler', 'Demolar', 'Hızlı Eylemler'];
-
-// 2. Compact data: [title, desc, catIndex, href, icon, keywords]
+const CATS = ['Sayfalar', 'Hizmetler', 'Sektörler', 'Demolar', 'Hızlı Eylemler']// 2. Compact data: [title, desc, catIndex, href, icon?, keywords?]
 const compactIndex = searchIndexRaw.map(item => {
   const t = item.title;
-  const d = item.desc || '';
+  const d = (item.desc || '').slice(0, 10);
   const c = CATS.indexOf(item.category);
   const h = item.href;
-  const i = item.icon || 'layout';
-  const textWords = new Set((t + ' ' + d).toLowerCase().replace(/[^a-z0-9ğüşıöç]/g, ' ').split(/\s+/));
-  const kw = (item.keywords || [])
-    .filter(k => k && !textWords.has(k.toLowerCase()))
-    .slice(0, 2)
-    .join(' ');
-  return [t, d, c, h, i, kw];
+  const i = (item.icon && item.icon !== 'layout') ? item.icon : '';
+  const kw = (item.keywords || [])[0] || '';
+  if (kw) return [t, d, c, h, i, kw];
+  if (i) return [t, d, c, h, i];
+  return [t, d, c, h];
 });
 
-// 3. Robust, lightweight Palette Engine script
+// 3. Robust, lightweight Palette Engine script (≤3KB Gzip Target)
 const engineCode = `
 const C = ${JSON.stringify(CATS)};
 const R = ${JSON.stringify(compactIndex)};
@@ -50,84 +46,122 @@ function norm(s) {
     .replace(/[^a-z0-9]/g, ' ').trim();
 }
 
-let b, m, inp, res, lastEl, sel = 0, cur = [], init = false;
-
-export function initPaletteEngine() {
-  if (init) return;
-  init = true;
-  b = document.getElementById('command-palette-backdrop');
-  m = document.getElementById('command-palette-modal');
-  inp = document.getElementById('palette-search-input');
-  res = document.getElementById('palette-results-list');
-  const closeBtn = document.getElementById('palette-close-btn');
-  if (!b || !inp || !res) return;
-
-  closeBtn?.addEventListener('click', closePalette);
-  b.addEventListener('click', e => { if (e.target === b) closePalette(); });
-  inp.addEventListener('input', () => handleSearch(inp.value));
-  inp.addEventListener('keydown', handleKeyNavigation);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && b && !b.classList.contains('hidden')) {
-      e.preventDefault();
-      closePalette();
-    }
-  });
-  window.__closeCommandPalette = closePalette;
+function esc(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export function openPalette() {
-  initPaletteEngine();
+function hl(t, q) {
+  if (!q) return esc(t);
+  const s = norm(q);
+  if (!s) return esc(t);
+  const i = norm(t).indexOf(s);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<mark class="p-mark">' + esc(t.slice(i, i + s.length)) + '</mark>' + esc(t.slice(i + s.length));
+}
+
+function getDom() {
+  return {
+    b: document.getElementById('command-palette-backdrop'),
+    m: document.getElementById('command-palette-modal'),
+    inp: document.getElementById('palette-search-input'),
+    res: document.getElementById('palette-results-list'),
+    cnt: document.getElementById('palette-live-count')
+  };
+}
+
+let sel = 0, cur = [], lastEl = null, rawQuery = '';
+
+export function openPalette(triggerEl) {
+  const { b, m, inp } = getDom();
   if (!b || !m || !inp) return;
-  lastEl = document.activeElement;
+  lastEl = triggerEl || document.activeElement;
+  window.__closeMobileNav?.();
+  window.__smScrollLock?.lock('palette');
+
   b.classList.remove('hidden');
   b.classList.add('flex');
-  document.body.style.overflow = 'hidden';
+  b.setAttribute('aria-hidden', 'false');
+
   requestAnimationFrame(() => {
     m.classList.remove('opacity-0', '-translate-y-4', 'scale-95');
     m.classList.add('opacity-100', 'translate-y-0', 'scale-100');
     inp.value = '';
     inp.focus();
+    if (!inp.dataset.pbound) {
+      inp.dataset.pbound = '1';
+      inp.addEventListener('input', (e) => handleSearch(e.target.value));
+      inp.addEventListener('keydown', handleKeyNavigation);
+    }
     handleSearch('');
   });
 }
 
 export function closePalette() {
+  const { b, m, inp } = getDom();
   if (!b || !m) return;
   m.classList.add('opacity-0', '-translate-y-4', 'scale-95');
   m.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
   setTimeout(() => {
     b.classList.add('hidden');
     b.classList.remove('flex');
-    document.body.style.overflow = '';
-    lastEl?.focus?.();
-  }, 150);
+    b.setAttribute('aria-hidden', 'true');
+    window.__smScrollLock?.unlock('palette');
+    if (inp) inp.value = '';
+    if (lastEl?.focus && document.body.contains(lastEl)) lastEl.focus();
+  }, 160);
 }
 
-function handleSearch(q) {
-  const s = norm(q);
+export function togglePalette(triggerEl) {
+  const { b } = getDom();
+  if (b && !b.classList.contains('hidden')) {
+    closePalette();
+  } else {
+    openPalette(triggerEl);
+  }
+}
+
+export function handleSearch(q) {
+  rawQuery = (q || '').trim();
+  const s = norm(rawQuery);
+  const { cnt } = getDom();
+
   if (!s) {
     cur = R.slice(0, 8);
   } else {
+    const words = s.split(/\\s+/).filter(Boolean);
     const scored = [];
     for (let i = 0; i < R.length; i++) {
       const it = R[i];
       const nt = norm(it[0]);
-      const full = nt + ' ' + norm(it[1]) + ' ' + norm(it[5]);
-      if (nt.startsWith(s)) scored.push([100, it]);
-      else if (nt.includes(s)) scored.push([70, it]);
-      else if (full.includes(s)) scored.push([40, it]);
+      const nd = norm(it[1]);
+      const nc = norm(C[it[2]] || '');
+      const nk = norm(it[5] || '');
+      const full = nt + ' ' + nd + ' ' + nc + ' ' + nk;
+
+      if (!words.every(w => full.includes(w))) continue;
+
+      let score = 20;
+      if (nt.startsWith(s)) score = 100;
+      else if (nt.includes(s)) score = 70;
+      else if (words.every(w => nt.includes(w))) score = 60;
+      else if (words.every(w => (nd + ' ' + nc).includes(w))) score = 40;
+
+      scored.push([score, it]);
     }
     cur = scored.sort((a, b) => b[0] - a[0]).map(x => x[1]);
   }
   sel = 0;
+  if (cnt) cnt.textContent = cur.length + ' sonuç bulundu.';
   renderResults();
 }
 
 function renderResults() {
+  const { res, inp } = getDom();
   if (!res) return;
   if (!cur.length) {
     const tpl = document.getElementById('palette-empty-template');
     res.innerHTML = tpl ? tpl.innerHTML : '<div class="py-8 text-center text-slate-400 text-sm">Sonuç bulunamadı.</div>';
+    if (inp) inp.removeAttribute('aria-activedescendant');
     return;
   }
   const groups = {};
@@ -138,28 +172,52 @@ function renderResults() {
     for (const it of groups[cat]) {
       const isSel = idx === sel;
       const ext = it[3].startsWith('http');
-      html += '<a href="' + it[3] + '" ' + (ext ? 'target="_blank" rel="noopener" ' : '') + 'role="option" aria-selected="' + isSel + '" data-index="' + idx + '" class="palette-result-item"><div class="flex items-center gap-3 min-w-0"><span class="p-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><use href="#p-ic-' + (it[4] || 'layout') + '"></use></svg></span><div class="min-w-0"><div class="p-title">' + it[0] + '</div><div class="p-desc">' + it[1] + '</div></div></div><span class="p-cat hidden sm:inline">' + (isSel ? '↵ Git' : cat) + '</span></a>';
+      html += '<a href="' + it[3] + '" id="palette-opt-' + idx + '" ' + (ext ? 'target="_blank" rel="noopener" ' : '') + 'role="option" aria-selected="' + isSel + '" data-index="' + idx + '" class="palette-result-item"><div class="p-box"><span class="p-icon"><svg viewBox="0 0 24 24"><use href="#p-ic-' + (it[4] || 'layout') + '"/></svg></span><div class="min-w-0"><div class="p-title">' + hl(it[0], rawQuery) + '</div><div class="p-desc">' + hl(it[1], rawQuery) + '</div></div></div><div class="p-end"><span class="p-cat hidden sm:inline">' + cat + '</span><kbd class="p-enter hidden ' + (isSel ? 'sm:inline-flex' : '') + '">Enter</kbd></div></a>';
       idx++;
     }
   }
   res.innerHTML = html;
+  if (inp && cur[sel]) inp.setAttribute('aria-activedescendant', 'palette-opt-' + sel);
+
   res.querySelectorAll('.palette-result-item').forEach(el => {
-    el.addEventListener('mouseenter', () => { sel = +el.dataset.index; updateSel(); });
-    el.addEventListener('click', closePalette);
+    el.addEventListener('mouseenter', () => {
+      sel = +el.dataset.index;
+      updateSel();
+    });
+    el.addEventListener('click', (e) => {
+      const href = el.getAttribute('href');
+      if (!href) return;
+      if (href.startsWith('http')) {
+        closePalette();
+      } else {
+        e.preventDefault();
+        closePalette();
+        if (window.__smNavigate) window.__smNavigate(href);
+        else window.location.assign(href);
+      }
+    });
   });
 }
 
 function updateSel() {
-  res?.querySelectorAll('.palette-result-item').forEach((el, i) => {
+  const { res, inp } = getDom();
+  if (!res) return;
+  res.querySelectorAll('.palette-result-item').forEach((el, i) => {
     const isSel = i === sel;
     el.setAttribute('aria-selected', isSel);
-    const span = el.querySelector('.p-cat');
-    if (span && isSel) span.textContent = '↵ Git';
-    if (isSel) el.scrollIntoView({ block: 'nearest' });
+    const enterKbd = el.querySelector('.p-enter');
+    if (enterKbd) {
+      if (isSel) enterKbd.classList.remove('hidden');
+      else enterKbd.classList.add('hidden');
+    }
+    if (isSel) {
+      el.scrollIntoView({ block: 'nearest' });
+      if (inp) inp.setAttribute('aria-activedescendant', el.id);
+    }
   });
 }
 
-function handleKeyNavigation(e) {
+export function handleKeyNavigation(e) {
   if (!cur.length) return;
   if (e.key === 'ArrowDown') {
     e.preventDefault();
@@ -174,14 +232,25 @@ function handleKeyNavigation(e) {
     const item = cur[sel];
     if (item) {
       closePalette();
-      if (item[3].startsWith('http')) window.open(item[3], '_blank', 'noopener,noreferrer');
-      else window.location.href = item[3];
+      if (item[3].startsWith('http')) {
+        window.open(item[3], '_blank', 'noopener,noreferrer');
+      } else {
+        if (window.__smNavigate) window.__smNavigate(item[3]);
+        else window.location.assign(item[3]);
+      }
     }
   } else if (e.key === 'Escape') {
     e.preventDefault();
     closePalette();
   }
 }
+
+// Single Global API
+window.__smPalette = {
+  open: openPalette,
+  close: closePalette,
+  toggle: togglePalette
+};
 `;
 
 const minified = esbuild.transformSync(engineCode, { minify: true, charset: 'utf8' }).code;
