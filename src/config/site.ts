@@ -50,6 +50,11 @@ export const PHONE_TEL = '+905538119961'; // TODO: tel: linki için
 export const SITE_URL = 'https://seninmarkan.vercel.app';
 export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
 
+// Stüdyo Durumu ve Opsiyonel Üst Duyuru Barı
+export const AVAILABLE_FOR_PROJECTS: boolean = true;
+export const ANNOUNCEMENT: { text: string; href: string } | null = null;
+export const WHATSAPP_URL: string = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba, web projesi hakkında bilgi almak istiyorum.')}`;
+
 // Web3Forms — ücretsiz iletişim formu servisi (https://web3forms.com)
 // Ortam değişkeni yoksa form güvenli bir şekilde WhatsApp/mailto fallback'ine geçer.
 export const WEB3FORMS_KEY = (typeof process !== 'undefined' && process.env?.WEB3FORMS_ACCESS_KEY) ||

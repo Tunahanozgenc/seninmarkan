@@ -617,8 +617,8 @@ html.js-ready .reveal.is-revealed {
 /* ==========================================================================
    UTILITY FIXES & DETAILS RESET
    ========================================================================== */
-.hidden {
-  display: none !important;
+:where(.hidden) {
+  display: none;
 }
 
 details:not([open]) > :not(summary) {
@@ -660,4 +660,26 @@ details:not([open]) > :not(summary) {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   YÜZEN HEADER & SIFIR CLS BOŞLUK ALTYAPISI
+   ========================================================================== */
+:root {
+  --header-h: 68px;
+  --announce-h: 0px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-h: 60px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h, 68px) + var(--announce-h, 0px) + 24px);
+}
+
+#main-content {
+  padding-top: calc(var(--header-h, 68px) + var(--announce-h, 0px) + 20px);
 }
