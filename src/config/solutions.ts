@@ -187,7 +187,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
     ],
     ctaText: 'Web Çözümünü İnceleyin',
     demoRoute: '/demolar',
-    demoLabel: 'Canlı Demoları Gör',
+    demoLabel: 'Örnek Demoları Gör',
     type: 'website'
   },
   {
@@ -1013,9 +1013,9 @@ export const DEMO_ITEMS: DemoItem[] = [
     category: 'vitrin',
     badge: 'Lüks & Zanaat',
     badgeColor: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
-    description: 'Sertifikalı pırlantalar, 22 ayar altın bilezikler, canlı altın kuru göstergesi ve WhatsApp VIP teklif hattı.',
-    highlights: ['Lüks Vitrin Arayüzü', 'WhatsApp VIP Danışma', 'Showroom Randevu Modülü'],
-    featuresInDemo: ['Ürün vitrini', 'WhatsApp danışma', 'Canlı altın piyasası', 'Showroom randevu talebi'],
+    description: 'Sertifikalı pırlantalar, 22 ayar altın bilezikler, altın kuru göstergesi (örnek veri) ve özel randevu sistemi.',
+    highlights: ['Lüks Vitrin Arayüzü', 'Özel Danışma', 'Showroom Randevu Modülü'],
+    featuresInDemo: ['Ürün vitrini', 'Özel danışma formu', 'Örnek altın piyasa verisi', 'Showroom randevu talebi'],
     route: '/demolar/kuyumcu',
     icon: 'gem'
   },
