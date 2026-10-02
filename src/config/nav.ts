@@ -52,7 +52,7 @@ export const NAV_ORDER: NavItem[] = [
   { id: 'home', label: 'Ana Sayfa', href: '/', desc: 'Senin Markan vitrin ve genel bakış' },
   { id: 'hizmetler', label: 'Hizmetler', href: '/hizmetler', desc: 'İşletmenizi büyüten 6 temel dijital çözüm', hasDropdown: true },
   { id: 'paketler', label: 'Paketler', href: '/paketler', desc: 'Net kapsamlı anahtar teslim paketler' },
-  { id: 'demolar', label: 'Demolar', href: '/demolar', desc: 'Farklı sektörlere özel 6 canlı demo', hasDropdown: true },
+  { id: 'demolar', label: 'Demolar', href: '/demolar', desc: 'Farklı sektörlere özel 6 örnek demo', hasDropdown: true },
   { id: 'surec', label: 'Süreç', href: '/surec', desc: '4 adımlı şeffaf teslim modeli' },
   { id: 'hakkimizda', label: 'Hakkımızda', href: '/hakkimizda', desc: 'Stüdyo hikayesi ve yaklaşımımız' },
   { id: 'iletisim', label: 'İletişim', href: '/iletisim', desc: 'Doğrudan iletişim ve proje ön görüşmesi' },
@@ -114,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 /**
- * 6 Sektörel Canlı Demo Deneyimi
+ * 6 Sektörel Örnek Demo Deneyimi
  */
 export const SECTORS: SectorItem[] = [
   {
@@ -208,12 +208,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     id: 'p-demolar',
-    title: 'Canlı Demo Merkezi',
-    desc: '6 sektör için çalışan canlı demolar',
+    title: 'Örnek Demo Merkezi',
+    desc: '6 sektör için hazırlanmış örnek demolar',
     category: 'Sayfalar',
     href: '/demolar',
     icon: 'smartphone',
-    keywords: ['ornekler', 'canli demo', 'ornek site']
+    keywords: ['ornekler', 'ornek demo', 'ornek site']
   },
   {
     id: 'p-surec',
@@ -384,12 +384,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: ['fiyat al', 'basla', 'proje']
   },
   {
-    id: 'act-wa',
-    title: "WhatsApp'tan Doğrudan Yaz",
-    desc: 'Stüdyo ekibine soru sorun',
+    id: 'act-iletisim',
+    title: 'Teklif Formu',
+    desc: 'İletişim formu ile talep iletin',
     category: 'Hızlı Eylemler',
-    href: 'https://wa.me/905538119961',
-    icon: 'whatsapp',
-    keywords: ['mesaj at', 'canli destek']
+    href: '/iletisim',
+    icon: 'info',
+    keywords: ['iletisim', 'mesaj', 'form']
   }
 ];

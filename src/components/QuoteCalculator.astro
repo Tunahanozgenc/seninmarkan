@@ -6,7 +6,7 @@ import {
   PACKAGES,
   MODULE_ITEMS
 } from '../config/solutions';
-import { buildWhatsAppUrl, SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
 
 const GOALS = [
   {
@@ -48,7 +48,6 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
 
 <section
   id="teklif-hesapla"
-  data-whatsapp-number={SITE_CONFIG.whatsappNumber}
   aria-labelledby="teklif-title"
   class={`is-revealed relative border-b border-white/8 ${hideHeader ? 'pt-4 pb-16 sm:pb-24' : 'py-16 sm:py-24 lg:py-28'} bg-[#080d19]`}
 >
@@ -240,7 +239,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       <div id="step-4" class="wizard-step hidden space-y-6">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-white">Kapsam Özeti Hazır</h3>
-          <p class="text-xs text-slate-400 mt-1">Talebinizi doğrudan WhatsApp üzerinden iletebilir veya kopyalayabilirsiniz.</p>
+          <p class="text-xs text-slate-400 mt-1">Aşağıdaki formu doldurun, en kısa sürede size dönüş yapalım.</p>
         </div>
 
         <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-5 space-y-4">
@@ -263,27 +262,96 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a
-              id="wizard-whatsapp-btn"
-              href={buildWhatsAppUrl('Merhaba, web sitesi teklifi almak istiyorum.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 hover:bg-emerald-500 transition-all gap-2"
-            >
-              <Icon name="whatsapp" class="h-4 w-4" />
-              <span>WhatsApp İle Gönder</span>
-            </a>
+          <!-- Mini İletişim Formu -->
+          <form
+            id="wizard-contact-form"
+            novalidate
+            class="space-y-3"
+          >
+            <!-- Honeypot -->
+            <input type="text" name="botfield" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <!-- Hidden: access key & scope -->
+            <input type="hidden" name="access_key" id="wizard-access-key" value="" />
+            <input type="hidden" name="selected_scope" id="wizard-scope-hidden" value="" />
+            <input type="hidden" name="subject" value="Senin Markan – Yeni Teklif Talebi" />
 
-            <button
-              type="button"
-              id="wizard-copy-btn"
-              class="inline-flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all gap-2 cursor-pointer"
-            >
-              <Icon name="check" class="h-4 w-4" />
-              <span id="copy-btn-text">Özeti Kopyala</span>
-            </button>
-          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="wizard-name" class="block text-[11px] font-medium text-slate-300 mb-1">Ad Soyad <span class="text-rose-400">*</span></label>
+                <input
+                  type="text"
+                  id="wizard-name"
+                  name="name"
+                  required
+                  maxlength="80"
+                  autocomplete="name"
+                  inputmode="text"
+                  placeholder="Ad Soyad"
+                  class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+                />
+              </div>
+              <div>
+                <label for="wizard-business" class="block text-[11px] font-medium text-slate-300 mb-1">İşletme Adı</label>
+                <input
+                  type="text"
+                  id="wizard-business"
+                  name="business_name"
+                  maxlength="120"
+                  autocomplete="organization"
+                  inputmode="text"
+                  placeholder="İşletme Adı"
+                  class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="wizard-contact" class="block text-[11px] font-medium text-slate-300 mb-1">Telefon veya E-posta <span class="text-rose-400">*</span></label>
+              <input
+                type="text"
+                id="wizard-contact"
+                name="contact_info"
+                required
+                maxlength="120"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="05XX XXX XX XX veya mail@ornek.com"
+                class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+              />
+            </div>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                id="wizard-kvkk"
+                name="kvkk_consent"
+                required
+                class="mt-0.5 rounded border-white/20 bg-slate-800 text-blue-600 focus:ring-0"
+              />
+              <span class="text-[10px] text-slate-400">
+                <a href="/kvkk" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.
+              </span>
+            </label>
+
+            <!-- Status -->
+            <div id="wizard-form-status" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button
+                type="submit"
+                id="wizard-submit-btn"
+                class="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 transition-all gap-2 cursor-pointer"
+              >
+                <span id="wizard-submit-text">Talebi Gönder</span>
+              </button>
+
+              <button
+                type="button"
+                id="wizard-copy-btn"
+                class="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all gap-2 cursor-pointer"
+              >
+                <span id="copy-btn-text">Özeti Kopyala</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -391,7 +459,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       const summaryPackage = document.getElementById('summary-package');
       const summaryDelivery = document.getElementById('summary-delivery');
       const summaryAddons = document.getElementById('summary-addons');
-      const whatsappBtn = document.getElementById('wizard-whatsapp-btn') as HTMLAnchorElement;
+      const scopeHidden = document.getElementById('wizard-scope-hidden') as HTMLInputElement;
+      const accessKeyEl = document.getElementById('wizard-access-key') as HTMLInputElement;
 
       if (summarySector) summarySector.textContent = state.sectorName;
       if (summaryPackage) summaryPackage.textContent = state.packageName;
@@ -400,38 +469,15 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         summaryAddons.textContent = state.addons.length > 0 ? state.addons.join(', ') : 'Standart Paket Teslimatları';
       }
 
-      const msg = `Merhaba Senin Markan, teklif almak istiyorum:\n• Sektör: ${state.sectorName}\n• Tercih Edilen Paket: ${state.packageName}\n• Ek Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'}\n• Tahmini Teslim: ${state.deliveryTime}`;
-      
-      const section = document.getElementById('teklif-hesapla');
-      const rawNumber = section?.getAttribute('data-whatsapp-number') || '';
-      const isPlaceholder = !rawNumber || rawNumber.includes('X');
+      const scopeText = `Sektör: ${state.sectorName} | Paket: ${state.packageName} | Ek Modüller: ${state.addons.length > 0 ? state.addons.join(', ') : 'Standart'} | Takvim: ${state.deliveryTime}`;
+      if (scopeHidden) scopeHidden.value = scopeText;
 
-      if (whatsappBtn) {
-        if (isPlaceholder) {
-          whatsappBtn.href = '/iletisim';
-        } else {
-          whatsappBtn.href = `https://wa.me/${rawNumber.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
-        }
+      // Web3Forms access key (ortam değişkeninden meta etiketiyle alınır)
+      const keyMeta = document.querySelector('meta[name="web3forms-key"]');
+      if (accessKeyEl && keyMeta) {
+        accessKeyEl.value = keyMeta.getAttribute('content') || '';
       }
     }
-
-    // Step 1: Sector selection
-    const sectorBtns = document.querySelectorAll('.sector-option-btn');
-    sectorBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sectorBtns.forEach(b => b.classList.remove('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50'));
-        btn.classList.add('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50');
-
-        state.sectorId = btn.getAttribute('data-sector-id') || 'diger';
-        state.sectorName = btn.querySelector('span.font-bold')?.textContent?.trim() || 'İşletme';
-        
-        const suggestedPkg = btn.getAttribute('data-suggested-pkg') || 'katalog';
-        selectPackage(suggestedPkg);
-
-        currentStep = 2;
-        updateView();
-      });
-    });
 
     function selectPackage(pkgId: string) {
       state.packageId = pkgId;
@@ -460,6 +506,24 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         }
       });
     }
+
+    // Step 1: Sector selection
+    const sectorBtns = document.querySelectorAll('.sector-option-btn');
+    sectorBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sectorBtns.forEach(b => b.classList.remove('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50'));
+        btn.classList.add('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50');
+
+        state.sectorId = btn.getAttribute('data-sector-id') || 'diger';
+        state.sectorName = btn.querySelector('span.font-bold')?.textContent?.trim() || 'İşletme';
+
+        const suggestedPkg = btn.getAttribute('data-suggested-pkg') || 'katalog';
+        selectPackage(suggestedPkg);
+
+        currentStep = 2;
+        updateView();
+      });
+    });
 
     // Step 2: Goal selection
     document.querySelectorAll('.goal-option-btn').forEach((btn) => {
@@ -503,6 +567,93 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         state.addons = [];
         document.querySelectorAll('.addon-checkbox').forEach((c) => ((c as HTMLInputElement).checked = false));
         updateView();
+      });
+    }
+
+    // Wizard Contact Form submit
+    const wizardForm = document.getElementById('wizard-contact-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('wizard-submit-btn') as HTMLButtonElement | null;
+    const submitText = document.getElementById('wizard-submit-text');
+    const formStatus = document.getElementById('wizard-form-status');
+    const pageLoadTime = Date.now();
+
+    if (wizardForm) {
+      wizardForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!submitBtn || !submitText || !formStatus) return;
+
+        // Anti-spam: too fast
+        if (Date.now() - pageLoadTime < 3000) {
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-yellow-900/30 border border-yellow-500/30 text-yellow-300';
+          formStatus.textContent = 'Lütfen bir saniye bekleyin.';
+          formStatus.classList.remove('hidden');
+          return;
+        }
+
+        // Honeypot
+        const honeypot = wizardForm.querySelector('[name="botfield"]') as HTMLInputElement;
+        if (honeypot && honeypot.value) return;
+
+        // Validation
+        const nameEl = document.getElementById('wizard-name') as HTMLInputElement;
+        const contactEl = document.getElementById('wizard-contact') as HTMLInputElement;
+        const kvkkEl = document.getElementById('wizard-kvkk') as HTMLInputElement;
+
+        if (!nameEl.value.trim() || !contactEl.value.trim()) {
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.textContent = 'Ad Soyad ve iletişim bilgisi gereklidir.';
+          formStatus.classList.remove('hidden');
+          return;
+        }
+        if (!kvkkEl.checked) {
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.textContent = 'KVKK metnini onaylamanız gereklidir.';
+          formStatus.classList.remove('hidden');
+          return;
+        }
+
+        const accessKeyEl2 = document.getElementById('wizard-access-key') as HTMLInputElement;
+        if (!accessKeyEl2 || !accessKeyEl2.value) {
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-yellow-900/30 border border-yellow-500/30 text-yellow-300';
+          formStatus.textContent = 'Form şu an kullanılamıyor, lütfen daha sonra tekrar deneyin.';
+          formStatus.classList.remove('hidden');
+          return;
+        }
+
+        // Disable
+        submitBtn.disabled = true;
+        submitText.textContent = 'Gönderiliyor…';
+        formStatus.className = 'hidden';
+
+        try {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 10000);
+          const formData = new FormData(wizardForm);
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal
+          });
+          clearTimeout(timeout);
+
+          if (response.ok) {
+            formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-900/30 border border-emerald-500/30 text-emerald-300';
+            formStatus.textContent = '✓ Talebiniz alındı. En kısa sürede size dönüş yapılacak.';
+            formStatus.classList.remove('hidden');
+            wizardForm.reset();
+            submitText.textContent = 'Gönderildi ✓';
+            // Analytics
+            window.va?.('event', { name: 'wizard_form_submit' });
+          } else {
+            throw new Error('Sunucu hatası');
+          }
+        } catch {
+          submitBtn.disabled = false;
+          submitText.textContent = 'Talebi Gönder';
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.textContent = 'Gönderilemedi, lütfen tekrar deneyin.';
+          formStatus.classList.remove('hidden');
+        }
       });
     }
 
