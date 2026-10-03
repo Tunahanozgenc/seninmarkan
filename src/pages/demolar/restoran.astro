@@ -1,409 +1,845 @@
 ---
-import DemoLayout from '../../layouts/DemoLayout.astro';
-import Icon from '../../components/Icon.astro';
-import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../../config/site';
+/**
+ * Restoran Demo — "Kıyı Bistro & Mutfak"
+ * Faz 1: SVG salon planı, masa rezervasyonu, ön sipariş ve kuver kaporası
+ * Kurgusal işletme · veriler örnek · gerçek bilgi girmeyin
+ */
+import DemoShell from '../../layouts/DemoShell.astro';
 
-const menuHighlights = [
-  {
-    category: 'Şefin Başlangıçları',
-    slug: 'baslangic',
-    items: [
-      { name: 'Köz Patlıcanlı Trüflü Humus', desc: 'Tahin, sızma zeytinyağı, çıtır nohut ve taze trüf mantarı dilimleri', badge: 'İmza' },
-      { name: 'Izgara Enginar Kalbi & Stracciatella', desc: 'Körpe enginar, manda peyniri, fesleğen yağı ve kavrulmuş çam fıstığı', badge: 'Mevsimlik' }
-    ]
-  },
-  {
-    category: 'Odun Ateşinden Ana Yemekler',
-    slug: 'ana-yemek',
-    items: [
-      { name: 'Ağır Ateşte Pişmiş Dana İncik', desc: '12 saat fırınlanmış dana incik, kereviz püresi ve kemik iliği sosu ile', badge: 'Şefin Tercihi' },
-      { name: 'Taze Adaçaylı Levrek Fileto', desc: 'Ege levreği, közlenmiş rezene, yabani otlu patates ve limon emülsiyonu', badge: 'Hafif & Taze' }
-    ]
-  },
-  {
-    category: 'Tatlılar & Butik Kav',
-    slug: 'tatli-kav',
-    items: [
-      { name: 'Ilık Belçika Çikolatalı Sufle', desc: 'Taze manda kaymağı ve orman meyveleri çektirmesi ile sıcak servis', badge: 'Klasik' },
-      { name: 'Rezerv Bağ Seçkisi Kadeh Şarap', desc: 'Urla ve Kapadokya bağlarından özenle seçilmiş yerel butik hasatlar', badge: 'Özel Kav' }
-    ]
-  }
+const DEMO_ID = 'restoran';
+const BUSINESS_NAME = 'Kıyı Bistro & Mutfak';
+const BUSINESS_SLUG = 'kiyi-bistro-ve-mutfak';
+
+// Salon Masaları
+const TABLES = [
+  // Bahçe
+  { id: 'B1', area: 'bahce', name: 'Bahçe Masa 1', cap: '2-4 Kişi', status: 'available', x: 20, y: 30 },
+  { id: 'B2', area: 'bahce', name: 'Bahçe Masa 2', cap: '4-6 Kişi', status: 'busy',      x: 55, y: 30 },
+  { id: 'B3', area: 'bahce', name: 'Bahçe Masa 3', cap: '2 Kişi',   status: 'available', x: 80, y: 30 },
+  // Teras (Manzara)
+  { id: 'T1', area: 'teras', name: 'Teras Masa 1', cap: '2 Kişi',   status: 'busy',      x: 20, y: 70 },
+  { id: 'T2', area: 'teras', name: 'Teras Masa 2', cap: '2-4 Kişi', status: 'available', x: 50, y: 70 },
+  { id: 'T3', area: 'teras', name: 'Teras Masa 3', cap: '4-6 Kişi', status: 'available', x: 80, y: 70 },
+  // İç Salon
+  { id: 'S1', area: 'salon', name: 'İç Salon 1',   cap: '2-4 Kişi', status: 'available', x: 20, y: 120 },
+  { id: 'S2', area: 'salon', name: 'İç Salon 2',   cap: '4-6 Kişi', status: 'available', x: 50, y: 120 },
+  { id: 'S3', area: 'salon', name: 'İç Salon 3',   cap: '6-8 Kişi', status: 'busy',      x: 80, y: 120 },
 ];
+
+const PRE_ORDER_ITEMS = [
+  { id: 'po-1', name: 'Şefin Ege Meze Tabağı',  desc: 'Humus, köz patlıcan, enginar kalbi', price: 180 },
+  { id: 'po-2', name: 'Odun Ateşinde Levrek',    desc: 'Taze otlu patates ve limon sos ile',  price: 360 },
+  { id: 'po-3', name: 'Trüflü Ev Yapımı Makarna',desc: 'Taze parmesan ve trüf mantarı',      price: 260 },
+  { id: 'po-4', name: 'Sıcak Çikolatalı Sufle',  desc: 'Manda kaymağı eşliğinde',             price: 140 },
+];
+
+const TIME_SLOTS = ['12:30', '14:00', '18:30', '19:30', '20:30', '21:30'];
+const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 ---
 
-<DemoLayout
-  title="Riva Trattoria & Bistro | Şık Restoran & Masa Rezervasyonu Demosu"
-  description="Senin Markan tarafından restoran ve kafeler için hazırlanan modern dijital menü, masa rezervasyonu ve WhatsApp sipariş web demosu."
+<DemoShell
+  demoId={DEMO_ID}
+  demoTitle={`${BUSINESS_NAME} | Restoran & Masa Rezervasyonu Demosu — Senin Markan`}
+  demoDesc="Restoran ve kafeler için SVG salon planı, masa seçimi, ön sipariş ve kuver kaporası demo örneği. Kurgusal işletme — veriler örnektir."
   sectorName="Restoran & Gastronomi"
-  badgeColor="bg-rose-600"
+  primaryColor="rose"
+  features={['SVG salon planı', 'masa rezervasyonu', 'ön sipariş seçeneği', 'kuver kaporası (İsteğe bağlı)', 'işletme paneli']}
+  defaultChannels={['form-email']}
+  defaultPayment="none"
 >
-  <!-- Restoran Header -->
-  <header class="border-b border-rose-500/20 bg-slate-950/85 px-6 py-4">
-    <div class="mx-auto flex max-w-6xl items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">
-          <Icon name="utensils" class="w-5 h-5" />
-        </div>
-        <div>
-          <span class="font-serif text-lg font-bold tracking-wider text-rose-100">RIVA BISTRO</span>
-          <span class="block text-[10px] text-rose-400 uppercase tracking-widest">Akdeniz Mutfağı & Şarap Barı</span>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- MÜŞTERİ GÖRÜNÜMÜ                                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div slot="customer" id="restoran-customer" class="pb-24 sm:pb-0">
+
+    <!-- Header / Hero -->
+    <header class="border-b border-white/8 bg-gradient-to-b from-slate-900/80 to-[#080d1a] py-8 sm:py-12">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-300">
+          <span>🍷</span>
+          <span>AKDENİZ MUTFAĞI & BİSTRO</span>
+        </span>
+        <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          {BUSINESS_NAME}
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+          İnteraktif salon planından masanızı seçin, kişi sayısı ve saat dilimini belirleyin; dilerseniz ön siparişinizi ekleyin.
+        </p>
+
+        <!-- Kapsam Çipleri -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
+            Masa Rezervasyonu: <strong class="text-emerald-400">Standart</strong>
+          </span>
+          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
+            Kuver Kaporası: <strong class="text-blue-400">İsteğe bağlı</strong>
+          </span>
+          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
+            Mobil Uygulama: <strong class="text-purple-400">Ayrı proje</strong>
+          </span>
         </div>
       </div>
+    </header>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300">
-        <a href="#menu" class="hover:text-rose-400 transition-colors">Menü</a>
-        <a href="#rezervasyon" class="hover:text-rose-400 transition-colors">Masa Rezervasyonu</a>
-        <a href="#hikaye" class="hover:text-rose-400 transition-colors">Şefin Hikayesi</a>
-        <a href="#iletisim" class="hover:text-rose-400 transition-colors">Saatler & Konum</a>
-      </nav>
+    <section class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
 
-      <a
-        href="#rezervasyon"
-        class="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 transition-colors shadow-sm"
-      >
-        Masa Ayırt
-      </a>
-    </div>
-  </header>
+      <!-- ADIM 1: SVG Salon Planı & Masa Seçimi -->
+      <div id="step-floor-section" class="mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block">ADIM 1</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Alan ve Masa Seçimi</h2>
+          </div>
+          <!-- Lejant -->
+          <div class="flex items-center gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Müsait
+            </span>
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span> Seçili
+            </span>
+            <span class="flex items-center gap-1.5 text-slate-500">
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span> Dolu
+            </span>
+          </div>
+        </div>
 
-  <!-- Hero Alanı -->
-  <section class="relative py-20 lg:py-28 border-b border-white/8 bg-gradient-to-b from-black via-slate-950 to-[#1f0d14]">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <span class="inline-block rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-rose-300">
-        Taze Malzemeler & Akdeniz Tutkusu
-      </span>
-      <h1 class="mt-6 font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
-        Damakta Kalan Tatlar, <span class="italic text-rose-300">Unutulmaz Akşamlar</span>
-      </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-        Odun ateşinde hazırlanan spesiyallerimiz ve özenle seçilmiş şarap kavımızla buluşun. Dijital menümüzü inceleyin veya saniyeler içinde masa rezervasyonu yapın.
-      </p>
+        <!-- SVG Tabanlı Salon Planı -->
+        <div class="rounded-3xl border border-white/10 bg-slate-950 p-4 sm:p-6 shadow-xl overflow-hidden">
+          
+          <!-- Bölüm Başlıkları -->
+          <div class="grid grid-cols-3 gap-2 mb-4 text-center text-xs font-semibold">
+            <div class="py-1.5 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-emerald-300">
+              🌿 Bahçe Alanı
+            </div>
+            <div class="py-1.5 rounded-xl bg-sky-950/30 border border-sky-500/20 text-sky-300">
+              🌅 Teras (Manzara)
+            </div>
+            <div class="py-1.5 rounded-xl bg-purple-950/30 border border-purple-500/20 text-purple-300">
+              🏛️ İç Salon & Şömine
+            </div>
+          </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="#menu"
-          class="rounded-xl bg-rose-600 px-7 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500 transition-colors shadow-lg shadow-rose-950"
-        >
-          Dijital Menüyü İnceleyin
-        </a>
-        <a
-          href="#rezervasyon"
-          class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-        >
-          Online Masa Rezervasyonu
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dijital Menü -->
-  <section id="menu" class="py-16 sm:py-20 max-w-5xl mx-auto px-4">
-    <div class="text-center mb-8">
-      <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">MEVSİMSEL LEZZETLER</span>
-      <h2 class="mt-1 font-serif text-2xl sm:text-3xl text-white">Akdeniz Şef Menüsü</h2>
-      <p class="mt-2 text-xs sm:text-sm text-slate-400">
-        Menümüz yerel üreticilerden temin edilen en taze mevsim malzemelerine göre güncellenir.
-      </p>
-    </div>
-
-    <!-- Menü Kategori Sekmeleri (Demo Etkileşimi) -->
-    <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="restoran-menu-tabs">
-      <button
-        type="button"
-        data-category-filter="all"
-        class="restoran-tab-btn rounded-xl border border-rose-500 bg-rose-500/20 px-4 py-2 text-xs font-semibold text-rose-200 transition-colors"
-      >
-        Tüm Menü
-      </button>
-      <button
-        type="button"
-        data-category-filter="baslangic"
-        class="restoran-tab-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
-      >
-        Başlangıçlar
-      </button>
-      <button
-        type="button"
-        data-category-filter="ana-yemek"
-        class="restoran-tab-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
-      >
-        Ana Yemekler
-      </button>
-      <button
-        type="button"
-        data-category-filter="tatli-kav"
-        class="restoran-tab-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
-      >
-        Tatlı & Butik Kav
-      </button>
-    </div>
-
-    <div class="space-y-10" id="restoran-menu-container">
-      {menuHighlights.map((section) => (
-        <div data-menu-category={section.slug} class="restoran-menu-group">
-          <h3 class="font-serif text-lg text-rose-300 border-b border-rose-500/20 pb-2 mb-4">
-            {section.category}
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {section.items.map((item) => (
-              <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-bold text-white">{item.name}</h4>
-                    <span class="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-300 border border-rose-500/30">
-                      {item.badge}
-                    </span>
+          <!-- Masa Grid / Harita -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="table-selection-grid">
+            
+            <!-- Bahçe Masaları -->
+            <div class="space-y-2.5 bg-slate-900/40 p-3 rounded-2xl border border-white/5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Bahçe Masaları</span>
+              {TABLES.filter(t => t.area === 'bahce').map(t => (
+                <button
+                  type="button"
+                  class={`rst-table-btn w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between ${
+                    t.status === 'busy'
+                      ? 'border-white/5 bg-slate-900/20 text-slate-600 cursor-not-allowed opacity-60'
+                      : 'border-white/10 bg-slate-900/80 text-white hover:border-rose-500/50 hover:bg-slate-900 cursor-pointer'
+                  }`}
+                  data-table-id={t.id}
+                  data-table-name={t.name}
+                  data-table-cap={t.cap}
+                  data-table-area="Bahçe"
+                  disabled={t.status === 'busy'}
+                  aria-pressed="false"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class={`h-3 w-3 rounded-full ${t.status === 'busy' ? 'bg-slate-700' : 'bg-emerald-500'}`}></span>
+                    <div>
+                      <strong class="text-xs block font-bold">{t.name}</strong>
+                      <span class="text-[10px] text-slate-400">{t.cap}</span>
+                    </div>
                   </div>
-                  <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">{item.desc}</p>
-                </div>
-                <div class="mt-3 pt-2 border-t border-white/6 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Masa servisi mevcuttur</span>
-                  <a href="#rezervasyon" class="text-rose-400 hover:underline">Rezervasyon Yap →</a>
-                </div>
-              </div>
+                  <span class="text-[10px] font-semibold text-slate-400 rst-table-tag">
+                    {t.status === 'busy' ? 'Dolu' : 'Seç'}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <!-- Teras Masaları -->
+            <div class="space-y-2.5 bg-slate-900/40 p-3 rounded-2xl border border-white/5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Teras Masaları</span>
+              {TABLES.filter(t => t.area === 'teras').map(t => (
+                <button
+                  type="button"
+                  class={`rst-table-btn w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between ${
+                    t.status === 'busy'
+                      ? 'border-white/5 bg-slate-900/20 text-slate-600 cursor-not-allowed opacity-60'
+                      : 'border-white/10 bg-slate-900/80 text-white hover:border-rose-500/50 hover:bg-slate-900 cursor-pointer'
+                  }`}
+                  data-table-id={t.id}
+                  data-table-name={t.name}
+                  data-table-cap={t.cap}
+                  data-table-area="Teras"
+                  disabled={t.status === 'busy'}
+                  aria-pressed="false"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class={`h-3 w-3 rounded-full ${t.status === 'busy' ? 'bg-slate-700' : 'bg-emerald-500'}`}></span>
+                    <div>
+                      <strong class="text-xs block font-bold">{t.name}</strong>
+                      <span class="text-[10px] text-slate-400">{t.cap}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-slate-400 rst-table-tag">
+                    {t.status === 'busy' ? 'Dolu' : 'Seç'}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <!-- İç Salon Masaları -->
+            <div class="space-y-2.5 bg-slate-900/40 p-3 rounded-2xl border border-white/5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">İç Salon Masaları</span>
+              {TABLES.filter(t => t.area === 'salon').map(t => (
+                <button
+                  type="button"
+                  class={`rst-table-btn w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between ${
+                    t.status === 'busy'
+                      ? 'border-white/5 bg-slate-900/20 text-slate-600 cursor-not-allowed opacity-60'
+                      : 'border-white/10 bg-slate-900/80 text-white hover:border-rose-500/50 hover:bg-slate-900 cursor-pointer'
+                  }`}
+                  data-table-id={t.id}
+                  data-table-name={t.name}
+                  data-table-cap={t.cap}
+                  data-table-area="İç Salon"
+                  disabled={t.status === 'busy'}
+                  aria-pressed="false"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class={`h-3 w-3 rounded-full ${t.status === 'busy' ? 'bg-slate-700' : 'bg-emerald-500'}`}></span>
+                    <div>
+                      <strong class="text-xs block font-bold">{t.name}</strong>
+                      <span class="text-[10px] text-slate-400">{t.cap}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-slate-400 rst-table-tag">
+                    {t.status === 'busy' ? 'Dolu' : 'Seç'}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+          </div>
+
+          <!-- Seçilen Masa Bilgisi Şeridi -->
+          <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Seçilen Masa:</span>
+            <span id="rst-selected-table-label" class="font-bold text-rose-300">Teras Masa 2 (2-4 Kişi)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADIM 2: Kişi Sayısı & Tarih & Saat Dilimi -->
+      <div id="step-datetime-section" class="mb-10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block mb-1">ADIM 2</span>
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-4">Kişi Sayısı ve Saat Dilimi</h2>
+
+        <!-- Kişi Sayısı -->
+        <div class="mb-5">
+          <label class="block text-xs text-slate-400 mb-2 font-medium">Kişi Sayısı</label>
+          <div class="flex gap-2">
+            {[1, 2, 3, 4, 5, 6, '7+'].map((num, idx) => (
+              <button
+                type="button"
+                class="rst-guest-btn flex-1 py-2.5 rounded-xl border border-white/10 bg-slate-900/60 text-xs font-bold text-slate-300 hover:border-rose-500/50 hover:text-white transition-all cursor-pointer"
+                data-guests={num}
+                aria-pressed={idx === 1 ? 'true' : 'false'}
+              >
+                {num} Kişi
+              </button>
             ))}
           </div>
         </div>
-      ))}
-    </div>
-  </section>
 
-  <!-- Masa Rezervasyonu -->
-  <section id="rezervasyon" class="py-16 border-t border-white/8 bg-slate-950">
-    <div class="max-w-xl mx-auto px-4">
-      <div class="text-center mb-8">
-        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">KOLAY MASA AYIRTMA</span>
-        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Masa Rezervasyon Formu</h2>
-        <p class="mt-2 text-xs text-slate-400">
-          Özel kutlamalarınız veya akşam yemekleriniz için masanızı önceden ayırtın.
-        </p>
+        <!-- Günler (Haftanın günleri, tarih sözü yok) -->
+        <div class="mb-5">
+          <label class="block text-xs text-slate-400 mb-2 font-medium">Gün Tercihi</label>
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            {DAYS.map((d, idx) => (
+              <button
+                type="button"
+                class="rst-day-btn flex-1 min-w-[70px] py-2 rounded-xl border border-white/10 bg-slate-900/60 text-xs font-semibold text-slate-300 hover:border-rose-500/50 hover:text-white transition-all cursor-pointer"
+                data-day={d}
+                aria-pressed={idx === 4 ? 'true' : 'false'}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Saat Dilimleri -->
+        <div>
+          <label class="block text-xs text-slate-400 mb-2 font-medium">Servis Saat Dilimi</label>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {TIME_SLOTS.map((slot, idx) => (
+              <button
+                type="button"
+                class="rst-slot-btn py-2.5 rounded-xl border border-white/10 bg-slate-900/60 text-xs font-semibold text-slate-300 hover:border-rose-500/50 hover:text-white transition-all cursor-pointer"
+                data-slot={slot}
+                aria-pressed={idx === 3 ? 'true' : 'false'}
+              >
+                {slot}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <form id="restoran-rezervasyon-form" data-whatsapp-number={WHATSAPP_NUMBER} class="rounded-2xl border border-white/12 bg-slate-900 p-6 sm:p-8 space-y-4 text-xs">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Tarih</label>
-            <input type="date" class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400" />
+      <!-- ADIM 3: İsteğe Bağlı Kuver Kaporası & Ön Sipariş -->
+      <div id="step-extra-section" class="mb-10 space-y-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block">ADIM 3</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Kuver Kaporası &amp; Ön Sipariş</h2>
+          <p class="text-xs text-slate-400 mt-1">İhtiyaca göre kurulabilen örnek seçenekler.</p>
+        </div>
+
+        <!-- Kuver Kaporası Kartı -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-semibold text-blue-300 mb-1">
+                İsteğe bağlı
+              </span>
+              <h3 class="text-sm font-bold text-white">Gelmeme Güvencesi Kuver Kaporası</h3>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                Özellikle Cuma-Pazar yoğun saatlerde rezervasyon teyidi için masa başına örnek 100 ₺ kuver kaporası alınabilir. Masaya oturulduğunda hesaptan düşülür.
+              </p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <span class="text-base font-extrabold text-white">100 ₺</span>
+              <span class="block text-[10px] text-slate-500">örnek kapora</span>
+            </div>
           </div>
-          <div>
-            <label class="block text-slate-300 mb-1 font-medium">Saat</label>
-            <select class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400">
-              <option>18:30</option>
-              <option>19:30</option>
-              <option>20:30</option>
-              <option>21:30</option>
-            </select>
+
+          <div class="pt-2 border-t border-white/5">
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input
+                type="checkbox"
+                id="rst-deposit-check"
+                class="h-4 w-4 rounded border-white/20 bg-slate-800 text-rose-600 focus:ring-0"
+              />
+              <span>Kuver kaporası eklemek istiyorum (Örnek güvence modeli)</span>
+            </label>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="restoran-guests" class="block text-slate-300 mb-1 font-medium">Kişi Sayısı</label>
-            <select id="restoran-guests" name="guests" class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400">
-              <option>2 Kişi</option>
-              <option>4 Kişi</option>
-              <option>6 Kişi</option>
-              <option>8+ Kişi (Grup)</option>
-            </select>
+        <!-- Ön Sipariş (3-4 Öğe) -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">ŞEFİN SEÇKİSİ</span>
+              <h3 class="text-sm font-bold text-white">Masaya Oturmadan Hazır Olsun (Ön Sipariş)</h3>
+            </div>
+            <span class="text-[10px] text-slate-500">İsteğe bağlı</span>
           </div>
-          <div>
-            <label for="restoran-table" class="block text-slate-300 mb-1 font-medium">Masa Tercihi</label>
-            <select id="restoran-table" name="table" class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400">
-              <option>İç Mekan Salon</option>
-              <option>Bahçe & Teras</option>
-              <option>Pencere Kenarı</option>
-            </select>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            {PRE_ORDER_ITEMS.map((item) => (
+              <label class="flex items-start justify-between p-3 rounded-xl border border-white/5 bg-slate-950/60 hover:bg-slate-900 cursor-pointer text-xs">
+                <div class="flex items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    class="rst-po-checkbox mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-800 text-rose-600 focus:ring-0"
+                    data-id={item.id}
+                    data-name={item.name}
+                    data-price={item.price}
+                  />
+                  <div>
+                    <strong class="text-white block font-medium">{item.name}</strong>
+                    <span class="text-[10px] text-slate-400">{item.desc}</span>
+                  </div>
+                </div>
+                <span class="font-bold text-rose-300 shrink-0 ml-2">+{item.price} ₺</span>
+              </label>
+            ))}
           </div>
         </div>
+      </div>
 
-        <div class="grid grid-cols-2 gap-3">
+      <!-- ADIM 4: Kanal Seçici & Tamamlama -->
+      <div id="step-submit-section" class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block">ADIM 4</span>
+          <h2 class="text-lg font-bold text-white">Talebi Nasıl Tamamlamak İstersiniz?</h2>
+          <p class="text-xs text-slate-400 mt-1">İşletmenizin tercih ettiği iletişim kanalı üzerinden onaylanır.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-between p-3 rounded-xl border border-rose-500/50 bg-rose-950/20 cursor-pointer text-xs">
+            <div class="flex items-center gap-2">
+              <input type="radio" name="rst-channel" value="form-email" checked class="text-rose-600 focus:ring-0" />
+              <div>
+                <strong class="text-white block">Talep Formu + E-posta</strong>
+                <span class="text-[10px] text-slate-400">Rezervasyon panele ve maile düşer</span>
+              </div>
+            </div>
+            <span class="text-[10px] font-medium text-emerald-400">Standart</span>
+          </label>
+
+          <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950/60 hover:bg-slate-900 cursor-pointer text-xs">
+            <div class="flex items-center gap-2">
+              <input type="radio" name="rst-channel" value="whatsapp" class="text-rose-600 focus:ring-0" />
+              <div>
+                <strong class="text-white block">WhatsApp'a Yönlendirme</strong>
+                <span class="text-[10px] text-slate-400">Tıkla-yaz bağlantısı ve rezervasyon kodu</span>
+              </div>
+            </div>
+            <span class="text-[10px] font-medium text-blue-400">İsteğe bağlı</span>
+          </label>
+        </div>
+
+        <!-- İsim & Telefon (Örnek) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
           <div>
-            <label for="restoran-name" class="block text-slate-300 mb-1 font-medium">İsim Soyisim *</label>
+            <label for="rst-name" class="block text-slate-300 mb-1 font-medium">Adınız Soyadınız (Örnek)</label>
             <input
-              id="restoran-name"
-              name="fullname"
+              id="rst-name"
               type="text"
-              required
-              placeholder="Ad Soyad"
-              class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400"
+              value="Kemal Yılmaz"
+              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-rose-500/50 focus:outline-none"
             />
           </div>
           <div>
-            <label for="restoran-tel" class="block text-slate-300 mb-1 font-medium">Telefon *</label>
+            <label for="rst-phone" class="block text-slate-300 mb-1 font-medium">Telefon Numarası (Örnek)</label>
             <input
-              id="restoran-tel"
-              name="phone"
+              id="rst-phone"
               type="tel"
-              required
-              placeholder="0553 000 00 00"
-              class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-rose-400"
+              value="05xx xxx xx xx"
+              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-rose-500/50 focus:outline-none"
             />
           </div>
         </div>
 
+        <!-- Onayla Butonu -->
         <button
-          type="submit"
-          id="btn-restoran-submit"
-          class="w-full mt-2 rounded-xl bg-rose-600 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500 transition-colors shadow-md shadow-rose-950 cursor-pointer"
+          type="button"
+          id="rst-submit-btn"
+          class="w-full rounded-xl bg-rose-600 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-rose-900/30 hover:bg-rose-500 transition-all cursor-pointer flex items-center justify-center gap-2"
         >
-          Rezervasyon Talebini Tamamla
+          <span>Masa Rezervasyonunu Oluştur (Örnek)</span>
+          <span>→</span>
         </button>
+      </div>
 
-        <!-- Dürüst Demo Geri Bildirim Alanı (Sahte backend yok) -->
-        <div id="restoran-form-status" class="hidden mt-4 rounded-xl border border-rose-500/30 bg-rose-950/30 p-4 text-xs space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-rose-400"></span>
-            <span class="font-bold text-rose-300 uppercase font-mono tracking-wider">Demo Rezervasyon Özeti Hazırlandı</span>
-          </div>
-          <p id="restoran-status-desc" class="text-slate-300 text-[11px] leading-relaxed">
-            Bu sayfa bir Senin Markan restoran & masa rezervasyonu vitrin demosu olduğu için doğrudan veritabanı kaydı atılmamıştır. Gerçek sistemde bu talep anında restoran paneline düşer ve SMS/WhatsApp onayı iletilir.
-          </p>
-          <a
-            id="restoran-whatsapp-transfer"
-            href={buildWhatsAppUrl('Merhaba, Riva Trattoria için masa rezervasyonu oluşturmak istiyorum.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
-          >
-            <span>Rezervasyonu WhatsApp ile İlet</span>
-            <span aria-hidden="true">→</span>
-          </a>
+    </section>
+
+    <!-- ONAY MODAL / EKRANI -->
+    <div
+      id="rst-success-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rst-success-title"
+    >
+      <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-slate-900 p-6 sm:p-8 text-center shadow-2xl">
+        <!-- Yeşil Çek Animasyonu -->
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 animate-pulse">
+          <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </div>
-      </form>
+
+        <h2 id="rst-success-title" class="text-xl font-bold text-white">
+          Rezervasyon Talebiniz Alındı!
+        </h2>
+        <div class="mt-2 inline-block rounded-lg bg-rose-500/15 border border-rose-500/30 px-3 py-1 font-mono text-xs font-bold text-rose-300">
+          Rezervasyon Kodu: <span id="rst-code-label">RZV-4821 (örnek)</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-300">
+          Masanız kurgusal plana kaydedildi; <strong class="text-rose-400">İşletme Paneli</strong>'nde anında "Dolu" olarak güncellendi.
+        </p>
+
+        <!-- Özet Kartı -->
+        <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left text-xs space-y-2">
+          <div class="flex justify-between text-slate-400">
+            <span>Masa:</span>
+            <strong id="rst-res-table" class="text-white">Teras Masa 2</strong>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Kişi:</span>
+            <strong id="rst-res-guests" class="text-white">2 Kişi</strong>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Zaman:</span>
+            <strong id="rst-res-time" class="text-white">Cuma • 19:30</strong>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Kuver Kaporası:</span>
+            <strong id="rst-res-deposit" class="text-emerald-400">Kaporasız</strong>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Ön Sipariş:</span>
+            <strong id="rst-res-po" class="text-slate-300">Yok</strong>
+          </div>
+        </div>
+
+        <!-- Butonlar -->
+        <div class="mt-6 flex flex-col gap-2.5">
+          <button
+            type="button"
+            id="rst-download-ics"
+            class="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>📅</span>
+            <span>Takvime Ekle (.ics indir — örnek)</span>
+          </button>
+
+          <button
+            type="button"
+            id="rst-switch-to-panel-btn"
+            class="w-full rounded-xl bg-rose-600 py-3 text-xs font-bold text-white hover:bg-rose-500 transition-colors cursor-pointer"
+          >
+            İşletme Paneline Geçip Masayı Gör →
+          </button>
+
+          <button
+            type="button"
+            id="rst-close-modal-btn"
+            class="text-xs text-slate-400 hover:text-white transition-colors mt-1"
+          >
+            Pencereyi Kapat
+          </button>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <script>
-    function setupRestoranForm() {
-      // Menü Kategori Filtreleme
-      const tabBtns = document.querySelectorAll<HTMLButtonElement>('.restoran-tab-btn');
-      const groups = document.querySelectorAll<HTMLElement>('.restoran-menu-group');
+  </div>
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-category-filter');
-          tabBtns.forEach(b => {
-            b.classList.remove('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
-            b.classList.add('border-white/10', 'bg-white/5', 'text-slate-300');
-          });
-          btn.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
-          btn.classList.remove('border-white/10', 'bg-white/5', 'text-slate-300');
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- İŞLETME PANELİ GÖRÜNÜMÜ                             -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div slot="panel" id="restoran-panel" class="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
 
-          groups.forEach((grp) => {
-            const cat = grp.getAttribute('data-menu-category');
-            if (filter === 'all' || cat === filter) {
-              grp.style.display = '';
-            } else {
-              grp.style.display = 'none';
-            }
-          });
+    <!-- Panel Başlık -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">ÖRNEK İŞLETME YÖNETİM PANELİ</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">{BUSINESS_NAME}</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Salon Planı Canlı Senkron
+        </span>
+      </div>
+    </div>
+
+    <!-- Metrik Kartları -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
+        <span class="text-[11px] text-slate-400 block">Toplam Masa</span>
+        <div class="text-2xl font-extrabold text-white mt-1">9</div>
+        <span class="text-[10px] text-slate-500">Bahçe, Teras, Salon</span>
+      </div>
+      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
+        <span class="text-[11px] text-slate-400 block">Dolu Masa</span>
+        <div class="text-2xl font-extrabold text-rose-400 mt-1" id="pnl-busy-tables">4</div>
+        <span class="text-[10px] text-rose-400">Anlık durum</span>
+      </div>
+      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
+        <span class="text-[11px] text-slate-400 block">Günün Rezervasyonu</span>
+        <div class="text-2xl font-extrabold text-white mt-1" id="pnl-count-res">8</div>
+        <span class="text-[10px] text-emerald-400">6 teyitli</span>
+      </div>
+      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
+        <span class="text-[11px] text-slate-400 block">Teras Doluluk Oranı</span>
+        <div class="text-2xl font-extrabold text-white mt-1" id="pnl-teras-pct">%67</div>
+        <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+          <div class="bg-rose-500 h-full w-[67%]" id="pnl-teras-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Planda Masaların Canlı Durumu -->
+    <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
+      <h3 class="text-sm font-bold text-white mb-3">Salon Planı Anlık Durumu (Müşteri Seçimi Buraya Yansır)</h3>
+      <div class="grid grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl border border-white/5 bg-slate-950 p-3 space-y-1">
+          <strong class="text-emerald-400 block">Bahçe Alanı</strong>
+          <div class="text-slate-300">B1: <span id="pnl-status-B1" class="text-emerald-400 font-medium">Müsait</span></div>
+          <div class="text-slate-300">B2: <span class="text-slate-500 font-medium">Dolu</span></div>
+          <div class="text-slate-300">B3: <span class="text-emerald-400 font-medium">Müsait</span></div>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-slate-950 p-3 space-y-1">
+          <strong class="text-sky-400 block">Teras Alanı</strong>
+          <div class="text-slate-300">T1: <span class="text-slate-500 font-medium">Dolu</span></div>
+          <div class="text-slate-300">T2: <span id="pnl-status-T2" class="text-rose-400 font-bold">Dolu (Müşteri)</span></div>
+          <div class="text-slate-300">T3: <span id="pnl-status-T3" class="text-emerald-400 font-medium">Müsait</span></div>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-slate-950 p-3 space-y-1">
+          <strong class="text-purple-400 block">İç Salon</strong>
+          <div class="text-slate-300">S1: <span class="text-emerald-400 font-medium">Müsait</span></div>
+          <div class="text-slate-300">S2: <span class="text-emerald-400 font-medium">Müsait</span></div>
+          <div class="text-slate-300">S3: <span class="text-slate-500 font-medium">Dolu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gelen Rezervasyonlar Tablosu -->
+    <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden">
+      <div class="p-4 border-b border-white/8 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Gelen Masa Rezervasyonları</h3>
+        <span class="text-[10px] text-slate-400">Canlı düşen talepler</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/70 text-slate-400 border-b border-white/5">
+            <tr>
+              <th class="py-2.5 px-4 font-semibold">Kod</th>
+              <th class="py-2.5 px-4 font-semibold">Müşteri</th>
+              <th class="py-2.5 px-4 font-semibold">Masa</th>
+              <th class="py-2.5 px-4 font-semibold">Kişi</th>
+              <th class="py-2.5 px-4 font-semibold">Zaman</th>
+              <th class="py-2.5 px-4 font-semibold">Ön Sipariş</th>
+              <th class="py-2.5 px-4 font-semibold">Kuver Kaporası</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Eylem</th>
+            </tr>
+          </thead>
+          <tbody id="pnl-res-tbody" class="divide-y divide-white/5 text-slate-200">
+            <!-- Dinamik doldurulur -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</DemoShell>
+
+<!-- İstemci Tarafı Dinamik Mantık -->
+<script>
+  // @ts-nocheck
+  document.addEventListener('DOMContentLoaded', () => {
+
+    let selectedTable = { id: 'T2', name: 'Teras Masa 2', cap: '2-4 Kişi', area: 'Teras' };
+    let selectedGuests = 2;
+    let selectedDay = 'Cuma';
+    let selectedSlot = '19:30';
+    let selectedPreOrders = [];
+    let hasDeposit = false;
+
+    // 1. Masa Seçimi
+    const tableBtns = document.querySelectorAll('.rst-table-btn');
+    tableBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tableBtns.forEach(b => {
+          if (!b.disabled) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('border-rose-500', 'bg-rose-950/30');
+            const tag = b.querySelector('.rst-table-tag');
+            if (tag) tag.textContent = 'Seç';
+          }
+        });
+
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('border-rose-500', 'bg-rose-950/30');
+        const tag = btn.querySelector('.rst-table-tag');
+        if (tag) tag.textContent = 'Seçildi';
+
+        selectedTable = {
+          id: btn.getAttribute('data-table-id'),
+          name: btn.getAttribute('data-table-name'),
+          cap: btn.getAttribute('data-table-cap'),
+          area: btn.getAttribute('data-table-area')
+        };
+
+        const label = document.getElementById('rst-selected-table-label');
+        if (label) label.textContent = `${selectedTable.name} (${selectedTable.cap})`;
+      });
+    });
+
+    // Varsayılan masa T2'yi seç
+    const defaultTableBtn = document.querySelector('[data-table-id="T2"]');
+    defaultTableBtn?.click();
+
+    // 2. Kişi Sayısı
+    const guestBtns = document.querySelectorAll('.rst-guest-btn');
+    guestBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        guestBtns.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-rose-500', 'bg-rose-600', 'text-white');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('border-rose-500', 'bg-rose-600', 'text-white');
+        selectedGuests = btn.getAttribute('data-guests');
+      });
+    });
+
+    // 3. Gün Tercihi
+    const dayBtns = document.querySelectorAll('.rst-day-btn');
+    dayBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dayBtns.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-rose-500', 'bg-rose-600', 'text-white');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('border-rose-500', 'bg-rose-600', 'text-white');
+        selectedDay = btn.getAttribute('data-day') || 'Cuma';
+      });
+    });
+
+    // 4. Saat Dilimi
+    const slotBtns = document.querySelectorAll('.rst-slot-btn');
+    slotBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        slotBtns.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-rose-500', 'bg-rose-600', 'text-white');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('border-rose-500', 'bg-rose-600', 'text-white');
+        selectedSlot = btn.getAttribute('data-slot') || '19:30';
+      });
+    });
+
+    // 5. Ön Siparişler & Kapora
+    const depositCheck = document.getElementById('rst-deposit-check') as HTMLInputElement | null;
+    depositCheck?.addEventListener('change', () => {
+      hasDeposit = depositCheck.checked;
+    });
+
+    const poChecks = document.querySelectorAll('.rst-po-checkbox');
+    poChecks.forEach(ch => {
+      ch.addEventListener('change', () => {
+        selectedPreOrders = [];
+        poChecks.forEach(c => {
+          if (c.checked) {
+            selectedPreOrders.push({
+              name: c.getAttribute('data-name'),
+              price: parseInt(c.getAttribute('data-price') || '0', 10)
+            });
+          }
         });
       });
+    });
 
-      const form = document.getElementById('restoran-rezervasyon-form') as HTMLFormElement | null;
-      const statusBox = document.getElementById('restoran-form-status');
-      const transferBtn = document.getElementById('restoran-whatsapp-transfer') as HTMLAnchorElement | null;
+    // 6. Rezervasyon Oluştur Butonu & Modal
+    const submitBtn = document.getElementById('rst-submit-btn');
+    const modal = document.getElementById('rst-success-modal');
+    const closeModalBtn = document.getElementById('rst-close-modal-btn');
+    const switchToPanelBtn = document.getElementById('rst-switch-to-panel-btn');
 
-      if (!form || !statusBox || !transferBtn) return;
+    let currentResCode = 'RZV-' + Math.floor(1000 + Math.random() * 9000);
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        const name = (data.get('fullname') as string || '').trim();
-        const tel = (data.get('phone') as string || '').trim();
-        const guests = data.get('guests') as string;
-        const table = data.get('table') as string;
-        const date = (form.querySelector('input[type="date"]') as HTMLInputElement)?.value || 'Bugün';
-        const time = (form.querySelector('select:has(option)') as HTMLSelectElement)?.value || '20:30';
+    submitBtn?.addEventListener('click', () => {
+      const clientName = (document.getElementById('rst-name') as HTMLInputElement)?.value || 'Kemal Yılmaz';
+      const clientPhone = (document.getElementById('rst-phone') as HTMLInputElement)?.value || '05xx xxx xx xx';
 
-        if (!name || !tel) return;
+      currentResCode = 'RZV-' + Math.floor(1000 + Math.random() * 9000);
 
-        const msg = `Merhaba, Riva Trattoria için masa rezervasyonu oluşturmak istiyorum:\n\nİsim: ${name}\nTelefon: ${tel}\nKişi Sayısı: ${guests}\nMasa Tercihi: ${table}\nTarih/Saat: ${date} ${time}\n\nMasa uygunluğunuzu teyit edebilir misiniz?`;
-        const waNum = form.getAttribute('data-whatsapp-number') || '';
-        transferBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-        statusBox.classList.remove('hidden');
-        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+      document.getElementById('rst-code-label').textContent = `${currentResCode} (örnek)`;
+      document.getElementById('rst-res-table').textContent = `${selectedTable.name} (${selectedTable.area})`;
+      document.getElementById('rst-res-guests').textContent = `${selectedGuests} Kişi`;
+      document.getElementById('rst-res-time').textContent = `${selectedDay} • ${selectedSlot}`;
+      document.getElementById('rst-res-deposit').textContent = hasDeposit ? '100 ₺ Kapora Alındı (Örnek)' : 'Kaporasız';
+      document.getElementById('rst-res-po').textContent = selectedPreOrders.length > 0
+        ? selectedPreOrders.map(p => p.name).join(', ')
+        : 'Yok';
+
+      // Store'a kaydet (panel senkronu)
+      const resItem = {
+        code: currentResCode,
+        client: clientName,
+        phone: clientPhone,
+        table: selectedTable.name,
+        tableId: selectedTable.id,
+        guests: `${selectedGuests} Kişi`,
+        time: `${selectedDay} ${selectedSlot}`,
+        po: selectedPreOrders.length > 0 ? `${selectedPreOrders.length} çeşit` : '–',
+        deposit: hasDeposit ? '100 ₺' : 'Yok'
+      };
+
+      if (window.__demoStore) {
+        const curList = window.__demoStore.get('restoran_bookings') || [];
+        window.__demoStore.set('restoran_bookings', [resItem, ...curList]);
+      }
+
+      modal?.classList.remove('hidden');
+    });
+
+    closeModalBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+
+    switchToPanelBtn?.addEventListener('click', () => {
+      modal?.classList.add('hidden');
+      const panelTab = document.getElementById('tab-btn-panel');
+      panelTab?.click();
+    });
+
+    // .ics indirici
+    document.getElementById('rst-download-ics')?.addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Senin Markan//Restoran Demo//TR',
+        'BEGIN:VEVENT',
+        `SUMMARY:Rezervasyon: ${selectedTable.name} — ${BUSINESS_NAME}`,
+        `DESCRIPTION:Kod: ${currentResCode}\\nKisi: ${selectedGuests}\\nOrnek Demo Rezervasyonu`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rezervasyon-${currentResCode}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Panel tablosunu ve masaları güncelleme
+    function renderPanel(bookings) {
+      const tbody = document.getElementById('pnl-res-tbody');
+      if (!tbody) return;
+
+      const initialMock = [
+        { code: 'RZV-1042', client: 'Ahmet D.', table: 'Teras Masa 1', tableId: 'T1', guests: '2 Kişi', time: 'Bugün 18:30', po: 'Levrek', deposit: '100 ₺' },
+        { code: 'RZV-1038', client: 'Merve S.', table: 'Bahçe Masa 2', tableId: 'B2', guests: '4 Kişi', time: 'Bugün 19:30', po: '–', deposit: 'Yok' },
+      ];
+
+      const fullList = [...(bookings || []), ...initialMock];
+
+      tbody.innerHTML = fullList.map(b => `
+        <tr class="hover:bg-white/[0.02] transition-colors">
+          <td class="py-3 px-4 font-mono font-semibold text-rose-300">${b.code}</td>
+          <td class="py-3 px-4 font-medium text-white">${b.client}</td>
+          <td class="py-3 px-4 text-slate-300">${b.table}</td>
+          <td class="py-3 px-4 text-slate-400">${b.guests}</td>
+          <td class="py-3 px-4 text-slate-300 font-mono">${b.time}</td>
+          <td class="py-3 px-4 text-slate-300">${b.po}</td>
+          <td class="py-3 px-4 text-emerald-400">${b.deposit}</td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" class="px-2 py-1 rounded bg-white/10 hover:bg-emerald-600/30 hover:text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">
+              Onayla
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Seçilen masanın panelde "Dolu" gösterilmesi
+      if (bookings && bookings.length > 0) {
+        const lastBooking = bookings[0];
+        const statusEl = document.getElementById(`pnl-status-${lastBooking.tableId}`);
+        if (statusEl) {
+          statusEl.textContent = 'Dolu (Müşteri)';
+          statusEl.className = 'text-rose-400 font-bold';
+        }
+      }
     }
 
-    setupRestoranForm();
-    document.addEventListener('astro:page-load', setupRestoranForm);
-  </script>
+    if (window.__demoStore) {
+      window.__demoStore.subscribe((key, val) => {
+        if (key === 'restoran_bookings') {
+          renderPanel(val);
+        }
+      });
+      renderPanel(window.__demoStore.get('restoran_bookings') || []);
+    }
 
-  <!-- Şefin Hikayesi & Felsefemiz (#hikaye) -->
-  <section id="hikaye" class="py-16 border-t border-white/8 bg-slate-950">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">MUTFAK FELSEFEMİZ</span>
-      <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Şefin Hikayesi</h2>
-      <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto">
-        Napoli ve Toskana vadilerinin geleneksel pişirme tekniklerini, yerel ve taze Ege otlarıyla harmanlıyoruz. Her tabakta doğallık, her yudumda tutku var.
-      </p>
-    </div>
-  </section>
-
-  <!-- Saatler & Konum (#iletisim) -->
-  <section id="iletisim" class="py-16 border-t border-white/8 bg-black/60">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">ZİYARET & KONUM</span>
-      <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Çalışma Saatleri & Ulaşım</h2>
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-left">
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-rose-400 font-bold block mb-1">Restoran Adresi</span>
-          <p class="text-slate-300">Karaköy Rıhtım Cad. No: 28, Beyoğlu / İstanbul</p>
-          <span class="mt-2 inline-block text-[11px] text-slate-500">Tarihi yarımada ve Boğaz manzaralı teras.</span>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-rose-400 font-bold block mb-1">Servis Saatleri</span>
-          <p class="text-slate-300">Öğle Servisi: 12:00 - 15:30<br>Akşam Servisi: 18:30 - 23:30<br>Haftanın 7 günü açık</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-rose-400 font-bold block mb-1">Özel Etkinlik & Catering</span>
-          <p class="text-slate-300">Doğum günü, şirket yemekleri ve grup organizasyonları için WhatsApp'tan bilgi alabilirsiniz.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- BU DEMODA NELER GÖRÜYORSUNUZ? (Tanıtım & Satış Sunum Alanı)               -->
-  <!-- ========================================================================= -->
-  <section class="py-16 sm:py-20 border-t border-white/8 bg-slate-950">
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">SİSTEM ÖZELLİKLERİ</span>
-        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-white">Bu Demoda Neler Görüyorsunuz?</h2>
-        <p class="mt-2 text-xs sm:text-sm text-slate-400">
-          Restoran, kafe ve bistro işletmeleri için dijital menü ve online masa rezervasyon sistemi.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-rose-400">01</span>
-          <h3 class="text-sm font-bold text-white">Zengin Dijital Menü</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Başlangıç, makarna, odun ateşi pizza ve tatlı kategorili dinamik menü.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-rose-400">02</span>
-          <h3 class="text-sm font-bold text-white">Online Masa Rezervasyonu</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Kişi sayısı, masa tercihi (teras, salon), tarih ve saat seçimi.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-rose-400">03</span>
-          <h3 class="text-sm font-bold text-white">Şefin Önerileri & Hikaye</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Öne çıkan spesiyaller ve mutfak felsefesini aktaran rafine içerik alanı.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-rose-400">04</span>
-          <h3 class="text-sm font-bold text-white">WhatsApp Rezervasyon Teyidi</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Talebin işletme hattına otomatik şablon mesaj olarak yönlendirilmesi.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-rose-400">05</span>
-          <h3 class="text-sm font-bold text-white">Servis Saatleri & Konum</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Öğle/akşam servis saatleri, otopark ve teras manzarası bilgilendirmesi.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</DemoLayout>
+  });
+</script>
