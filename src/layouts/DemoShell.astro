@@ -92,6 +92,29 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
   </style>
+
+  <!-- Speculation Rules: Demo navigasyonunda diğer demolar ve teklif için prefetch / prerender -->
+  <script type="speculationrules" is:inline>
+    {
+      "prefetch": [
+        {
+          "source": "list",
+          "urls": [
+            "/demolar",
+            "/teklif",
+            "/",
+            "/demolar/berber",
+            "/demolar/guzellik-merkezi",
+            "/demolar/restoran",
+            "/demolar/kuyumcu",
+            "/demolar/emlak",
+            "/demolar/yoresel-urunler"
+          ],
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">

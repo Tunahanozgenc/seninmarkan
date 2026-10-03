@@ -240,6 +240,33 @@ import { DEMO_ITEMS } from '../../config/solutions';
 
   <PageNav currentPath="/demolar" />
   <Footer />
+
+  <!-- Speculation Rules: Demo kartları üzerinde gezinirken anında prerender et -->
+  <script type="speculationrules" is:inline>
+    {
+      "prerender": [
+        {
+          "source": "list",
+          "urls": [
+            "/demolar/berber",
+            "/demolar/guzellik-merkezi",
+            "/demolar/restoran",
+            "/demolar/kuyumcu",
+            "/demolar/emlak",
+            "/demolar/yoresel-urunler"
+          ],
+          "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "source": "list",
+          "urls": ["/teklif", "/"],
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </Layout>
 
 <script>
