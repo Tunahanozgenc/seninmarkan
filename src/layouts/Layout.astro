@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { SITE_CONFIG, WHATSAPP_NUMBER, PHONE_TEL, buildWhatsAppUrl, ANNOUNCEMENT } from '../config/site';
+import { SITE_CONFIG, ANNOUNCEMENT } from '../config/site';
 import CommandPalette from '../components/CommandPalette.astro';
 
 interface BreadcrumbItem {
@@ -189,27 +189,35 @@ const jsonLdString = JSON.stringify({
 
     <!-- Vercel Analytics & Cookie-Free Event Tracking -->
     <script is:inline>
-      window.addEventListener('load', function() {
-        if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-          setTimeout(function() {
-            var s = document.createElement('script');
-            s.defer = true;
-            s.src = '/_vercel/insights/script.js';
-            document.head.appendChild(s);
-          }, 1500);
+      (function() {
+        var isDnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+        if (isDnt) {
+          window.va = function() {};
+          return;
         }
-      });
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      document.addEventListener('click', function(e) {
-        var target = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
-        if (!target) return;
-        window.va('event', { name: 'cta_click', data: { cta: target.getAttribute('data-cta') } });
-      });
-      document.addEventListener('submit', function(e) {
-        if (e.target && e.target.tagName === 'FORM') {
-          window.va('event', { name: 'form_submit', data: { formId: e.target.id || 'form' } });
-        }
-      });
+
+        window.addEventListener('load', function() {
+          if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+            setTimeout(function() {
+              var s = document.createElement('script');
+              s.defer = true;
+              s.src = '/_vercel/insights/script.js';
+              document.head.appendChild(s);
+            }, 1500);
+          }
+        });
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', function(e) {
+          var target = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
+          if (!target) return;
+          window.va('event', { name: 'cta_click', data: { cta: target.getAttribute('data-cta') } });
+        });
+        document.addEventListener('submit', function(e) {
+          if (e.target && e.target.tagName === 'FORM') {
+            window.va('event', { name: 'form_submit', data: { formId: e.target.id || 'form' } });
+          }
+        });
+      })();
     </script>
   </body>
 </html>

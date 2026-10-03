@@ -1,4 +1,4 @@
 Contact: https://seninmarkan.vercel.app/iletisim
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-04-01T00:00:00.000Z
 Preferred-Languages: tr, en
 Canonical: https://seninmarkan.vercel.app/.well-known/security.txt

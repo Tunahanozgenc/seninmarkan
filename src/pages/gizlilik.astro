@@ -56,23 +56,29 @@ const lastUpdated = '1 Ekim 2026';
             Sitemizi ziyaret ettiğinizde herhangi bir üyelik oluşturmanız, hesap açmanız veya kredi kartı bilgisi girmeniz talep edilmez.
           </p>
           <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-400 text-sm">
-            <li><strong class="text-slate-200">Teklif Hesaplayıcı:</strong> Seçtiğiniz modüller ve işletme tipi yalnızca tarayıcınızın anlık durumunda (client-side state) hesaplanır; hiçbir sunucuya kaydedilmez.</li>
-            <li><strong class="text-slate-200">WhatsApp Bağlantısı:</strong> Oluşturduğunuz mesaj şablonu doğrudan sizin kendi WhatsApp uygulamanıza aktarılır. Mesajlaşma WhatsApp platformunun kendi uçtan uca şifreleme güvencesindedir.</li>
-            <li><strong class="text-slate-200">İletişim Formu:</strong> İletişim sayfasından girilen bilgiler, projenizin kapsamını anlamak amacıyla kullanılır; üçüncü şahıslara veya reklam şirketlerine satılmaz/aktarılmaz.</li>
+            <li><strong class="text-slate-200">Sektörel Demolar ve Teklif Sihirbazı:</strong> Demolar ve teklif sihirbazı tamamen tarayıcınızın geçici belleğinde (in-memory state) çalışır. Hiçbir kişisel veri toplanmaz, sunucuya ağ isteği yapılmaz; localStorage, sessionStorage, IndexedDB veya çerez kullanılmaz.</li>
+            <li><strong class="text-slate-200">İletişim ve Teklif Formu:</strong> İletişim sayfasından veya teklif özetinden girdiğiniz bilgiler (ad, e-posta, proje notu) veri minimizasyonu ilkesiyle yalnızca projenizin kapsamını yanıtlamak amacıyla kullanılır. Form gönderimi Web3Forms altyapısı (yurt dışı sunucu aktarımı) üzerinden doğrudan e-posta olarak stüdyomuza iletilir.</li>
+            <li><strong class="text-slate-200">Barındırma ve Altyapı:</strong> Web sitemiz Vercel Inc. küresel CDN altyapısında statik olarak sunulmaktadır.</li>
+            <li><strong class="text-slate-200">WhatsApp Yönlendirmesi:</strong> Oluşturduğunuz mesaj şablonu sizin onayınızla kendi cihazınızdaki WhatsApp uygulamasına aktarılır; konuşma platformun kendi uçtan uca şifreleme güvencesindedir.</li>
           </ul>
         </section>
 
         <section>
-          <h2 class="text-lg font-bold text-white mb-3">2. Çerezler (Cookies) ve Yerel Depolama</h2>
+          <h2 class="text-lg font-bold text-white mb-3">2. Sıfır Çerez (Cookie-Free) Politikası ve İstemci Gizliliği</h2>
           <p class="text-slate-300">
-            Sitemiz kullanıcıları rahatsız eden, izinsiz takip yapan üçüncü taraf reklam veya hedefleme çerezleri <strong>kullanmaz</strong>. Yalnızca sayfa performansını ve tercihlerinizi (örneğin tema veya sepet filtreleme demo durumu) tarayıcınızda geçici olarak tutan yerel oturum mekanizmaları kullanılabilir.
+            Sitemiz kullanıcıları izleyen, profilleyen veya reklam hedeflemesi yapan üçüncü taraf çerezleri <strong>kullanmaz</strong>.
           </p>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-400 text-sm">
+            <li><strong class="text-slate-200">Çerezsiz Mimari:</strong> Ziyaretiniz sırasında tarayıcınıza hiçbir takip çerezi yerleştirilmez.</li>
+            <li><strong class="text-slate-200">DNT ve GPC Uyumluluğu:</strong> Vercel Analytics çerezsiz çalışır; tarayıcınızda Do Not Track (DNT) veya Global Privacy Control (GPC) bayrağı aktifse sitemiz HİÇBİR analitik olayı göndermez.</li>
+            <li><strong class="text-slate-200">Bot Doğrulaması:</strong> Form güvenliği için Cloudflare Turnstile bot koruması varsayılan olarak kapalıdır; güvenlik nedeniyle açılması durumunda yalnızca form gönderim anında devreye girer.</li>
+          </ul>
         </section>
 
         <section>
           <h2 class="text-lg font-bold text-white mb-3">3. Dış Bağlantılar</h2>
           <p class="text-slate-300">
-            Sitemizde yer alan WhatsApp, Instagram veya harici servis bağlantılarına tıkladığınızda ilgili platformun kendi gizlilik koşulları geçerli olur. İlgili platformların veri politikalarından Senin Markan sorumlu tutulamaz.
+            Sitemizde yer alan WhatsApp veya harici servis bağlantılarına tıkladığınızda ilgili platformun kendi gizlilik koşulları geçerli olur.
           </p>
         </section>
 
