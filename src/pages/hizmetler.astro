@@ -9,21 +9,42 @@ import Icon from '../components/Icon.astro';
 import MobileClarity from '../components/MobileClarity.astro';
 import { SITE_CONFIG } from '../config/site';
 
-const services = [
+interface ServiceDeliverable {
+  text: string;
+  type: 'Standart' | 'İsteğe bağlı' | 'Ayrı proje';
+}
+
+interface ServiceItem {
+  id: string;
+  badge: string;
+  icon: 'layout' | 'shopping-bag' | 'calendar' | 'smartphone' | 'whatsapp' | 'settings';
+  title: string;
+  lead: string;
+  whatItDoes: string;
+  idealFor: string;
+  deliverables: ServiceDeliverable[];
+  demoRoute: string;
+  demoLabel: string;
+  teklifParam: string;
+}
+
+const services: ServiceItem[] = [
   {
     id: 'kurumsal-vitrin',
     badge: 'TEMEL KURUMSAL VARLIK',
-    icon: 'layout' as const,
+    icon: 'layout',
     title: 'Kurumsal Web Vitrini',
-    lead: 'İşletmenizi Google aramalarında ve haritalarda profesyonelce temsil eden, mobil öncelikli hızlı web sitesi.',
+    lead: 'İşletmenizi Google aramalarında ve yerel haritalarda profesyonelce temsil eden, mobil öncelikli hızlı web sitesi.',
     whatItDoes: 'İnternette arayan potansiyel müşterilerinize güven verir, dükkanınızı veya ofisinizi profesyonel bir kurumsal kimlikle tanıtır. Adres, telefon, çalışma saatleri ve hizmetlerinizi net bir şekilde sunar.',
     idealFor: 'Yerel esnaf, butik işletmeler, danışmanlar, klinikler, atölyeler ve kurumsal ilk adımını atan markalar.',
     deliverables: [
-      'Özel responsive tasarım (Telefon, tablet, masaüstü)',
-      'Google SEO ve Google Haritalar yerel entegrasyonu',
-      'İşletmenizin tercih ettiği iletişim butonları (arama, form, WhatsApp yönlendirmesi)',
-      'Kurumsal tanıtım, galeri ve hizmet listeleme',
-      'Yüksek hızlı bulut altyapı ve ücretsiz SSL sertifikası'
+      { text: 'Özel responsive tasarım (Telefon, tablet, masaüstü)', type: 'Standart' },
+      { text: 'Google SEO ve yerel harita profili optimizasyonu', type: 'Standart' },
+      { text: 'İşletmenizin tercih ettiği iletişim butonları (arama, form, WhatsApp yönlendirmesi)', type: 'Standart' },
+      { text: 'Kurumsal tanıtım, galeri ve hizmet listeleme', type: 'Standart' },
+      { text: 'Hızlı bulut altyapı ve SSL güvenlik kurulumu', type: 'Standart' },
+      { text: 'Çok dilli içerik altyapısı (isteğe göre)', type: 'İsteğe bağlı' },
+      { text: 'Özel CRM veya harici muhasebe entegrasyonu', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/kuyumcu',
     demoLabel: 'Kuyumcu Vitrini Demosu',
@@ -31,18 +52,20 @@ const services = [
   },
   {
     id: 'urun-katalogu',
-    badge: 'DİJİTAL KATALOG & SATIŞ',
-    icon: 'shopping-bag' as const,
+    badge: 'DİJİTAL KATALOG & TALEP',
+    icon: 'shopping-bag',
     title: 'Dijital Ürün & Hizmet Kataloğu',
-    lead: 'Ürünlerinizi kategori, fiyat ve görsellerle sergileyin; müşterinizi tek tıkla sipariş ve talep akışına bağlayın.',
-    whatItDoes: 'Sosyal medya mesaj karmaşasını düzenler. Ziyaretçi aradığı ürünü filtreler, fotoğraf ve fiyat detayını inceler; sipariş ve talep işletmenizin seçtiği kanaldan (form, WhatsApp yönlendirmesi, e-posta) iletilir.',
-    idealFor: 'Kuyumcular, yöresel gıda üreticileri, butikler, şarküteriler, mobilya ve toptan/perakende mağazaları.',
+    lead: 'Ürünlerinizi kategori, fiyat ve görsellerle sergileyin; müşterinizi sipariş ve talep akışına bağlayın.',
+    whatItDoes: 'Sosyal medya mesaj karmaşasını düzenler. Ziyaretçi aradığı ürünü filtreler, fotoğraf ve fiyat detayını inceler; sipariş ve talep işletmenizin seçtiği kanaldan iletilir.',
+    idealFor: 'Kuyumcular, yöresel gıda üreticileri, butikler, şarküteriler, mobilya ve perakende mağazaları.',
     deliverables: [
-      'Kategori, alt kategori ve hızlı arama filtreleri',
-      'Zengin ürün detay kartları ve çoklu fotoğraf galerisi',
-      'Ürüne özel sipariş/talep akışı',
-      'Telefondan ürün ve fiyat güncelleme paneli',
-      'İsteğe bağlı varyant (gramaj, ebat, renk) altyapısı'
+      { text: 'Kategori, alt kategori ve hızlı arama filtreleri', type: 'Standart' },
+      { text: 'Zengin ürün detay kartları ve çoklu fotoğraf galerisi', type: 'Standart' },
+      { text: 'Ürüne özel sipariş ve talep toplama akışı', type: 'Standart' },
+      { text: 'Telefondan ürün ve fiyat güncelleme paneli', type: 'Standart' },
+      { text: 'Gramaj, ebat veya renk varyant seçenekleri', type: 'İsteğe bağlı' },
+      { text: 'Online kredi kartı ve sanal POS tahsilat altyapısı', type: 'İsteğe bağlı' },
+      { text: 'Stok ve depo otomasyonu entegrasyonu', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/yoresel-urunler',
     demoLabel: 'Yöresel Ürün Kataloğu Demosu',
@@ -50,18 +73,20 @@ const services = [
   },
   {
     id: 'online-randevu',
-    badge: '7/24 REZERVASYON MOTORU',
-    icon: 'calendar' as const,
+    badge: 'REZERVASYON MOTORU',
+    icon: 'calendar',
     title: 'Online Randevu & Rezervasyon',
-    lead: 'Telefon meşgulken bile randevularınızı toplayın; personel ve saat bazlı takvim sistemiyle çalışma düzeninizi koruyun.',
-    whatItDoes: 'Müşterilerinizin istedikleri hizmeti, personeli ve boş saat dilimini seçerek randevu almasını sağlar. Talepler panelinize düzenli bildirim olarak düşer.',
-    idealFor: 'Berber, kuaför salonları, güzellik merkezleri, klinikler ve danışmanlık hizmetleri.',
+    lead: 'Telefon trafiğine takılmadan randevuları toplayın; personel ve saat bazlı takvim sistemiyle çalışma düzeninizi koruyun.',
+    whatItDoes: 'Müşterilerinizin istedikleri hizmeti, personeli ve müsait saat dilimini seçerek randevu talep etmesini sağlar. Talepler panelinize düzenli bildirim olarak düşer.',
+    idealFor: 'Berber ve kuaför salonları, güzellik merkezleri, klinikler ve danışmanlık hizmetleri.',
     deliverables: [
-      'Personel / stilist / uzman seçimi mekanizması',
-      'Müsait saat aralıklarını gösteren dinamik takvim',
-      'Randevu bildirim ve onay yönlendirmesi',
-      'Panel üzerinden randevu kabul, ret ve durum yönetimi',
-      'Tatil günleri ve mola saatleri kilit sistemi'
+      { text: 'Personel ve uzman seçimi mekanizması', type: 'Standart' },
+      { text: 'Müsait saat aralıklarını gösteren dinamik takvim', type: 'Standart' },
+      { text: 'Randevu bildirim ve onay yönlendirmesi', type: 'Standart' },
+      { text: 'Panel üzerinden randevu onay ve durum takibi', type: 'Standart' },
+      { text: 'Çalışma saatleri ve tatil günü kısıtlamaları', type: 'Standart' },
+      { text: 'Hatırlatma ve SMS/E-posta bildirim köprüsü', type: 'İsteğe bağlı' },
+      { text: 'Şubeli merkezi randevu ve çağrı merkezi altyapısı', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/berber',
     demoLabel: 'Berber Randevu Demosu',
@@ -70,17 +95,19 @@ const services = [
   {
     id: 'qr-menu',
     badge: 'GASTRONOMİ & RESTORAN',
-    icon: 'smartphone' as const,
+    icon: 'smartphone',
     title: 'Masa & QR Dijital Menü Sistemi',
-    lead: 'Baskı maliyetini sıfırlayın. Menünüzü, fiyatlarınızı ve günün lezzetlerini telefonunuzdan kolayca güncelleyin.',
-    whatItDoes: 'Masalara yerleştirilen QR kodlar üzerinden müşterilere hızlı, şık ve iştah açıcı bir menü deneyimi sunar. Fiyat değişikliklerinde yeniden baskı masrafı yapmazsınız; masa rezervasyonu modülüyle de desteklenir.',
+    lead: 'Baskı masrafı yapmadan menünüzü, fiyatlarınızı ve günün lezzetlerini telefonunuzdan kolayca güncelleyin.',
+    whatItDoes: 'Masalara yerleştirilen QR kodlar üzerinden müşterilere hızlı ve şık bir menü deneyimi sunar. Fiyat değişikliklerinde yeniden baskı maliyeti oluşmaz; rezervasyon modülüyle desteklenir.',
     idealFor: 'Restoranlar, kafeler, pastaneler, bistrolar ve yeme-içme mekanları.',
     deliverables: [
-      'Kategorize edilmiş dinamik menü mimarisi',
-      'Yüksek çözünürlüklü ürün fotoğrafları ve içerik detayları',
-      'Telefondan tek tıkla fiyat ve stok güncelleme',
-      'Masa rezervasyonu kişi sayısı & tercih modülü',
-      'Paket sipariş ve talep yönlendirmesi'
+      { text: 'Kategorize edilmiş dinamik menü mimarisi', type: 'Standart' },
+      { text: 'Ürün fotoğrafları ve alerjen/içerik detayları', type: 'Standart' },
+      { text: 'Telefondan kolay fiyat ve stok durumu düzenleme', type: 'Standart' },
+      { text: 'Masa rezervasyonu kişi sayısı & tercih modülü', type: 'Standart' },
+      { text: 'Paket sipariş ve doğrudan arama yönlendirmesi', type: 'Standart' },
+      { text: 'Masadan online sipariş ve ödeme akışı', type: 'İsteğe bağlı' },
+      { text: 'Adisyon ve mutfak POS yazıcı entegrasyonu', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/restoran',
     demoLabel: 'Restoran Menü Demosu',
@@ -89,17 +116,19 @@ const services = [
   {
     id: 'iletisim-kanallari',
     badge: 'ESNEK KANALLAR',
-    icon: 'whatsapp' as const,
+    icon: 'whatsapp',
     title: 'Sipariş ve İletişim Kanalları',
-    lead: 'Müşteri talebini işletmenizin seçtiği kanaldan iletir; tek bir yönteme bağlı kalmazsınız.',
-    whatItDoes: 'Talep formu + e-posta bildirimi, WhatsApp\'a yönlendirme (tıkla-yaz bağlantısı ve hazır mesaj), telefon araması veya yönetim panelinde takip gibi yöntemlerden dilediğinizi seçin.',
+    lead: 'Müşteri talebini işletmenizin seçtiği kanaldan iletir; tek bir yönteme bağımlı kalmazsınız.',
+    whatItDoes: 'Talep formu + e-posta bildirimi, WhatsApp yönlendirmesi (tıkla-yaz bağlantısı ve hazır mesaj), doğrudan telefon araması veya yönetim panelinde takip seçenekleri sunar.',
     idealFor: 'Müşteri taleplerini organize toplamak ve esnek iletişim kanallarıyla çalışmak isteyen tüm işletmeler.',
     deliverables: [
-      'Talep formu ve anlık e-posta bildirimi',
-      'WhatsApp\'a yönlendirme (tıkla-yaz bağlantısı ve hazır mesaj)',
-      'Doğrudan telefon arama butonları',
-      'Yönetim panelinde talep takibi seçeneği',
-      'Tıklama ve dönüşüm takip altyapısı'
+      { text: 'Talep formu ve e-posta bildirimi', type: 'Standart' },
+      { text: 'WhatsApp yönlendirmesi (tıkla-yaz bağlantısı ve hazır mesaj)', type: 'Standart' },
+      { text: 'Doğrudan tek tıkla arama butonları', type: 'Standart' },
+      { text: 'Yönetim panelinde talep takibi', type: 'Standart' },
+      { text: 'Tıklama ve dönüşüm analiz altyapısı', type: 'Standart' },
+      { text: 'Çoklu personel/temsilci yönlendirmesi', type: 'İsteğe bağlı' },
+      { text: 'Özel santral veya WhatsApp Business API kurgusu', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/kuyumcu',
     demoLabel: 'Kuyumcu Demosu',
@@ -108,23 +137,36 @@ const services = [
   {
     id: 'yonetim-paneli',
     badge: 'BAĞIMSIZ KONTROL',
-    icon: 'settings' as const,
+    icon: 'settings',
     title: 'Sade Türkçe Yönetim Paneli',
-    lead: 'Sitenizi her değişiklikte yazılımcıya muhtaç olmadan, telefonunuzdan bile kolayca güncelleyin.',
+    lead: 'Sitenizi her değişiklikte başkasına bağımlı kalmadan, telefonunuzdan bile kolayca güncelleyin.',
     whatItDoes: 'Teknik terimlerden arındırılmış, tamamen Türkçe ve anlaşılır ekranlar sunar. Yeni ürün eklemek, fiyat güncellemek veya çalışma saatlerini değiştirmek son derece pratiktir.',
-    idealFor: 'Menüsünü, ürün vitrinini veya fiyatlarını düzenli güncelleyen tüm işletme sahipleri.',
+    idealFor: 'Menüsünü, ürün vitrinini veya çalışma saatlerini düzenli güncelleyen tüm işletme sahipleri.',
     deliverables: [
-      'Telefondan ve tabletten tam erişimli yönetim arayüzü',
-      'Kolayca ürün/fiyat ekleme, çıkarma ve düzenleme',
-      'Medya kütüphanesine doğrudan telefondan fotoğraf yükleme',
-      'Gelen randevu ve teklif taleplerini tek ekranda izleme',
-      'Kullanım video rehberi ve yerel destek'
+      { text: 'Telefondan ve tabletten tam erişimli yönetim arayüzü', type: 'Standart' },
+      { text: 'Ürün ve fiyat ekleme, çıkarma, düzenleme', type: 'Standart' },
+      { text: 'Telefondan doğrudan fotoğraf yükleme', type: 'Standart' },
+      { text: 'Gelen randevu ve teklif taleplerini tek ekranda izleme', type: 'Standart' },
+      { text: 'Kullanım rehberi ve yerel destek', type: 'Standart' },
+      { text: 'Çoklu yönetici ve personel yetkilendirme', type: 'İsteğe bağlı' },
+      { text: 'Özel veri dışa aktarım ve ERP köprüsü', type: 'Ayrı proje' }
     ],
     demoRoute: '/demolar/restoran',
     demoLabel: 'Yönetim Arayüzü Demosu',
     teklifParam: 'yonetim-paneli'
   }
 ];
+
+function getTagBadgeClass(type: ServiceDeliverable['type']) {
+  switch (type) {
+    case 'Standart':
+      return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+    case 'İsteğe bağlı':
+      return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+    case 'Ayrı proje':
+      return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+  }
+}
 ---
 
 <Layout
@@ -142,117 +184,169 @@ const services = [
       currentPage="Hizmetler"
     />
 
-    <!-- Çözüm Blokları -->
-    <section class="py-14 sm:py-20 bg-[#090d19]">
+    <!-- ÜSTTE YAPIŞKAN ALT-GEZİNME ÇİPLERİ -->
+    <nav
+      aria-label="Hizmetler Alt Gezinme"
+      class="sticky top-16 z-30 w-full border-y border-white/[0.08] bg-[#070B14]/90 backdrop-blur-md py-3 overflow-x-auto scrollbar-none"
+    >
       <Container>
-        <div class="space-y-12 sm:space-y-16 max-w-5xl mx-auto">
-          {services.map((item, idx) => (
-            <div
-              id={item.id}
-              class="relative rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-white/20 shadow-xl"
+        <div class="flex items-center gap-2 text-xs whitespace-nowrap min-w-max">
+          {services.map((s) => (
+            <a
+              href={`#${s.id}`}
+              class="rounded-lg border border-white/10 bg-[#0D1424] px-3 py-1.5 font-medium text-slate-300 hover:text-white hover:bg-white/10 hover:border-blue-500/30 transition-all flex items-center gap-1.5"
             >
-              {item.id === 'iletisim-kanallari' && (
-                <span id="whatsapp-kopru" class="absolute -top-24 left-0"></span>
-              )}
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- Sol Kolon: Başlık, Ne İşe Yarar, Kimler İçin -->
-                <div class="lg:col-span-7 space-y-4">
-                  <div class="flex items-center gap-3">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
-                      <Icon name={item.icon} class="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span class="text-[10px] font-bold tracking-wider uppercase text-blue-400 block">
-                        {item.badge}
-                      </span>
-                      <h2 class="text-xl sm:text-2xl font-bold text-white">
-                        {item.title}
-                      </h2>
-                    </div>
-                  </div>
-
-                  <p class="text-sm font-medium text-slate-200 leading-relaxed pt-1">
-                    {item.lead}
-                  </p>
-
-                  <div class="space-y-3 pt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    <div>
-                      <strong class="text-white font-semibold">Ne İşe Yarar? </strong>
-                      <span>{item.whatItDoes}</span>
-                    </div>
-
-                    <div>
-                      <strong class="text-white font-semibold">Kimler İçin Uygun? </strong>
-                      <span>{item.idealFor}</span>
-                    </div>
-                  </div>
-
-                  <!-- Aksiyon Butonları -->
-                  <div class="pt-4 flex flex-wrap items-center gap-3">
-                    <a
-                      href={`/teklif?service=${item.teklifParam}`}
-                      class="inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 px-5 text-xs font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
-                    >
-                      Teklif Talebine Ekle →
-                    </a>
-
-                    <a
-                      href={item.demoRoute}
-                      class="inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
-                    >
-                      {item.demoLabel}
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Sağ Kolon: Neler Dahil? -->
-                <div class="lg:col-span-5 rounded-2xl border border-white/8 bg-slate-950/60 p-5 sm:p-6 space-y-3">
-                  <h3 class="text-xs font-bold tracking-wider uppercase text-slate-300 flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                    Neler Dahil?
-                  </h3>
-                  <ul class="space-y-2.5 pt-1">
-                    {item.deliverables.map((bullet) => (
-                      <li class="flex items-start gap-2.5 text-xs text-slate-300 leading-snug">
-                        <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-              </div>
-            </div>
+              <Icon name={s.icon} class="w-3.5 h-3.5 text-blue-400" />
+              <span>{s.title}</span>
+            </a>
           ))}
+          <a
+            href="#mobil"
+            class="rounded-lg border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 font-medium text-purple-300 hover:text-white hover:bg-purple-500/20 transition-all flex items-center gap-1.5"
+          >
+            <Icon name="smartphone" class="w-3.5 h-3.5 text-purple-400" />
+            <span>Mobil Uyumluluk</span>
+          </a>
+        </div>
+      </Container>
+    </nav>
+
+    <!-- DÖNÜŞÜMLÜ (ZİGZAG) ÇÖZÜM BLOKLARI -->
+    <section class="py-14 sm:py-20 bg-[#070B14]">
+      <Container>
+        <div class="space-y-16 sm:space-y-24 max-w-5xl mx-auto">
+          {services.map((item, idx) => {
+            const isReversed = idx % 2 === 1;
+
+            return (
+              <article
+                id={item.id}
+                class="spotlight-card card-gradient-border relative rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-white/20 shadow-2xl shadow-black/50 scroll-mt-28"
+              >
+                {item.id === 'iletisim-kanallari' && (
+                  <span id="whatsapp-kopru" class="absolute -top-28 left-0"></span>
+                )}
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <!-- Sol / Metin Kolonu -->
+                  <div class={`space-y-5 ${isReversed ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7'}`}>
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
+                        <Icon name={item.icon} class="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span class="text-[10px] font-bold tracking-wider uppercase text-blue-400 block font-mono">
+                          {item.badge}
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-display font-bold text-white">
+                          {item.title}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-medium text-slate-200 leading-relaxed">
+                      {item.lead}
+                    </p>
+
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed bg-[#070B14]/60 p-4 rounded-xl border border-white/6">
+                      <div>
+                        <strong class="text-white font-semibold">Ne İşe Yarar? </strong>
+                        <span>{item.whatItDoes}</span>
+                      </div>
+                      <div>
+                        <strong class="text-white font-semibold">Kimler İçin Uygun? </strong>
+                        <span>{item.idealFor}</span>
+                      </div>
+                    </div>
+
+                    <!-- Aksiyon Butonları -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                      <a
+                        href={`/teklif?service=${item.teklifParam}`}
+                        class="btn-primary-interaction inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 px-5 text-xs font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+                      >
+                        <span>Teklif Talebine Ekle</span>
+                        <Icon name="arrow-right" class="w-3.5 h-3.5 ml-1.5" />
+                      </a>
+
+                      <a
+                        href={item.demoRoute}
+                        class="btn-secondary-interaction inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+                      >
+                        {item.demoLabel}
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Sağ / Görsel & Kapsam Kolonu (Zigzag dönüşümlü) -->
+                  <div class={`space-y-4 ${isReversed ? 'lg:col-span-5 lg:order-1' : 'lg:col-span-5'}`}>
+                    <!-- Neler Dahil Listesi & Seviye Etiketleri -->
+                    <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-5 sm:p-6 space-y-3">
+                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
+                        <h3 class="text-xs font-bold tracking-wider uppercase text-slate-200 flex items-center gap-2">
+                          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                          Kapsam ve Yetenekler
+                        </h3>
+                        <span class="text-[10px] font-mono text-slate-500">6 Kalem</span>
+                      </div>
+
+                      <ul class="space-y-2.5 pt-1">
+                        {item.deliverables.map((deliv) => (
+                          <li class="flex items-start justify-between gap-2.5 text-xs leading-snug">
+                            <div class="flex items-start gap-2 text-slate-300">
+                              <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                              <span>{deliv.text}</span>
+                            </div>
+                            <span class={`text-[10px] font-semibold px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${getTagBadgeClass(deliv.type)}`}>
+                              {deliv.type}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- Mini Arayüz Parçacığı / İllüstrasyon -->
+                    <div class="rounded-xl border border-white/8 bg-gradient-to-r from-blue-950/20 via-[#0D1424] to-indigo-950/20 p-3.5 flex items-center justify-between text-xs text-slate-400">
+                      <div class="flex items-center gap-2 font-mono text-[11px]">
+                        <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+                        <span class="text-slate-300">{item.title}</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-blue-400">Canlı Mimari</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <!-- Mobil Ayrımı (Responsive / PWA / Native) -->
-        <div id="mobil" class="mt-14 max-w-5xl mx-auto scroll-mt-20">
+        <div id="mobil" class="mt-16 max-w-5xl mx-auto scroll-mt-28">
           <MobileClarity />
         </div>
       </Container>
     </section>
 
     <!-- Alt Yönlendirme CTA -->
-    <section class="border-t border-white/8 py-14 bg-[#070b14]">
+    <section class="border-t border-white/[0.08] py-16 bg-[#070B14]">
       <Container class="text-center max-w-3xl">
-        <h2 class="text-2xl font-bold text-white">İşletmenizin paketini birlikte seçelim</h2>
-        <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Hazır paketlerimizi inceleyebilir veya ihtiyaç duyduğunuz özellikleri 4 adımlı sihirbazımızla birleştirebilirsiniz.
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-white">İşletmenizin paketini birlikte seçelim</h2>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed text-pretty">
+          Hazır paketlerimizi inceleyebilir veya ihtiyaç duyduğunuz özellikleri ön analiz formumuzla iletebilirsiniz.
         </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <div class="mt-7 flex flex-wrap justify-center gap-3.5">
           <a
             href="/paketler"
-            class="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+            class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
           >
             Paketleri İnceleyin
           </a>
           <a
             href="/teklif"
-            class="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-colors"
+            class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-colors cursor-pointer"
           >
-            Hızlı Teklif Hazırla →
+            <span>Ön Analiz Al</span>
+            <Icon name="arrow-right" class="w-4 h-4 ml-1.5" />
           </a>
         </div>
       </Container>

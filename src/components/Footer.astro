@@ -1,8 +1,8 @@
 ---
 import Container from './Container.astro';
 import BrandLogo from './BrandLogo.astro';
-import { SITE_CONFIG, PHONE_DISPLAY, PHONE_TEL, PUBLIC_CONTACT_EMAIL, CURRENT_YEAR, buildContactLinks } from '../config/site';
-import { NAV_ORDER, SERVICES, SECTORS, PRIMARY_CTA } from '../config/nav';
+import { SITE_CONFIG, PHONE_DISPLAY, PUBLIC_CONTACT_EMAIL, CURRENT_YEAR, buildContactLinks } from '../config/site';
+import { NAV_ORDER, SECTORS, PRIMARY_CTA } from '../config/nav';
 
 const contactLinks = buildContactLinks();
 
@@ -13,10 +13,9 @@ const pageLinks = [
   { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href }
 ];
 
-const serviceLinks = SERVICES.map(s => ({ label: s.title, href: s.href }));
 const demoLinks = [
   ...SECTORS.map(sec => ({ label: sec.title, href: sec.href })),
-  { label: 'Tüm Örnek Demolar →', href: '/demolar' }
+  { label: 'Tüm Örnek Demolar', href: '/demolar' }
 ];
 
 const legalLinks = [
@@ -26,25 +25,25 @@ const legalLinks = [
 ];
 ---
 
-<footer class="mt-auto border-t border-white/8 bg-[#070b14] text-slate-400">
+<footer class="mt-auto border-t border-white/8 text-slate-400" style="background:var(--bg)">
   <Container class="py-12 sm:py-16">
-    <!-- 4 Sütun Masaüstü, 2 Sütun Mobil Grid -->
-    <div class="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-      
+    <!-- 4 Sütun: Marka | Sayfalar | Demolar | İletişim & Yasal -->
+    <div class="grid grid-cols-2 gap-8 lg:grid-cols-12 lg:gap-10">
+
       <!-- Sütun 1: Marka Tanıtımı & Durum -->
-      <div class="col-span-2 sm:col-span-2 lg:col-span-4 space-y-4">
+      <div class="col-span-2 lg:col-span-4 space-y-4">
         <BrandLogo size="md" />
         <p class="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-sm">
           {SITE_CONFIG.description}
         </p>
         <div class="pt-1 flex flex-wrap items-center gap-2">
           {SITE_CONFIG.statusBadge && (
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-slate-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               {SITE_CONFIG.statusBadge}
             </span>
           )}
-          <span class="text-[11px] text-slate-400 font-mono">
+          <span class="text-[11px] text-slate-500 font-mono">
             {SITE_CONFIG.domain}
           </span>
         </div>
@@ -82,12 +81,12 @@ const legalLinks = [
         </ul>
       </div>
 
-      <!-- Sütun 4: İletişim & Talep Kanalı -->
+      <!-- Sütun 4: İletişim -->
       <div class="col-span-2 sm:col-span-1 lg:col-span-3 space-y-3">
         <h3 class="text-xs font-semibold tracking-wider uppercase text-slate-200">
           İletişim
         </h3>
-        
+
         <div class="space-y-2 text-xs text-slate-300">
           {contactLinks.phone && (
             <div>
@@ -111,9 +110,11 @@ const legalLinks = [
             </div>
           )}
 
-          <p class="text-xs text-slate-400 leading-relaxed">
-            {SITE_CONFIG.serviceArea}
-          </p>
+          {SITE_CONFIG.serviceArea && (
+            <p class="text-xs text-slate-500 leading-relaxed">
+              {SITE_CONFIG.serviceArea}
+            </p>
+          )}
         </div>
 
         <div class="pt-2 flex flex-col gap-2">
@@ -134,14 +135,14 @@ const legalLinks = [
     </div>
 
     <!-- Alt Çizgi & Yasal Telif -->
-    <div class="mt-10 border-t border-white/8 pt-6 flex flex-col gap-3 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 border-t border-white/8 pt-6 flex flex-col gap-3 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
         <span>© {CURRENT_YEAR} Senin Markan. Tüm hakları saklıdır.</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-4 text-[11px]">
         {legalLinks.map((item) => (
-          <a href={item.href} class="transition-colors hover:text-slate-200">
+          <a href={item.href} class="transition-colors hover:text-slate-300">
             {item.label}
           </a>
         ))}

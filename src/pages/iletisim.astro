@@ -5,95 +5,138 @@ import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
-import { SITE_CONFIG, PUBLIC_WEB3FORMS_ACCESS_KEY, PUBLIC_TURNSTILE_SITE_KEY } from '../config/site';
+import {
+  SITE_CONFIG,
+  PHONE_DISPLAY,
+  PUBLIC_CONTACT_EMAIL,
+  PUBLIC_WEB3FORMS_ACCESS_KEY,
+  PUBLIC_TURNSTILE_SITE_KEY
+} from '../config/site';
 
 const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_KEY.trim().length > 0);
+const hasPhone = Boolean(PHONE_DISPLAY && PHONE_DISPLAY.trim().length > 0);
+const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().length > 0);
 ---
 
 <Layout
   title={`İletişim | ${SITE_CONFIG.siteName}`}
-  description="İşletmenize özel web sitesi, randevu ve dijital sistemler hakkında projenizi yazın. Formu doldurun, size en kısa sürede dönüş yapalım."
+  description="İşletmenize özel web sitesi, randevu ve dijital sistemler hakkında projenizi yazın. Ön analizin ardından tarafınıza dönüş yapalım."
   canonical={`${SITE_CONFIG.siteUrl}/iletisim`}
 >
   <Header />
 
-  <main id="main-content" class="flex-1 py-14 sm:py-20 lg:py-24">
+  <main id="main-content" class="flex-1 py-14 sm:py-20 lg:py-24 bg-[#070B14]">
     <Container>
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 text-xs font-medium text-slate-400">
         <a href="/" class="hover:text-white transition-colors">Ana Sayfa</a>
         <span>/</span>
-        <span class="text-blue-400">İletişim</span>
+        <span class="text-blue-400 font-semibold">İletişim</span>
       </nav>
 
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-        <!-- Sol Kolon: Bilgilendirme & Şeffaflık -->
+        <!-- Sol Kolon: Bilgilendirme & "Ne Olur Sonra?" 3 Adım -->
         <div class="lg:col-span-5 flex flex-col space-y-8">
           <div>
-            <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400 font-mono">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
               PROJENİZİ YAZIN
             </span>
 
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Projenizi yazın.
+            <h1 class="mt-4 text-3xl font-display font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+              Projenizi <span class="text-gradient-accent">anlatın</span>.
             </h1>
 
-            <p class="mt-4 text-base text-slate-300 leading-relaxed sm:text-lg">
-              Formu doldurun, size e-posta veya telefon yoluyla dönüş yapalım. İşletmenizin dijital ihtiyaçlarını birlikte belirleyelim.
+            <p class="mt-4 text-base text-slate-300 leading-relaxed sm:text-lg text-pretty">
+              Formu doldurun; projenizi inceleyip işletmenizin dijital ihtiyaçlarına uygun çözüm önerisini paylaşalım.
             </p>
           </div>
 
-          <!-- Süreç ve Güvence Kartları -->
-          <div class="space-y-4">
-            <div class="rounded-2xl border border-white/8 bg-slate-900/50 p-5 text-xs text-slate-300 space-y-2">
-              <div class="flex items-center gap-2 font-semibold text-white">
-                <Icon name="check" class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Ücretsiz Ön Analiz</span>
-              </div>
-              <p class="text-slate-400 leading-relaxed text-[12px]">
-                İlettiğiniz bilgiler doğrultusunda sektörünüze uygun altyapı ve arayüz seçenekleri önceden incelenir.
-              </p>
+          <!-- "Ne Olur Sonra?" 3 Adım (Süre vaadi YOK) -->
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div class="flex items-center gap-2 border-b border-white/8 pb-3">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600/15 border border-blue-500/30 text-blue-400">
+                <Icon name="check-circle" class="w-4 h-4" />
+              </span>
+              <h2 class="text-sm font-display font-bold uppercase tracking-wider text-white">
+                Ne Olur Sonra?
+              </h2>
             </div>
 
-            <div class="rounded-2xl border border-white/8 bg-slate-900/50 p-5 text-xs text-slate-300 space-y-2">
-              <div class="flex items-center gap-2 font-semibold text-white">
-                <Icon name="check" class="w-4 h-4 text-blue-400 shrink-0" />
-                <span>Net Kapsam & Şeffaf Teklif</span>
-              </div>
-              <p class="text-slate-400 leading-relaxed text-[12px]">
-                Gereksiz teknik karmaşadan uzak durulur; ihtiyacınız olan doğru modüller net kapsam ve teklifle sunulur.
-              </p>
-            </div>
+            <ol class="space-y-4">
+              <!-- 1. Adım -->
+              <li class="flex items-start gap-3.5">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0 mt-0.5">
+                  01
+                </span>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-white">Talep Alınır</h3>
+                  <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-0.5">
+                    İlettiğiniz işletme bilgileri ve proje beklentiniz stüdyo ekibimiz tarafından incelenir.
+                  </p>
+                </div>
+              </li>
 
-            <div class="rounded-2xl border border-white/8 bg-slate-900/50 p-5 text-xs text-slate-300 space-y-2">
-              <div class="flex items-center gap-2 font-semibold text-white">
-                <Icon name="shield" class="w-4 h-4 text-indigo-400 shrink-0" />
-                <span>Gizlilik & Veri Güvenliği</span>
-              </div>
-              <p class="text-slate-400 leading-relaxed text-[12px]">
-                Bilgileriniz üçüncü taraflarla paylaşılmaz; yalnızca proje analizi ve teklif iletişimi amacıyla kullanılır.
-              </p>
-            </div>
+              <!-- 2. Adım -->
+              <li class="flex items-start gap-3.5">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/20 text-purple-400 shrink-0 mt-0.5">
+                  02
+                </span>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-white">Ön Analiz</h3>
+                  <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-0.5">
+                    Sektörünüze uygun modüller, sayfa yapısı ve entegrasyon ihtiyaçları değerlendirilir.
+                  </p>
+                </div>
+              </li>
+
+              <!-- 3. Adım -->
+              <li class="flex items-start gap-3.5">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0 mt-0.5">
+                  03
+                </span>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-white">Kapsam Önerisi</h3>
+                  <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-0.5">
+                    İşletmenize en uygun çözüm kapsamı, özellik listesi ve çalışma modeli tarafınıza sunulur.
+                  </p>
+                </div>
+              </li>
+            </ol>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-slate-900/40 p-5 text-xs text-slate-400">
+          <!-- Yalnızca Bayraklar Doluysa Görünür (Boşken Kesinlikle Görünmez) -->
+          {hasPhone && (
+            <div class="rounded-2xl border border-white/8 bg-[#0D1424] p-4 text-xs text-slate-300">
+              <span class="font-semibold text-white block mb-1">Telefon ile Ulaşın</span>
+              <span>{PHONE_DISPLAY}</span>
+            </div>
+          )}
+
+          {hasEmail && (
+            <div class="rounded-2xl border border-white/8 bg-[#0D1424] p-4 text-xs text-slate-300">
+              <span class="font-semibold text-white block mb-1">E-posta ile Ulaşın</span>
+              <span>{PUBLIC_CONTACT_EMAIL}</span>
+            </div>
+          )}
+
+          <div class="rounded-2xl border border-white/8 bg-[#0D1424]/60 p-5 text-xs text-slate-400">
             <span class="font-semibold text-slate-200 block mb-1">
               Doğrudan Teklif Sihirbazı
             </span>
-            Kapsamı adım adım belirleyip tahmini maliyeti görmek isterseniz 
-            <a href="/teklif" class="text-blue-400 underline hover:text-blue-300 font-medium">Hızlı Teklif Sihirbazı</a>'nı kullanabilirsiniz.
+            Kapsamı adım adım belirleyip detaylı bir talep oluşturmak isterseniz 
+            <a href="/teklif" class="text-blue-400 underline hover:text-blue-300 font-medium ml-1">Ön Analiz Sihirbazı</a>'nı kullanabilirsiniz.
           </div>
         </div>
 
         <!-- Sağ Kolon: Güvenli İletişim Formu (Tek Ana Kanal) -->
         <div class="lg:col-span-7">
-          <div class="rounded-3xl border border-white/12 bg-slate-900/70 p-6 sm:p-10 shadow-2xl backdrop-blur-md">
-            <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/12 bg-[#0D1424] p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+            <h2 class="text-xl font-display font-bold tracking-tight text-white sm:text-2xl">
               İletişim Formu
             </h2>
             <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
-              Formu doldurun, ön analizin ardından size en kısa sürede dönüş yapalım.
+              Formu doldurun, ön analizin ardından tarafınıza dönüş yapalım.
             </p>
 
             <form
@@ -123,7 +166,7 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                     maxlength="80"
                     autocomplete="name"
                     placeholder="Örn: Ahmet Yılmaz"
-                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
@@ -140,7 +183,7 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                     maxlength="120"
                     autocomplete="organization"
                     placeholder="Örn: Moda Butik"
-                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -149,7 +192,7 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                 <!-- İletişim Kanalı -->
                 <div>
                   <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">
-                    Telefon veya E-posta <span class="text-rose-400">*</span>
+                    İletişim Kanalınız (Telefon veya E-posta) <span class="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -159,8 +202,8 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                     maxlength="120"
                     autocomplete="email"
                     inputmode="email"
-                    placeholder="05XX XXX XX XX veya e-posta"
-                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    placeholder="İletişim bilginizi giriniz"
+                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
@@ -172,7 +215,7 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                   <select
                     id="contact-solution"
                     name="solution"
-                    class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="Kurumsal Web Vitrini">Kurumsal Web Vitrini</option>
                     <option value="Ürün / Vitrin Kataloğu">Ürün / Vitrin Kataloğu</option>
@@ -193,8 +236,8 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                   name="message"
                   rows="4"
                   maxlength="1500"
-                  placeholder="Mevcut siteniz, istediğiniz özel özellikler veya sormak istedikleriniz..."
-                  class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  placeholder="Mevcut siteniz, istediğiniz özellikler veya sormak istedikleriniz..."
+                  class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 ></textarea>
               </div>
 
@@ -210,7 +253,7 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
                   id="kvkk-consent"
                   name="kvkkConsent"
                   required
-                  class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-950 text-blue-600 focus:ring-blue-500 focus:ring-offset-0 shrink-0"
+                  class="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#070B14] text-blue-600 focus:ring-blue-500 focus:ring-offset-0 shrink-0"
                 />
                 <label for="kvkk-consent" class="text-xs text-slate-400 leading-relaxed">
                   <a href="/kvkk" target="_blank" class="text-blue-400 underline hover:text-blue-300">KVKK Aydınlatma Metni</a>'ni okudum ve kişisel verilerimin proje ön analizi ve teklif sunumu amacıyla işlenmesini kabul ediyorum.
@@ -303,20 +346,18 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
         const accessKeyInput = document.getElementById('form-access-key');
         const accessKey = accessKeyInput ? accessKeyInput.value.trim() : '';
 
-        // Web3Forms anahtarı yoksa: Güvenli ve nazik hata göster; telefon/e-posta açığı yaratma
         if (!accessKey) {
           showFeedback('notice', 'İletişim formu şu anda bakım modundadır. Lütfen daha sonra tekrar deneyiniz.');
           return;
         }
 
-        // Çift tıklamayı engelle ve butonu devre dışı bırak
         if (submitBtn) {
           submitBtn.disabled = true;
           if (btnText) btnText.textContent = 'Gönderiliyor…';
         }
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10sn zaman aşımı
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
 
         try {
           const formData = new FormData(form);
@@ -330,9 +371,8 @@ const hasTurnstile = Boolean(PUBLIC_TURNSTILE_SITE_KEY && PUBLIC_TURNSTILE_SITE_
           const result = await response.json();
 
           if (result.success) {
-            showFeedback('success', 'Talebiniz başarıyla alındı! Projeniz incelenerek en kısa sürede tarafınıza dönüş yapılacaktır.');
+            showFeedback('success', 'Talebiniz başarıyla alındı! Projeniz incelenerek tarafınıza dönüş yapılacaktır.');
             form.reset();
-            // Analitik olayı
             if (typeof window.va === 'function') {
               window.va('event', { name: 'contact_form_success' });
             }

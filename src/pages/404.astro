@@ -3,57 +3,81 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
-import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
 ---
 
 <Layout
-  title={`404 - Bu sayfa burada değil | ${SITE_CONFIG.siteName}`}
+  title={`404 – Bu sayfa burada değil | ${SITE_CONFIG.siteName}`}
   description="Aradığınız sayfa mevcut değil veya taşınmış olabilir. Senin Markan ana sayfasına veya demolarına dönebilirsiniz."
   robots="noindex, follow"
 >
   <Header />
 
-  <main id="main-content" class="flex-1 flex items-center justify-center py-20 sm:py-28">
-    <Container>
-      <div class="mx-auto max-w-md text-center">
-        <!-- Sade 404 Göstergesi (Aşırı büyük değil) -->
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-mono font-semibold tracking-wider text-slate-400">
-          404
-        </span>
+  <main id="main-content" class="flex-1 flex items-center justify-center py-24 sm:py-32 relative overflow-hidden">
+    <!-- Subtle mesh backdrop -->
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(79,124,255,0.07),transparent)]" aria-hidden="true"></div>
 
-        <h1 class="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+    <Container>
+      <div class="mx-auto max-w-lg text-center">
+        <!-- Monospace badge -->
+        <div class="inline-block rounded-2xl border border-white/10 bg-white/5 px-5 py-3 mb-8">
+          <span class="font-mono text-6xl sm:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-slate-300 to-slate-600 select-none">404</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
           Bu sayfa burada değil.
         </h1>
 
-        <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Girdiğiniz adres değişmiş, silinmiş veya geçici olarak taşınmış olabilir. İhtiyacınız olan bölüme aşağıdaki bağlantılardan ulaşabilirsiniz.
+        <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
+          Girdiğiniz adres değişmiş, silinmiş ya da geçici olarak taşınmış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/"
-            data-cta="404-home"
-            class="rounded-xl bg-blue-600 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+            id="cta-404-home"
+            class="rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 hover:bg-blue-500 active:scale-95 transition-all"
           >
-            Ana Sayfa
+            Ana Sayfaya Dön
           </a>
           <a
             href="/demolar"
-            data-cta="404-demos"
-            class="rounded-xl border border-white/15 bg-white/5 px-6 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors"
+            id="cta-404-demos"
+            class="rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white active:scale-95 transition-all"
           >
-            Demolar
+            Demoları Gör
           </a>
           <a
-            href={buildWhatsAppUrl('Merhaba, Senin Markan sitesinde aradığım sayfaya ulaşamadım, bilgi alabilir miyim?')}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="404-whatsapp"
-            class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-6 py-2.5 text-xs sm:text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors inline-flex items-center gap-1.5"
+            href="/iletisim"
+            id="cta-404-contact"
+            class="rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white active:scale-95 transition-all inline-flex items-center gap-1.5"
           >
-            <span>WhatsApp Destek</span>
-            <span aria-hidden="true">→</span>
+            İletişim
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
           </a>
+        </div>
+
+        <!-- Quick links row -->
+        <div class="mt-10 pt-8 border-t border-white/8">
+          <p class="text-xs text-slate-500 mb-4">Aradığınız bu olabilir mi?</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            {[
+              { label: 'Hizmetler', href: '/hizmetler' },
+              { label: 'Paketler', href: '/paketler' },
+              { label: 'Süreç', href: '/surec' },
+              { label: 'SSS', href: '/sss' },
+              { label: 'Teklif Al', href: '/teklif' },
+            ].map(l => (
+              <a
+                href={l.href}
+                class="rounded-lg border border-white/8 bg-white/5 px-3.5 py-1.5 text-xs text-slate-400 hover:text-white hover:border-white/20 transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </Container>
