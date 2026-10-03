@@ -1,37 +1,20 @@
 ---
-/**
- * DemoShell.astro — Ortak demo kabuk bileşeni
- *
- * Özellikler:
- * - Kalıcı "ÖRNEK DEMO" üst bandı
- * - Müşteri / İşletme Paneli sekmesi (tablist, klavye)
- * - "Demoyu Şekillendir" çekmece (lazy-loaded)
- * - Başlangıç rehberi (3 adımlı, kapatılabilir)
- * - Mobilde yapışık "Teklif al" çubuğu (safe-area)
- * - Demo toast (DemoLayout.astro'daki modal zaten mevcut)
- * - noindex meta
- * - Platform uyumu: iOS Safari, Android Chrome, Firefox, masaüstü
- *
- * Props:
- *   demoId:       string   — demo slug (berber, restoran vb.)
- *   demoTitle:    string   — OG title
- *   demoDesc:     string   — OG description
- *   sectorName:   string   — "Berber & Kuaför"
- *   primaryColor: string   — Tailwind renk adı (sky, emerald, amber vb.)
- *   features:     string[] — "Bu demoda" şerit özellikleri
- *   defaultChannels: string[] — Varsayılan kanal seçimleri
- *   defaultPayment:  string   — Varsayılan ödeme seçimi
- */
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   demoId: string;
   demoTitle: string;
   demoDesc: string;
   sectorName: string;
-  primaryColor?: string;
-  features?: string[];
+  themeColor?: string; // primary accent color class base (e.g. 'amber', 'rose', 'emerald', 'sky', 'yellow', 'lime')
+  features?: {
+    standard: string[];
+    optional: string[];
+  };
   defaultChannels?: string[];
   defaultPayment?: string;
+  hasStickyBar?: boolean; // if child page uses sticky bar on mobile
 }
 
 const {
@@ -39,13 +22,25 @@ const {
   demoTitle,
   demoDesc,
   sectorName,
-  primaryColor = 'blue',
-  features = ['randevu motoru', 'kanal seçenekleri', 'ödeme seçenekleri (İsteğe bağlı)'],
+  themeColor = 'blue',
+  features = {
+    standard: ['Mobil & masaüstü uyumlu arayüz', 'Anlık durum ve bellek içi senkron', 'Kullanıcı dostu form akışı'],
+    optional: ['WhatsApp bildirim yönlendirmesi', 'Ön ödeme / kapora entegrasyonu', 'Gelişmiş yönetim paneli']
+  },
   defaultChannels = ['form-email'],
   defaultPayment = 'none',
+  hasStickyBar = false,
 } = Astro.props;
 
-const ogImg = `/og/demo-${demoId}.png`; // 1200x630 static
+const standardFeatures = Array.isArray(features)
+  ? features
+  : (features?.standard || ['Mobil & masaüstü uyumlu arayüz', 'Anlık durum ve bellek içi senkron', 'Kullanıcı dostu form akışı']);
+
+const optionalFeatures = Array.isArray(features)
+  ? ['WhatsApp bildirim yönlendirmesi', 'Ön ödeme / kapora entegrasyonu', 'Gelişmiş yönetim paneli']
+  : (features?.optional || ['WhatsApp bildirim yönlendirmesi', 'Ön ödeme / kapora entegrasyonu', 'Gelişmiş yönetim paneli']);
+
+const ogImg = `/og/demo-${demoId}.png`;
 const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&payment=${defaultPayment}`;
 ---
 
@@ -57,7 +52,8 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   <meta name="robots" content="noindex,follow">
   <title>{demoTitle}</title>
   <meta name="description" content={demoDesc}>
-  <!-- OG -->
+  
+  <!-- OG & Social -->
   <meta property="og:title" content={demoTitle}>
   <meta property="og:description" content={demoDesc}>
   <meta property="og:image" content={`https://seninmarkan.vercel.app${ogImg}`}>
@@ -68,294 +64,443 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content={`https://seninmarkan.vercel.app${ogImg}`}>
   <meta name="theme-color" content="#080d1a">
-  <!-- Web3Forms key -->
-  <meta name="web3forms-key" content={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || ''}>
-  <!-- Fonts (same as main site) -->
+
+  <!-- Fonts: Preconnect & Load Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/global.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
   <style>
-    /* Demo-specific performance-safe base */
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', sans-serif; background: #080d1a; color: #e2e8f0; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
     .hidden { display: none !important; }
-    /* iOS safe-area */
-    .demo-sticky-bar { padding-bottom: env(safe-area-inset-bottom, 0); }
+    
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
-    /* content-visibility for panel */
+
+    /* Content visibility for panel */
     #panel-view { content-visibility: auto; }
+
+    /* Custom scrollbar for drawers */
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
   </style>
 </head>
 
-<body class="min-h-[100dvh] flex flex-col antialiased">
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 1. SABIT ÖRNEK DEMO BANDI                                      -->
+  <!-- 1. KROM DİYETİ: TEK İNCE ÜST ŞERİT (36px)                       -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <aside
-    id="demo-top-bar"
-    class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 backdrop-blur-md"
-    aria-label="Demo bilgilendirme"
-  >
-    <!-- Üst satır: bilgilendirme -->
-    <div class="flex items-center justify-between gap-3 px-3 sm:px-4 py-1.5 text-[11px] text-slate-300">
-      <div class="flex items-center gap-2 min-w-0 truncate">
-        <span class="inline-flex h-2 w-2 rounded-full bg-amber-400 shrink-0 animate-pulse" aria-hidden="true"></span>
-        <span class="font-bold text-amber-300 shrink-0">ÖRNEK DEMO</span>
-        <span class="text-slate-500 shrink-0">•</span>
-        <span class="truncate">kurgusal işletme • veriler örnektir • gerçek bilgi girmeyin</span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="/demolar" class="text-[11px] text-slate-400 hover:text-white transition-colors">Tüm Demolar</a>
-        <span class="h-3 w-px bg-white/15"></span>
-        <a href="/" class="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-500 transition-colors">
-          Ana Site →
-        </a>
-      </div>
+  <div class="h-9 w-full bg-black/60 border-b border-white/8 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between text-[11px] select-none shrink-0 z-40 sticky top-0">
+    <div class="flex items-center gap-2 text-slate-400 font-medium truncate">
+      <span class="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold tracking-wider text-[10px] uppercase shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        Örnek Demo
+      </span>
+      <span class="hidden md:inline text-slate-500">·</span>
+      <span class="hidden md:inline text-slate-400">kurgusal işletme</span>
+      <span class="hidden md:inline text-slate-500">·</span>
+      <span class="hidden sm:inline text-slate-400 truncate">veriler örnektir</span>
     </div>
-
-    <!-- Özellik şeridi -->
-    <div class="border-t border-white/6 px-3 sm:px-4 py-1.5 flex items-center gap-2 overflow-x-auto scrollbar-none text-[10px] text-slate-400">
-      <span class="shrink-0 font-semibold text-slate-500 uppercase tracking-wider">Bu demoda:</span>
-      {features.map(f => (
-        <span class="shrink-0 rounded-full border border-white/10 px-2 py-0.5 text-slate-300">{f}</span>
-      ))}
-    </div>
-
-    <!-- Müşteri / İşletme Paneli sekmeleri -->
-    <div class="border-t border-white/6 px-3 sm:px-4 py-1" role="tablist" aria-label="Demo görünümü seçin">
-      <div class="flex gap-1 max-w-xs">
-        <button
-          id="tab-customer"
-          role="tab"
-          aria-selected="true"
-          aria-controls="customer-view"
-          class="flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-white bg-white/10 border border-white/15 transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer"
-        >
-          👁️ Müşteri Görünümü
-        </button>
-        <button
-          id="tab-panel"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-view"
-          class="flex-1 rounded-lg py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer"
-        >
-          🗂️ İşletme Paneli
-        </button>
-        <button
-          id="btn-customize"
-          aria-expanded="false"
-          aria-controls="customize-drawer"
-          class="rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-        >
-          ⚙️ Şekillendir
-        </button>
-        <button
-          id="btn-reset"
-          class="rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-          title="Demoyu sıfırla"
-        >
-          🔄
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 2. REHBER (3 adımlı, kapatılabilir)                            -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div
-    id="demo-guide"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="guide-title"
-    class="fixed inset-0 z-[998] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-  >
-    <div class="w-full max-w-sm rounded-2xl border border-white/12 bg-slate-900 p-6 shadow-2xl">
-      <h2 id="guide-title" class="text-sm font-bold text-white mb-4">Demo nasıl kullanılır?</h2>
-      <ol class="space-y-3 text-xs text-slate-300">
-        <li class="flex items-start gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white text-[11px] font-bold">1</span>
-          <div>
-            <strong class="text-white">Müşteri gibi dene:</strong>
-            <span> Randevu, sipariş veya rezervasyon akışını baştan sona deneyin. Veriler yalnızca bellekte; hiçbir şey gönderilmez.</span>
-          </div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-[11px] font-bold">2</span>
-          <div>
-            <strong class="text-white">"İşletme Paneli"ne geç:</strong>
-            <span> Müşteri aksiyonlarının panele nasıl yansıdığını görün.</span>
-          </div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600 text-white text-[11px] font-bold">3</span>
-          <div>
-            <strong class="text-white">Demoyu şekillendir:</strong>
-            <span> Kanal, ödeme ve panel seçeneklerini değiştirerek kendi işletmenize uydurun.</span>
-          </div>
-        </li>
-      </ol>
-      <button
-        id="guide-close"
-        class="mt-5 w-full h-10 rounded-xl bg-blue-600 text-sm font-semibold text-white hover:bg-blue-500 transition-colors cursor-pointer"
-        autofocus
-      >
-        Anladım, deneyelim →
-      </button>
+    
+    <div class="flex items-center gap-3 sm:gap-4 text-xs font-semibold shrink-0">
+      <a href="/demolar" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap">
+        <Icon name="arrow-left" size={13} />
+        <span>Tüm demolar</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <a href="/" class="text-slate-400 hover:text-white transition-colors whitespace-nowrap">
+        Ana site
+      </a>
     </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 3. "DEMOYU ŞEKİLLENDİR" ÇEKMECE (lazy)                       -->
+  <!-- 2. ANA İÇERİK (MÜŞTERİ / İŞLETME PANELİ)                        -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="flex-1 flex flex-col relative w-full">
+    <div id="customer-view" role="tabpanel" aria-labelledby="tab-customer" class="flex-1 w-full flex flex-col">
+      <slot name="customer" />
+      
+      <!-- Sayfa Altı Akordeon: Bu demoda neler var? -->
+      <section class="mt-auto border-t border-white/8 bg-black/40 py-8 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+          <details class="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 [&_summary::-webkit-details-marker]:hidden cursor-pointer transition-all hover:border-white/20">
+            <summary class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-300 select-none">
+              <span class="flex items-center gap-2">
+                <Icon name="info" size={16} class="text-amber-400" />
+                Bu demoda neler var? (Standart / İsteğe Bağlı Özellikler)
+              </span>
+              <Icon name="chevron-down" size={16} class="text-slate-400 transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            
+            <div class="mt-5 pt-4 border-t border-white/8 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs leading-relaxed">
+              <div>
+                <p class="font-bold text-slate-200 mb-2.5 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-emerald-400">
+                  <Icon name="check-circle" size={14} /> Standart Özellikler
+                </p>
+                <ul class="space-y-2 text-slate-400">
+                  {standardFeatures.map(item => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-emerald-400 shrink-0 mt-0.5">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p class="font-bold text-slate-200 mb-2.5 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-amber-400">
+                  <Icon name="sparkles" size={14} /> İsteğe Bağlı & Kurulabilir
+                </p>
+                <ul class="space-y-2 text-slate-400">
+                  {optionalFeatures.map(item => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-amber-400 shrink-0 mt-0.5">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+              <p>Bu arayüz, işletmenizin kurumsal kimliğine ve özel iş süreçlerine göre özelleştirilerek teslim edilir.</p>
+              <a href={teklifUrl} class="shrink-0 text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4">
+                İşletmenize özel teklif alın →
+              </a>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <div id="panel-view" role="tabpanel" aria-labelledby="tab-panel" class="hidden flex-1 w-full flex flex-col">
+      <slot name="panel" />
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 3. YÜZEN KOMPAKT DEMO ARAÇ ÇUBUĞU (FLOATING TOOLBAR PILL)        -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <aside
+    id="demo-floating-toolbar"
+    aria-label="Demo Kontrol Araç Çubuğu"
+    class={`fixed z-50 transition-all duration-300 ${
+      hasStickyBar
+        ? 'bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-6'
+        : 'bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-6'
+    }`}
+  >
+    <div class="flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-900/95 border border-white/15 backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      
+      <!-- Segment Control: Müşteri vs Panel -->
+      <div role="tablist" class="flex items-center bg-black/40 rounded-full p-0.5 border border-white/8">
+        <button
+          type="button"
+          role="tab"
+          id="tab-customer"
+          aria-selected="true"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
+        >
+          <Icon name="user" size={13} />
+          <span>Müşteri</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-panel"
+          aria-selected="false"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0"
+        >
+          <Icon name="layout" size={13} />
+          <span>Panel</span>
+          <span id="panel-new-badge" class="hidden absolute -top-1 -right-1 flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="w-px h-5 bg-white/12 mx-0.5"></div>
+
+      <!-- Şekillendir Butonu -->
+      <button
+        type="button"
+        id="btn-customize"
+        aria-label="Demoyu Şekillendir"
+        aria-expanded="false"
+        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        title="Seçenekleri Değiştir"
+      >
+        <Icon name="settings" size={15} />
+      </button>
+
+      <!-- Sıfırla Butonu -->
+      <button
+        type="button"
+        id="btn-reset"
+        aria-label="Demoyu Sıfırla"
+        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        title="Verileri Sıfırla"
+      >
+        <Icon name="refresh-cw" size={14} />
+      </button>
+
+      <!-- Rehber Butonu (?) -->
+      <button
+        type="button"
+        id="btn-coachmark"
+        aria-label="Demo Rehberi"
+        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors cursor-pointer font-bold text-xs"
+        title="Nasıl Kullanılır?"
+      >
+        <Icon name="help-circle" size={15} />
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 4. COACHMARKS (HAFİF 3 ADIMLI İPUCU BALONLARI)                 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div
+    id="demo-coachmarks"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cm-title"
+    class="hidden fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+  >
+    <div class="w-full max-w-sm rounded-3xl border border-white/15 bg-slate-900 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold text-[10px] uppercase tracking-wider">
+          İpuçları (<span id="cm-step-num">1</span>/3)
+        </span>
+        <button id="cm-close" class="text-slate-400 hover:text-white transition-colors cursor-pointer p-1">
+          <Icon name="x" size={16} />
+        </button>
+      </div>
+
+      <!-- Step Content -->
+      <div id="cm-content-1" class="space-y-2">
+        <h3 id="cm-title" class="text-base font-bold text-white flex items-center gap-2">
+          <Icon name="user" size={18} class="text-amber-400" />
+          1. Müşteri Gözüyle Deneyin
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Randevu, masa veya sepet adımlarını canlı bir müşteri gibi tamamlayın. Tüm veriler yalnızca tarayıcı sekmenizde anlık olarak işlenir; gerçek bilgi girmenize gerek yoktur.
+        </p>
+      </div>
+
+      <div id="cm-content-2" class="hidden space-y-2">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <Icon name="layout" size={18} class="text-emerald-400" />
+          2. İşletme Paneline Geçin
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Alt araç çubuğundaki <strong>"Panel"</strong> sekmesine tıklayarak müşteri aksiyonlarının arka planda nasıl anında sipariş/randevu tablosuna düştüğünü ve sayaçları güncellediğini izleyin.
+        </p>
+      </div>
+
+      <div id="cm-content-3" class="hidden space-y-2">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <Icon name="settings" size={18} class="text-purple-400" />
+          3. Seçenekleri Özelleştirin
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Dişli ikonuna tıklayarak iletişim kanallarını ve ödeme modellerini anında değiştirin. Beğendiğiniz konfigürasyonla tek tıkla işletmeniz için teklif isteyin.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button id="cm-skip" type="button" class="text-xs text-slate-400 hover:text-white cursor-pointer transition-colors">
+          Atla
+        </button>
+        <button id="cm-next" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5">
+          <span>Sonraki</span>
+          <Icon name="arrow-right" size={13} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 5. "DEMOYU ŞEKİLLENDİR" ÇEKMECESİ                              -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <div
     id="customize-drawer"
     role="dialog"
     aria-modal="true"
     aria-labelledby="cust-title"
-    class="hidden fixed inset-0 z-[997] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+    class="hidden fixed inset-0 z-[90] flex items-end sm:items-center sm:justify-end bg-black/60 backdrop-blur-sm"
   >
-    <div class="w-full max-w-sm rounded-2xl border border-white/12 bg-slate-900 overflow-hidden max-h-[80dvh] flex flex-col shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-white/8 shrink-0">
-        <h2 id="cust-title" class="text-sm font-bold text-white">Demoyu Şekillendir</h2>
-        <button id="cust-close" class="text-slate-400 hover:text-white transition-colors cursor-pointer text-lg leading-none" aria-label="Kapat">✕</button>
+    <div class="w-full sm:max-w-md h-[85vh] sm:h-full bg-slate-900 border-t sm:border-t-0 sm:border-l border-white/12 rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl animate-in slide-in-from-bottom sm:slide-in-from-right duration-300">
+      
+      <div class="flex items-center justify-between px-6 py-5 border-b border-white/8 shrink-0">
+        <div>
+          <h2 id="cust-title" class="text-base font-bold text-white flex items-center gap-2">
+            <Icon name="settings" size={18} class="text-amber-400" />
+            Demoyu Şekillendir
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Seçenekleri değiştirerek işletmenize uyarlayın</p>
+        </div>
+        <button id="cust-close" class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Kapat">
+          <Icon name="x" size={18} />
+        </button>
       </div>
 
-      <div class="overflow-y-auto flex-1 p-5 space-y-5">
-
+      <div class="overflow-y-auto flex-1 p-6 space-y-6 custom-scroll">
         <!-- Talep Kanalı -->
-        <div>
-          <p class="text-xs font-semibold text-slate-300 mb-2">Talep kanalı</p>
+        <div class="space-y-3">
+          <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+            İletişim & Talep Kanalı
+          </label>
           <div class="space-y-2">
             {[
-              { id: 'form-email', label: 'E-posta bildirimi' },
-              { id: 'whatsapp',   label: 'WhatsApp\'a yönlendirme' },
-              { id: 'phone',      label: 'Telefon araması' },
-              { id: 'panel',      label: 'Yönetim panelinde takip' },
+              { id: 'form-email', title: 'E-posta Bildirimi', desc: 'Talepler doğrudan yetkili e-postanıza düşer' },
+              { id: 'whatsapp',   title: 'WhatsApp Yönlendirmesi', desc: 'Müşteri tek tıkla WhatsApp sohbetinize aktarılır' },
+              { id: 'phone',      title: 'Telefonla İletişim', desc: 'Doğrudan arama veya geri arama talebi oluşturur' },
+              { id: 'panel',      title: 'Yönetim Paneli', desc: 'Tüm sipariş ve randevuları web panelinden yönetin' },
             ].map(ch => (
-              <label class="flex items-center gap-3 cursor-pointer group">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
                 <input
                   type="radio"
                   name="demo-channel"
                   value={ch.id}
                   checked={defaultChannels.includes(ch.id)}
-                  class="h-4 w-4 accent-blue-500 cursor-pointer"
-                >
-                <span class="text-xs text-slate-300 group-hover:text-white transition-colors">{ch.label}</span>
+                  class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
+                />
+                <div>
+                  <span class="block text-xs font-semibold text-white">{ch.title}</span>
+                  <span class="block text-[11px] text-slate-400 mt-0.5">{ch.desc}</span>
+                </div>
               </label>
             ))}
           </div>
         </div>
 
         <!-- Ödeme Yöntemi -->
-        <div>
-          <p class="text-xs font-semibold text-slate-300 mb-2">Ödeme yöntemi</p>
+        <div class="space-y-3">
+          <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+            Ödeme Modeli
+          </label>
           <div class="space-y-2">
             {[
-              { id: 'none',      label: 'Ödeme almayacağım' },
-              { id: 'doorstep',  label: 'Kapıda ödeme' },
-              { id: 'transfer',  label: 'Havale / EFT' },
-              { id: 'deposit',   label: 'Kapora' },
-              { id: 'online',    label: 'Online ödeme (örnek sağlayıcı)' },
+              { id: 'none',      title: 'Ödeme Almayacağım', desc: 'Yalnızca talep/rezervasyon toplanır, ödeme yerinde yapılır' },
+              { id: 'doorstep',  title: 'Kapıda Ödeme', desc: 'Teslimat anında nakit veya kart ile tahsilat' },
+              { id: 'transfer',  title: 'Havale / EFT', desc: 'Banka IBAN bilgileri ile manuel teyitli ödeme' },
+              { id: 'deposit',   title: 'Ön Kapora Tahsilatı', desc: 'Randevu kesinleştirmek için küçük güvence bedeli' },
+              { id: 'online',    title: 'Online Ödeme Entegrasyonu', desc: 'Örnek ödeme sağlayıcı arabirimi (Iyzico / PayTR uyumlu)' },
             ].map(pm => (
-              <label class="flex items-center gap-3 cursor-pointer group">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
                 <input
                   type="radio"
                   name="demo-payment"
                   value={pm.id}
                   checked={pm.id === defaultPayment}
-                  class="h-4 w-4 accent-blue-500 cursor-pointer"
-                >
-                <span class="text-xs text-slate-300 group-hover:text-white transition-colors">{pm.label}</span>
+                  class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
+                />
+                <div>
+                  <span class="block text-xs font-semibold text-white">{pm.title}</span>
+                  <span class="block text-[11px] text-slate-400 mt-0.5">{pm.desc}</span>
+                </div>
               </label>
             ))}
           </div>
         </div>
 
-        <!-- Yönetim Paneli -->
-        <div>
-          <p class="text-xs font-semibold text-slate-300 mb-2">Yönetim paneli</p>
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" id="cust-panel-visible" checked class="h-4 w-4 accent-blue-500 cursor-pointer">
-            <span class="text-xs text-slate-300">Panel sekmesini göster</span>
+        <!-- Panel Görünürlüğü -->
+        <div class="p-4 rounded-2xl border border-white/8 bg-white/[0.02] flex items-center justify-between">
+          <div>
+            <span class="block text-xs font-semibold text-white">Yönetim Paneli Sekmesi</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5">Alt araç çubuğundaki panel görünümünü aç/kapat</span>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="cust-panel-visible" checked class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
           </label>
         </div>
 
-        <!-- Mobil bilgi -->
-        <div class="rounded-xl border border-white/8 bg-slate-950/60 px-4 py-3 text-[11px] text-slate-400 leading-relaxed">
-          Bu demo responsive web'i simüle eder.
-          PWA ve native mobil seçenekleri için
-          <a href="/hizmetler#mobil" class="text-blue-400 hover:underline">Hizmetler</a>'e bakın.
+        <!-- Mobil / PWA Bilgilendirmesi -->
+        <div class="rounded-2xl border border-white/8 bg-black/40 p-4 text-[11px] text-slate-400 leading-relaxed space-y-2">
+          <p class="font-semibold text-slate-300">Mobil Uygulama Seçenekleri</p>
+          <p>
+            Bu demo tam uyumlu <strong>Responsive Web</strong> deneyimidir. İsteğe bağlı olarak <strong>PWA (Progressive Web App)</strong> veya mağaza onaylı <strong>Flutter Native</strong> mobil uygulama olarak da geliştirilebilir.
+          </p>
+          <a href="/hizmetler#mobil" class="inline-flex items-center gap-1 text-amber-400 hover:underline font-semibold mt-1">
+            <span>Mobil seçeneklerini inceleyin</span>
+            <Icon name="arrow-right" size={12} />
+          </a>
         </div>
       </div>
 
-      <!-- Teklif CTA -->
-      <div class="shrink-0 border-t border-white/8 p-4">
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-white/8 shrink-0 bg-slate-950/60">
         <a
           id="cust-teklif-link"
           href={teklifUrl}
-          class="block w-full text-center rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+          class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-lg"
         >
-          Bu seçimlerle teklif iste →
+          <span>Bu Seçimlerle Teklif İste</span>
+          <Icon name="arrow-right" size={14} />
         </a>
       </div>
+
     </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 4. ANA İÇERİK (MÜŞTERİ / PANEL)                               -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div id="customer-view" role="tabpanel" aria-labelledby="tab-customer" class="flex-1">
-    <slot name="customer" />
-  </div>
-
-  <div id="panel-view" role="tabpanel" aria-labelledby="tab-panel" class="hidden flex-1">
-    <slot name="panel" />
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 5. MOBİL YAPIŞIK ÇUBUK                                         -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div class="demo-sticky-bar sm:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-slate-950/95 backdrop-blur-md px-4 py-3">
-    <a
-      href={teklifUrl}
-      data-cta={`demo-sticky-${demoId}`}
-      class="flex h-12 w-full items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
-    >
-      Kendi işletmem için teklif al →
-    </a>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 6. WA/TEL MODAL (DemoLayout'tan taşındı)                      -->
+  <!-- 6. İLETİŞİM / DEMO AKSİYON MODALI                               -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <div
     id="demo-modal-backdrop"
-    class="hidden fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm items-center justify-center p-4"
+    class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm items-center justify-center p-4"
     aria-modal="true"
     role="dialog"
     aria-labelledby="demo-modal-title"
   >
-    <div class="relative w-full max-w-sm rounded-2xl border border-white/12 bg-slate-900 p-6 shadow-2xl">
-      <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-300 mb-4">
-        <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-        Örnek Demo
-      </span>
-      <h2 id="demo-modal-title" class="text-base font-bold text-white mb-2">Bu bir örnek arabirimidir</h2>
-      <p class="text-xs text-slate-300 leading-relaxed mb-5">
-        Gerçek projenizde bu buton işletmenizin seçtiği iletişim kanalına (e-posta, WhatsApp'a yönlendirme, telefon vb.) bağlanacaktır.
+    <div class="relative w-full max-w-sm rounded-3xl border border-white/15 bg-slate-900 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold text-[10px] uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+          Örnek Arabirim
+        </span>
+      </div>
+
+      <h2 id="demo-modal-title" class="text-base font-bold text-white">
+        Bu bir örnek butonudur
+      </h2>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Gerçek projenizde bu buton doğrudan işletmenizin belirleyeceği iletişim kanalına (kurumsal form, e-posta, WhatsApp veya telefon arayüzü) bağlanacaktır.
       </p>
-      <div class="flex flex-col sm:flex-row gap-2">
-        <a href={teklifUrl} class="flex-1 inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 text-xs font-semibold text-white hover:bg-blue-500 transition-colors">
-          Kendi işletmem için teklif al
+
+      <div class="flex flex-col gap-2 pt-2">
+        <a
+          href={teklifUrl}
+          class="flex h-11 w-full items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition-colors"
+        >
+          Kendi İşletmem İçin Teklif Al →
         </a>
-        <button id="demo-modal-close" type="button" class="inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-300 hover:bg-white/10 cursor-pointer">
+        <button
+          id="demo-modal-close"
+          type="button"
+          class="flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-colors cursor-pointer"
+        >
           Kapat
         </button>
       </div>
@@ -363,13 +508,13 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 7. DEMO JS (≤6KB gzip hedefi, kütüphane yok)                  -->
+  <!-- 7. DEMO JS MOTORU (Bellek İçi Durum, 0 Ağ İsteği, 0 Storage)     -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <script define:vars={{ demoId, defaultChannels, defaultPayment, teklifUrl }}>
   (function() {
     'use strict';
 
-    // ── PUB/SUB store (bellek içi) ──
+    // ── BELLEK İÇİ PUB/SUB STORE ──
     const _listeners = {};
     window.__demoStore = {
       _data: {},
@@ -389,27 +534,36 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     store.set('payment', defaultPayment || 'none');
     store.set('panelVisible', true);
 
-    // ── DOM refs ──
+    // ── DOM REFERANSLARI ──
     var tabCustomer  = document.getElementById('tab-customer');
     var tabPanel     = document.getElementById('tab-panel');
     var customerView = document.getElementById('customer-view');
     var panelView    = document.getElementById('panel-view');
     var btnCustomize = document.getElementById('btn-customize');
     var btnReset     = document.getElementById('btn-reset');
-    var guide        = document.getElementById('demo-guide');
-    var guideClose   = document.getElementById('guide-close');
+    var btnCoachmark = document.getElementById('btn-coachmark');
+    var coachmarks   = document.getElementById('demo-coachmarks');
+    var cmClose      = document.getElementById('cm-close');
+    var cmSkip       = document.getElementById('cm-skip');
+    var cmNext       = document.getElementById('cm-next');
+    var cmStepNum    = document.getElementById('cm-step-num');
     var drawer       = document.getElementById('customize-drawer');
     var custClose    = document.getElementById('cust-close');
     var teklifLink   = document.getElementById('cust-teklif-link');
     var modal        = document.getElementById('demo-modal-backdrop');
     var modalClose   = document.getElementById('demo-modal-close');
     var panelToggle  = document.getElementById('cust-panel-visible');
+    var panelBadge   = document.getElementById('panel-new-badge');
 
-    // ── TABS ──
+    // ── SEKMELER: MÜŞTERİ / PANEL ──
     function showTab(which) {
       var isCustomer = which === 'customer';
       customerView.classList.toggle('hidden', !isCustomer);
       panelView.classList.toggle('hidden',    isCustomer);
+
+      if (!isCustomer && panelBadge) {
+        panelBadge.classList.add('hidden');
+      }
 
       // Lazy render panel
       if (!isCustomer && !panelView.dataset.rendered) {
@@ -419,40 +573,58 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
 
       tabCustomer.setAttribute('aria-selected', isCustomer ? 'true' : 'false');
       tabPanel.setAttribute('aria-selected', isCustomer ? 'false' : 'true');
-      tabCustomer.className = isCustomer
-        ? 'flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-white bg-white/10 border border-white/15 transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer'
-        : 'flex-1 rounded-lg py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer';
-      tabPanel.className = !isCustomer
-        ? 'flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-white bg-white/10 border border-white/15 transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer'
-        : 'flex-1 rounded-lg py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-blue-400 cursor-pointer';
+
+      if (isCustomer) {
+        tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0';
+        tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+      } else {
+        tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0';
+        tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+      }
     }
 
     tabCustomer && tabCustomer.addEventListener('click', function() { showTab('customer'); });
     tabPanel    && tabPanel.addEventListener('click',    function() { showTab('panel'); });
 
-    // Keyboard (tablist)
-    [tabCustomer, tabPanel].forEach(function(t) {
-      t && t.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          showTab(e.key === 'ArrowRight' ? 'panel' : 'customer');
-          (e.key === 'ArrowRight' ? tabPanel : tabCustomer).focus();
-        }
-      });
-    });
-
-    // ── GUIDE ──
-    if (guide && guideClose) {
-      guideClose.addEventListener('click', function() {
-        guide.classList.add('hidden');
-        tabCustomer && tabCustomer.focus();
-      });
-      guide.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') { guide.classList.add('hidden'); }
-      });
+    // ── COACHMARKS REHBERİ (3 Adımlı) ──
+    var currentCmStep = 1;
+    function showCmStep(step) {
+      currentCmStep = step;
+      if (cmStepNum) cmStepNum.textContent = step;
+      for (var i = 1; i <= 3; i++) {
+        var el = document.getElementById('cm-content-' + i);
+        if (el) el.classList.toggle('hidden', i !== step);
+      }
+      if (cmNext) {
+        cmNext.innerHTML = (step === 3)
+          ? '<span>Tamamla</span>'
+          : '<span>Sonraki</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+      }
     }
 
-    // ── CUSTOMIZE DRAWER ──
+    function openCoachmarks() {
+      showCmStep(1);
+      coachmarks && coachmarks.classList.remove('hidden');
+      coachmarks && coachmarks.classList.add('flex');
+    }
+
+    function closeCoachmarks() {
+      coachmarks && coachmarks.classList.add('hidden');
+      coachmarks && coachmarks.classList.remove('flex');
+    }
+
+    btnCoachmark && btnCoachmark.addEventListener('click', openCoachmarks);
+    cmClose && cmClose.addEventListener('click', closeCoachmarks);
+    cmSkip  && cmSkip.addEventListener('click', closeCoachmarks);
+    cmNext  && cmNext.addEventListener('click', function() {
+      if (currentCmStep < 3) {
+        showCmStep(currentCmStep + 1);
+      } else {
+        closeCoachmarks();
+      }
+    });
+
+    // ── ŞEKİLLENDİR ÇEKMECESİ ──
     function openDrawer() {
       drawer && drawer.classList.remove('hidden');
       drawer && drawer.classList.add('flex');
@@ -463,7 +635,6 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       drawer && drawer.classList.add('hidden');
       drawer && drawer.classList.remove('flex');
       btnCustomize && btnCustomize.setAttribute('aria-expanded', 'false');
-      btnCustomize && btnCustomize.focus();
     }
 
     btnCustomize && btnCustomize.addEventListener('click', openDrawer);
@@ -471,26 +642,29 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     drawer       && drawer.addEventListener('click', function(e) {
       if (e.target === drawer) closeDrawer();
     });
+
+    // ── KLAVYE ERİŞEBİLİRLİĞİ (ESC) ──
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         if (drawer && !drawer.classList.contains('hidden')) closeDrawer();
         if (modal  && !modal.classList.contains('hidden'))  closeModal();
-        if (guide  && !guide.classList.contains('hidden'))  { guide.classList.add('hidden'); }
+        if (coachmarks && !coachmarks.classList.contains('hidden')) closeCoachmarks();
       }
     });
 
-    // ── CHANNEL / PAYMENT CHANGE ──
+    // ── KANAL & ÖDEME DEĞİŞİKLİKLERİ ──
     document.querySelectorAll('[name="demo-channel"]').forEach(function(radio) {
       radio.addEventListener('change', function() {
         store.set('channel', this.value);
         updateTeklifLink();
       });
     });
+
     document.querySelectorAll('[name="demo-payment"]').forEach(function(radio) {
       radio.addEventListener('change', function() {
         store.set('payment', this.value);
         updateTeklifLink();
-        // Hide/show payment step in customer flow
+        // Child demo payment step visibility toggle
         document.querySelectorAll('.demo-payment-step').forEach(function(el) {
           el.classList.toggle('hidden', this.value === 'none');
         }, this);
@@ -511,13 +685,12 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       if (teklifLink) teklifLink.href = url;
     }
 
-    // ── RESET ──
+    // ── SIFIRLA ──
     btnReset && btnReset.addEventListener('click', function() {
       store.set('channel', defaultChannels[0] || 'form-email');
       store.set('payment', defaultPayment || 'none');
       showTab('customer');
       document.dispatchEvent(new CustomEvent('demo:reset'));
-      // Reset drawer radios
       document.querySelectorAll('[name="demo-channel"]').forEach(function(r) {
         r.checked = (r.value === (defaultChannels[0] || 'form-email'));
       });
@@ -527,7 +700,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       updateTeklifLink();
     });
 
-    // ── WA/TEL MODAL ──
+    // ── ÖRNEK İLETİŞİM BUTONU MODALI ──
     function openModal() {
       modal && modal.classList.remove('hidden');
       modal && modal.classList.add('flex');
@@ -545,16 +718,20 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       if (t.getAttribute('data-demo-action') === 'contact' || t.hasAttribute('data-demo-btn')) {
         e.preventDefault();
         openModal();
-        return;
       }
-      var cta = t.getAttribute('data-cta');
-      if (cta && window.va) window.va('event', { name: 'cta_click', data: { cta: cta } });
     });
 
     modalClose && modalClose.addEventListener('click', closeModal);
     modal      && modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
 
-    // ── ANALYTICS ──
+    // Panel yeni kayıt dinleyicisi: Rozeti yak
+    document.addEventListener('demo:new-record', function() {
+      if (panelBadge && panelView.classList.contains('hidden')) {
+        panelBadge.classList.remove('hidden');
+      }
+    });
+
+    // Vercel Insights (Üretim ortamı)
     if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       window.va = window.va || function() { (window.vaq = window.vaq || []).push(arguments); };
       var s = document.createElement('script');
@@ -562,19 +739,10 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       s.src = '/_vercel/insights/script.js';
       document.head.appendChild(s);
     }
-    window.va = window.va || function() { (window.vaq = window.vaq || []).push(arguments); };
-
-    document.addEventListener('submit', function(e) {
-      if (e.target && e.target.tagName === 'FORM') {
-        window.va && window.va('event', { name: 'demo_form_submit', data: { demo: demoId } });
-      }
-    });
 
   })();
   </script>
 
-  <!-- Demo bottom spacing for mobile sticky bar -->
-  <div class="sm:hidden h-20" aria-hidden="true"></div>
-
+  <slot />
 </body>
 </html>

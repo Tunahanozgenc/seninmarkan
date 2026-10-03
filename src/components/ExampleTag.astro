@@ -1,0 +1,13 @@
+---
+interface Props {
+  text?: string;
+  class?: string;
+}
+
+const { text = 'Örnek Veriler', class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-medium text-slate-400 select-none tracking-wide ${className}`}>
+  <span class="w-1 h-1 rounded-full bg-amber-400/80"></span>
+  <span>{text}</span>
+</span>
