@@ -1,14 +1,15 @@
 ---
 /**
  * Emlak Demo — "Çınar Gayrimenkul & Danışmanlık"
- * Faz 2: Portföy filtreleme, PMT konut kredisi hesaplayıcı, yer gösterme talebi ve panel senkronu
+ * Prestijli Gayrimenkul & Portföy Yönetimi Demosu
  * Kurgusal işletme · veriler örnek · gerçek bilgi girmeyin
  */
 import DemoShell from '../../layouts/DemoShell.astro';
+import Icon from '../../components/Icon.astro';
+import ExampleTag from '../../components/ExampleTag.astro';
 
 const DEMO_ID = 'emlak';
 const BUSINESS_NAME = 'Çınar Gayrimenkul & Danışmanlık';
-const BUSINESS_SLUG = 'cinar-gayrimenkul';
 
 const PROPERTIES = [
   {
@@ -17,135 +18,272 @@ const PROPERTIES = [
     category: 'satilik',
     type: 'Konut / Dubleks',
     location: 'Bebek, Beşiktaş / İstanbul',
-    specs: '4+1 • 260 m² • 2 Banyo • Özel Teras',
+    specs: { rooms: '4+1', area: '260 m²', bath: '3 Banyo', floor: 'Bahçe Katı' },
     price: 18500000,
-    priceFormatted: '18.500.000 ₺',
+    priceFormatted: '₺ 18.500.000',
     badge: 'Öne Çıkan',
     consultant: 'Mehmet Yılmaz',
-    views: 420
+    consultantInitial: 'MY',
+    description: 'Özel peyzajlı 120 m² müstakil bahçe, panoramik Boğaz cephesi, akıllı ev otomasyonu ve 2 araçlık kapalı otopark.'
   },
   {
     id: 'eml-102',
     title: 'Modern Müstakil Havuzlu Villa',
     category: 'satilik',
-    type: 'Lüks Villa',
+    type: 'Lüks Müstakil Villa',
     location: 'Göktürk, Eyüpsultan / İstanbul',
-    specs: '5+2 • 420 m² • Müstakil Bahçe & Havuz',
+    specs: { rooms: '5+2', area: '420 m²', bath: '4 Banyo', floor: '3 Katlı Müstakil' },
     price: 26000000,
-    priceFormatted: '26.000.000 ₺',
+    priceFormatted: '₺ 26.000.000',
     badge: 'Yeni Portföy',
     consultant: 'Selin Demir',
-    views: 615
+    consultantInitial: 'SD',
+    description: 'Orman sınırında 800 m² arsa payı, ısıtmalı açık havuz, kış bahçesi, sauna ve bağımsız müştemilat.'
   },
   {
     id: 'eml-103',
     title: 'Plaza Katı Prestijli Ofis Alanı',
     category: 'kiralik',
-    type: 'Ticari / Ofis',
+    type: 'Ticari / A+ Ofis',
     location: 'Levent, Şişli / İstanbul',
-    specs: 'Açık Ofis • 185 m² • Metro Bağlantılı',
+    specs: { rooms: 'Açık Ofis', area: '185 m²', bath: '2 WC', floor: '14. Kat' },
     price: 95000,
-    priceFormatted: '95.000 ₺ / ay',
+    priceFormatted: '₺ 95.000 / ay',
     badge: 'Hemen Taşın',
     consultant: 'Mehmet Yılmaz',
-    views: 290
+    consultantInitial: 'MY',
+    description: 'Büyükdere Caddesi üzerinde, metro bağlantılı prestijli plazada 3 bölümlü toplantı odası ve resepsiyon alanı.'
   },
   {
     id: 'eml-104',
     title: 'Geniş Balkonlu Şehir Dairesi',
     category: 'kiralik',
     type: 'Rezidans Daire',
-    location: 'Kadıköy, Moda / İstanbul',
-    specs: '3+1 • 135 m² • Deniz & Park Manzaralı',
+    location: 'Moda, Kadıköy / İstanbul',
+    specs: { rooms: '3+1', area: '135 m²', bath: '2 Banyo', floor: '5. Kat' },
     price: 65000,
-    priceFormatted: '65.000 ₺ / ay',
+    priceFormatted: '₺ 65.000 / ay',
     badge: 'Yüksek Talep',
     consultant: 'Selin Demir',
-    views: 512
+    consultantInitial: 'SD',
+    description: 'Tarihi Moda Caddesi üzerinde, deniz esintili geniş balkon, ankastre ada mutfak ve 7/24 güvenlik.'
   }
 ];
 
-const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
-const TIME_SLOTS = ['11:00', '13:30', '15:00', '16:30', '18:00'];
+const DAYS = [
+  { name: 'Pazartesi', date: '06 Eki' },
+  { name: 'Salı', date: '07 Eki' },
+  { name: 'Çarşamba', date: '08 Eki' },
+  { name: 'Perşembe', date: '09 Eki' },
+  { name: 'Cuma', date: '10 Eki' },
+  { name: 'Cumartesi', date: '11 Eki' }
+];
+
+const TIME_SLOTS = ['10:30', '12:00', '14:00', '15:30', '17:00'];
 ---
 
 <DemoShell
   demoId={DEMO_ID}
   demoTitle={`${BUSINESS_NAME} | Emlak & Portföy Demosu — Senin Markan`}
-  demoDesc="Emlak ofisleri için ilan filtreleme, konut kredisi taksit hesaplayıcı ve yer gösterme randevu akışı. Kurgusal işletme — veriler örnektir."
+  demoDesc="Emlak ve gayrimenkul ofisleri için portföy vitrini, PMT konut kredisi simülasyonu, yer gösterme randevu akışı ve danışman yönetim paneli. Kurgusal işletme — veriler örnektir."
   sectorName="Emlak & Gayrimenkul"
-  primaryColor="indigo"
-  features={['portföy filtreleme', 'PMT kredi hesaplayıcı', 'yer gösterme randevusu', 'kanal seçenekleri', 'işletme paneli']}
+  primaryColor="slate"
+  features={['Portföy filtreleme ve detay kartları', 'PMT matematiksel konut kredisi hesaplayıcı', 'Yer gösterme randevu akışı ve danışman eşleşmesi', 'Kanal seçenekleri (Form + WhatsApp yönlendirme)', 'Canlı danışman ve talep yönetim paneli', 'Kurgusal işletme ve sıfır veri sızıntısı']}
   defaultChannels={['form-email']}
   defaultPayment="none"
 >
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- MÜŞTERİ GÖRÜNÜMÜ                                    -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="customer" id="emlak-customer" class="pb-24 sm:pb-0">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 1. MÜŞTERİ VİTRİNİ & ETKİLEŞİM MOTORU                       -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="customer" id="emlak-customer" class="pb-24 sm:pb-16 text-slate-100 bg-[#080c14]">
 
-    <!-- Hero / Başlık -->
-    <header class="border-b border-white/8 bg-gradient-to-b from-slate-900/80 to-[#080d1a] py-8 sm:py-12">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
-          <span>🏢</span>
-          <span>PORTFÖY & DANIŞMANLIK</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          {BUSINESS_NAME}
-        </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-          Güncel satılık ve kiralık portföyümüzü inceleyin; kredi taksitinizi hesaplayın ve yer gösterme randevusu oluşturun.
-        </p>
-
-        <!-- Kapsam Çipleri -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            İlan Vitrini: <strong class="text-emerald-400">Standart</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Kredi Hesaplayıcı: <strong class="text-emerald-400">Standart</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Mobil Uygulama: <strong class="text-purple-400">Ayrı proje</strong>
-          </span>
+    <!-- A) İŞLETME HEADER (56px) -->
+    <header class="h-14 w-full bg-[#080c14]/90 border-b border-white/8 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-9 z-30">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 7v14M21 7v14M6 7V4a1 1 0 011-1h10a1 1 0 011 1v3M9 10h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-sm font-bold text-white tracking-wide block leading-none">{BUSINESS_NAME}</span>
+          <span class="text-[10px] text-amber-400/80 font-medium tracking-wider uppercase">Lüks Konut & Ticari Portföy</span>
         </div>
       </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300 font-medium">
+        <a href="#portfoy" class="hover:text-amber-400 transition-colors">Portföy</a>
+        <a href="#kredi-hesaplayici" class="hover:text-amber-400 transition-colors">Kredi Simülasyonu</a>
+        <a href="#yer-gosterme" class="hover:text-amber-400 transition-colors">Yer Gösterme</a>
+      </nav>
+
+      <a
+        href="#yer-gosterme"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors shadow-sm"
+      >
+        <span>Randevu Al</span>
+        <Icon name="arrow-right" size={13} />
+      </a>
     </header>
 
-    <section class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <!-- B) HERO BÖLÜMÜ (MİMARİ ÇİZGİLER & PRESTİJ GÖRÜNÜM) -->
+    <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#0b1120] to-[#080c14]">
+      <!-- Arka Plan Mimari Izgara SVG -->
+      <div class="absolute inset-0 pointer-events-none opacity-15">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <defs>
+            <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(217, 119, 6, 0.4)" stroke-width="0.75" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#arch-grid)" />
+        </svg>
+      </div>
 
-      <!-- ADIM 1: Portföy Filtreleme & İlanlar -->
-      <div id="step-portfolio-section" class="mb-12">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block">ADIM 1</span>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Portföy İnceleme</h2>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        
+        <!-- Sol Metin Alanı -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>A+ Seçkin Portföy & Şeffaf Süreç</span>
           </div>
 
-          <!-- Filtre Butonları -->
-          <div class="flex rounded-xl border border-white/10 bg-slate-900 p-1 text-xs" role="tablist">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Hayalinizdeki Yaşam ve <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100">
+              Yatırım Fırsatları
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Seçkin konut ve ticari gayrimenkulleri canlı portföyden filtreleyin, konut kredisi simülasyonu ile aylık taksitlerinizi hesaplayın ve yer gösterme randevunuzu saniyeler içinde planlayın.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#portfoy"
+              class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/15 flex items-center gap-2"
+            >
+              <span>Portföyü Keşfet</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a
+              href="#kredi-hesaplayici"
+              class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm transition-all"
+            >
+              Kredi Simülasyonu
+            </a>
+          </div>
+
+          <!-- Micro Stats -->
+          <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white">12+ İlan</div>
+              <div class="text-[11px] text-slate-400">Aktif Portföy</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-amber-400">%100</div>
+              <div class="text-[11px] text-slate-400">Tapu & İmar Denetimi</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white">4.8 / 5</div>
+              <div class="text-[11px] text-slate-400">Danışman Memnuniyeti</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Vektör Mimari Görseli (Handcrafted SVG Silhouette) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm rounded-3xl border border-amber-500/20 bg-gradient-to-b from-slate-900/90 to-[#0e172a] p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/8 text-[11px]">
+              <span class="text-amber-400 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                Örnek Mimari Proje
+              </span>
+              <span class="text-slate-400">İstanbul / Bebek</span>
+            </div>
+
+            <!-- Architectural Blueprint SVG Visual -->
+            <div class="py-6 flex items-center justify-center">
+              <svg class="w-64 h-48" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ground grid -->
+                <line x1="20" y1="180" x2="260" y2="180" stroke="rgba(217, 119, 6, 0.5)" stroke-width="1.5" stroke-dasharray="4 4" />
+                
+                <!-- Main Building Mass -->
+                <rect x="50" y="50" width="110" height="130" rx="3" stroke="#d4b996" stroke-width="1.75" fill="rgba(15, 23, 42, 0.8)" />
+                <!-- Windows grid -->
+                <rect x="65" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="95" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="125" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                
+                <rect x="65" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="95" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="125" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                
+                <!-- Entrance -->
+                <rect x="90" y="145" width="30" height="35" rx="1" stroke="#d4b996" stroke-width="1.5" fill="rgba(217, 119, 6, 0.25)" />
+                <line x1="105" y1="145" x2="105" y2="180" stroke="#d4b996" stroke-width="1" />
+
+                <!-- Secondary Villa Mass -->
+                <path d="M 160 110 L 195 85 L 230 110 L 230 180 L 160 180 Z" stroke="#38bdf8" stroke-width="1.75" fill="rgba(15, 23, 42, 0.8)" />
+                <!-- Villa Window & Balcony -->
+                <rect x="175" y="125" width="40" height="25" rx="1" stroke="rgba(56, 189, 248, 0.6)" stroke-width="1" fill="rgba(56, 189, 248, 0.15)" />
+                <line x1="170" y1="155" x2="220" y2="155" stroke="#38bdf8" stroke-width="1.5" />
+
+                <!-- Dimension Lines -->
+                <line x1="45" y1="50" x2="45" y2="180" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1" stroke-dasharray="2 2" />
+                <text x="35" y="120" fill="rgba(148, 163, 184, 0.7)" font-size="8" font-family="monospace" text-anchor="middle" transform="rotate(-90, 35, 120)">14.50 m</text>
+              </svg>
+            </div>
+
+            <div class="mt-2 pt-3 border-t border-white/8 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Danışman: <strong>Mehmet Yılmaz</strong></span>
+              <span class="text-amber-300 font-semibold">Randevuya Açık</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- C) PORTFÖY VİTRİNİ & FİLTRELEME -->
+    <section id="portfoy" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-6xl mx-auto space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Seçkin İlanlar</span>
+              <ExampleTag text="Örnek Fiyatlar" />
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Öne Çıkan Portföy</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">İlginizi çeken portföyü inceleyip kredi hesabını başlatabilir veya yer gösterme talep edebilirsiniz.</p>
+          </div>
+
+          <!-- Filtre Segment Butonları -->
+          <div class="flex items-center bg-slate-900 border border-white/10 rounded-xl p-1 text-xs font-semibold shrink-0" role="tablist">
             <button
               type="button"
-              id="filter-all-btn"
-              class="eml-filter-btn rounded-lg px-3 py-1.5 font-semibold text-white bg-indigo-600 transition-all cursor-pointer"
+              id="filter-all"
+              class="eml-filter-btn px-3.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 transition-all cursor-pointer"
               data-cat="all"
             >
               Tümü (4)
             </button>
             <button
               type="button"
-              id="filter-satilik-btn"
-              class="eml-filter-btn rounded-lg px-3 py-1.5 font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+              id="filter-satilik"
+              class="eml-filter-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer"
               data-cat="satilik"
             >
               Satılık (2)
             </button>
             <button
               type="button"
-              id="filter-kiralik-btn"
-              class="eml-filter-btn rounded-lg px-3 py-1.5 font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+              id="filter-kiralik"
+              class="eml-filter-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer"
               data-cat="kiralik"
             >
               Kiralık (2)
@@ -153,643 +291,1011 @@ const TIME_SLOTS = ['11:00', '13:30', '15:00', '16:30', '18:00'];
           </div>
         </div>
 
-        <!-- İlan Kartları Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="properties-grid">
+        <!-- İlan Kartları Izgarası -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROPERTIES.map((prop) => (
-            <div
-              class="eml-prop-card group rounded-2xl border border-white/10 bg-slate-900/60 p-5 flex flex-col justify-between hover:border-indigo-500/50 hover:bg-slate-900 transition-all"
+            <article
+              class="eml-property-card rounded-2xl border border-white/10 bg-slate-900/70 hover:border-amber-500/40 transition-all p-5 sm:p-6 flex flex-col justify-between space-y-5"
               data-category={prop.category}
               data-id={prop.id}
+              data-title={prop.title}
+              data-price={prop.price}
+              data-consultant={prop.consultant}
             >
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="rounded-full bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-indigo-300">
+              <div class="space-y-4">
+                <!-- Üst Bilgi ve Kategori Rozeti -->
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                      prop.category === 'satilik'
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                        : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                    }`}>
+                      {prop.category === 'satilik' ? 'Satılık' : 'Kiralık'}
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">{prop.type}</span>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">
                     {prop.badge}
                   </span>
-                  <span class="text-[11px] font-mono text-slate-400">{prop.type}</span>
                 </div>
 
-                <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  {prop.title}
-                </h3>
-                <span class="text-xs text-slate-400 block mt-1">📍 {prop.location}</span>
-                <span class="text-[11px] text-slate-500 block mt-0.5">{prop.specs}</span>
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between">
+                <!-- Başlık & Konum -->
                 <div>
-                  <div class="text-base font-extrabold text-white">{prop.priceFormatted}</div>
-                  <span class="text-[10px] text-slate-500">örnek fiyat</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-white hover:text-amber-300 transition-colors">
+                    {prop.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                    <Icon name="map-pin" size={13} />
+                    <span>{prop.location}</span>
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  class="eml-select-prop-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-indigo-600 hover:text-white text-xs font-semibold text-slate-200 transition-all cursor-pointer"
-                  data-id={prop.id}
-                  data-title={prop.title}
-                  data-price={prop.price}
-                  data-cat={prop.category}
-                >
-                  Seç &amp; İncele
-                </button>
+
+                <!-- Açıklama -->
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  {prop.description}
+                </p>
+
+                <!-- Özellik Rozetleri -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/8 text-[11px]">
+                  <div class="bg-black/30 p-2 rounded-lg border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Oda</span>
+                    <strong class="text-white">{prop.specs.rooms}</strong>
+                  </div>
+                  <div class="bg-black/30 p-2 rounded-lg border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Net Alan</span>
+                    <strong class="text-white">{prop.specs.area}</strong>
+                  </div>
+                  <div class="bg-black/30 p-2 rounded-lg border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Banyo</span>
+                    <strong class="text-white">{prop.specs.bath}</strong>
+                  </div>
+                  <div class="bg-black/30 p-2 rounded-lg border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Konum</span>
+                    <strong class="text-white truncate block">{prop.specs.floor}</strong>
+                  </div>
+                </div>
               </div>
-            </div>
+
+              <!-- Alt Çubuk: Danışman + Fiyat + CTA'lar -->
+              <div class="pt-4 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-[10px] text-slate-400">Danışman: <span class="text-slate-200 font-medium">{prop.consultant}</span></div>
+                  <div class="text-xl font-extrabold text-amber-400 font-mono tracking-tight">{prop.priceFormatted}</div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  {prop.category === 'satilik' && (
+                    <button
+                      type="button"
+                      class="eml-calc-trigger-btn px-3 py-2 rounded-lg border border-amber-500/30 hover:border-amber-500 bg-amber-500/10 text-amber-300 font-semibold text-xs transition-colors cursor-pointer"
+                      data-price={prop.price}
+                      data-title={prop.title}
+                      title="Bu ilan için kredi simülasyonu çalıştır"
+                    >
+                      Kredi Hesapla
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    class="eml-select-prop-btn px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                    data-id={prop.id}
+                    data-title={prop.title}
+                    data-consultant={prop.consultant}
+                  >
+                    <span>Yer Görme İste</span>
+                    <Icon name="arrow-right" size={12} />
+                  </button>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
-      </div>
 
-      <!-- ADIM 2: Gerçek PMT Konut Kredisi Taksit Hesaplayıcı -->
-      <div id="step-calculator-section" class="mb-12 rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block">ADIM 2</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Konut Kredisi Taksit Hesaplayıcı</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Seçilen konut fiyatına göre gerçek PMT formülüyle tahmini aylık taksit hesaplama.
+      </div>
+    </section>
+
+    <!-- D) PMT KONUT KREDİSİ SİMÜLATÖRÜ -->
+    <section id="kredi-hesaplayici" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#080c14] to-[#0c1322]">
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Finansal Simülasyon</span>
+            <ExampleTag text="Örnek Hesaplama" />
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Konut Kredisi Taksit Hesaplayıcı</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Standart bankacılık PMT formülüyle anlık taksit simülasyonu. Gerçek faiz oranları bankalara göre değişir.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <!-- Konut Fiyatı -->
-          <div>
-            <label for="pmt-home-price" class="block text-slate-300 font-medium mb-1">
-              Konut Fiyatı (₺)
-            </label>
-            <input
-              id="pmt-home-price"
-              type="number"
-              value="4500000"
-              step="50000"
-              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-indigo-500/50 focus:outline-none"
-            />
+        <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Konut Fiyatı -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">Konut Fiyatı (₺)</label>
+              <input
+                type="number"
+                id="calc-price-input"
+                value="18500000"
+                step="100000"
+                min="1000000"
+                max="100000000"
+                class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
+              />
+              <span class="text-[10px] text-slate-500 block">Portföyden doğrudan çekilebilir</span>
+            </div>
+
+            <!-- Peşinat Oranı -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <label class="font-semibold text-slate-300">Peşinat Tutarı</label>
+                <span id="calc-down-pct-label" class="font-mono text-amber-400 font-bold">%25</span>
+              </div>
+              <input
+                type="range"
+                id="calc-down-slider"
+                min="10"
+                max="80"
+                value="25"
+                step="5"
+                class="w-full accent-amber-500 cursor-pointer"
+              />
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span id="calc-down-amt">₺ 4.625.000</span>
+                <span>Kalan Kredi Tutarı</span>
+              </div>
+            </div>
+
+            <!-- Vade Süresi -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <label class="font-semibold text-slate-300">Kredi Vadesi</label>
+                <span id="calc-term-label" class="font-mono text-amber-400 font-bold">120 Ay (10 Yıl)</span>
+              </div>
+              <input
+                type="range"
+                id="calc-term-slider"
+                min="12"
+                max="120"
+                value="120"
+                step="12"
+                class="w-full accent-amber-500 cursor-pointer"
+              />
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>1 Yıl</span>
+                <span>5 Yıl</span>
+                <span>10 Yıl</span>
+              </div>
+            </div>
+
           </div>
 
-          <!-- Peşinat Oranı -->
-          <div>
-            <label for="pmt-down-pct" class="block text-slate-300 font-medium mb-1">
-              Peşinat Oranı (%): <span id="pmt-down-val" class="text-indigo-400 font-bold">20%</span>
-            </label>
-            <input
-              id="pmt-down-pct"
-              type="range"
-              min="10"
-              max="70"
-              value="20"
-              step="5"
-              class="w-full accent-indigo-500 cursor-pointer mt-2"
-            />
+          <!-- Özet Sonuç Paneli -->
+          <div class="pt-6 border-t border-white/8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/8 space-y-1">
+              <span class="text-[11px] text-slate-400">Kullanılacak Kredi</span>
+              <div id="calc-loan-amt" class="text-lg sm:text-xl font-extrabold text-white font-mono">₺ 13.875.000</div>
+              <span class="text-[10px] text-slate-500">Ana para tutarı</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+              <span class="text-[11px] text-amber-300 font-semibold">Tahmini Aylık Taksit</span>
+              <div id="calc-monthly-payment" class="text-xl sm:text-2xl font-extrabold text-amber-400 font-mono">₺ 424.312</div>
+              <span class="text-[10px] text-amber-400/80">Örnek %2.99 aylık faizle</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/8 space-y-1">
+              <span class="text-[11px] text-slate-400">Toplam Geri Ödeme</span>
+              <div id="calc-total-payment" class="text-lg sm:text-xl font-extrabold text-white font-mono">₺ 50.917.440</div>
+              <span class="text-[10px] text-slate-500">Anapara + Toplam Faiz</span>
+            </div>
           </div>
 
-          <!-- Vade (Ay) -->
-          <div>
-            <label for="pmt-months" class="block text-slate-300 font-medium mb-1">
-              Vade: <span id="pmt-months-val" class="text-indigo-400 font-bold">120 Ay (10 Yıl)</span>
-            </label>
-            <select
-              id="pmt-months"
-              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-indigo-500/50 focus:outline-none cursor-pointer"
-            >
-              <option value="60">60 Ay (5 Yıl)</option>
-              <option value="120" selected>120 Ay (10 Yıl)</option>
-              <option value="180">180 Ay (15 Yıl)</option>
-              <option value="240">240 Ay (20 Yıl)</option>
-            </select>
-          </div>
+          <p class="text-[11px] text-slate-500 text-center">
+            * Hesaplama yalnızca bilgilendirme amaçlıdır; banka tahsis ücreti, ekspertiz, DASK ve sigorta giderleri dahil değildir.
+          </p>
         </div>
 
-        <!-- Faiz Oranı Bilgisi (Örnek Oran Etiketli) -->
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-white/5 text-xs">
+      </div>
+    </section>
+
+    <!-- E) YER GÖSTERME RANDEVU MOTORU (INTERACTIVE ENGINE) -->
+    <section id="yer-gosterme" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-3xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Adım Adım Başvuru</span>
+            <ExampleTag text="Örnek Akış" />
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Yer Gösterme Randevusu</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Ziyaret etmek istediğiniz portföyü seçin, danışmanımızla bire bir inceleme saati planlayın.
+          </p>
+        </div>
+
+        <!-- Adım Göstergesi -->
+        <div class="flex items-center justify-between max-w-xs mx-auto text-xs font-semibold">
           <div class="flex items-center gap-2">
-            <span class="text-slate-400">Varsayılan Aylık Faiz Oranı:</span>
-            <span class="font-bold text-white">%2.89</span>
-            <span class="rounded bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 text-[10px] text-amber-300">Örnek Oran</span>
+            <span id="eml-step-num-1" class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xs">1</span>
+            <span class="text-white">İlan</span>
           </div>
-          <span class="text-[10px] text-slate-500">Bankalara göre değişir</span>
-        </div>
-
-        <!-- PMT Hesaplama Sonucu Kartı -->
-        <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/30 p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-          <div>
-            <span class="text-[11px] text-indigo-300 block">Kredi Tutarı</span>
-            <div id="pmt-loan-total" class="text-lg font-bold text-white mt-1">3.600.000 ₺</div>
-            <span class="text-[10px] text-slate-400">Peşinat düşüldü</span>
+          <div class="w-8 h-px bg-white/20"></div>
+          <div class="flex items-center gap-2">
+            <span id="eml-step-num-2" class="w-6 h-6 rounded-full bg-white/10 text-slate-400 flex items-center justify-center text-xs">2</span>
+            <span class="text-slate-400">Zaman</span>
           </div>
-          <div class="border-y sm:border-y-0 sm:border-x border-white/10 py-2 sm:py-0">
-            <span class="text-[11px] text-indigo-300 block">Tahmini Aylık Taksit (PMT)</span>
-            <div id="pmt-monthly-pay" class="text-xl sm:text-2xl font-extrabold text-indigo-300 mt-0.5">107.540 ₺</div>
-            <span class="text-[10px] text-slate-400">Sabit taksit</span>
-          </div>
-          <div>
-            <span class="text-[11px] text-indigo-300 block">Toplam Geri Ödeme</span>
-            <div id="pmt-total-pay" class="text-lg font-bold text-white mt-1">12.904.800 ₺</div>
-            <span class="text-[10px] text-slate-400">Faiz dahil</span>
+          <div class="w-8 h-px bg-white/20"></div>
+          <div class="flex items-center gap-2">
+            <span id="eml-step-num-3" class="w-6 h-6 rounded-full bg-white/10 text-slate-400 flex items-center justify-center text-xs">3</span>
+            <span class="text-slate-400">Teyit</span>
           </div>
         </div>
 
-        <p class="text-[11px] text-slate-500 italic">
-          * Hesaplama tahminidir; faiz oranları, dosya masrafları ve güncel koşullar için bankanıza danışınız.
-        </p>
-      </div>
+        <!-- Motor Form Kartı -->
+        <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-6 sm:p-8 space-y-6">
 
-      <!-- ADIM 3: Yer Gösterme Talebi (Kanal Seçici & Bilgilendirme Onayı) -->
-      <div id="step-tour-section" class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block">ADIM 3</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Yer Gösterme Randevu Talebi</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            İlgilendiğiniz portföyü yerinde görmek için danışmanımızla buluşma organize edin.
-          </p>
-        </div>
-
-        <!-- Seçili İlan -->
-        <div class="p-3.5 rounded-xl border border-white/8 bg-slate-950 flex items-center justify-between text-xs">
-          <div>
-            <span class="text-slate-400 block text-[11px]">Seçili Portföy:</span>
-            <strong id="tour-selected-prop-title" class="text-white text-sm">Boğaz Manzaralı Bahçe Dubleksi</strong>
+          <!-- ADIM 1: Seçili Portföy ve Danışman -->
+          <div class="space-y-4">
+            <label class="block text-xs font-semibold text-slate-300">Ziyaret Edilecek Portföy</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {PROPERTIES.map((p, idx) => (
+                <button
+                  type="button"
+                  class={`eml-prop-pick-btn p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    idx === 0
+                      ? 'border-amber-500 bg-amber-500/10'
+                      : 'border-white/10 bg-slate-950 hover:border-white/30'
+                  }`}
+                  data-prop-id={p.id}
+                  data-prop-title={p.title}
+                  data-prop-agent={p.consultant}
+                >
+                  <div>
+                    <span class="text-[10px] font-bold text-amber-400 block uppercase">{p.type}</span>
+                    <strong class="text-xs text-white block mt-0.5 line-clamp-1">{p.title}</strong>
+                  </div>
+                  <div class="mt-2 pt-2 border-t border-white/8 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>{p.consultant}</span>
+                    <span class="font-mono text-slate-300 font-semibold">{p.priceFormatted}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
-          <span class="rounded bg-indigo-500/15 border border-indigo-500/30 px-2 py-0.5 text-[10px] text-indigo-300">
-            Seçildi
-          </span>
-        </div>
 
-        <!-- Gün & Saat -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div>
-            <label class="block text-slate-300 mb-1.5 font-medium">Randevu Günü</label>
-            <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <!-- ADIM 2: Gün & Saat Seçimi -->
+          <div class="space-y-4 pt-4 border-t border-white/8">
+            <label class="block text-xs font-semibold text-slate-300">Ziyaret Günü</label>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {DAYS.map((d, idx) => (
                 <button
                   type="button"
-                  class="eml-day-btn flex-1 min-w-[55px] py-2 rounded-lg border border-white/10 bg-slate-950 text-slate-300 hover:border-indigo-500/50 hover:text-white transition-all cursor-pointer font-medium"
-                  data-day={d}
-                  aria-pressed={idx === 1 ? 'true' : 'false'}
+                  class={`eml-day-btn p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                    idx === 1
+                      ? 'border-amber-500 bg-amber-500/10 text-amber-300'
+                      : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30'
+                  }`}
+                  data-day={d.name}
+                  data-date={d.date}
                 >
-                  {d.slice(0, 3)}
+                  <span class="text-[10px] text-slate-400 block">{d.name.slice(0, 3)}</span>
+                  <strong class="text-xs font-bold block mt-0.5">{d.date}</strong>
                 </button>
               ))}
             </div>
-          </div>
 
-          <div>
-            <label class="block text-slate-300 mb-1.5 font-medium">Saat Dilimi</label>
-            <div class="grid grid-cols-5 gap-1.5">
-              {TIME_SLOTS.map((s, idx) => (
+            <label class="block text-xs font-semibold text-slate-300 pt-2">Ziyaret Saati</label>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              {TIME_SLOTS.map((slot, idx) => (
                 <button
                   type="button"
-                  class="eml-slot-btn py-2 rounded-lg border border-white/10 bg-slate-950 text-slate-300 hover:border-indigo-500/50 hover:text-white transition-all cursor-pointer font-medium"
-                  data-slot={s}
-                  aria-pressed={idx === 1 ? 'true' : 'false'}
+                  class={`eml-time-btn py-2.5 rounded-xl border text-center font-mono text-xs font-semibold transition-all cursor-pointer ${
+                    idx === 2
+                      ? 'border-amber-500 bg-amber-500/10 text-amber-300'
+                      : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30'
+                  }`}
+                  data-time={slot}
                 >
-                  {s}
+                  {slot}
                 </button>
               ))}
             </div>
           </div>
-        </div>
 
-        <!-- Kanal Seçici -->
-        <div class="space-y-2">
-          <label class="block text-xs text-slate-300 font-medium">Talebi Nasıl İletmek İstersiniz?</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <label class="flex items-center justify-between p-3 rounded-xl border border-indigo-500/50 bg-indigo-950/20 cursor-pointer">
-              <div class="flex items-center gap-2">
-                <input type="radio" name="eml-channel" value="form-email" checked class="text-indigo-600 focus:ring-0" />
-                <div>
-                  <strong class="text-white block">Talep Formu + E-posta</strong>
-                  <span class="text-[10px] text-slate-400">Danışmanın paneline düşer</span>
-                </div>
-              </div>
-              <span class="text-[10px] font-medium text-emerald-400">Standart</span>
-            </label>
+          <!-- ADIM 3: İletişim & Tercihler -->
+          <div class="space-y-4 pt-4 border-t border-white/8">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-slate-300">Ziyaretçi Bilgileri</label>
+              <span class="text-[11px] text-amber-400">Gerçek bilgi girmeyiniz</span>
+            </div>
 
-            <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
-              <div class="flex items-center gap-2">
-                <input type="radio" name="eml-channel" value="whatsapp" class="text-indigo-600 focus:ring-0" />
-                <div>
-                  <strong class="text-white block">WhatsApp'a Yönlendirme</strong>
-                  <span class="text-[10px] text-slate-400">İlan kodu ve tıkla-yaz bağlantısı</span>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad (Örnek)</label>
+                <input
+                  type="text"
+                  id="eml-input-name"
+                  value="Cemre Arslan"
+                  class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                />
               </div>
-              <span class="text-[10px] font-medium text-blue-400">İsteğe bağlı</span>
-            </label>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Ziyaretçi Sayısı</label>
+                <select
+                  id="eml-input-party"
+                  class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                >
+                  <option value="1">1 Kişi (Yalnız)</option>
+                  <option value="2" selected>2 Kişi (Aile / Ortak)</option>
+                  <option value="3">3 Kişi</option>
+                  <option value="4+">4+ Kişi (Grup)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kanal Seçimi -->
+            <div class="space-y-2 pt-2">
+              <label class="block text-xs font-semibold text-slate-300">Randevu Onay Kanalı</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <label class="flex items-center justify-between p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="eml-channel" value="form-email" checked class="accent-amber-500" />
+                    <div>
+                      <strong class="text-white block">Form + E-posta Bildirimi</strong>
+                      <span class="text-[10px] text-slate-400">Danışman paneline anında düşer</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-emerald-400">Standart</span>
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="eml-channel" value="whatsapp" class="accent-amber-500" />
+                    <div>
+                      <strong class="text-white block">WhatsApp Bilgilendirme</strong>
+                      <span class="text-[10px] text-slate-400">Otomatik şablon mesaj</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-amber-400">İsteğe Bağlı</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Bilgilendirme Onayı -->
+            <div class="pt-2">
+              <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="eml-terms-checkbox"
+                  checked
+                  class="mt-0.5 rounded border-white/20 bg-slate-950 accent-amber-500"
+                />
+                <span class="text-[11px] text-slate-400 leading-normal">
+                  <strong class="text-slate-200">Ziyaret ve Ön Görüşme Talebini</strong> onaylıyorum.
+                  Bu talep yalnızca gayrimenkul sunumu içindir; herhangi bir taşınmaz alım-satım sözleşmesi veya hukuki bağlayıcılık taşımaz.
+                </span>
+              </label>
+            </div>
+
           </div>
+
+          <!-- Gönder Butonu -->
+          <button
+            type="button"
+            id="eml-submit-btn"
+            class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Yer Gösterme Randevusu Oluştur</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+
+          <!-- Onay / Başarı Kartı (Gizli Başlar) -->
+          <div id="eml-success-box" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Yer Gösterme Randevusu Kaydedildi!</h4>
+                <p class="text-xs text-slate-300">Talebiniz danışman paneline aktarıldı.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/8 text-xs space-y-1.5">
+              <div class="flex justify-between text-slate-400">
+                <span>Talep Kodu:</span>
+                <strong id="eml-res-code" class="text-amber-400 font-mono">YG-842</strong>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Portföy:</span>
+                <strong id="eml-res-prop" class="text-white">Boğaz Manzaralı Bahçe Dubleksi</strong>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Danışman:</span>
+                <strong id="eml-res-agent" class="text-white">Mehmet Yılmaz</strong>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Zaman:</span>
+                <strong id="eml-res-time" class="text-white">Salı, 07 Eki · 14:00</strong>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="eml-btn-to-panel"
+                class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer text-center"
+              >
+                Danışman Paneline Git →
+              </button>
+              <button
+                type="button"
+                id="eml-btn-reset-form"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors cursor-pointer"
+              >
+                Yeni Talep
+              </button>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Genel Bilgilendirme Onayı (Kırmızı Çizgi: Hukuki Belge / Sözleşme İddiası Kesinlikle Yok) -->
-        <div class="pt-2 border-t border-white/5">
-          <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
-            <input
-              type="checkbox"
-              id="eml-terms-check"
-              checked
-              class="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-800 text-indigo-600 focus:ring-0"
-            />
-            <span class="leading-relaxed">
-              <strong class="text-white">Genel Bilgilendirme ve Ziyaret Talebini</strong> onaylıyorum.
-              <span class="block text-[11px] text-slate-500">
-                Bu talep yalnızca gayrimenkul sunumu ve ön görüşme randevusu içindir; herhangi bir taşınmaz alım-satım sözleşmesi veya hukuki bağlayıcılık taşımaz.
-              </span>
-            </span>
-          </label>
-        </div>
-
-        <!-- Buton -->
-        <button
-          type="button"
-          id="eml-submit-btn"
-          class="w-full rounded-xl bg-indigo-600 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-indigo-900/30 hover:bg-indigo-500 transition-all cursor-pointer flex items-center justify-center gap-2"
-        >
-          <span>Yer Gösterme Randevusu Oluştur (Örnek)</span>
-          <span>→</span>
-        </button>
       </div>
-
     </section>
 
-    <!-- ONAY MODAL / EKRANI -->
-    <div
-      id="eml-success-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="eml-success-title"
-    >
-      <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-slate-900 p-6 sm:p-8 text-center shadow-2xl">
-        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 animate-pulse">
-          <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
+    <!-- F) SÜREÇ: 3 ADIMDA YER GÖSTERME -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hizmet Süreci</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">3 Adımda Portföy İnceleme</h2>
         </div>
 
-        <h2 id="eml-success-title" class="text-xl font-bold text-white">
-          Yer Gösterme Talebi Alındı!
-        </h2>
-        <p class="mt-1.5 text-xs text-slate-300">
-          Talebiniz kurgusal işletme sistemine kaydedildi ve <strong class="text-indigo-400">Danışman Paneli</strong>'ne anında yansıtıldı.
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl border border-white/8 bg-slate-900/50 space-y-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-xs">1</span>
+            <h3 class="text-sm font-bold text-white">Portföyü Belirleyin</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Kriterlerinize uygun konut veya ticari mülkü listeden seçip teknik ayrıntılarını inceleyin.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-white/8 bg-slate-900/50 space-y-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-xs">2</span>
+            <h3 class="text-sm font-bold text-white">Saati Kararlaştırın</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Mülk danışmanının müsait olduğu gün ve saat dilimini tek tıkla işaretleyip randevu oluşturun.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-white/8 bg-slate-900/50 space-y-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-xs">3</span>
+            <h3 class="text-sm font-bold text-white">Bire Bir Sunum</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Lokasyonda uzman danışmanımız mülkü gezdirir, imar ve tapu durumunu şeffafça paylaşır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G) KURGUSAL İŞLETME FOOTER & CTA BANDI -->
+    <footer class="py-12 px-4 sm:px-8 bg-black/60 text-center space-y-6">
+      <div class="max-w-xl mx-auto space-y-2">
+        <p class="text-xs text-slate-400">
+          {BUSINESS_NAME} — Kurgusal Emlak Demosu · Gerçek ilan veya kredi taahhüdü içermez.
         </p>
+      </div>
 
-        <!-- Özet Kartı -->
-        <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left text-xs space-y-2">
-          <div class="flex justify-between text-slate-400">
-            <span>İlan:</span>
-            <strong id="eml-res-title" class="text-white">Boğaz Manzaralı Daire</strong>
-          </div>
-          <div class="flex justify-between text-slate-400">
-            <span>Danışman:</span>
-            <strong id="eml-res-agent" class="text-white">Mehmet Yılmaz</strong>
-          </div>
-          <div class="flex justify-between text-slate-400">
-            <span>Zaman:</span>
-            <strong id="eml-res-time" class="text-white">Salı • 13:30</strong>
-          </div>
-          <div class="flex justify-between text-slate-400">
-            <span>Kanal:</span>
-            <strong id="eml-res-channel" class="text-emerald-400">Talep Formu</strong>
-          </div>
-        </div>
-
-        <!-- Butonlar -->
-        <div class="mt-6 flex flex-col gap-2.5">
-          <button
-            type="button"
-            id="eml-download-ics"
-            class="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+      <div class="p-6 rounded-3xl border border-amber-500/20 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent max-w-2xl mx-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white">Bu portföy ve randevu altyapısını emlak ofisinize kuralım</h3>
+        <p class="text-xs text-slate-300">
+          Kendi ilan vitrininiz, kredi hesaplayıcınız ve danışman randevu motorunuzla müşterilerinize güven verin.
+        </p>
+        <div class="pt-2">
+          <a
+            href="/teklif"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors"
           >
-            <span>📅</span>
-            <span>Takvime Ekle (.ics indir — örnek)</span>
-          </button>
-
-          <button
-            type="button"
-            id="eml-switch-to-panel-btn"
-            class="w-full rounded-xl bg-indigo-600 py-3 text-xs font-bold text-white hover:bg-indigo-500 transition-colors cursor-pointer"
-          >
-            Danışman Paneline Geçip Talebi Gör →
-          </button>
-
-          <button
-            type="button"
-            id="eml-close-modal-btn"
-            class="text-xs text-slate-400 hover:text-white transition-colors mt-1"
-          >
-            Pencereyi Kapat
-          </button>
+            <span>Emlak Ofisine Özel Teklif Al</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
         </div>
       </div>
-    </div>
+    </footer>
 
   </div>
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- İŞLETME PANELİ GÖRÜNÜMÜ                             -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="panel" id="emlak-panel" class="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 2. İŞLETME YÖNETİM PANELİ (DOLU AÇILIR)                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="panel" id="emlak-panel-flow" class="w-full flex-1 bg-[#090d16] text-slate-100 p-4 sm:p-8 pb-28 sm:pb-12 space-y-6">
+    <div class="max-w-5xl mx-auto space-y-6">
 
-    <!-- Panel Başlık -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">ÖRNEK DANIŞMAN YÖNETİM PANELİ</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">{BUSINESS_NAME}</h2>
+      <!-- Panel Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <h2 class="text-lg font-bold text-white">Çınar Portföy & Yer Gösterme Yönetim Paneli</h2>
+            <ExampleTag text="Örnek Kayıtlar" />
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">{BUSINESS_NAME} danışman çizelgesi ve gelen yer gösterme talepleri</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Çalışma Saatleri: 09:30 - 18:30</span>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Portföy Canlı Senkron
-        </span>
+
+      <!-- KPI Sayaç Kartları -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Randevular</span>
+          <div class="flex items-baseline gap-2">
+            <span id="eml-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
+            <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Aktif Portföy</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-amber-300 font-mono">12 İlan</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Teyit</span>
+          <div class="flex items-baseline gap-2">
+            <span id="eml-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
+            <span class="text-[10px] text-slate-400">talep</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Kredi Simülasyonu</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-200 font-mono">18</span>
+            <span class="text-[10px] text-slate-400">bugün</span>
+          </div>
+        </div>
       </div>
+
+      <!-- Randevu Çizelgesi & Talep Listesi -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-white/8">
+          <div>
+            <h3 class="text-sm font-bold text-white">Gelen Yer Gösterme Talepleri</h3>
+            <span class="text-[11px] text-slate-400">Müşteri arayüzünden yapılan talepler anında bu listeye eklenir</span>
+          </div>
+          <span class="text-xs text-amber-400 font-semibold font-mono" id="eml-total-badge">4 Kayıt</span>
+        </div>
+
+        <!-- Kayıt Listesi Container -->
+        <div id="eml-panel-list" class="space-y-3">
+          <!-- Örnek Kayıt 1 -->
+          <div class="eml-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Burak Erdem</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YG-204)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold eml-status-tag">Onaylandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Boğaz Manzaralı Bahçe Dubleksi</span>
+                <span>•</span>
+                <span>Danışman: Mehmet Yılmaz</span>
+                <span>•</span>
+                <span class="text-slate-300">Bugün 14:00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="confirm">
+                Onayla
+              </button>
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="eml-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Kayıt 2 -->
+          <div class="eml-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Zeynep Kaya</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YG-205)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold eml-status-tag">Bekliyor</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Modern Müstakil Havuzlu Villa</span>
+                <span>•</span>
+                <span>Danışman: Selin Demir</span>
+                <span>•</span>
+                <span class="text-slate-300">Bugün 16:30</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="confirm">
+                Onayla
+              </button>
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="eml-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Kayıt 3 -->
+          <div class="eml-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Kaan Demir</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YG-206)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold eml-status-tag">Onaylandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Plaza Katı Prestijli Ofis Alanı</span>
+                <span>•</span>
+                <span>Danışman: Mehmet Yılmaz</span>
+                <span>•</span>
+                <span class="text-slate-300">Yarın 11:00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="confirm">
+                Onayla
+              </button>
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="eml-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Kayıt 4 -->
+          <div class="eml-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Deniz Aksoy</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YG-207)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold eml-status-tag">Tamamlandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Geniş Balkonlu Şehir Dairesi</span>
+                <span>•</span>
+                <span>Danışman: Selin Demir</span>
+                <span>•</span>
+                <span class="text-slate-300">Yarın 15:00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="confirm">
+                Onayla
+              </button>
+              <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="eml-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
-
-    <!-- Metrik Kartları -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Aktif Portföy</span>
-        <div class="text-2xl font-extrabold text-white mt-1">4</div>
-        <span class="text-[10px] text-slate-500">2 satılık, 2 kiralık</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Toplam Görüntülenme</span>
-        <div class="text-2xl font-extrabold text-indigo-300 mt-1">1.837</div>
-        <span class="text-[10px] text-emerald-400">Son 30 gün (örnek)</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Bekleyen Yer Gösterme</span>
-        <div class="text-2xl font-extrabold text-amber-300 mt-1" id="pnl-eml-pending-count">1</div>
-        <span class="text-[10px] text-slate-400">Yeni talep</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Haftalık Randevu</span>
-        <div class="text-2xl font-extrabold text-white mt-1">6</div>
-        <span class="text-[10px] text-slate-500">Danışman takviminde</span>
-      </div>
-    </div>
-
-    <!-- Gelen Yer Gösterme Talepleri Tablosu -->
-    <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden">
-      <div class="p-4 border-b border-white/8 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Gelen Yer Gösterme Talepleri</h3>
-        <span class="text-[10px] text-slate-400">Müşteri talepleri anında buraya düşer</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950/70 text-slate-400 border-b border-white/5">
-            <tr>
-              <th class="py-2.5 px-4 font-semibold">Müşteri</th>
-              <th class="py-2.5 px-4 font-semibold">Portföy</th>
-              <th class="py-2.5 px-4 font-semibold">Zaman</th>
-              <th class="py-2.5 px-4 font-semibold">Danışman</th>
-              <th class="py-2.5 px-4 font-semibold">Durum</th>
-              <th class="py-2.5 px-4 font-semibold text-right">Eylem</th>
-            </tr>
-          </thead>
-          <tbody id="pnl-eml-tbody" class="divide-y divide-white/5 text-slate-200">
-            <!-- Dinamik doldurulur -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
 
-</DemoShell>
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 3. İSTEMCİ SCRIPTLERİ (CANLI ETKİLEŞİM & SENKRONİZASYON)    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <script is:inline>
+    (function initEmlakDemo() {
+      // 1. Portföy Filtreleme
+      const filterBtns = document.querySelectorAll('.eml-filter-btn');
+      const propCards = document.querySelectorAll('.eml-property-card');
 
-<!-- İstemci Tarafı Dinamik Mantık -->
-<script>
-  // @ts-nocheck
-  document.addEventListener('DOMContentLoaded', () => {
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-cat');
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-amber-500', 'text-slate-950');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('bg-amber-500', 'text-slate-950');
+          btn.classList.remove('text-slate-400');
 
-    let selectedProperty = {
-      id: 'eml-101',
-      title: 'Boğaz Manzaralı Bahçe Dubleksi',
-      price: 18500000,
-      consultant: 'Mehmet Yılmaz'
-    };
-    let selectedDay = 'Salı';
-    let selectedSlot = '13:30';
-
-    // 1. Portföy Filtreleme (Tümü / Satılık / Kiralık)
-    const filterBtns = document.querySelectorAll('.eml-filter-btn');
-    const cards = document.querySelectorAll('.eml-prop-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => {
-          b.classList.remove('bg-indigo-600', 'text-white', 'font-semibold');
-          b.classList.add('text-slate-400', 'font-medium');
+          propCards.forEach(card => {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
         });
-        btn.classList.add('bg-indigo-600', 'text-white', 'font-semibold');
-        btn.classList.remove('text-slate-400', 'font-medium');
+      });
 
-        const cat = btn.getAttribute('data-cat');
-        cards.forEach(c => {
-          if (cat === 'all' || c.getAttribute('data-category') === cat) {
-            c.classList.remove('hidden');
-          } else {
-            c.classList.add('hidden');
+      // 2. Kredi Hesaplayıcı (PMT Formula)
+      const priceInput = document.getElementById('calc-price-input');
+      const downSlider = document.getElementById('calc-down-slider');
+      const downPctLabel = document.getElementById('calc-down-pct-label');
+      const downAmtLabel = document.getElementById('calc-down-amt');
+      const termSlider = document.getElementById('calc-term-slider');
+      const termLabel = document.getElementById('calc-term-label');
+
+      const loanAmtDisplay = document.getElementById('calc-loan-amt');
+      const monthlyPaymentDisplay = document.getElementById('calc-monthly-payment');
+      const totalPaymentDisplay = document.getElementById('calc-total-payment');
+
+      function calculatePMT() {
+        if (!priceInput || !downSlider || !termSlider) return;
+        const price = Math.max(100000, Number(priceInput.value) || 0);
+        const downPct = Number(downSlider.value);
+        const termMonths = Number(termSlider.value);
+
+        const downPayment = (price * downPct) / 100;
+        const loanPrincipal = Math.max(0, price - downPayment);
+        const monthlyRate = 0.0299; // Örnek %2.99
+
+        downPctLabel.textContent = `%${downPct}`;
+        downAmtLabel.textContent = '₺ ' + Math.round(downPayment).toLocaleString('tr-TR');
+        termLabel.textContent = `${termMonths} Ay (${Math.round(termMonths / 12)} Yıl)`;
+        loanAmtDisplay.textContent = '₺ ' + Math.round(loanPrincipal).toLocaleString('tr-TR');
+
+        // PMT = P * r * (1+r)^n / ((1+r)^n - 1)
+        let monthly = 0;
+        if (loanPrincipal > 0) {
+          const factor = Math.pow(1 + monthlyRate, termMonths);
+          monthly = (loanPrincipal * monthlyRate * factor) / (factor - 1);
+        }
+        const total = monthly * termMonths;
+
+        monthlyPaymentDisplay.textContent = '₺ ' + Math.round(monthly).toLocaleString('tr-TR');
+        totalPaymentDisplay.textContent = '₺ ' + Math.round(total).toLocaleString('tr-TR');
+      }
+
+      if (priceInput) priceInput.addEventListener('input', calculatePMT);
+      if (downSlider) downSlider.addEventListener('input', calculatePMT);
+      if (termSlider) termSlider.addEventListener('input', calculatePMT);
+
+      // Kart üzerinden Kredi Hesapla butonu
+      document.querySelectorAll('.eml-calc-trigger-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const price = btn.getAttribute('data-price');
+          if (priceInput && price) {
+            priceInput.value = price;
+            calculatePMT();
+            const section = document.getElementById('kredi-hesaplayici');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
           }
         });
       });
-    });
 
-    // 2. İlan Seçimi -> Hesaplayıcı ve Randevuya bağlama
-    const selectBtns = document.querySelectorAll('.eml-select-prop-btn');
-    selectBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedProperty = {
-          id: btn.getAttribute('data-id'),
-          title: btn.getAttribute('data-title'),
-          price: parseInt(btn.getAttribute('data-price') || '4500000', 10),
-          consultant: 'Mehmet Yılmaz'
-        };
+      // 3. Portföy Seçimi & Randevu Motoru Eşleşmesi
+      let selectedPropId = 'eml-101';
+      let selectedPropTitle = 'Boğaz Manzaralı Bahçe Dubleksi';
+      let selectedPropAgent = 'Mehmet Yılmaz';
+      let selectedDay = 'Salı';
+      let selectedDate = '07 Eki';
+      let selectedTime = '14:00';
 
-        // Hesaplayıcı fiyatını güncelle
-        const priceInput = document.getElementById('pmt-home-price') as HTMLInputElement | null;
-        if (priceInput) {
-          priceInput.value = String(selectedProperty.price);
-          calculatePMT();
-        }
+      const propPickBtns = document.querySelectorAll('.eml-prop-pick-btn');
+      propPickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          propPickBtns.forEach(b => {
+            b.classList.remove('border-amber-500', 'bg-amber-500/10');
+            b.classList.add('border-white/10', 'bg-slate-950');
+          });
+          btn.classList.add('border-amber-500', 'bg-amber-500/10');
+          btn.classList.remove('border-white/10', 'bg-slate-950');
 
-        // Yer gösterme seçili ilan etiketini güncelle
-        const tourLabel = document.getElementById('tour-selected-prop-title');
-        if (tourLabel) tourLabel.textContent = selectedProperty.title;
-
-        // Hesaplayıcıya kaydır
-        document.getElementById('step-calculator-section')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    // 3. Gerçek PMT Konut Kredisi Hesaplayıcı
-    const homePriceInput = document.getElementById('pmt-home-price') as HTMLInputElement | null;
-    const downPctInput = document.getElementById('pmt-down-pct') as HTMLInputElement | null;
-    const downValLabel = document.getElementById('pmt-down-val');
-    const monthsSelect = document.getElementById('pmt-months') as HTMLSelectElement | null;
-    const monthsValLabel = document.getElementById('pmt-months-val');
-
-    const loanTotalEl = document.getElementById('pmt-loan-total');
-    const monthlyPayEl = document.getElementById('pmt-monthly-pay');
-    const totalPayEl = document.getElementById('pmt-total-pay');
-
-    function calculatePMT() {
-      if (!homePriceInput || !downPctInput || !monthsSelect) return;
-
-      const price = parseFloat(homePriceInput.value) || 0;
-      const downPct = parseFloat(downPctInput.value) || 20;
-      const months = parseInt(monthsSelect.value, 10) || 120;
-
-      if (downValLabel) downValLabel.textContent = `%${downPct}`;
-      if (monthsValLabel) monthsValLabel.textContent = `${months} Ay (${months / 12} Yıl)`;
-
-      // Kredi Anaparası P
-      const loanAmount = price * (1 - downPct / 100);
-
-      // Aylık Faiz Oranı r (Örnek: %2.89)
-      const monthlyRate = 2.89 / 100;
-
-      // PMT = P * [ r(1+r)^n ] / [ (1+r)^n - 1 ]
-      const factor = Math.pow(1 + monthlyRate, months);
-      const monthlyPayment = loanAmount * (monthlyRate * factor) / (factor - 1);
-      const totalPayment = monthlyPayment * months;
-
-      const fmt = (num) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(num)) + ' ₺';
-
-      if (loanTotalEl) loanTotalEl.textContent = fmt(loanAmount);
-      if (monthlyPayEl) monthlyPayEl.textContent = fmt(monthlyPayment);
-      if (totalPayEl) totalPayEl.textContent = fmt(totalPayment);
-    }
-
-    homePriceInput?.addEventListener('input', calculatePMT);
-    downPctInput?.addEventListener('input', calculatePMT);
-    monthsSelect?.addEventListener('change', calculatePMT);
-
-    calculatePMT(); // ilk hesap
-
-    // 4. Gün & Saat Seçimi
-    const dayBtns = document.querySelectorAll('.eml-day-btn');
-    dayBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        dayBtns.forEach(b => {
-          b.setAttribute('aria-pressed', 'false');
-          b.classList.remove('border-indigo-500', 'bg-indigo-600', 'text-white');
+          selectedPropId = btn.getAttribute('data-prop-id') || selectedPropId;
+          selectedPropTitle = btn.getAttribute('data-prop-title') || selectedPropTitle;
+          selectedPropAgent = btn.getAttribute('data-prop-agent') || selectedPropAgent;
         });
-        btn.setAttribute('aria-pressed', 'true');
-        btn.classList.add('border-indigo-500', 'bg-indigo-600', 'text-white');
-        selectedDay = btn.getAttribute('data-day') || 'Salı';
       });
-    });
 
-    const slotBtns = document.querySelectorAll('.eml-slot-btn');
-    slotBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        slotBtns.forEach(b => {
-          b.setAttribute('aria-pressed', 'false');
-          b.classList.remove('border-indigo-500', 'bg-indigo-600', 'text-white');
+      // Kart üzerinden "Yer Görme İste"
+      document.querySelectorAll('.eml-select-prop-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const title = btn.getAttribute('data-title');
+          const agent = btn.getAttribute('data-consultant');
+          if (id && title) {
+            selectedPropId = id;
+            selectedPropTitle = title;
+            selectedPropAgent = agent || selectedPropAgent;
+
+            propPickBtns.forEach(b => {
+              if (b.getAttribute('data-prop-id') === id) {
+                b.click();
+              }
+            });
+
+            const targetSection = document.getElementById('yer-gosterme');
+            if (targetSection) targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
         });
-        btn.setAttribute('aria-pressed', 'true');
-        btn.classList.add('border-indigo-500', 'bg-indigo-600', 'text-white');
-        selectedSlot = btn.getAttribute('data-slot') || '13:30';
       });
-    });
 
-    // 5. Talep Oluştur Butonu & Modal
-    const submitBtn = document.getElementById('eml-submit-btn');
-    const modal = document.getElementById('eml-success-modal');
-    const closeModalBtn = document.getElementById('eml-close-modal-btn');
-    const switchToPanelBtn = document.getElementById('eml-switch-to-panel-btn');
+      // Gün Seçimi
+      const dayBtns = document.querySelectorAll('.eml-day-btn');
+      dayBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          dayBtns.forEach(b => {
+            b.classList.remove('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+            b.classList.add('border-white/10', 'bg-slate-950', 'text-slate-300');
+          });
+          btn.classList.add('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+          btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
 
-    submitBtn?.addEventListener('click', () => {
-      document.getElementById('eml-res-title').textContent = selectedProperty.title;
-      document.getElementById('eml-res-agent').textContent = selectedProperty.consultant;
-      document.getElementById('eml-res-time').textContent = `${selectedDay} • ${selectedSlot}`;
-      document.getElementById('eml-res-channel').textContent = 'Talep Formu';
+          selectedDay = btn.getAttribute('data-day') || selectedDay;
+          selectedDate = btn.getAttribute('data-date') || selectedDate;
+        });
+      });
 
-      // Store'a kaydet (panel senkronu)
-      const tourItem = {
-        client: 'Murat K. (Örnek)',
-        prop: selectedProperty.title,
-        time: `${selectedDay} ${selectedSlot}`,
-        agent: selectedProperty.consultant,
-        status: 'Yeni Randevu'
-      };
+      // Saat Seçimi
+      const timeBtns = document.querySelectorAll('.eml-time-btn');
+      timeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          timeBtns.forEach(b => {
+            b.classList.remove('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+            b.classList.add('border-white/10', 'bg-slate-950', 'text-slate-300');
+          });
+          btn.classList.add('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+          btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
 
-      if (window.__demoStore) {
-        const curList = window.__demoStore.get('emlak_tours') || [];
-        window.__demoStore.set('emlak_tours', [tourItem, ...curList]);
+          selectedTime = btn.getAttribute('data-time') || selectedTime;
+        });
+      });
+
+      // 4. Randevu Gönderme ve Danışman Paneline Canlı Aktarım
+      const submitBtn = document.getElementById('eml-submit-btn');
+      const successBox = document.getElementById('eml-success-box');
+      const resCodeEl = document.getElementById('eml-res-code');
+      const resPropEl = document.getElementById('eml-res-prop');
+      const resAgentEl = document.getElementById('eml-res-agent');
+      const resTimeEl = document.getElementById('eml-res-time');
+      const panelList = document.getElementById('eml-panel-list');
+      const kpiCount = document.getElementById('eml-kpi-count');
+      const kpiPending = document.getElementById('eml-kpi-pending');
+      const totalBadge = document.getElementById('eml-total-badge');
+
+      let reqCount = 4;
+      let pendingCount = 1;
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const nameInput = document.getElementById('eml-input-name');
+          const clientName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Ziyaretçi';
+          const randomCode = 'YG-' + Math.floor(100 + Math.random() * 900);
+
+          if (resCodeEl) resCodeEl.textContent = randomCode;
+          if (resPropEl) resPropEl.textContent = selectedPropTitle;
+          if (resAgentEl) resAgentEl.textContent = selectedPropAgent;
+          if (resTimeEl) resTimeEl.textContent = `${selectedDay}, ${selectedDate} · ${selectedTime}`;
+
+          if (successBox) {
+            successBox.classList.remove('hidden');
+            successBox.scrollIntoView({ behavior: 'smooth' });
+          }
+
+          // Paneli Canlı Güncelle
+          if (panelList) {
+            reqCount++;
+            pendingCount++;
+            if (kpiCount) kpiCount.textContent = reqCount;
+            if (kpiPending) kpiPending.textContent = pendingCount;
+            if (totalBadge) totalBadge.textContent = reqCount + ' Kayıt';
+
+            const newCard = document.createElement('div');
+            newCard.className = 'eml-panel-row p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all animate-pulse';
+            newCard.innerHTML = `
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <strong class="text-white text-sm">${clientName}</strong>
+                  <span class="text-[10px] font-mono text-amber-400">(${randomCode})</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold eml-status-tag">Yeni Talep</span>
+                </div>
+                <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                  <span class="text-amber-300">${selectedPropTitle}</span>
+                  <span>•</span>
+                  <span>Danışman: ${selectedPropAgent}</span>
+                  <span>•</span>
+                  <span class="text-white font-medium">${selectedDay} ${selectedTime}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="confirm">
+                  Onayla
+                </button>
+                <button type="button" class="eml-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                  Tamamlandı
+                </button>
+                <button type="button" class="eml-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                  ✕
+                </button>
+              </div>
+            `;
+            panelList.insertBefore(newCard, panelList.firstChild);
+            attachActionListeners(newCard);
+
+            // Floating Toolbar'daki yeşil bildirim rozetini yak
+            const badge = document.getElementById('panel-new-badge');
+            if (badge) badge.classList.remove('hidden');
+          }
+        });
       }
 
-      modal?.classList.remove('hidden');
-    });
+      // Panele Git Butonu
+      const toPanelBtn = document.getElementById('eml-btn-to-panel');
+      if (toPanelBtn) {
+        toPanelBtn.addEventListener('click', () => {
+          const tabBtn = document.getElementById('tab-panel');
+          if (tabBtn) tabBtn.click();
+        });
+      }
 
-    closeModalBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+      // Yeni Talep Sıfırlama
+      const resetFormBtn = document.getElementById('eml-btn-reset-form');
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', () => {
+          if (successBox) successBox.classList.add('hidden');
+          const target = document.getElementById('yer-gosterme');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
 
-    switchToPanelBtn?.addEventListener('click', () => {
-      modal?.classList.add('hidden');
-      const panelTab = document.getElementById('tab-btn-panel');
-      panelTab?.click();
-    });
+      // Panel Durum Butonları (Onayla, Tamamlandı, İptal)
+      function attachActionListeners(container) {
+        container.querySelectorAll('.eml-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const row = btn.closest('.eml-panel-row');
+            const statusTag = row ? row.querySelector('.eml-status-tag') : null;
 
-    // .ics indirici
-    document.getElementById('eml-download-ics')?.addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Senin Markan//Emlak Demo//TR',
-        'BEGIN:VEVENT',
-        `SUMMARY:Yer Gosterme: ${selectedProperty.title}`,
-        `DESCRIPTION:Danisman: ${selectedProperty.consultant}\\nOrnek Yer Gosterme Randevusu`,
-        'STATUS:CONFIRMED',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `yer-gosterme-${selectedDay}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+            if (action === 'cancel') {
+              if (row) row.remove();
+              reqCount = Math.max(0, reqCount - 1);
+              if (kpiCount) kpiCount.textContent = reqCount;
+              if (totalBadge) totalBadge.textContent = reqCount + ' Kayıt';
+            } else if (action === 'confirm' && statusTag) {
+              statusTag.textContent = 'Onaylandı';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold eml-status-tag';
+              if (pendingCount > 0) {
+                pendingCount--;
+                if (kpiPending) kpiPending.textContent = pendingCount;
+              }
+            } else if (action === 'complete' && statusTag) {
+              statusTag.textContent = 'Tamamlandı';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold eml-status-tag';
+            }
+          });
+        });
+      }
 
-    // Panel tablosunu güncelleme
-    function renderPanel(tours) {
-      const tbody = document.getElementById('pnl-eml-tbody');
-      if (!tbody) return;
+      attachActionListeners(document);
+    })();
+  </script>
 
-      const initialMock = [
-        { client: 'Canan T.', prop: 'Modern Müstakil Villa', time: 'Cuma 15:00', agent: 'Selin Demir', status: 'Teyit Edildi' },
-        { client: 'Burak E.', prop: 'Plaza Katı Ofis', time: 'Cumartesi 11:00', agent: 'Mehmet Yılmaz', status: 'Arandı' }
-      ];
-
-      const fullList = [...(tours || []), ...initialMock];
-
-      tbody.innerHTML = fullList.map(t => `
-        <tr class="hover:bg-white/[0.02] transition-colors">
-          <td class="py-3 px-4 font-medium text-white">${t.client}</td>
-          <td class="py-3 px-4 text-slate-300">${t.prop}</td>
-          <td class="py-3 px-4 text-slate-300 font-mono">${t.time}</td>
-          <td class="py-3 px-4 text-slate-400">${t.agent}</td>
-          <td class="py-3 px-4">
-            <span class="rounded-full bg-indigo-500/15 border border-indigo-500/30 px-2 py-0.5 text-[10px] font-semibold text-indigo-300">
-              ${t.status}
-            </span>
-          </td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" class="px-2 py-1 rounded bg-white/10 hover:bg-emerald-600/30 hover:text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">
-              Arandı
-            </button>
-          </td>
-        </tr>
-      `).join('');
-
-      const countEl = document.getElementById('pnl-eml-pending-count');
-      if (countEl) countEl.textContent = String(1 + (tours ? tours.length : 0));
-    }
-
-    if (window.__demoStore) {
-      window.__demoStore.subscribe((key, val) => {
-        if (key === 'emlak_tours') {
-          renderPanel(val);
-        }
-      });
-      renderPanel(window.__demoStore.get('emlak_tours') || []);
-    }
-
-  });
-</script>
+</DemoShell>
