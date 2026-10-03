@@ -79,7 +79,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'urun-katalogu',
     title: 'Katalog & Ürün Yönetimi',
-    desc: 'Fotoğraflı ürünler ve WhatsApp sipariş köprüsü',
+    desc: 'Fotoğraflı ürünler ve sipariş/talep akışı',
     icon: 'shopping-bag',
     href: '/hizmetler#urun-katalogu'
   },
@@ -92,10 +92,10 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'whatsapp-kopru',
-    title: 'WhatsApp Sipariş',
-    desc: 'Müşteriyi doğrudan işletme hattına bağlayan akış',
+    title: 'Sipariş ve İletişim Kanalları',
+    desc: 'Form, WhatsApp yönlendirmesi veya telefon ile talep akışı',
     icon: 'whatsapp',
-    href: '/hizmetler#whatsapp-kopru'
+    href: '/hizmetler#iletisim-kanallari'
   },
   {
     id: 'yonetim-paneli',
@@ -127,14 +127,14 @@ export const SECTORS: SectorItem[] = [
   {
     id: 'restoran',
     title: 'Restoran & Kafe',
-    desc: 'QR menü, masa siparişi ve rezervasyon',
+    desc: 'Masa rezervasyonu ve salon planı',
     icon: 'coffee',
     href: '/demolar/restoran'
   },
   {
     id: 'kuyumcu',
     title: 'Kuyumcu & Mücevherat',
-    desc: 'Prestijli vitrin ve anlık vitrin sunumu',
+    desc: 'Prestijli vitrin ve gramaj hesaplayıcı',
     icon: 'gem',
     href: '/demolar/kuyumcu'
   },
@@ -148,14 +148,14 @@ export const SECTORS: SectorItem[] = [
   {
     id: 'emlak',
     title: 'Emlak & Gayrimenkul',
-    desc: 'Geniş portföy ve filtreli ilan vitrini',
+    desc: 'Geniş portföy ve kredi hesaplayıcı',
     icon: 'building',
     href: '/demolar/emlak'
   },
   {
     id: 'yoresel-urunler',
     title: 'Yöresel Ürünler & Gıda',
-    desc: 'Doğal lezzetler ve WhatsApp sepeti',
+    desc: 'Doğal lezzetler ve sipariş akışı',
     icon: 'shopping-bag',
     href: '/demolar/yoresel-urunler'
   }
@@ -274,7 +274,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     id: 's-katalog',
     title: 'Dijital Ürün Kataloğu',
-    desc: 'Ürün sergileme ve WhatsApp siparişi',
+    desc: 'Ürün sergileme ve sipariş/talep akışı',
     category: 'Hizmetler',
     href: '/hizmetler#urun-katalogu',
     icon: 'shopping-bag',
@@ -291,12 +291,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     id: 's-whatsapp',
-    title: 'WhatsApp Sipariş Köprüsü',
-    desc: 'Siparişleri doğrudan hatta bağlar',
+    title: 'Sipariş ve İletişim Kanalları',
+    desc: 'Form, WhatsApp yönlendirmesi veya telefon ile esnek talep',
     category: 'Hizmetler',
-    href: '/hizmetler#whatsapp-kopru',
+    href: '/hizmetler#iletisim-kanallari',
     icon: 'whatsapp',
-    keywords: ['siparis', 'direkt iletisim', 'komisyonsuz']
+    keywords: ['siparis', 'direkt iletisim', 'talep formu', 'whatsapp']
   },
   {
     id: 's-panel',

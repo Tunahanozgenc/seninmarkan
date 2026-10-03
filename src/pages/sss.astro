@@ -4,45 +4,77 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
+import MobileClarity from '../components/MobileClarity.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const faqs = [
+  // — GENEL —
   {
-    q: 'Web sitesi ne kadar sürede hazırlanır ve yayına alınır?',
-    a: 'Net takvim, ücretsiz ön analizin ardından belirlenir. Seçtiğiniz kapsam ve modüllere göre projenin her aşaması planlanır ve şeffaf bir iş takvimi olarak sunulur.'
+    q: 'Hiçbir özellik "otomatik dahil" mi? Nasıl karar vereceğiz?',
+    a: 'Evet. Her özellik projeye özeldir; standart, isteğe bağlı veya ayrı proje olarak planlanır. İhtiyacınızı birlikte anlamak için ücretsiz ön analiz görüşmesi yapıyoruz; kapsam bu görüşmede netleşir, size şeffaf bir iş planı sunulur.'
+  },
+  {
+    q: 'Demolardaki özellikler pakete otomatik dahil mi?',
+    a: 'Hayır. Demolar olası kullanıcı deneyimini göstermek amacıyla hazırlanan kurgusal örneklerdir. Hangi özelliklerin sisteminizde yer alacağı ihtiyacınıza göre seçilir ve ön analizde netleşir.'
   },
   {
     q: 'Sonradan paketimi büyütebilir veya yeni özellikler ekleyebilir miyim?',
-    a: 'Evet. Tüm yazılım altyapımız modüler ve genişletilebilir standartta kodlanır. Örneğin basit bir Dijital Vitrin ile başlayıp, işletmeniz geliştikçe ürün kataloğu, 7/24 online randevu veya çoklu dil seçeneklerini sıfırdan site yaptırmadan kolayca ekleyebilirsiniz.'
+    a: 'Evet. Tüm yazılım altyapımız modüler ve genişletilebilir standartta kodlanır. Örneğin basit bir Dijital Vitrin ile başlayıp işletmeniz geliştikçe ürün kataloğu, 7/24 randevu veya çoklu dil seçeneklerini sıfırdan site yaptırmadan ekleyebilirsiniz.'
   },
+
+  // — TALEPLERİ ALMA / KİNDEN —
   {
-    q: 'Mobil uygulama (App Store / Google Play) pakete dahil mi?',
-    a: 'Web siteniz ve yönetim paneliniz tüm akıllı telefonlarda mobil uygulama akıcılığında (PWA) çalışır; ana ekrana uygulama gibi eklenebilir. Google Play ve App Store mağazalarında yer alacak native mobil uygulama ihtiyacınız varsa, bu bağımsız bir geliştirme seçeneği olarak planlanır.'
-  },
-  {
-    q: 'Online ödeme altyapısı nasıl çalışır?',
-    a: 'Standart çözümlerimizde müşterinizi sepetsiz olarak doğrudan WhatsApp hattınıza bağlayan hızlı sipariş akışı sunuyoruz. Online kredi kartı veya taksitli ödeme almak isterseniz, tek bir ödeme sağlayıcı (Shopier veya iyzico) sitenize güvenle entegre edilir.'
-  },
-  {
-    q: 'İçerikleri, ürünleri ve fiyatları sonradan kendim değiştirebilir miyim?',
-    a: 'Evet. Size teslim edeceğimiz Türkçe ve sade yönetim paneli sayesinde ürünlerinizi, fiyatlarınızı, fotoğraflarınızı ve çalışma saatlerinizi bilgisayara bile ihtiyaç duymadan akıllı telefonunuzdan saniyeler içinde güncelleyebilirsiniz. Her işlem için yazılımcıya bağımlı kalmazsınız.'
-  },
-  {
-    q: 'Domain (alan adı) ve hosting maliyeti kime ait? Zorunlu aylık ücret var mı?',
-    a: 'Alan adı (domain) ve hosting hesapları tamamen sizin adınıza açılır; mülkiyet ve şifreler size aittir. Yıllık domain ve barındırma yenileme ücretini doğrudan sağlayıcıya ödersiniz. Teslim sonrasında bizim tarafımızdan talep edilen zorunlu bir aylık veya yıllık bakım abonelik ücreti yoktur.'
-  },
-  {
-    q: 'Mevcut eski veya mobil uyumsuz web sitem yenilenebilir mi?',
-    a: 'Kesinlikle. Eski veya telefonlarda düzgün görünmeyen sitenizi modern tasarım çizgilerine, Google yerel SEO standartlarına ve yüksek hızlı bulut altyapısına taşıyarak tamamen baştan yeniliyoruz.'
+    q: 'Siparişleri ve talepleri sadece WhatsApp\'tan mı alırım?',
+    a: 'Hayır. Talep kanalları işletmenizin tercihine göre belirlenir; tek bir yönteme bağlı kalmazsınız. Seçenekler: talep formu + e-posta bildirimi, WhatsApp\'a yönlendirme (tıkla-yaz bağlantısı), telefon araması ve yönetim panelinde talep takibi. Kombine de kullanılabilir.'
   },
   {
     q: 'WhatsApp entegrasyonu nasıl çalışıyor?',
-    a: 'Ziyaretçiniz ürün detayında veya randevu formundayken tek tıkla işletmenizin WhatsApp hattına bağlanır. İlgilendiği ürünün adı, kodu veya randevu saati mesaja otomatik eklenir; böylece zaman kaybetmeden müşterinizi tanıyarak doğrudan satışa geçersiniz.'
+    a: 'Ziyaretçi ilgilendiği ürünü veya hizmeti belirledikten sonra tek tıkla işletmenizin WhatsApp hattına yönlendirilir; ilgili ürün adı veya hizmet bilgisi hazır mesaj olarak eklenir. Bu bir tıkla-yaz bağlantısıdır; WhatsApp Business API veya otomasyon entegrasyonu değildir.'
+  },
+
+  // — ÖDEME —
+  {
+    q: 'Online ödeme nasıl çalışır?',
+    a: 'Online ödeme isteğe bağlı bir modüldür; her projede otomatik kurulmaz. İhtiyaç duymanız halinde tek bir ödeme sağlayıcı sitenize entegre edilir. Ödeme işlemi ödeme sağlayıcısının güvenli sayfasında gerçekleşir; kart bilgileri asla sizin sitenizde işlenmez. Sağlayıcı hesabı ve onay süreçleri sağlayıcıya ve işletmenin ticari yapısına bağlıdır. Online satış yapan işletmeler için mesafeli satış, iade ve KVKK metinleri işletmenin sorumluluğundadır.'
   },
   {
-    q: 'Arama motorlarında (Google) ve Haritalarda nasıl görünürüm?',
-    a: 'Tüm sitelerimizde Google Arama Konsolu (Search Console) ve Google Haritalar yerel SEO altyapısı standart olarak yapılandırılır. İşletme adınız, adresiniz ve telefonunuz bölgenizdeki aramalarda doğru bir şekilde indekslenir.'
-  }
+    q: 'Hangi ödeme yöntemlerini kullanabilirim?',
+    a: 'Ödeme yöntemleri işletmenizin tercihine göre belirlenir. Seçenekler: kapıda ödeme, havale/EFT bilgisi gösterimi, mağazada ödeme, kapora ve online ödeme (isteğe bağlı, tek sağlayıcı). "Ödeme almayacağım" seçeneği de mümkündür.'
+  },
+
+  // — MOBİL —
+  {
+    q: 'Mobil uygulama (App Store / Google Play) pakete dahil mi?',
+    a: 'Hayır. Web siteniz tüm akıllı telefonlarda uyumlu (responsive) çalışır. Ana ekrana eklenebilir web uygulaması (PWA) isteğe bağlı bir modüldür. Google Play ve App Store\'da yayınlanacak native mobil uygulama ise bağımsız bir proje kapsamında değerlendirilir; hiçbir web paketine dahil değildir.'
+  },
+  {
+    q: 'PWA nedir, native uygulamadan farkı ne?',
+    a: 'PWA (Progressive Web App) web sitenizin ana ekrana uygulama gibi eklenmesini sağlar; mağaza uygulaması değildir. Bildirim ve bazı özellikler cihaza/tarayıcıya göre sınırlı olabilir. Native uygulama ise App Store/Google Play\'de dağıtılan, cihaz donanımına tam erişim sağlayan bağımsız bir yazılımdır.'
+  },
+
+  // — İÇERİK / YÖNETİM —
+  {
+    q: 'İçerikleri, ürünleri ve fiyatları sonradan kendim değiştirebilir miyim?',
+    a: 'Bu, seçtiğiniz kapsama bağlıdır. İçerik yönetim sistemi (CMS) dahil paketlerde ürünleri, fiyatları, fotoğrafları ve çalışma saatlerinizi telefon veya bilgisayardan güncelleyebilirsiniz. Her değişiklik için yazılımcıya bağımlı kalmazsınız.'
+  },
+  {
+    q: 'Veri tabanı ve panel için belirli bir platform kullanacak mısınız?',
+    a: 'Hayır. Veri tabanı ve panel altyapısı ihtiyaca göre seçilir; belirli bir servis ya da platform adı önceden vaat edilmez. Ön analizde ihtiyaçlarınıza en uygun teknoloji belirlenir.'
+  },
+
+  // — TEKNIK / DOMAIN —
+  {
+    q: 'Domain (alan adı) ve hosting maliyeti kime ait? Zorunlu aylık ücret var mı?',
+    a: 'Alan adı ve hosting hesapları tamamen sizin adınıza açılır; mülkiyet ve şifreler size aittir. Yıllık yenileme ücretini doğrudan sağlayıcıya ödersiniz. Teslim sonrasında bizim tarafımızdan talep edilen zorunlu bir aylık veya yıllık bakım abonelik ücreti yoktur.'
+  },
+  {
+    q: 'Arama motorlarında (Google) nasıl görünürüm?',
+    a: 'Tüm sitelerimizde Google Arama Konsolu (Search Console) ve yerel SEO altyapısı planlanır. İşletme adınız, adresiniz ve hizmet bilgileriniz bölgenizdeki aramalarda doğru biçimde indekslenir.'
+  },
+  {
+    q: 'Mevcut eski web sitem yenilenebilir mi?',
+    a: 'Evet. Eski veya telefonlarda düzgün görünmeyen sitenizi modern tasarım ve yüksek hızlı altyapıya taşıyarak tamamen baştan yenileyebiliriz.'
+  },
 ];
 
 const faqSchema = JSON.stringify({
@@ -61,15 +93,16 @@ const faqSchema = JSON.stringify({
 
 <Layout
   title={`Sıkça Sorulan Sorular | ${SITE_CONFIG.siteName}`}
-  description="Yerel işletmelerin web sitesi, randevu ve dijital sistemler hakkında en çok merak ettiği sorular ve net cevaplarımız."
+  description="Yerel işletmelerin web sitesi, randevu ve dijital sistemler hakkında en çok merak ettiği sorular ve şeffaf yanıtlarımız."
   canonical={`${SITE_CONFIG.siteUrl}/sss`}
 >
+  <script type="application/ld+json" set:html={faqSchema} slot="head-scripts" />
   <Header />
 
   <main id="main-content" class="flex-1">
     <PageHero
       title="Sıkça Sorulan Sorular"
-      description="İşletmenizin dijital süreçleri hakkında aklınıza takılan tüm sorular ve şeffaf cevaplarımız."
+      description="İşletmenizin dijital süreçleri hakkında aklınıza takılan tüm sorular ve şeffaf yanıtlarımız."
       badge="MERAK EDİLENLER"
       currentPage="Sıkça Sorulan Sorular"
     />
@@ -78,43 +111,50 @@ const faqSchema = JSON.stringify({
     <section class="py-14 sm:py-20 bg-[#090d19]">
       <Container>
         <div class="max-w-3xl mx-auto space-y-4">
-          {faqs.map((item) => (
-            <details class="group rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition-colors hover:border-white/20 hover:bg-slate-900">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden select-none">
-                <span>{item.q}</span>
-                <span class="shrink-0 font-mono text-blue-400 transition-transform duration-300 group-open:rotate-45 text-lg">
-                  +
+          {faqs.map((faq, i) => (
+            <details
+              class="group rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden"
+              id={`faq-${i}`}
+            >
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-sm font-semibold text-white hover:text-blue-300 transition-colors select-none"
+              >
+                <span>{faq.q}</span>
+                <span class="shrink-0 rounded-lg border border-white/10 p-1.5 text-slate-400 group-open:rotate-180 group-open:text-blue-400 transition-all duration-200">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
                 </span>
               </summary>
-              <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed pt-3 border-t border-white/6">
-                {item.a}
-              </p>
+              <div class="border-t border-white/8 px-6 py-5 text-sm text-slate-300 leading-relaxed">
+                {faq.a}
+              </div>
             </details>
           ))}
         </div>
 
-        <!-- Farklı bir sorunuz mu var? -->
-        <div class="mt-14 max-w-2xl mx-auto text-center rounded-3xl border border-white/8 bg-slate-900/40 p-8 space-y-4">
-          <h2 class="text-lg sm:text-xl font-bold text-white">
-            Aklınızdaki soru burada yok mu?
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            İşletmenizin özel durumunu konuşmak için bize doğrudan ulaşabilirsiniz.
-          </p>
-          <div class="pt-2 flex flex-wrap justify-center gap-3">
-            <a
-              href="/iletisim"
-              class="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-colors"
-            >
-              Bize Soru Sorun →
-            </a>
+        <!-- Mobil Netliği Bölümü -->
+        <div class="max-w-3xl mx-auto mt-12">
+          <div class="mb-4 text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">MOBİL SEÇENEKLERİ ANLAMAK</span>
+            <h2 class="mt-1 text-lg font-bold text-white">Web, PWA ve Native uygulamanın farkı nedir?</h2>
           </div>
+          <MobileClarity />
+        </div>
+
+        <!-- CTA -->
+        <div class="max-w-3xl mx-auto mt-12 text-center">
+          <p class="text-sm text-slate-300 mb-4">Sorunuzu burada bulamadınız mı?</p>
+          <a
+            href="/iletisim"
+            class="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+          >
+            İletişim Formuna Git →
+          </a>
         </div>
       </Container>
     </section>
   </main>
 
   <Footer />
-
-  <script type="application/ld+json" set:html={faqSchema} />
 </Layout>

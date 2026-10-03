@@ -100,17 +100,22 @@ import { DEMO_ITEMS } from '../config/solutions';
               <p class="mt-1 text-xs text-slate-300 line-clamp-1">
                 {item.description}
               </p>
+
+              <!-- Kalıcı demo şeridi -->
+              <div class="mt-2.5 rounded-lg border border-blue-500/20 bg-blue-500/10 px-2.5 py-1.5 text-[10px] text-blue-200 leading-tight">
+                <span class="font-semibold text-blue-300">Bu demoda:</span> Randevu/sipariş motoru • İşletme paneli • Kanal ve ödeme seçenekleri (İsteğe bağlı)
+              </div>
             </div>
 
             <!-- Alt Link: İncele → -->
             <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between">
-              <span class="text-[11px] font-medium text-slate-400">{item.badge}</span>
+              <span class="text-[10px] text-slate-400">Şekillendir &amp; Dene</span>
               <a
                 href={item.route}
                 class="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors"
                 aria-label={`İncele: ${item.title} demosu`}
               >
-                <span>İncele</span>
+                <span>Demoyu Dene</span>
                 <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
               </a>
             </div>

@@ -40,7 +40,7 @@ import {
       </h2>
 
       <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        Her pakette neyin dahil olduğunu baştan net görün; ihtiyacınız büyüdükçe modül ekleyin.
+        Standart temel kapsam ve isteğe bağlı yetenekler; ihtiyacınıza göre ön analizde netleşir.
       </p>
     </div>
 
@@ -99,7 +99,7 @@ import {
               <!-- 5 Teslim Maddesi -->
               <div class="mt-5 space-y-2.5">
                 <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-400">
-                  Neler Dahil?
+                  Standart Özellikler
                 </div>
                 <ul class="space-y-2">
                   {topDeliverables.map((item) => (
@@ -224,17 +224,17 @@ import {
                         {val === 'included' && (
                           <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">
                             <Icon name="check" class="h-3.5 w-3.5" />
-                            Dahil
+                            Standart
                           </span>
                         )}
                         {val === 'optional' && (
-                          <span class="text-amber-400/90 text-[11px] font-medium">
-                            Opsiyonel
+                          <span class="rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-blue-300 text-[11px] font-medium">
+                            İsteğe bağlı
                           </span>
                         )}
                         {val === 'custom' && (
-                          <span class="text-blue-400 text-[11px] font-medium">
-                            Özel Mimari
+                          <span class="rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-purple-300 text-[11px] font-medium">
+                            Ayrı proje
                           </span>
                         )}
                         {val === 'none' && (
