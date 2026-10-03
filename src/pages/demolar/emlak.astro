@@ -7,70 +7,24 @@
 import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
+import Avatar from '../../components/demo/Avatar.astro';
+import StatusBadge from '../../components/demo/StatusBadge.astro';
 import { calculatePMT } from '../../lib/demo/pmt';
 import { formatTRY } from '../../lib/demo/money';
+import { emlakConfig } from '../../data/demo/emlak';
 
-const DEMO_ID = 'emlak';
-const BUSINESS_NAME = 'Çınar Gayrimenkul & Danışmanlık';
-
-const PROPERTIES = [
-  {
-    id: 'eml-101',
-    title: 'Geniş Bahçeli Müstakil Dubleks',
-    category: 'satilik',
-    type: 'Konut / Dubleks',
-    location: 'Sahil Mahallesi, Örnek İlçe',
-    specs: { rooms: '4+1', area: '260 m²', bath: '3 Banyo', floor: 'Bahçe Katı' },
-    price: 18500000,
-    priceFormatted: '₺18.500.000',
-    badge: 'Öne Çıkan',
-    consultant: 'Mehmet Yılmaz',
-    consultantInitial: 'MY',
-    description: 'Özel peyzajlı 120 m² müstakil bahçe, geniş salon planı, ev otomasyonu ve 2 araçlık kapalı otopark.'
-  },
-  {
-    id: 'eml-102',
-    title: 'Modern Müstakil Havuzlu Villa',
-    category: 'satilik',
-    type: 'Lüks Müstakil Villa',
-    location: 'Koru Mahallesi, Doğa Caddesi',
-    specs: { rooms: '5+2', area: '420 m²', bath: '4 Banyo', floor: '3 Katlı Müstakil' },
-    price: 26000000,
-    priceFormatted: '₺26.000.000',
-    badge: 'Yeni Portföy',
-    consultant: 'Selin Demir',
-    consultantInitial: 'SD',
-    description: 'Koru sınırında 800 m² arsa payı, ısıtmalı açık havuz, kış bahçesi, sauna ve bağımsız müştemilat.'
-  },
-  {
-    id: 'eml-103',
-    title: 'Plaza Katı Prestijli Ofis Alanı',
-    category: 'kiralik',
-    type: 'Ticari / Ofis Alanı',
-    location: 'Merkez İş Kuleleri, Bulvar Cad.',
-    specs: { rooms: 'Açık Ofis', area: '185 m²', bath: '2 WC', floor: '14. Kat' },
-    price: 95000,
-    priceFormatted: '₺95.000 / ay',
-    badge: 'Hemen Taşın',
-    consultant: 'Mehmet Yılmaz',
-    consultantInitial: 'MY',
-    description: 'Ana bulvar üzerinde, metro bağlantılı prestijli plazada 3 bölümlü toplantı odası ve danışma alanı.'
-  },
-  {
-    id: 'eml-104',
-    title: 'Geniş Balkonlu Şehir Dairesi',
-    category: 'kiralik',
-    type: 'Rezidans Daire',
-    location: 'Mavi Tepe Mahallesi, Çınar Sokak',
-    specs: { rooms: '3+1', area: '135 m²', bath: '2 Banyo', floor: '5. Kat' },
-    price: 65000,
-    priceFormatted: '₺65.000 / ay',
-    badge: 'Yüksek Talep',
-    consultant: 'Selin Demir',
-    consultantInitial: 'SD',
-    description: 'Çınar Caddesi üzerinde, deniz esintili geniş balkon, ankastre ada mutfak ve 24 saat güvenlik.'
-  }
-];
+const {
+  id: DEMO_ID,
+  businessName: BUSINESS_NAME,
+  properties: PROPERTIES,
+  features,
+  themeColor,
+  defaultChannels,
+  defaultPayment,
+  demoTitle,
+  demoDesc,
+  sectorName,
+} = emlakConfig;
 
 const TIME_SLOTS = ['10:30', '12:00', '14:00', '15:30', '17:00'];
 
@@ -84,13 +38,13 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
 
 <DemoShell
   demoId={DEMO_ID}
-  demoTitle={`${BUSINESS_NAME} | Emlak & Portföy Demosu — Senin Markan`}
-  demoDesc="Emlak ve gayrimenkul ofisleri için portföy vitrini, PMT konut kredisi simülasyonu, yer gösterme randevu akışı ve danışman yönetim paneli. Kurgusal işletme — veriler örnektir."
-  sectorName="Emlak & Gayrimenkul"
-  themeColor="slate"
-  features={['Portföy filtreleme ve detay kartları', 'PMT matematiksel konut kredisi hesaplayıcı', 'Yer gösterme randevu akışı ve danışman eşleşmesi', 'Kanal seçenekleri (Form + WhatsApp yönlendirme)', 'Danışman ve talep yönetim paneli', 'Demo hiçbir kişisel veri toplamaz']}
-  defaultChannels={['form-email']}
-  defaultPayment="none"
+  demoTitle={demoTitle}
+  demoDesc={demoDesc}
+  sectorName={sectorName}
+  themeColor={themeColor}
+  features={features}
+  defaultChannels={defaultChannels}
+  defaultPayment={defaultPayment}
 >
 
   <!-- ═══════════════════════════════════════════════════════════ -->
@@ -306,13 +260,12 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
                 <!-- Üst Bilgi ve Kategori Rozeti -->
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <span class={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
-                      prop.category === 'satilik'
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                        : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                    }`}>
-                      {prop.category === 'satilik' ? 'Satılık' : 'Kiralık'}
-                    </span>
+                    <StatusBadge
+                      status={prop.category === 'satilik' ? 'confirmed' : 'available'}
+                      label={prop.category === 'satilik' ? 'Satılık' : 'Kiralık'}
+                      variant={prop.category === 'satilik' ? 'amber' : 'emerald'}
+                      size="sm"
+                    />
                     <span class="text-xs text-slate-400 font-medium">{prop.type}</span>
                   </div>
                   <span class="text-[11px] font-semibold text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">
@@ -359,9 +312,12 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
 
               <!-- Alt Çubuk: Danışman + Fiyat + CTA'lar -->
               <div class="pt-4 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div class="text-[10px] text-slate-400">Danışman: <span class="text-slate-200 font-medium">{prop.consultant}</span></div>
-                  <div class="text-xl font-extrabold text-amber-400 font-mono tracking-tight">{prop.priceFormatted}</div>
+                <div class="flex items-center gap-2.5">
+                  <Avatar initials={prop.consultantInitial} name={prop.consultant} size="sm" color="amber" />
+                  <div>
+                    <div class="text-[10px] text-slate-400">Danışman: <span class="text-slate-200 font-medium">{prop.consultant}</span></div>
+                    <div class="text-xl font-extrabold text-amber-400 font-mono tracking-tight">{prop.priceFormatted}</div>
+                  </div>
                 </div>
 
                 <div class="flex items-center gap-2">

@@ -2,61 +2,39 @@
 import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
+import Avatar from '../../components/demo/Avatar.astro';
+import StatusBadge from '../../components/demo/StatusBadge.astro';
+import { guzellikConfig } from '../../data/demo/guzellik-merkezi';
 
-const DEMO_ID = 'guzellik-merkezi';
-const BUSINESS_NAME = 'İnci Güzellik & Bakım Salonu';
-
-import { deriveDiscountPercent } from '../../lib/demo/pricing';
-
-const EXPERTS = [
-  { id: 'melis', name: 'Melis V.', title: 'Cilt Bakımı', initials: 'MV', exp: 'Cilt Bakımı', status: 'available' },
-  { id: 'eda',   name: 'Eda K.',    title: 'Bölgesel Seans', initials: 'EK', exp: 'Bölgesel Seans', status: 'busy' },
-  { id: 'derya', name: 'Derya A.', title: 'Vücut Masajı', initials: 'DA', exp: 'Vücut Masajı', status: 'available' },
-];
-
-const SINGLE_SERVICES = [
-  { id: 'cilt',    name: 'Derin Cilt Temizliği & Bakım',   duration: 60, price: 450, badge: 'Öne Çıkan', desc: 'Gözenek arındırma, nem takviyesi ve dinlendirici bakım maskesi.' },
-  { id: 'lazer',   name: 'Soğutmalı Başlıklı Seans',       duration: 45, price: 350, badge: 'Konforlu',   desc: 'Gelişmiş soğutma teknolojisiyle konforlu bölgesel seans.' },
-  { id: 'masaj',   name: 'Aromaterapi & Rahatlatıcı Masaj', duration: 50, price: 400, badge: 'Rahatlatıcı', desc: 'Bitkisel esansiyel yağlarla bütünsel vücut dinlendirme bakımı.' },
-  { id: 'manikur', name: 'El & Tırnak Bakımı',              duration: 40, price: 220, badge: null,         desc: 'Tırnak bakımı, tırnak eti bakımı ve besleyici bakım kremi.' },
-];
-
-const PACKAGES = [
-  { id: 'pkg-cilt',  name: '3 Seans Cilt Canlandırma Kürü', sessions: 3, price: 1147, discount: `%${deriveDiscountPercent(450, 3, 1147)} İndirimli`, desc: 'Yoğun nem takviyesi ve maske kombinasyonuyla taze cilt görünümü.' },
-  { id: 'pkg-lazer', name: '6 Seans Bölgesel Bakım Paketi', sessions: 6, price: 1680, discount: `%${deriveDiscountPercent(350, 6, 1680)} İndirimli`, desc: 'Soğutmalı başlıklı teknoloji ile düzenli seans takvimi.' },
-];
-
-const EXTRAS = [
-  { id: 'kolajen', name: 'Göz & Dudak Çevresi Bakımı', duration: 15, price: 120, desc: 'Yoğun nem ve dinlendirici bakım' },
-  { id: 'aroma',   name: 'Esansiyel Yağ Terapi Kürü',  duration: 10, price: 90,  desc: 'Rahatlatıcı aromaterapi' },
-];
-
-const TIME_SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00'];
+const {
+  id: DEMO_ID,
+  businessName: BUSINESS_NAME,
+  experts: EXPERTS,
+  singleServices: SINGLE_SERVICES,
+  packages: PACKAGES,
+  extras: EXTRAS,
+  timeSlots: TIME_SLOTS,
+  features,
+  themeColor,
+  defaultChannels,
+  defaultPayment,
+  hasStickyBar,
+  demoTitle,
+  demoDesc,
+  sectorName,
+} = guzellikConfig;
 ---
 
 <DemoShell
   demoId={DEMO_ID}
-  demoTitle={`${BUSINESS_NAME} | Güzellik & Seans Randevu Demosu`}
-  demoDesc="Güzellik merkezleri için online seans rezervasyonu, uzman estetisyen seçimi ve salon yönetim paneli."
-  sectorName="Güzellik & Estetik"
-  themeColor="rose"
-  features={{
-    standard: [
-      'Tek seans ve çoklu paket rezervasyon akışı',
-      'Uzman estetisyen ve kabin seçimi',
-      'Anlık yönetim paneli seans takibi',
-      'Mobil cihazlarda akıcı randevu formu'
-    ],
-    optional: [
-      'Randevu güvencesi için kapora tahsilatı',
-      'SMS / WhatsApp seans hatırlatma mesajları',
-      'Paket seans kullanım ve bakiye takip sistemi',
-      'Kişiselleştirilmiş cilt bakım takip formu'
-    ]
-  }}
-  defaultChannels={['form-email']}
-  defaultPayment="none"
-  hasStickyBar={true}
+  demoTitle={demoTitle}
+  demoDesc={demoDesc}
+  sectorName={sectorName}
+  themeColor={themeColor}
+  features={features}
+  defaultChannels={defaultChannels}
+  defaultPayment={defaultPayment}
+  hasStickyBar={hasStickyBar}
 >
 
   <!-- ═══════════════════════════════════════════════════════════ -->
@@ -300,8 +278,8 @@ const TIME_SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00
           {EXPERTS.map(s => (
             <div class="rounded-2xl border border-rose-950/60 bg-slate-900/40 p-6 text-center hover:border-rose-500/30 transition-all space-y-4">
               <!-- Monogram Avatar -->
-              <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-rose-500/20 to-pink-700/10 border border-rose-500/30 flex items-center justify-center text-lg font-bold text-rose-300 font-serif shadow-inner">
-                {s.initials}
+              <div class="flex justify-center">
+                <Avatar initials={s.initials} name={s.name} size="xl" color="rose" status={s.status} />
               </div>
 
               <div>
@@ -310,15 +288,13 @@ const TIME_SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00
                 <span class="block text-[11px] text-rose-300/60 mt-1">{s.exp}</span>
               </div>
 
-              <div class="pt-2 border-t border-rose-950/40">
-                <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                  s.status === 'available'
-                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
-                    : 'bg-rose-500/10 text-rose-300 border border-rose-500/20'
-                }`}>
-                  <span class={`w-1.5 h-1.5 rounded-full ${s.status === 'available' ? 'bg-emerald-400' : 'bg-rose-400'}`}></span>
-                  <span>{s.status === 'available' ? 'Bugün Müsait' : 'Seans Dolu'}</span>
-                </span>
+              <div class="pt-2 border-t border-rose-950/40 flex justify-center">
+                <StatusBadge
+                  status={s.status}
+                  label={s.status === 'available' ? 'Bugün Müsait' : 'Seans Dolu'}
+                  variant={s.status === 'available' ? 'emerald' : 'rose'}
+                  size="sm"
+                />
               </div>
             </div>
           ))}
@@ -468,18 +444,17 @@ const TIME_SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00
                     class="guz-staff-btn w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-rose-500/40 text-left transition-all flex items-center gap-4 cursor-pointer"
                     aria-pressed="false"
                   >
-                    <div class="w-10 h-10 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center font-serif font-bold text-rose-300 text-xs shrink-0">
-                      {s.initials}
-                    </div>
+                    <Avatar initials={s.initials} name={s.name} size="md" color="rose" status={s.status} />
                     <div class="flex-1">
                       <span class="block text-sm font-bold text-white">{s.name}</span>
                       <span class="block text-xs text-rose-200/60">{s.title} ({s.exp})</span>
                     </div>
-                    <span class={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                      s.status === 'available' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'
-                    }`}>
-                      {s.status === 'available' ? 'Müsait' : 'Kabin Dolu'}
-                    </span>
+                    <StatusBadge
+                      status={s.status}
+                      label={s.status === 'available' ? 'Müsait' : 'Kabin Dolu'}
+                      variant={s.status === 'available' ? 'emerald' : 'rose'}
+                      size="sm"
+                    />
                   </button>
                 ))}
 

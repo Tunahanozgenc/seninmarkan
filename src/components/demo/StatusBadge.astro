@@ -1,0 +1,75 @@
+---
+interface Props {
+  status?: 'available' | 'busy' | 'pending' | 'confirmed' | 'cancelled' | 'completed' | string;
+  label?: string;
+  variant?: 'emerald' | 'amber' | 'rose' | 'blue' | 'slate' | 'default';
+  size?: 'sm' | 'md';
+  showDot?: boolean;
+  class?: string;
+}
+
+const {
+  status = 'pending',
+  label,
+  variant,
+  size = 'sm',
+  showDot = true,
+  class: className = '',
+} = Astro.props;
+
+// Default labels if not explicitly passed
+const defaultLabels: Record<string, string> = {
+  available: 'Müsait',
+  busy: 'Dolu',
+  pending: 'Bekliyor',
+  confirmed: 'Onaylandı',
+  cancelled: 'İptal Edildi',
+  completed: 'Tamamlandı',
+};
+
+const displayLabel = label || defaultLabels[status] || status;
+
+// Map status to semantic color variant if variant not given
+const autoVariant: Record<string, 'emerald' | 'amber' | 'rose' | 'blue' | 'slate'> = {
+  available: 'emerald',
+  confirmed: 'emerald',
+  completed: 'blue',
+  busy: 'amber',
+  pending: 'amber',
+  cancelled: 'rose',
+};
+
+const resolvedVariant = variant || autoVariant[status] || 'slate';
+
+const variantClasses = {
+  emerald: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400',
+  amber: 'bg-amber-500/10 border-amber-500/25 text-amber-400',
+  rose: 'bg-rose-500/10 border-rose-500/25 text-rose-400',
+  blue: 'bg-blue-500/10 border-blue-500/25 text-blue-400',
+  slate: 'bg-slate-500/10 border-slate-500/25 text-slate-300',
+  default: 'bg-slate-500/10 border-slate-500/25 text-slate-300',
+}[resolvedVariant];
+
+const dotClasses = {
+  emerald: 'bg-emerald-400',
+  amber: 'bg-amber-400',
+  rose: 'bg-rose-400',
+  blue: 'bg-blue-400',
+  slate: 'bg-slate-400',
+  default: 'bg-slate-400',
+}[resolvedVariant];
+
+const sizeClasses = {
+  sm: 'px-2 py-0.5 text-[11px] gap-1.5',
+  md: 'px-2.5 py-1 text-xs gap-2',
+}[size];
+---
+
+<span
+  class={`inline-flex items-center rounded-full font-medium border whitespace-nowrap select-none transition-colors ${sizeClasses} ${variantClasses} ${className}`}
+>
+  {showDot && (
+    <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClasses}`} aria-hidden="true" />
+  )}
+  <span>{displayLabel}</span>
+</span>

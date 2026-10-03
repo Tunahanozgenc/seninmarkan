@@ -30,6 +30,23 @@ for (const file of demoFiles) {
   }
 }
 
+// Scan data files in src/data/demo/*.ts
+const dataDir = path.resolve('src/data/demo');
+if (fs.existsSync(dataDir)) {
+  const dataFiles = fs.readdirSync(dataDir).filter(f => f.endsWith('.ts'));
+  for (const file of dataFiles) {
+    const filePath = path.join(dataDir, file);
+    const content = fs.readFileSync(filePath, 'utf8');
+
+    const emptyStringInArray = /\[[^\]]*['"]\s*['"][^\]]*\]/g;
+    let match;
+    while ((match = emptyStringInArray.exec(content)) !== null) {
+      console.error(`❌ [DATA VALIDATION] Empty string in array found in data/${file}: "${match[0]}"`);
+      errorCount++;
+    }
+  }
+}
+
 // Check Berber extra services in berber.astro specifically
 const berberPath = path.join(demoDir, 'berber.astro');
 if (fs.existsSync(berberPath)) {

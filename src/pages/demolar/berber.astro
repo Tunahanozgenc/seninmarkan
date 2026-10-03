@@ -2,54 +2,38 @@
 import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
+import Avatar from '../../components/demo/Avatar.astro';
+import StatusBadge from '../../components/demo/StatusBadge.astro';
+import { berberConfig } from '../../data/demo/berber';
 
-const DEMO_ID = 'berber';
-const BUSINESS_NAME = 'Zirve Erkek Kuaförü';
-
-const STAFF = [
-  { id: 'ali',   name: 'Ali Usta',    title: 'Kıdemli Stilist',        initials: 'AU', spec: 'Klasik Kesim & Şekillendirme', status: 'available' },
-  { id: 'kemal', name: 'Kemal Bey',   title: 'Sakal & Ustura Uzmanı',  initials: 'KB', spec: 'Sakal Tasarımı & Kontur',      status: 'busy' },
-  { id: 'mert',  name: 'Mert Demir',  title: 'Saç Tasarımcısı & Renk', initials: 'MD', spec: 'Modern Tasarım & Bakım',      status: 'available' },
-];
-
-const SERVICES = [
-  { id: 'haircut',  name: 'Klasik Saç Kesimi',         duration: 35, price: 280, badge: 'Popüler', desc: 'Kişiye özel saç analizi, yıkama, fön ve stil şekillendirme.' },
-  { id: 'beard',    name: 'Sakal Tasarımı & Bakım',     duration: 25, price: 200, badge: null,      desc: 'Sıcak havlu kompresi, ustura ile kontur düzeltme ve sakal yağı.' },
-  { id: 'combo',    name: 'Komple Bakım (Saç + Sakal)', duration: 55, price: 430, badge: 'Tavsiye', desc: 'Saç kesimi, ustura sakal tıraşı, canlandırıcı tonik ve kafa masajı.' },
-  { id: 'detox',    name: 'Saç & Kafa Derisi Detoks',   duration: 30, price: 240, badge: null,      desc: 'Peeling etkili kafa derisi bakımı, arındırıcı şampuan ve buhar terapisi.' },
-];
-
-const EXTRA_SERVICES = [
-  { id: 'cilt',     name: 'Arındırıcı Kil Maskesi', duration: 10, price: 80, desc: 'Gözenek sıkılaştırıcı doğal kil' },
-  { id: 'masaj',    name: 'Canlandırıcı Kafa Masajı', duration: 10, price: 60, desc: 'Esansiyel yağlarla rahatlatıcı masaj' },
-  { id: 'tonik',    name: 'Biberiye Saç Toniği',    duration: 5,  price: 40, desc: 'Kök güçlendirici ferahlatıcı losyon' },
-];
-
-const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'];
+const {
+  id: DEMO_ID,
+  businessName: BUSINESS_NAME,
+  staff: STAFF,
+  services: SERVICES,
+  extraServices: EXTRA_SERVICES,
+  timeSlots: TIME_SLOTS,
+  features,
+  themeColor,
+  defaultChannels,
+  defaultPayment,
+  hasStickyBar,
+  demoTitle,
+  demoDesc,
+  sectorName,
+} = berberConfig;
 ---
 
 <DemoShell
   demoId={DEMO_ID}
-  demoTitle={`${BUSINESS_NAME} | Erkek Kuaförü Randevu Demosu`}
-  demoDesc="Erkek kuaförü ve berber salonları için online randevu akışı, personel seçimi ve salon yönetim paneli."
-  sectorName="Berber & Kuaför"
-  themeColor="amber"
-  features={{
-    standard: [
-      'Hizmet & Usta seçimi adımları',
-      'Gün ve saat tercih motoru',
-      'İşletme paneli anlık senkronu',
-      'Mobil uyumlu randevu adımları'
-    ],
-    optional: [
-      'WhatsApp yönlendirmesi (hazır mesaj)',
-      'Randevu güvencesi için kapora seçeneği',
-      'Gelişmiş salon yönetim paneli'
-    ]
-  }}
-  defaultChannels={['form-email']}
-  defaultPayment="none"
-  hasStickyBar={true}
+  demoTitle={demoTitle}
+  demoDesc={demoDesc}
+  sectorName={sectorName}
+  themeColor={themeColor}
+  features={features}
+  defaultChannels={defaultChannels}
+  defaultPayment={defaultPayment}
+  hasStickyBar={hasStickyBar}
 >
 
   <!-- ═══════════════════════════════════════════════════════════ -->
@@ -261,8 +245,8 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
           {STAFF.map(s => (
             <div class="rounded-2xl border border-white/8 bg-slate-900/40 p-6 text-center hover:border-amber-500/30 transition-all space-y-4">
               <!-- Monogram Avatar -->
-              <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/30 flex items-center justify-center text-lg font-bold text-amber-300 font-serif shadow-inner">
-                {s.initials}
+              <div class="flex justify-center">
+                <Avatar initials={s.initials} name={s.name} size="xl" color="amber" status={s.status} />
               </div>
 
               <div>
@@ -271,15 +255,13 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
                 <span class="block text-[11px] text-slate-500 mt-1">{s.spec}</span>
               </div>
 
-              <div class="pt-2 border-t border-white/6">
-                <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                  s.status === 'available'
-                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
-                    : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
-                }`}>
-                  <span class={`w-1.5 h-1.5 rounded-full ${s.status === 'available' ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-                  <span>{s.status === 'available' ? 'Bugün Müsait' : 'Şu an Randevuda'}</span>
-                </span>
+              <div class="pt-2 border-t border-white/6 flex justify-center">
+                <StatusBadge
+                  status={s.status}
+                  label={s.status === 'available' ? 'Bugün Müsait' : 'Şu an Randevuda'}
+                  variant={s.status === 'available' ? 'emerald' : 'amber'}
+                  size="sm"
+                />
               </div>
             </div>
           ))}
@@ -408,18 +390,17 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
                     class="berber-staff-btn w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-amber-500/40 text-left transition-all flex items-center gap-4 cursor-pointer"
                     aria-pressed="false"
                   >
-                    <div class="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center font-serif font-bold text-amber-400 text-xs shrink-0">
-                      {s.initials}
-                    </div>
+                    <Avatar initials={s.initials} name={s.name} size="md" color="amber" status={s.status} />
                     <div class="flex-1">
                       <span class="block text-sm font-bold text-white">{s.name}</span>
                       <span class="block text-xs text-slate-400">{s.title} · {s.spec}</span>
                     </div>
-                    <span class={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                      s.status === 'available' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-300'
-                    }`}>
-                      {s.status === 'available' ? 'Müsait' : 'Yoğun'}
-                    </span>
+                    <StatusBadge
+                      status={s.status}
+                      label={s.status === 'available' ? 'Müsait' : 'Yoğun'}
+                      variant={s.status === 'available' ? 'emerald' : 'amber'}
+                      size="sm"
+                    />
                   </button>
                 ))}
 

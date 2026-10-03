@@ -1,0 +1,63 @@
+---
+interface Props {
+  initials: string;
+  name?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  color?: 'amber' | 'rose' | 'emerald' | 'blue' | 'slate' | 'default';
+  status?: 'available' | 'busy' | 'offline';
+  class?: string;
+}
+
+const {
+  initials,
+  name,
+  size = 'md',
+  color = 'default',
+  status,
+  class: className = '',
+} = Astro.props;
+
+const safeInitials = (initials || (name ? name.slice(0, 2) : '??')).toUpperCase().slice(0, 2);
+
+const sizeClasses = {
+  sm: 'w-7 h-7 text-[10px]',
+  md: 'w-10 h-10 text-xs',
+  lg: 'w-12 h-12 text-sm',
+  xl: 'w-14 h-14 text-base',
+}[size] || 'w-10 h-10 text-xs';
+
+const colorClasses = {
+  amber: 'bg-amber-950/60 border-amber-500/30 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.12)]',
+  rose: 'bg-rose-950/60 border-rose-500/30 text-rose-300 shadow-[0_0_12px_rgba(244,63,94,0.12)]',
+  emerald: 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.12)]',
+  blue: 'bg-blue-950/60 border-blue-500/30 text-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.12)]',
+  slate: 'bg-slate-800/80 border-slate-700/60 text-slate-200',
+  default: 'bg-slate-800/80 border-slate-700/60 text-slate-200',
+}[color] || 'bg-slate-800/80 border-slate-700/60 text-slate-200';
+
+const statusDotClasses = {
+  available: 'bg-emerald-500 ring-emerald-950',
+  busy: 'bg-amber-500 ring-amber-950',
+  offline: 'bg-slate-500 ring-slate-950',
+};
+---
+
+<div
+  class={`relative inline-flex shrink-0 ${className}`}
+  title={name || safeInitials}
+>
+  <div
+    role="img"
+    aria-label={name ? `${name} profil avatarı` : `${safeInitials} avatarı`}
+    class={`${sizeClasses} ${colorClasses} rounded-xl border flex items-center justify-center font-bold tracking-wider select-none transition-transform`}
+  >
+    <span>{safeInitials}</span>
+  </div>
+
+  {status && (
+    <span
+      class={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ${statusDotClasses[status] || 'bg-slate-500'}`}
+      aria-label={`Durum: ${status}`}
+    />
+  )}
+</div>

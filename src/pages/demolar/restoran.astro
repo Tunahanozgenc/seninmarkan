@@ -2,64 +2,37 @@
 import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
+import StatusBadge from '../../components/demo/StatusBadge.astro';
+import { restoranConfig } from '../../data/demo/restoran';
 
-const DEMO_ID = 'restoran';
-const BUSINESS_NAME = 'Kıyı Bistro & Mutfak';
-
-// Salon Masaları Verisi
-const TABLES = [
-  // Bahçe
-  { id: 'B1', area: 'bahce', areaName: 'Bahçe', name: 'Bahçe Masa 1', cap: 2, status: 'available', x: 45,  y: 45 },
-  { id: 'B2', area: 'bahce', areaName: 'Bahçe', name: 'Bahçe Masa 2', cap: 4, status: 'busy',      x: 135, y: 45 },
-  { id: 'B3', area: 'bahce', areaName: 'Bahçe', name: 'Bahçe Masa 3', cap: 6, status: 'available', x: 225, y: 45 },
-  // Teras (Deniz Manzaralı)
-  { id: 'T1', area: 'teras', areaName: 'Teras', name: 'Teras Masa 1', cap: 2, status: 'busy',      x: 45,  y: 130 },
-  { id: 'T2', area: 'teras', areaName: 'Teras', name: 'Teras Masa 2', cap: 4, status: 'available', x: 135, y: 130 },
-  { id: 'T3', area: 'teras', areaName: 'Teras', name: 'Teras Masa 3', cap: 4, status: 'available', x: 225, y: 130 },
-  // İç Salon (Şömine & Fırın)
-  { id: 'S1', area: 'salon', areaName: 'İç Salon', name: 'İç Salon 1', cap: 4, status: 'available', x: 45,  y: 215 },
-  { id: 'S2', area: 'salon', areaName: 'İç Salon', name: 'İç Salon 2', cap: 6, status: 'available', x: 135, y: 215 },
-  { id: 'S3', area: 'salon', areaName: 'İç Salon', name: 'İç Salon 3', cap: 8, status: 'busy',      x: 225, y: 215 },
-];
-
-const SIGNATURE_MENU = [
-  { id: 'm-1', name: 'Odun Ateşinde Levrek Buğulama', desc: 'Taze kaya levreği, Ege otları, arpacık soğan ve sızma zeytinyağı ile.', price: 520, badge: 'Şefin İmzası' },
-  { id: 'm-2', name: 'Ev Yapımı Deniz Mahsüllü Pappardelle', desc: 'Günlük el açması taze hamur, karides, kalamar ve taze fesleğen sosu.', price: 390, badge: 'Taze Makarna' },
-  { id: 'm-3', name: 'Ege Otlu & Tulum Peynirli Çıtır Börek', desc: 'Isırgan otu, arapsaçı, İzmir tulum peyniri ve süzme yoğurt dip sos.', price: 240, badge: 'Başlangıç' },
-  { id: 'm-4', name: 'Fırınlanmış İncirli Mascarpone Tatlısı', desc: 'Karamelize taze Aydın inciri, vanilyalı mascarpone kreması ve kavrulmuş ceviz.', price: 180, badge: 'Tatlı' },
-];
-
-const PRE_ORDER_ITEMS = [
-  { id: 'po-meze', name: 'Şefin 4\'lü Tadım Meze Tabağı', desc: 'Köz patlıcan, fava, enginar ezmesi, cevizli muhammara', price: 220 },
-  { id: 'po-sarap', name: 'Kıyı Özel Şişe Şarap Eşleşmesi', desc: 'Rezerv yerli bağ seçkisi kırmızı veya beyaz', price: 650 },
-];
-
-const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+const {
+  id: DEMO_ID,
+  businessName: BUSINESS_NAME,
+  tables: TABLES,
+  signatureMenu: SIGNATURE_MENU,
+  preOrderItems: PRE_ORDER_ITEMS,
+  timeSlots: TIME_SLOTS,
+  features,
+  themeColor,
+  defaultChannels,
+  defaultPayment,
+  hasStickyBar,
+  demoTitle,
+  demoDesc,
+  sectorName,
+} = restoranConfig;
 ---
 
 <DemoShell
   demoId={DEMO_ID}
-  demoTitle={`${BUSINESS_NAME} | Restoran & Masa Rezervasyonu Demosu`}
-  demoDesc="Restoran ve kafeler için interaktif salon planı, masa seçimi ve mutfak yönetim paneli."
-  sectorName="Restoran & Gastronomi"
-  themeColor="emerald"
-  features={{
-    standard: [
-      'İnteraktif SVG salon ve masa krokisi',
-      'Masa kapasitesi ve anlık doluluk seçimi',
-      'Rezervasyon kodu (RZV) üretimi',
-      'İşletme paneli anlık senkronu'
-    ],
-    optional: [
-      'Rezervasyon güvencesi için kuver kaporası',
-      'Masaya oturmadan önce meze/içecek ön siparişi',
-      'WhatsApp rezervasyon yönlendirmesi',
-      'Özel gün (doğum günü, yıl dönümü) kutlama notları'
-    ]
-  }}
-  defaultChannels={['form-email']}
-  defaultPayment="none"
-  hasStickyBar={true}
+  demoTitle={demoTitle}
+  demoDesc={demoDesc}
+  sectorName={sectorName}
+  themeColor={themeColor}
+  features={features}
+  defaultChannels={defaultChannels}
+  defaultPayment={defaultPayment}
+  hasStickyBar={hasStickyBar}
 >
 
   <!-- ═══════════════════════════════════════════════════════════ -->
@@ -230,9 +203,7 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
               <div>
                 <div class="flex items-start justify-between gap-3 mb-2">
                   <h3 class="font-bold text-base text-white group-hover:text-emerald-300 transition-colors">{m.name}</h3>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-bold tracking-wide uppercase shrink-0">
-                    {m.badge}
-                  </span>
+                  <StatusBadge label={m.badge} variant="emerald" size="sm" />
                 </div>
                 <p class="text-xs text-slate-400 leading-relaxed">{m.desc}</p>
               </div>
