@@ -4,27 +4,26 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
 import PageNav from '../components/PageNav.astro';
-import QuoteCalculator from '../components/QuoteCalculator.astro';
+import QuoteWizard from '../components/QuoteWizard.astro';
 import { SITE_CONFIG } from '../config/site';
 ---
 
 <Layout
-  title={`Hızlı Teklif Sihirbazı | ${SITE_CONFIG.siteName}`}
-  description="İşletmenizin ihtiyacı olan web sitesi ve dijital sistem kapsamını 4 adımda belirleyin, net teklif ve süre özeti alın."
+  title={`Paketini Kendin Tasarla | ${SITE_CONFIG.siteName}`}
+  description="İşletmenizin ihtiyacını 9 adımda anlatın: sektör, müşteri aksiyonları, talep kanalları, ödeme ve mobil seçeneklerini seçin. Fiyat veya süre sözü verilmez; kapsam ön analizde netleşir."
   canonical={`${SITE_CONFIG.siteUrl}/teklif`}
 >
   <Header />
 
   <main id="main-content" class="flex-1">
     <PageHero
-      title="İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin"
-      description="Sektörünüzü ve hedefinizi seçin; işletmenize en uygun çözümü, nelerin dahil olduğunu ve kapsam detaylarını anında netleştirelim."
-      badge="İNTERAKTİF TEKLİF SİHİRBAZI"
+      title="Paketini Kendin Tasarla"
+      description="Adım adım sorularla ihtiyacınızı birlikte anlayalım. Fiyat veya süre sözü verilmez; kapsam ön analizde netleşir."
+      badge="TEKLİF SİHİRBAZI"
       currentPage="Teklif Al"
     />
 
-    <!-- Teklif Sihirbazı Bileşeni -->
-    <QuoteCalculator hideHeader={true} />
+    <QuoteWizard />
   </main>
 
   <PageNav currentPath="/teklif" />
