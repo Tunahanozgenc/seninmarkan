@@ -1,21 +1,22 @@
 ---
 /**
  * Kuyumcu Demo — "Karat Kuyumculuk & Atölye"
- * Faz 2: Sabit örnek kur tablosu, gramaj hesaplayıcı, teklif isteme akışı ve panel senkronu
+ * Lüks Mücevher Vitrini & Özel Atölye Teklif Demosu
  * Kurgusal işletme · veriler örnek · gerçek bilgi girmeyin
  */
 import DemoShell from '../../layouts/DemoShell.astro';
+import Icon from '../../components/Icon.astro';
+import ExampleTag from '../../components/ExampleTag.astro';
 
 const DEMO_ID = 'kuyumcu';
 const BUSINESS_NAME = 'Karat Kuyumculuk & Atölye';
-const BUSINESS_SLUG = 'karat-kuyumculuk';
 
-// Örnek Kur Tablosu (Sabit, 'Canlı' veya tick yok)
+// Sabit Örnek Kur Göstergeleri (Canlı/piyasa tick yok, örnek etiketli)
 const SAMPLE_RATES = [
-  { name: 'Gram Altın (24 Ayar)', price: '2.950 ₺', change: 'Örnek Veri' },
-  { name: '22 Ayar Bilezik',       price: '2.720 ₺', change: 'Örnek Veri' },
-  { name: 'Çeyrek Altın (Eski)',   price: '4.820 ₺', change: 'Örnek Veri' },
-  { name: 'Yarım Altın',           price: '9.640 ₺', change: 'Örnek Veri' },
+  { name: 'Gram Altın (24 Ayar)', price: '₺ 2.950', note: 'Has Altın', unit: 'gr' },
+  { name: '22 Ayar Bilezik',       price: '₺ 2.720', note: 'İşçiliksiz', unit: 'gr' },
+  { name: '18 Ayar Takı Altını',   price: '₺ 2.210', note: 'Atölye Baz', unit: 'gr' },
+  { name: '14 Ayar İmalat',        price: '₺ 1.720', note: 'Montür Baz', unit: 'gr' },
 ];
 
 const JEWELRY_ITEMS = [
@@ -23,41 +24,53 @@ const JEWELRY_ITEMS = [
     id: 'kym-101',
     title: 'Baget Pırlanta Tektaş Yüzük',
     category: 'Pırlanta Yüzük',
-    spec: '0.42 Karat • F Renk • VS1',
-    badge: 'Özel Koleksiyon',
+    spec: '0.42 Karat • F Renk • VS1 Berraklık',
+    badge: 'Özel Tasarım',
     price: 34500,
-    priceFormatted: '34.500 ₺',
-    code: 'KRT-101'
+    priceFormatted: '₺ 34.500',
+    code: 'KRT-101',
+    metal: '18 Ayar Beyaz Altın',
+    weight: '3.40 gr',
+    description: 'Baget kesim merkez pırlanta ve mikro pavé yan taşlarla atölyemizde elde monte edilmiştir.'
   },
   {
     id: 'kym-102',
     title: '22 Ayar Trabzon Hasır Kelepçe',
     category: 'Altın Kelepçe',
-    spec: '28.5 Gram • El İşçiliği',
-    badge: 'Geleneksel Ustalık',
+    spec: '28.5 Gram • 22 Ayar Sarı Altın',
+    badge: 'Geleneksel El İşi',
     price: 82500,
-    priceFormatted: '82.500 ₺',
-    code: 'KRT-202'
+    priceFormatted: '₺ 82.500',
+    code: 'KRT-202',
+    metal: '22 Ayar Sarı Altın',
+    weight: '28.50 gr',
+    description: 'Geleneksel el örmesi hasır doku, kilit sistemi güvenlik emniyetli ve patent mühürlüdür.'
   },
   {
     id: 'kym-103',
     title: 'Safir Taşlı Vintage Kolye Ucu',
-    category: 'Değerli Taşlar',
-    spec: '14 Ayar Beyaz Altın • Doğal Safir',
-    badge: 'Tek Parça',
+    category: 'Değerli Taş',
+    spec: '1.20 Karat Doğal Safir • 0.15 Karat Pırlanta',
+    badge: 'Tek Parça Koleksiyon',
     price: 19800,
-    priceFormatted: '19.800 ₺',
-    code: 'KRT-303'
+    priceFormatted: '₺ 19.800',
+    code: 'KRT-303',
+    metal: '14 Ayar Beyaz Altın',
+    weight: '4.10 gr',
+    description: 'Oval kesim derin mavi safir etrafında floral dizilimli pırlanta hale motifi.'
   },
   {
     id: 'kym-104',
-    title: 'Modern Zirkon Taşlı Küpe',
+    title: 'Modern Geometrik Rose Küpe',
     category: 'Modern Küpe',
-    spec: '14 Ayar Rose Gold • Günlük Model',
+    spec: '14 Ayar Rose Gold • Zirkon & Mineli',
     badge: 'Yeni Sezon',
     price: 9400,
-    priceFormatted: '9.400 ₺',
-    code: 'KRT-404'
+    priceFormatted: '₺ 9.400',
+    code: 'KRT-404',
+    metal: '14 Ayar Rose Altın',
+    weight: '2.80 gr',
+    description: 'Günlük kullanıma uygun hafif ergonomik kilit yapısı ve zarif geometrik form.'
   }
 ];
 ---
@@ -65,532 +78,984 @@ const JEWELRY_ITEMS = [
 <DemoShell
   demoId={DEMO_ID}
   demoTitle={`${BUSINESS_NAME} | Kuyumcu & Mücevherat Demosu — Senin Markan`}
-  demoDesc="Kuyumcu ve mücevher mağazaları için dijital vitrin, gramaj hesaplayıcı ve fiyat teklifi akışı demo örneği. Kurgusal işletme — veriler örnektir."
+  demoDesc="Kuyumcu ve mücevher mağazaları için dijital vitrin, altın gramaj hesaplayıcı, özel sipariş teklif motoru ve atölye yönetim paneli. Kurgusal işletme — veriler örnektir."
   sectorName="Kuyumcu & Mücevher"
   primaryColor="amber"
-  features={['ürün vitrini', 'örnek kur tablosu', 'gramaj hesaplayıcı', 'fiyat teklifi akışı', 'işletme paneli']}
+  features={['Özel mücevher koleksiyon vitrini', 'Sabit gösterge kurları', 'Matematiksel gramaj & işçilik hesaplayıcı', 'Özel sipariş fiyat teklifi akışı', 'Canlı atölye sipariş yönetim paneli', 'Kurgusal işletme ve sıfır veri sızıntısı']}
   defaultChannels={['form-email']}
   defaultPayment="none"
 >
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- MÜŞTERİ GÖRÜNÜMÜ                                    -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="customer" id="kuyumcu-customer" class="pb-24 sm:pb-0">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 1. MÜŞTERİ VİTRİNİ & ETKİLEŞİM MOTORU                       -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="customer" id="kuyumcu-customer" class="pb-24 sm:pb-16 text-slate-100 bg-[#070709]">
 
-    <!-- Header / Hero -->
-    <header class="border-b border-white/8 bg-gradient-to-b from-slate-900/80 to-[#080d1a] py-8 sm:py-12">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
-          <span>💎</span>
-          <span>LÜKS VİTRİN & ATÖLYE</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          {BUSINESS_NAME}
-        </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-          Özel tasarım mücevher ve altın modellerimizi inceleyin, gramaj hesaplayıcısıyla tahmini değer görün ve tek tıkla teklif isteyin.
-        </p>
-
-        <!-- Kapsam Çipleri -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Dijital Vitrin: <strong class="text-emerald-400">Standart</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Fiyat Teklifi Akışı: <strong class="text-emerald-400">Standart</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Mobil Uygulama: <strong class="text-purple-400">Ayrı proje</strong>
-          </span>
+    <!-- A) İŞLETME HEADER (56px) -->
+    <header class="h-14 w-full bg-[#070709]/90 border-b border-white/8 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-9 z-30">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <!-- Diamond Gem Silhouette SVG -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-sm font-bold text-white tracking-wide block leading-none">{BUSINESS_NAME}</span>
+          <span class="text-[10px] text-amber-400/80 font-medium tracking-wider uppercase">Mücevherat & Özel Atölye</span>
         </div>
       </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300 font-medium">
+        <a href="#kurlar" class="hover:text-amber-400 transition-colors">Kurlar</a>
+        <a href="#koleksiyon" class="hover:text-amber-400 transition-colors">Koleksiyon</a>
+        <a href="#gramaj-hesaplayici" class="hover:text-amber-400 transition-colors">Atölye Hesaplayıcı</a>
+        <a href="#ozel-teklif" class="hover:text-amber-400 transition-colors">Teklif İste</a>
+      </nav>
+
+      <a
+        href="#ozel-teklif"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors shadow-sm"
+      >
+        <span>Teklif İste</span>
+        <Icon name="arrow-right" size={13} />
+      </a>
     </header>
 
-    <section class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <!-- B) HERO BÖLÜMÜ (LÜKS OBSİDYEN & 24K ALTIN DETAYLAR) -->
+    <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#0f0f14] via-[#070709] to-[#070709]">
+      
+      <!-- Subtle Golden Ray Texture -->
+      <div class="absolute inset-0 pointer-events-none opacity-20">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50%" cy="0" r="600" fill="url(#gold-glow)" />
+          <defs>
+            <radialGradient id="gold-glow" cx="50%" cy="0" r="100%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#070709" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
 
-      <!-- ADIM 1: Sabit Örnek Kur Tablosu (Canlı Değil, Örnek Veri Etiketli) -->
-      <div id="step-rates-section" class="mb-12">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-white">Örnek Altın Gösterge Tablosu</span>
-            <span class="rounded bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
-              Örnek Veri
-            </span>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        
+        <!-- Sol Metin Alanı -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Usta Eliyle İşlenen Saf Zarafet</span>
           </div>
-          <span class="text-[10px] text-slate-500">Piyasa verisi değildir</span>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-serif">
+            Karat Karat İşlenen <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100">
+              Eşsiz Mücevherler
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Seçkin pırlanta ve altın koleksiyonumuzu dijital vitrinde inceleyin, ayar ve gramaja göre anlık atölye maliyeti hesaplayın ve özel siparişiniz için dakikalar içinde fiyat teklifi alın.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#koleksiyon"
+              class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/15 flex items-center gap-2"
+            >
+              <span>Koleksiyonu İncele</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a
+              href="#gramaj-hesaplayici"
+              class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm transition-all"
+            >
+              Gramaj Hesaplayıcı
+            </a>
+          </div>
+
+          <!-- Micro Stats -->
+          <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">1988</div>
+              <div class="text-[11px] text-slate-400">Kuruluş Yılı</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono">%100</div>
+              <div class="text-[11px] text-slate-400">Sertifikalı Taş</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">Ömür Boyu</div>
+              <div class="text-[11px] text-slate-400">Bakım & Cila</div>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {SAMPLE_RATES.map((r) => (
-            <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-3.5 text-center">
-              <span class="text-[11px] text-slate-400 block truncate">{r.name}</span>
-              <div class="text-base font-extrabold text-amber-300 mt-1">{r.price}</div>
-              <span class="text-[10px] text-slate-500">{r.change}</span>
+        <!-- Sağ Vektör Mücevher Görseli (Handcrafted Faceted Gem SVG) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm rounded-3xl border border-amber-500/30 bg-gradient-to-b from-[#14141d] to-[#0a0a0f] p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/8 text-[11px]">
+              <span class="text-amber-400 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                Özel Atölye Kesimi
+              </span>
+              <span class="text-slate-400">KRT-101 • 0.42ct</span>
+            </div>
+
+            <!-- Handcrafted Faceted Brilliant Diamond SVG -->
+            <div class="py-8 flex items-center justify-center">
+              <svg class="w-48 h-48" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Facets -->
+                <polygon points="50,45 150,45 185,90 100,180 15,90" stroke="#d4af37" stroke-width="2" fill="rgba(212, 175, 55, 0.05)" />
+                <!-- Table (Top flat face) -->
+                <polygon points="75,45 125,45 145,90 100,105 55,90" stroke="#f3e5ab" stroke-width="1.5" fill="rgba(243, 229, 171, 0.15)" />
+                <!-- Crown facets -->
+                <line x1="50" y1="45" x2="55" y2="90" stroke="#d4af37" stroke-width="1.25" />
+                <line x1="75" y1="45" x2="55" y2="90" stroke="#d4af37" stroke-width="1.25" />
+                <line x1="125" y1="45" x2="145" y2="90" stroke="#d4af37" stroke-width="1.25" />
+                <line x1="150" y1="45" x2="145" y2="90" stroke="#d4af37" stroke-width="1.25" />
+                <line x1="100" y1="45" x2="100" y2="105" stroke="#f3e5ab" stroke-width="1" stroke-dasharray="2 2" />
+                <!-- Pavilion (Bottom pointed facets) -->
+                <line x1="15" y1="90" x2="100" y2="180" stroke="#d4af37" stroke-width="1.5" />
+                <line x1="55" y1="90" x2="100" y2="180" stroke="#f3e5ab" stroke-width="1.25" />
+                <line x1="100" y1="105" x2="100" y2="180" stroke="#ffd700" stroke-width="1.5" />
+                <line x1="145" y1="90" x2="100" y2="180" stroke="#f3e5ab" stroke-width="1.25" />
+                <line x1="185" y1="90" x2="100" y2="180" stroke="#d4af37" stroke-width="1.5" />
+                <!-- Girdle Line -->
+                <line x1="15" y1="90" x2="185" y2="90" stroke="#d4af37" stroke-width="1.75" />
+              </svg>
+            </div>
+
+            <div class="mt-2 pt-3 border-t border-white/8 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Model: <strong>Baget Tektaş</strong></span>
+              <span class="text-amber-400 font-mono font-bold">₺ 34.500</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- C) SABİT ÖRNEK GÖSTERGE KURLARI (Örnek Etiketli, Tick Yok) -->
+    <section id="kurlar" class="py-10 px-4 sm:px-8 border-b border-white/6 bg-[#0a0a0f]">
+      <div class="max-w-5xl mx-auto space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Atölye Gösterge Tablosu</span>
+            <ExampleTag text="Örnek Kurlar" />
+          </div>
+          <span class="text-[11px] text-slate-500">Piyasa verisi değildir · Atölye simülasyonudur</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {SAMPLE_RATES.map((rate) => (
+            <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-center space-y-1">
+              <span class="text-xs text-slate-400 font-medium block truncate">{rate.name}</span>
+              <div class="text-xl font-extrabold text-amber-400 font-mono">{rate.price}</div>
+              <div class="flex items-center justify-center gap-1.5 text-[10px] text-slate-500">
+                <span>{rate.note}</span>
+                <span>•</span>
+                <span>/{rate.unit}</span>
+              </div>
             </div>
           ))}
         </div>
-      </div>
 
-      <!-- ADIM 2: Ürün Vitrini & Teklif İsteme -->
-      <div id="step-products-section" class="mb-12">
-        <div class="flex items-center justify-between mb-4">
+      </div>
+    </section>
+
+    <!-- D) ÖZEL KOLEKSİYON VİTRİNİ -->
+    <section id="koleksiyon" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-6xl mx-auto space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">ADIM 1</span>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Özel Koleksiyon Vitrini</h2>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Zanaat & Tasarım</span>
+              <ExampleTag text="Örnek Fiyatlar" />
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif mt-1">Özel Koleksiyon Vitrini</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Her bir model atölyemizde sipariş üzerine özel olarak hazırlanır veya vitrinde sunulur.</p>
           </div>
-          <span class="text-xs text-slate-400">4 Model</span>
+          <span class="text-xs font-mono text-amber-400/80 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+            4 Seçkin Model
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Ürün Kartları -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {JEWELRY_ITEMS.map((item) => (
-            <div class="kym-card group rounded-2xl border border-white/10 bg-slate-900/60 p-5 flex flex-col justify-between hover:border-amber-500/50 hover:bg-slate-900 transition-all">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
+            <article
+              class="rounded-3xl border border-white/10 bg-slate-900/70 hover:border-amber-500/40 transition-all p-6 flex flex-col justify-between space-y-5"
+              data-id={item.id}
+              data-title={item.title}
+              data-price={item.price}
+              data-code={item.code}
+            >
+              <div class="space-y-4">
+                
+                <!-- Üst Etiketler -->
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
                     {item.badge}
                   </span>
-                  <span class="text-[11px] font-mono text-slate-500">{item.code}</span>
+                  <span class="text-xs font-mono text-slate-500">{item.code}</span>
                 </div>
-                <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
-                  {item.title}
-                </h3>
-                <span class="text-xs text-slate-400 block mt-1">{item.spec}</span>
+
+                <!-- Başlık & Kategori -->
+                <div>
+                  <h3 class="text-xl font-bold text-white font-serif">{item.title}</h3>
+                  <p class="text-xs text-amber-400/90 font-medium mt-0.5">{item.spec}</p>
+                </div>
+
+                <!-- Açıklama -->
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  {item.description}
+                </p>
+
+                <!-- Maden & Gramaj Çipleri -->
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/8 text-[11px]">
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Maden & Ayar</span>
+                    <strong class="text-white">{item.metal}</strong>
+                  </div>
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-white/5">
+                    <span class="text-slate-400 block text-[10px]">Ağırlık</span>
+                    <strong class="text-white font-mono">{item.weight}</strong>
+                  </div>
+                </div>
+
               </div>
 
-              <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between">
+              <!-- Alt Çubuk: Fiyat & CTA'lar -->
+              <div class="pt-4 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div class="text-base font-extrabold text-white">{item.priceFormatted}</div>
-                  <span class="text-[10px] text-slate-500">örnek fiyat</span>
+                  <span class="text-[10px] text-slate-400 block">Tahmini Vitrin Değeri</span>
+                  <div class="text-2xl font-extrabold text-amber-400 font-mono tracking-tight">{item.priceFormatted}</div>
                 </div>
-                <button
-                  type="button"
-                  class="kym-quote-btn px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-semibold text-white transition-all cursor-pointer"
-                  data-id={item.id}
-                  data-title={item.title}
-                  data-price={item.price}
-                  data-code={item.code}
-                >
-                  Teklif İste →
-                </button>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    class="kym-calc-bind-btn px-3 py-2 rounded-xl border border-amber-500/30 hover:border-amber-500 bg-amber-500/10 text-amber-300 font-semibold text-xs transition-colors cursor-pointer"
+                    data-weight={item.weight.replace(' gr', '')}
+                    title="Bu modelin gramajını hesaplayıcıya aktar"
+                  >
+                    Hesapla
+                  </button>
+                  <button
+                    type="button"
+                    class="kym-select-item-btn px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                    data-id={item.id}
+                    data-title={item.title}
+                    data-code={item.code}
+                    data-price={item.priceFormatted}
+                  >
+                    <span>Özel Teklif İste</span>
+                    <Icon name="arrow-right" size={13} />
+                  </button>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-      </div>
 
-      <!-- ADIM 3: Gramaj & İşçilik Hesaplayıcı -->
-      <div id="step-calc-section" class="mb-12 rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">ADIM 2</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Gramaj &amp; İşçilik Hesaplayıcı</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            İstediğiniz gramaj ve ayara göre tahmini ürün bedelini ve atölye işçilik tutarını hesaplayın.
+      </div>
+    </section>
+
+    <!-- E) ATÖLYE GRAMAJ & İŞÇİLİK HESAPLAYICI -->
+    <section id="gramaj-hesaplayici" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#070709] via-[#0d0d14] to-[#070709]">
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Atölye Hesap Motoru</span>
+            <ExampleTag text="Örnek Hesaplama" />
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif">Altın & İşçilik Değer Hesaplayıcı</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Ayar, gramaj ve işçilik türüne göre tahmini atölye maliyetini anında hesaplayın.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <!-- Ayar Seçimi -->
-          <div>
-            <label for="kym-purity" class="block text-slate-300 font-medium mb-1">Altın Ayarı</label>
-            <select
-              id="kym-purity"
-              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-amber-500/50 focus:outline-none cursor-pointer"
+        <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- 1. Ayar Seçimi -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">Altın Ayarı</label>
+              <select
+                id="kym-calc-karat"
+                class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="2950">24 Ayar Has (₺ 2.950/gr)</option>
+                <option value="2720" selected>22 Ayar Bilezik (₺ 2.720/gr)</option>
+                <option value="2210">18 Ayar Takı (₺ 2.210/gr)</option>
+                <option value="1720">14 Ayar İmalat (₺ 1.720/gr)</option>
+              </select>
+              <span class="text-[10px] text-slate-500 block">Tablodaki örnek kurlar baz alınır</span>
+            </div>
+
+            <!-- 2. Gramaj Seçimi -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <label class="font-semibold text-slate-300">Ürün Ağırlığı</label>
+                <span id="kym-weight-label" class="font-mono text-amber-400 font-bold">15.0 gr</span>
+              </div>
+              <input
+                type="range"
+                id="kym-weight-slider"
+                min="1.0"
+                max="50.0"
+                step="0.5"
+                value="15.0"
+                class="w-full accent-amber-500 cursor-pointer"
+              />
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>1 gr</span>
+                <span>25 gr</span>
+                <span>50 gr</span>
+              </div>
+            </div>
+
+            <!-- 3. İşçilik Tipi -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">İşçilik Sınıfı</label>
+              <select
+                id="kym-calc-craft"
+                class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="0.06">Standart Döküm (+%6)</option>
+                <option value="0.12" selected>Özel El İşi (+%12)</option>
+                <option value="0.22">Değerli Taş Montürü (+%22)</option>
+              </select>
+              <span class="text-[10px] text-slate-500 block">Zanaatkarlık ve cila payı</span>
+            </div>
+
+          </div>
+
+          <!-- Hesaplama Sonuç Paneli -->
+          <div class="pt-6 border-t border-white/8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/8 space-y-1">
+              <span class="text-[11px] text-slate-400">Saf Maden Değeri</span>
+              <div id="kym-res-metal" class="text-lg sm:text-xl font-extrabold text-white font-mono">₺ 40.800</div>
+              <span class="text-[10px] text-slate-500">Gramaj × Kur</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+              <span class="text-[11px] text-amber-300 font-semibold">Tahmini Atölye Değeri</span>
+              <div id="kym-res-total" class="text-xl sm:text-2xl font-extrabold text-amber-400 font-mono">₺ 45.696</div>
+              <span class="text-[10px] text-amber-400/80">Maden + İşçilik Dahil</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/8 space-y-1">
+              <span class="text-[11px] text-slate-400">Usta İşçilik Payı</span>
+              <div id="kym-res-craft" class="text-lg sm:text-xl font-extrabold text-white font-mono">₺ 4.896</div>
+              <span class="text-[10px] text-slate-500">Atölye emeği</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-center">
+            <button
+              type="button"
+              id="kym-apply-calc-btn"
+              class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-2"
             >
-              <option value="2720" selected>22 Ayar (Örnek: 2.720 ₺/gr)</option>
-              <option value="1850">14 Ayar (Örnek: 1.850 ₺/gr)</option>
-              <option value="2950">24 Ayar Has (Örnek: 2.950 ₺/gr)</option>
-            </select>
-          </div>
-
-          <!-- Gramaj Kaydırıcısı -->
-          <div>
-            <label for="kym-gram-slider" class="block text-slate-300 font-medium mb-1">
-              Gramaj: <span id="kym-gram-val" class="text-amber-400 font-bold">15 gr</span>
-            </label>
-            <input
-              id="kym-gram-slider"
-              type="range"
-              min="2"
-              max="50"
-              value="15"
-              step="1"
-              class="w-full accent-amber-500 cursor-pointer mt-2"
-            />
-          </div>
-
-          <!-- İşçilik Oranı -->
-          <div>
-            <label for="kym-craft-pct" class="block text-slate-300 font-medium mb-1">
-              Atölye İşçiliği (%): <span id="kym-craft-val" class="text-amber-400 font-bold">10%</span>
-            </label>
-            <input
-              id="kym-craft-pct"
-              type="range"
-              min="0"
-              max="25"
-              value="10"
-              step="1"
-              class="w-full accent-amber-500 cursor-pointer mt-2"
-            />
+              <span>Bu Hesaplamayla Özel Teklif İste</span>
+              <Icon name="arrow-right" size={14} />
+            </button>
           </div>
         </div>
 
-        <!-- Hesaplama Sonucu Kartı -->
-        <div class="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-          <div>
-            <span class="text-[11px] text-amber-300 block">Saf Maden Tutarı</span>
-            <div id="kym-calc-raw" class="text-lg font-bold text-white mt-1">40.800 ₺</div>
-            <span class="text-[10px] text-slate-400">15 gr × birim fiyat</span>
+      </div>
+    </section>
+
+    <!-- F) ÖZEL TEKLİF & SİPARİŞ AKIŞI -->
+    <section id="ozel-teklif" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-3xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bire Bir Hizmet</span>
+            <ExampleTag text="Örnek Akış" />
           </div>
-          <div class="border-y sm:border-y-0 sm:border-x border-white/10 py-2 sm:py-0">
-            <span class="text-[11px] text-amber-300 block">Atölye İşçilik Tutarı</span>
-            <div id="kym-calc-craft" class="text-lg font-bold text-amber-200 mt-1">4.080 ₺</div>
-            <span class="text-[10px] text-slate-400">%10 işçilik</span>
-          </div>
-          <div>
-            <span class="text-[11px] text-amber-300 block">Tahmini Toplam Tutar</span>
-            <div id="kym-calc-total" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">44.880 ₺</div>
-            <span class="text-[10px] text-slate-400">Örnek hesaplama</span>
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif">Özel Sipariş Fiyat Teklifi</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            İster vitrinden bir model seçin, ister kendi gramaj hayalinizi iletin; atölyemiz size özel teklif oluştursun.
+          </p>
         </div>
 
-        <p class="text-[11px] text-slate-500 italic">
-          * Hesaplama örnek amaçlıdır. Nihai işçilik ve gramaj değerleri atölye tartımı sonrası kesinleşir. Fiyat kilitleme taahhüdü değildir.
+        <!-- Teklif Formu Kartı -->
+        <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-6 sm:p-8 space-y-6">
+
+          <!-- Seçili Model / Açıklama -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-slate-300">Teklif İstenecek Model veya Tasarım</label>
+            <input
+              type="text"
+              id="kym-input-model"
+              value="Baget Pırlanta Tektaş Yüzük (KRT-101)"
+              class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <!-- Müşteri Bilgileri -->
+          <div class="space-y-4 pt-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-slate-300">İletişim Bilgileri</label>
+              <span class="text-[11px] text-amber-400">Gerçek bilgi girmeyiniz</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad (Örnek)</label>
+                <input
+                  type="text"
+                  id="kym-input-name"
+                  value="Bahar Yücel"
+                  class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Maden / Renk Tercihi</label>
+                <select
+                  id="kym-input-pref"
+                  class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                >
+                  <option value="Beyaz Altın">Beyaz Altın</option>
+                  <option value="Sarı Altın">Sarı Altın (Klasik)</option>
+                  <option value="Rose Gold">Rose Gold</option>
+                  <option value="Kombin Çift Renk">Kombin Çift Renk</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kanal Tercihi -->
+            <div class="space-y-2 pt-2">
+              <label class="block text-xs font-semibold text-slate-300">Teklifi Nasıl Almak İstersiniz?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <label class="flex items-center justify-between p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="kym-channel" value="form-email" checked class="accent-amber-500" />
+                    <div>
+                      <strong class="text-white block">Form + E-posta Yanıtı</strong>
+                      <span class="text-[10px] text-slate-400">Atölye paneline anında düşer</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-emerald-400">Standart</span>
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="kym-channel" value="whatsapp" class="accent-amber-500" />
+                    <div>
+                      <strong class="text-white block">WhatsApp İle Teklif</strong>
+                      <span class="text-[10px] text-slate-400">Otomatik atölye mesajı</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-amber-400">İsteğe Bağlı</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Bilgilendirme Notu -->
+            <p class="text-[11px] text-slate-500">
+              * Bu talep kurgusal demo içindir; gerçek ödeme, kredi kartı girişi veya altın satışı yapılmaz.
+            </p>
+          </div>
+
+          <!-- Gönder Butonu -->
+          <button
+            type="button"
+            id="kym-submit-btn"
+            class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Fiyat Teklifi Talebini Gönder</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+
+          <!-- Onay / Başarı Kartı (Gizli Başlar) -->
+          <div id="kym-success-box" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Teklif Talebi Atölyeye İletildi!</h4>
+                <p class="text-xs text-slate-300">Talebiniz atölye yönetim paneline eklendi.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/8 text-xs space-y-1.5">
+              <div class="flex justify-between text-slate-400">
+                <span>Teklif Takip Kodu:</span>
+                <strong id="kym-res-code" class="text-amber-400 font-mono">KRT-782</strong>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Model / Tasarım:</span>
+                <strong id="kym-res-model" class="text-white">Baget Pırlanta Tektaş Yüzük</strong>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Müşteri:</span>
+                <strong id="kym-res-client" class="text-white">Bahar Yücel</strong>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="kym-btn-to-panel"
+                class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer text-center"
+              >
+                Atölye Paneline Git →
+              </button>
+              <button
+                type="button"
+                id="kym-btn-reset-form"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors cursor-pointer"
+              >
+                Yeni Teklif
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- G) KURGUSAL İŞLETME FOOTER & CTA BANDI -->
+    <footer class="py-12 px-4 sm:px-8 bg-black/60 text-center space-y-6">
+      <div class="max-w-xl mx-auto space-y-2">
+        <p class="text-xs text-slate-400">
+          {BUSINESS_NAME} — Kurgusal Kuyumcu Demosu · Gerçek altın satışı ve ödeme alınmaz.
         </p>
       </div>
 
-    </section>
-
-    <!-- FİYAT TEKLİFİ MODAL (Kanal Seçici ile) -->
-    <div
-      id="kym-quote-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="kym-modal-title"
-    >
-      <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-slate-900 p-6 sm:p-8 text-center shadow-2xl">
-        <h2 id="kym-modal-title" class="text-lg sm:text-xl font-bold text-white">
-          Fiyat Teklifi İste
-        </h2>
-        <p class="mt-1 text-xs text-slate-400">
-          Seçtiğiniz ürün için atölye güncel teklifimizi hazırlayalım.
+      <div class="p-6 rounded-3xl border border-amber-500/20 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent max-w-2xl mx-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white font-serif">Bu dijital vitrin ve atölye teklif sistemini mağazanıza kuralım</h3>
+        <p class="text-xs text-slate-300">
+          Özel koleksiyonlarınız, gramaj hesaplayıcınız ve müşteri teklif panelinizle kuyumcu markanızı dijitalleştirin.
         </p>
+        <div class="pt-2">
+          <a
+            href="/teklif"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors"
+          >
+            <span>Kuyumcu Mağazasına Özel Teklif Al</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+      </div>
+    </footer>
 
-        <!-- Seçili Ürün Kartı -->
-        <div class="mt-4 p-3 rounded-xl border border-white/10 bg-slate-950 text-left text-xs space-y-1">
-          <span class="text-[10px] text-slate-400 block">Ürün / Model:</span>
-          <strong id="kym-modal-item-title" class="text-white block text-sm">Baget Pırlanta Tektaş Yüzük</strong>
-          <span id="kym-modal-item-code" class="text-[10px] text-amber-400 font-mono">Kod: KRT-101</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 2. İŞLETME YÖNETİM PANELİ (DOLU AÇILIR)                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="panel" id="kuyumcu-panel-flow" class="w-full flex-1 bg-[#070709] text-slate-100 p-4 sm:p-8 pb-28 sm:pb-12 space-y-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- Panel Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <h2 class="text-lg font-bold text-white font-serif">Karat Atölye & Özel Sipariş Paneli</h2>
+            <ExampleTag text="Örnek Kayıtlar" />
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">{BUSINESS_NAME} gelen özel tasarım ve teklif çizelgesi</p>
         </div>
 
-        <!-- İsim & Telefon -->
-        <div class="mt-4 space-y-3 text-left text-xs">
-          <div>
-            <label for="kym-input-name" class="block text-slate-300 font-medium mb-1">Adınız (Örnek)</label>
-            <input
-              id="kym-input-name"
-              type="text"
-              value="Caner S."
-              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-xs text-white focus:border-amber-500/50 focus:outline-none"
-            />
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Atölye Mesai: 09:00 - 19:00</span>
+        </div>
+      </div>
+
+      <!-- KPI Sayaç Kartları -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Teklifler</span>
+          <div class="flex items-baseline gap-2">
+            <span id="kym-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
+            <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
           </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bekleyen İnceleme</span>
+          <div class="flex items-baseline gap-2">
+            <span id="kym-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
+            <span class="text-[10px] text-slate-400">talep</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Ortalama Gramaj</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-white font-mono">18.2 gr</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-2">
+          <div class="flex justify-between items-center text-[11px]">
+            <span class="text-slate-400 font-medium">Atölye Doluluk</span>
+            <span class="text-amber-400 font-bold font-mono">%68</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 w-[68%]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teklif Talepleri Listesi -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-white/8">
           <div>
-            <label for="kym-input-phone" class="block text-slate-300 font-medium mb-1">İletişim Numarası (Örnek)</label>
-            <input
-              id="kym-input-phone"
-              type="tel"
-              value="05xx xxx xx xx"
-              class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-xs text-white focus:border-amber-500/50 focus:outline-none"
-            />
+            <h3 class="text-sm font-bold text-white font-serif">Gelen Özel Sipariş & Teklif Talepleri</h3>
+            <span class="text-[11px] text-slate-400">Müşteri arayüzünden gönderilen talepler anında listelenir</span>
+          </div>
+          <span class="text-xs text-amber-400 font-semibold font-mono" id="kym-total-badge">4 Kayıt</span>
+        </div>
+
+        <!-- Kayıt Listesi Container -->
+        <div id="kym-panel-list" class="space-y-3">
+          <!-- Örnek Kayıt 1 -->
+          <div class="kym-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Aslıhan Vural</strong>
+                <span class="text-[10px] font-mono text-slate-400">(KRT-109)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold kym-status-tag">Teklif Hazır</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Baget Pırlanta Tektaş Yüzük</span>
+                <span>•</span>
+                <span>0.42 Karat • Beyaz Altın</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 34.500</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
+                Hazır
+              </button>
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
           </div>
 
-          <!-- Kanal Seçici -->
-          <div>
-            <label class="block text-slate-300 font-medium mb-1.5">Teklifi Nasıl Almak İstersiniz?</label>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center gap-2 p-2 rounded-lg border border-amber-500/50 bg-amber-950/20 cursor-pointer">
-                <input type="radio" name="kym-chan" value="form-email" checked class="text-amber-500 focus:ring-0" />
-                <span class="text-white text-[11px] font-medium">E-posta / Panel</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded-lg border border-white/10 bg-slate-950 cursor-pointer">
-                <input type="radio" name="kym-chan" value="whatsapp" class="text-amber-500 focus:ring-0" />
-                <span class="text-white text-[11px] font-medium">WhatsApp İle</span>
-              </label>
+          <!-- Örnek Kayıt 2 -->
+          <div class="kym-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Emre Çelik</strong>
+                <span class="text-[10px] font-mono text-slate-400">(KRT-110)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold kym-status-tag">İnceleniyor</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">22 Ayar Trabzon Hasır Kelepçe</span>
+                <span>•</span>
+                <span>28.5 Gram • Sarı Altın</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 82.500</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
+                Hazır
+              </button>
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Kayıt 3 -->
+          <div class="kym-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Dilara Şen</strong>
+                <span class="text-[10px] font-mono text-slate-400">(KRT-111)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold kym-status-tag">Teklif Hazır</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Safir Taşlı Vintage Kolye</span>
+                <span>•</span>
+                <span>14 Ayar Beyaz Altın</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 19.800</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
+                Hazır
+              </button>
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Kayıt 4 -->
+          <div class="kym-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Canan Pekin</strong>
+                <span class="text-[10px] font-mono text-slate-400">(KRT-112)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold kym-status-tag">Tamamlandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-amber-300">Özel Alyans Çifti</span>
+                <span>•</span>
+                <span>18 Ayar El İşi • 12.0 gr</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 29.500</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
+                Hazır
+              </button>
+              <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Gönder Butonu -->
-        <div class="mt-6 flex flex-col gap-2">
-          <button
-            type="button"
-            id="kym-modal-submit-btn"
-            class="w-full rounded-xl bg-amber-600 py-3 text-xs font-bold text-white hover:bg-amber-500 transition-colors cursor-pointer"
-          >
-            Teklif Talebini İlet (Örnek) →
-          </button>
-          <button
-            type="button"
-            id="kym-modal-close-btn"
-            class="text-xs text-slate-400 hover:text-white transition-colors py-1"
-          >
-            Vazgeç
-          </button>
-        </div>
       </div>
-    </div>
 
-    <!-- BAŞARI MODAL -->
-    <div
-      id="kym-success-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-    >
-      <div class="relative w-full max-w-sm rounded-3xl border border-white/15 bg-slate-900 p-6 text-center shadow-2xl">
-        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-          ✓
-        </div>
-        <h3 class="text-base font-bold text-white">Teklif Talebi Alındı!</h3>
-        <p class="mt-1 text-xs text-slate-300">
-          Talebiniz kurgusal atölye paneline eklendi.
-        </p>
-        <div class="mt-5 flex flex-col gap-2">
-          <button
-            type="button"
-            id="kym-switch-panel-btn"
-            class="w-full rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white hover:bg-amber-500 cursor-pointer"
-          >
-            İşletme Paneline Geçip Gör →
-          </button>
-          <button
-            type="button"
-            id="kym-success-close-btn"
-            class="text-xs text-slate-400 hover:text-white py-1"
-          >
-            Kapat
-          </button>
-        </div>
-      </div>
     </div>
-
   </div>
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- İŞLETME PANELİ GÖRÜNÜMÜ                             -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="panel" id="kuyumcu-panel" class="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 3. İSTEMCİ SCRIPTLERİ (CANLI ETKİLEŞİM & SENKRONİZASYON)    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <script is:inline>
+    (function initKuyumcuDemo() {
+      // 1. Atölye Gramaj & Değer Hesaplayıcı
+      const karatSelect = document.getElementById('kym-calc-karat');
+      const weightSlider = document.getElementById('kym-weight-slider');
+      const weightLabel = document.getElementById('kym-weight-label');
+      const craftSelect = document.getElementById('kym-calc-craft');
 
-    <!-- Panel Başlık -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">ÖRNEK ATÖLYE YÖNETİM PANELİ</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">{BUSINESS_NAME}</h2>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Vitrin &amp; Fiyat Canlı Senkron
-        </span>
-      </div>
-    </div>
+      const resMetal = document.getElementById('kym-res-metal');
+      const resTotal = document.getElementById('kym-res-total');
+      const resCraft = document.getElementById('kym-res-craft');
 
-    <!-- Metrik Kartları -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Vitrindeki Ürün</span>
-        <div class="text-2xl font-extrabold text-white mt-1">4</div>
-        <span class="text-[10px] text-slate-500">Özel sergileme</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Gelen Teklif Talebi</span>
-        <div class="text-2xl font-extrabold text-amber-300 mt-1" id="pnl-kym-quote-count">2</div>
-        <span class="text-[10px] text-slate-400">Son 24 saat (örnek)</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Ortalama İşçilik</span>
-        <div class="text-2xl font-extrabold text-white mt-1">%10</div>
-        <span class="text-[10px] text-emerald-400">Standart oran</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Atölye Durumu</span>
-        <div class="text-2xl font-extrabold text-emerald-400 mt-1">Açık</div>
-        <span class="text-[10px] text-slate-500">Üretim devrede</span>
-      </div>
-    </div>
+      function calculateJewelry() {
+        if (!karatSelect || !weightSlider || !craftSelect) return;
+        const ratePerGram = Number(karatSelect.value) || 2720;
+        const weight = Number(weightSlider.value) || 15.0;
+        const craftRatio = Number(craftSelect.value) || 0.12;
 
-    <!-- Gelen Teklif Talepleri Tablosu -->
-    <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden">
-      <div class="p-4 border-b border-white/8 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Gelen Fiyat Teklifi Talepleri</h3>
-        <span class="text-[10px] text-slate-400">Müşteri talepleri anında buraya düşer</span>
-      </div>
+        if (weightLabel) weightLabel.textContent = `${weight.toFixed(1)} gr`;
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950/70 text-slate-400 border-b border-white/5">
-            <tr>
-              <th class="py-2.5 px-4 font-semibold">Müşteri</th>
-              <th class="py-2.5 px-4 font-semibold">Model / Kod</th>
-              <th class="py-2.5 px-4 font-semibold">Kanal</th>
-              <th class="py-2.5 px-4 font-semibold">Durum</th>
-              <th class="py-2.5 px-4 font-semibold text-right">Eylem</th>
-            </tr>
-          </thead>
-          <tbody id="pnl-kym-tbody" class="divide-y divide-white/5 text-slate-200">
-            <!-- Dinamik doldurulur -->
-          </tbody>
-        </table>
-      </div>
-    </div>
+        const metalTotal = ratePerGram * weight;
+        const craftTotal = metalTotal * craftRatio;
+        const grandTotal = metalTotal + craftTotal;
 
-  </div>
-
-</DemoShell>
-
-<!-- İstemci Tarafı Dinamik Mantık -->
-<script>
-  // @ts-nocheck
-  document.addEventListener('DOMContentLoaded', () => {
-
-    let activeItem = { id: 'kym-101', title: 'Baget Pırlanta Tektaş Yüzük', code: 'KRT-101' };
-
-    // 1. Gramaj Hesaplayıcı
-    const puritySelect = document.getElementById('kym-purity') as HTMLSelectElement | null;
-    const gramSlider = document.getElementById('kym-gram-slider') as HTMLInputElement | null;
-    const gramValLabel = document.getElementById('kym-gram-val');
-    const craftSlider = document.getElementById('kym-craft-pct') as HTMLInputElement | null;
-    const craftValLabel = document.getElementById('kym-craft-val');
-
-    const calcRawEl = document.getElementById('kym-calc-raw');
-    const calcCraftEl = document.getElementById('kym-calc-craft');
-    const calcTotalEl = document.getElementById('kym-calc-total');
-
-    function calculateGold() {
-      if (!puritySelect || !gramSlider || !craftSlider) return;
-
-      const unitPrice = parseFloat(puritySelect.value) || 2720;
-      const gram = parseFloat(gramSlider.value) || 15;
-      const craftPct = parseFloat(craftSlider.value) || 10;
-
-      if (gramValLabel) gramValLabel.textContent = `${gram} gr`;
-      if (craftValLabel) craftValLabel.textContent = `%${craftPct}`;
-
-      const rawTotal = unitPrice * gram;
-      const craftTotal = rawTotal * (craftPct / 100);
-      const grandTotal = rawTotal + craftTotal;
-
-      const fmt = (num) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(num)) + ' ₺';
-
-      if (calcRawEl) calcRawEl.textContent = fmt(rawTotal);
-      if (calcCraftEl) calcCraftEl.textContent = fmt(craftTotal);
-      if (calcTotalEl) calcTotalEl.textContent = fmt(grandTotal);
-    }
-
-    puritySelect?.addEventListener('change', calculateGold);
-    gramSlider?.addEventListener('input', calculateGold);
-    craftSlider?.addEventListener('input', calculateGold);
-
-    calculateGold(); // İlk hesap
-
-    // 2. Teklif Modal Açma
-    const quoteBtns = document.querySelectorAll('.kym-quote-btn');
-    const quoteModal = document.getElementById('kym-quote-modal');
-    const quoteCloseBtn = document.getElementById('kym-modal-close-btn');
-    const quoteSubmitBtn = document.getElementById('kym-modal-submit-btn');
-
-    const successModal = document.getElementById('kym-success-modal');
-    const successCloseBtn = document.getElementById('kym-success-close-btn');
-    const switchPanelBtn = document.getElementById('kym-switch-panel-btn');
-
-    quoteBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeItem = {
-          id: btn.getAttribute('data-id'),
-          title: btn.getAttribute('data-title'),
-          code: btn.getAttribute('data-code')
-        };
-
-        document.getElementById('kym-modal-item-title').textContent = activeItem.title;
-        document.getElementById('kym-modal-item-code').textContent = `Kod: ${activeItem.code}`;
-
-        quoteModal?.classList.remove('hidden');
-      });
-    });
-
-    quoteCloseBtn?.addEventListener('click', () => quoteModal?.classList.add('hidden'));
-
-    quoteSubmitBtn?.addEventListener('click', () => {
-      quoteModal?.classList.add('hidden');
-
-      // Store'a kaydet (panel senkronu)
-      const quoteItem = {
-        client: 'Caner S. (Örnek)',
-        item: activeItem.title,
-        code: activeItem.code,
-        channel: 'Form + E-posta',
-        status: 'Yeni Talep'
-      };
-
-      if (window.__demoStore) {
-        const curList = window.__demoStore.get('kuyumcu_quotes') || [];
-        window.__demoStore.set('kuyumcu_quotes', [quoteItem, ...curList]);
+        if (resMetal) resMetal.textContent = '₺ ' + Math.round(metalTotal).toLocaleString('tr-TR');
+        if (resCraft) resCraft.textContent = '₺ ' + Math.round(craftTotal).toLocaleString('tr-TR');
+        if (resTotal) resTotal.textContent = '₺ ' + Math.round(grandTotal).toLocaleString('tr-TR');
       }
 
-      successModal?.classList.remove('hidden');
-    });
+      if (karatSelect) karatSelect.addEventListener('change', calculateJewelry);
+      if (weightSlider) weightSlider.addEventListener('input', calculateJewelry);
+      if (craftSelect) craftSelect.addEventListener('change', calculateJewelry);
 
-    successCloseBtn?.addEventListener('click', () => successModal?.classList.add('hidden'));
-
-    switchPanelBtn?.addEventListener('click', () => {
-      successModal?.classList.add('hidden');
-      const panelTab = document.getElementById('tab-btn-panel');
-      panelTab?.click();
-    });
-
-    // Panel tablosunu güncelleme
-    function renderPanel(quotes) {
-      const tbody = document.getElementById('pnl-kym-tbody');
-      if (!tbody) return;
-
-      const initialMock = [
-        { client: 'Banu R.', item: '22 Ayar Trabzon Hasır Kelepçe', code: 'KRT-202', channel: 'WhatsApp', status: 'Teklif Gönderildi' }
-      ];
-
-      const fullList = [...(quotes || []), ...initialMock];
-
-      tbody.innerHTML = fullList.map(q => `
-        <tr class="hover:bg-white/[0.02] transition-colors">
-          <td class="py-3 px-4 font-medium text-white">${q.client}</td>
-          <td class="py-3 px-4 text-slate-300">${q.item} <span class="font-mono text-slate-500">(${q.code})</span></td>
-          <td class="py-3 px-4 text-amber-300">${q.channel}</td>
-          <td class="py-3 px-4">
-            <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
-              ${q.status}
-            </span>
-          </td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" class="px-2 py-1 rounded bg-white/10 hover:bg-emerald-600/30 hover:text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">
-              Cevaplandı
-            </button>
-          </td>
-        </tr>
-      `).join('');
-
-      const countEl = document.getElementById('pnl-kym-quote-count');
-      if (countEl) countEl.textContent = String(1 + (quotes ? quotes.length : 0));
-    }
-
-    if (window.__demoStore) {
-      window.__demoStore.subscribe((key, val) => {
-        if (key === 'kuyumcu_quotes') {
-          renderPanel(val);
-        }
+      // Kart üzerinden hesaplayıcıya aktar
+      document.querySelectorAll('.kym-calc-bind-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = parseFloat(btn.getAttribute('data-weight'));
+          if (weightSlider && !isNaN(w)) {
+            weightSlider.value = w;
+            calculateJewelry();
+            const section = document.getElementById('gramaj-hesaplayici');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
       });
-      renderPanel(window.__demoStore.get('kuyumcu_quotes') || []);
-    }
 
-  });
-</script>
+      // Hesaplama sonucunu teklif formuna aktar
+      const applyCalcBtn = document.getElementById('kym-apply-calc-btn');
+      const modelInput = document.getElementById('kym-input-model');
+      if (applyCalcBtn) {
+        applyCalcBtn.addEventListener('click', () => {
+          const w = weightSlider ? weightSlider.value : '15';
+          const totalVal = resTotal ? resTotal.textContent : '';
+          if (modelInput) {
+            modelInput.value = `Özel Atölye Tasarımı (${w} gr • Tahmini ${totalVal})`;
+          }
+          const target = document.getElementById('ozel-teklif');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Karttan "Özel Teklif İste"
+      document.querySelectorAll('.kym-select-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-title');
+          const code = btn.getAttribute('data-code');
+          if (modelInput && title) {
+            modelInput.value = `${title} (${code})`;
+          }
+          const target = document.getElementById('ozel-teklif');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 2. Teklif Gönderme ve Atölye Paneline Canlı Aktarım
+      const submitBtn = document.getElementById('kym-submit-btn');
+      const successBox = document.getElementById('kym-success-box');
+      const resCodeEl = document.getElementById('kym-res-code');
+      const resModelEl = document.getElementById('kym-res-model');
+      const resClientEl = document.getElementById('kym-res-client');
+
+      const panelList = document.getElementById('kym-panel-list');
+      const kpiCount = document.getElementById('kym-kpi-count');
+      const kpiPending = document.getElementById('kym-kpi-pending');
+      const totalBadge = document.getElementById('kym-total-badge');
+
+      let reqCount = 4;
+      let pendingCount = 1;
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const nameInput = document.getElementById('kym-input-name');
+          const clientName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Müşteri';
+          const modelVal = modelInput && modelInput.value.trim() ? modelInput.value.trim() : 'Özel Mücevher';
+          const randomCode = 'KRT-' + Math.floor(100 + Math.random() * 900);
+
+          if (resCodeEl) resCodeEl.textContent = randomCode;
+          if (resModelEl) resModelEl.textContent = modelVal;
+          if (resClientEl) resClientEl.textContent = clientName;
+
+          if (successBox) {
+            successBox.classList.remove('hidden');
+            successBox.scrollIntoView({ behavior: 'smooth' });
+          }
+
+          // Atölye Paneline Canlı Ekle
+          if (panelList) {
+            reqCount++;
+            pendingCount++;
+            if (kpiCount) kpiCount.textContent = reqCount;
+            if (kpiPending) kpiPending.textContent = pendingCount;
+            if (totalBadge) totalBadge.textContent = reqCount + ' Kayıt';
+
+            const newCard = document.createElement('div');
+            newCard.className = 'kym-panel-row p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all animate-pulse';
+            newCard.innerHTML = `
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <strong class="text-white text-sm">${clientName}</strong>
+                  <span class="text-[10px] font-mono text-amber-400">(${randomCode})</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold kym-status-tag">Yeni Talep</span>
+                </div>
+                <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                  <span class="text-amber-300 font-medium">${modelVal}</span>
+                  <span>•</span>
+                  <span>Özel İnceleme</span>
+                  <span>•</span>
+                  <span class="text-white font-medium">Bugün</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
+                  Hazır
+                </button>
+                <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                  Tamamlandı
+                </button>
+                <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                  ✕
+                </button>
+              </div>
+            `;
+            panelList.insertBefore(newCard, panelList.firstChild);
+            attachActionListeners(newCard);
+
+            // Floating Toolbar yeşil bildirim rozetini yak
+            const badge = document.getElementById('panel-new-badge');
+            if (badge) badge.classList.remove('hidden');
+          }
+        });
+      }
+
+      // Panele Git Butonu
+      const toPanelBtn = document.getElementById('kym-btn-to-panel');
+      if (toPanelBtn) {
+        toPanelBtn.addEventListener('click', () => {
+          const tabBtn = document.getElementById('tab-panel');
+          if (tabBtn) tabBtn.click();
+        });
+      }
+
+      // Yeni Teklif Sıfırlama
+      const resetFormBtn = document.getElementById('kym-btn-reset-form');
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', () => {
+          if (successBox) successBox.classList.add('hidden');
+          const target = document.getElementById('ozel-teklif');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Panel Durum Butonları (Hazır, Tamamlandı, İptal)
+      function attachActionListeners(container) {
+        container.querySelectorAll('.kym-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const row = btn.closest('.kym-panel-row');
+            const statusTag = row ? row.querySelector('.kym-status-tag') : null;
+
+            if (action === 'cancel') {
+              if (row) row.remove();
+              reqCount = Math.max(0, reqCount - 1);
+              if (kpiCount) kpiCount.textContent = reqCount;
+              if (totalBadge) totalBadge.textContent = reqCount + ' Kayıt';
+            } else if (action === 'ready' && statusTag) {
+              statusTag.textContent = 'Teklif Hazır';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold kym-status-tag';
+              if (pendingCount > 0) {
+                pendingCount--;
+                if (kpiPending) kpiPending.textContent = pendingCount;
+              }
+            } else if (action === 'complete' && statusTag) {
+              statusTag.textContent = 'Tamamlandı';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold kym-status-tag';
+            }
+          });
+        });
+      }
+
+      attachActionListeners(document);
+    })();
+  </script>
+
+</DemoShell>
