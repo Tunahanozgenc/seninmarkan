@@ -494,14 +494,28 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         <!-- Motor Form Kartı -->
         <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-6 sm:p-8 space-y-6">
 
+          <!-- Seçim Özeti Çipleri (Seçilen portföy ve randevu zamanını gösterir, tıklandığında ilgili bölüme odaklar) -->
+          <div id="selection-chips-bar" class="mb-4 pb-4 border-b border-white/8 flex flex-wrap gap-2 text-xs" aria-label="Aktif randevu seçimleriniz">
+            <button type="button" id="chip-prop" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Seçilen portföyü değiştir">
+              <span>Portföy: <strong id="chip-prop-text">{PROPERTIES[0].title}</strong></span>
+              <span class="text-[10px] text-amber-400 underline font-semibold">Değiştir</span>
+            </button>
+            <button type="button" id="chip-datetime" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Seçilen randevu tarihini değiştir">
+              <span>Randevu: <strong id="chip-datetime-text">Salı · 14:00</strong></span>
+              <span class="text-[10px] text-amber-400 underline font-semibold">Değiştir</span>
+            </button>
+          </div>
+
           <!-- ADIM 1: Seçili Portföy ve Danışman -->
-          <div class="space-y-4">
+          <div id="eml-step-1-container" class="space-y-4">
             <label class="block text-xs font-semibold text-slate-300">Ziyaret Edilecek Portföy</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Ziyaret Edilecek Portföy Seçenekleri">
               {PROPERTIES.map((p, idx) => (
                 <button
                   type="button"
-                  class={`eml-prop-pick-btn p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                  role="radio"
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  class={`eml-prop-pick-btn min-h-[44px] p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                     idx === 0
                       ? 'border-amber-500 bg-amber-500/10'
                       : 'border-white/10 bg-slate-950 hover:border-white/30'
@@ -524,7 +538,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
           </div>
 
           <!-- ADIM 2: Gün & Saat Seçimi -->
-          <div class="space-y-4 pt-4 border-t border-white/8">
+          <div id="eml-step-2-container" class="space-y-4 pt-4 border-t border-white/8">
             <label class="block text-xs font-semibold text-slate-300">Ziyaret Günü</label>
             <div id="eml-day-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
               <div class="h-14 rounded-xl border border-white/10 bg-slate-950 animate-pulse"></div>
@@ -540,7 +554,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
               {TIME_SLOTS.map((slot, idx) => (
                 <button
                   type="button"
-                  class={`eml-time-btn py-2.5 rounded-xl border text-center font-mono text-xs font-semibold transition-all cursor-pointer ${
+                  class={`eml-time-btn min-h-[44px] py-2.5 rounded-xl border text-center font-mono text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                     idx === 2
                       ? 'border-amber-500 bg-amber-500/10 text-amber-300'
                       : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30'
@@ -1047,19 +1061,42 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
       let selectedDate = initialDayBtn ? (initialDayBtn.getAttribute('data-date') || '') : '';
       let selectedTime = '14:00';
 
+      const chipProp = document.getElementById('chip-prop');
+      const chipPropText = document.getElementById('chip-prop-text');
+      const chipDatetime = document.getElementById('chip-datetime');
+      const chipDatetimeText = document.getElementById('chip-datetime-text');
+
+      function updateEmlakChips() {
+        if (chipPropText) chipPropText.textContent = selectedPropTitle;
+        if (chipDatetimeText) chipDatetimeText.textContent = `${selectedDay}, ${selectedDate} · ${selectedTime}`;
+      }
+
+      chipProp && chipProp.addEventListener('click', () => {
+        const el = document.getElementById('eml-step-1-container');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      chipDatetime && chipDatetime.addEventListener('click', () => {
+        const el = document.getElementById('eml-step-2-container');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+
       const propPickBtns = document.querySelectorAll('.eml-prop-pick-btn');
       propPickBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           propPickBtns.forEach(b => {
+            b.setAttribute('aria-checked', 'false');
             b.classList.remove('border-amber-500', 'bg-amber-500/10');
             b.classList.add('border-white/10', 'bg-slate-950');
           });
+          btn.setAttribute('aria-checked', 'true');
           btn.classList.add('border-amber-500', 'bg-amber-500/10');
           btn.classList.remove('border-white/10', 'bg-slate-950');
 
           selectedPropId = btn.getAttribute('data-prop-id') || selectedPropId;
           selectedPropTitle = btn.getAttribute('data-prop-title') || selectedPropTitle;
           selectedPropAgent = btn.getAttribute('data-prop-agent') || selectedPropAgent;
+          updateEmlakChips();
         });
       });
 
@@ -1100,7 +1137,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
           const dateStr = monthFormatter.format(d);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'eml-day-btn p-2 rounded-xl border text-center transition-all cursor-pointer ' + (i === 1 ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30');
+          btn.className = 'eml-day-btn min-h-[44px] p-2 rounded-xl border text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ' + (i === 1 ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30');
           btn.dataset.day = weekday;
           btn.dataset.date = dateStr;
 
@@ -1125,6 +1162,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
 
             selectedDay = btn.getAttribute('data-day') || selectedDay;
             selectedDate = btn.getAttribute('data-date') || selectedDate;
+            updateEmlakChips();
           });
 
           grid.appendChild(btn);
@@ -1133,6 +1171,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
             selectedDate = dateStr;
           }
         }
+        updateEmlakChips();
       }
       initDynamicDays();
 
@@ -1148,6 +1187,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
           btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
 
           selectedTime = btn.getAttribute('data-time') || selectedTime;
+          updateEmlakChips();
         });
       });
 

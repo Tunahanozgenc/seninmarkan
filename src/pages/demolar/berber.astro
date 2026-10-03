@@ -310,22 +310,40 @@ const {
         <!-- Motor Form Alanı -->
         <div class="rounded-3xl border border-white/10 bg-slate-900/80 p-5 sm:p-8 shadow-2xl relative">
           
+          <!-- Seçim Özet Çipleri (Adım 2-4 arasında görünür) -->
+          <div id="selection-chips-bar" class="hidden mb-6 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center gap-2 text-xs" aria-label="Aktif seçim özeti">
+            <span class="text-amber-400 font-semibold text-[11px] uppercase tracking-wider mr-1">Seçimleriniz:</span>
+            <button type="button" id="chip-service" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Seçilen hizmeti değiştir">
+              <span>Hizmet: <strong id="chip-service-text"></strong></span>
+              <span class="text-[10px] text-amber-400 underline font-semibold">Değiştir</span>
+            </button>
+            <button type="button" id="chip-staff" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Seçilen ustayı değiştir">
+              <span>Usta: <strong id="chip-staff-text"></strong></span>
+              <span class="text-[10px] text-amber-400 underline font-semibold">Değiştir</span>
+            </button>
+            <button type="button" id="chip-datetime" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Seçilen tarihi değiştir">
+              <span>Randevu: <strong id="chip-datetime-text"></strong></span>
+              <span class="text-[10px] text-amber-400 underline font-semibold">Değiştir</span>
+            </button>
+          </div>
+
           <!-- ADIM 1: HİZMET & EKSTRA SEÇİMİ -->
           <div id="flow-step-1" class="space-y-6">
             <div>
               <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block mb-3">
                 1. Ana Hizmetinizi Seçin
               </label>
-              <div class="space-y-2.5">
+              <div class="space-y-2.5" role="radiogroup" aria-label="Ana Hizmet Seçenekleri">
                 {SERVICES.map(s => (
                   <button
                     type="button"
+                    role="radio"
+                    aria-checked="false"
                     data-service-id={s.id}
                     data-service-name={s.name}
                     data-service-price={s.price}
                     data-service-duration={s.duration}
-                    class="berber-service-btn w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-amber-500/40 text-left transition-all flex items-center justify-between cursor-pointer group"
-                    aria-pressed="false"
+                    class="berber-service-btn w-full min-h-[44px] p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-amber-500/40 text-left transition-all flex items-center justify-between cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     <div>
                       <span class="block text-sm font-bold text-white group-hover:text-amber-300 transition-colors">{s.name}</span>
@@ -826,6 +844,14 @@ const {
     var stickyPrice = document.getElementById('sticky-total-price');
     var stickyBtnCont = document.getElementById('sticky-btn-continue');
 
+    var chipsBar = document.getElementById('selection-chips-bar');
+    var chipService = document.getElementById('chip-service');
+    var chipServiceText = document.getElementById('chip-service-text');
+    var chipStaff = document.getElementById('chip-staff');
+    var chipStaffText = document.getElementById('chip-staff-text');
+    var chipDatetime = document.getElementById('chip-datetime');
+    var chipDatetimeText = document.getElementById('chip-datetime-text');
+
     function updateStepIndicator(step) {
       for (var i = 1; i <= 4; i++) {
         var ind = document.getElementById('step-indicator-' + i);
@@ -846,6 +872,66 @@ const {
         }
       }
     }
+
+    function updateSelectionChips(currentStep) {
+      if (!chipsBar) return;
+      if (currentStep === 1 || currentStep === 5) {
+        chipsBar.classList.add('hidden');
+        return;
+      }
+
+      var hasAny = false;
+      if (state.currentBooking.serviceName) {
+        chipService && chipService.classList.remove('hidden');
+        if (chipServiceText) chipServiceText.textContent = state.currentBooking.serviceName + ' (₺' + calculateTotal() + ')';
+        hasAny = true;
+      } else {
+        chipService && chipService.classList.add('hidden');
+      }
+
+      if (state.currentBooking.staffName) {
+        chipStaff && chipStaff.classList.remove('hidden');
+        if (chipStaffText) chipStaffText.textContent = state.currentBooking.staffName;
+        hasAny = true;
+      } else {
+        chipStaff && chipStaff.classList.add('hidden');
+      }
+
+      if (state.currentBooking.day && state.currentBooking.time) {
+        chipDatetime && chipDatetime.classList.remove('hidden');
+        if (chipDatetimeText) chipDatetimeText.textContent = state.currentBooking.day + ' ' + state.currentBooking.time;
+        hasAny = true;
+      } else {
+        chipDatetime && chipDatetime.classList.add('hidden');
+      }
+
+      if (hasAny) {
+        chipsBar.classList.remove('hidden');
+      } else {
+        chipsBar.classList.add('hidden');
+      }
+    }
+
+    function goToStep(n) {
+      flow1 && flow1.classList.add('hidden');
+      flow2 && flow2.classList.add('hidden');
+      flow3 && flow3.classList.add('hidden');
+      flow4 && flow4.classList.add('hidden');
+      flow5 && flow5.classList.add('hidden');
+
+      if (n === 1) flow1 && flow1.classList.remove('hidden');
+      else if (n === 2) flow2 && flow2.classList.remove('hidden');
+      else if (n === 3) flow3 && flow3.classList.remove('hidden');
+      else if (n === 4) flow4 && flow4.classList.remove('hidden');
+      else if (n === 5) flow5 && flow5.classList.remove('hidden');
+
+      updateStepIndicator(n);
+      updateSelectionChips(n);
+    }
+
+    chipService && chipService.addEventListener('click', function() { goToStep(1); });
+    chipStaff && chipStaff.addEventListener('click', function() { goToStep(2); });
+    chipDatetime && chipDatetime.addEventListener('click', function() { goToStep(3); });
 
     function calculateTotal() {
       var extraTotal = state.currentBooking.extras.reduce(function(acc, x) { return acc + x.price; }, 0);
@@ -871,10 +957,10 @@ const {
     document.querySelectorAll('.berber-service-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         document.querySelectorAll('.berber-service-btn').forEach(function(b) {
-          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-checked', 'false');
           b.classList.remove('border-amber-500', 'bg-amber-500/10');
         });
-        this.setAttribute('aria-pressed', 'true');
+        this.setAttribute('aria-checked', 'true');
         this.classList.add('border-amber-500', 'bg-amber-500/10');
 
         state.currentBooking.serviceId = this.dataset.serviceId;
@@ -904,27 +990,23 @@ const {
     });
 
     function gotoStep2() {
-      flow1.classList.add('hidden');
-      flow2.classList.remove('hidden');
-      updateStepIndicator(2);
+      goToStep(2);
     }
     btnGo2 && btnGo2.addEventListener('click', gotoStep2);
     stickyBtnCont && stickyBtnCont.addEventListener('click', gotoStep2);
 
     btnBack1 && btnBack1.addEventListener('click', function() {
-      flow2.classList.add('hidden');
-      flow1.classList.remove('hidden');
-      updateStepIndicator(1);
+      goToStep(1);
     });
 
     // ── ADIM 2: USTA SEÇİMİ ──
     document.querySelectorAll('.berber-staff-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         document.querySelectorAll('.berber-staff-btn').forEach(function(b) {
-          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-checked', 'false');
           b.classList.remove('border-amber-500', 'bg-amber-500/10');
         });
-        this.setAttribute('aria-pressed', 'true');
+        this.setAttribute('aria-checked', 'true');
         this.classList.add('border-amber-500', 'bg-amber-500/10');
 
         state.currentBooking.staffId = this.dataset.staffId;
@@ -934,15 +1016,11 @@ const {
     });
 
     btnGo3 && btnGo3.addEventListener('click', function() {
-      flow2.classList.add('hidden');
-      flow3.classList.remove('hidden');
-      updateStepIndicator(3);
+      goToStep(3);
     });
 
     btnBack2 && btnBack2.addEventListener('click', function() {
-      flow3.classList.add('hidden');
-      flow2.classList.remove('hidden');
-      updateStepIndicator(2);
+      goToStep(2);
     });
 
     // ── ADIM 3: GÜN & SAAT ──
@@ -1002,15 +1080,11 @@ const {
     });
 
     btnGo4 && btnGo4.addEventListener('click', function() {
-      flow3.classList.add('hidden');
-      flow4.classList.remove('hidden');
-      updateStepIndicator(4);
+      goToStep(4);
     });
 
     btnBack3 && btnBack3.addEventListener('click', function() {
-      flow4.classList.add('hidden');
-      flow3.classList.remove('hidden');
-      updateStepIndicator(3);
+      goToStep(3);
     });
 
     // ── ADIM 4: GÖNDER & ONAY ──

@@ -666,12 +666,9 @@ const {
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="yor-actions-container flex items-center gap-2">
               <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
-              </button>
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
-                Tamamlandı
               </button>
               <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
@@ -696,12 +693,9 @@ const {
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="yor-actions-container flex items-center gap-2">
               <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
-              </button>
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
-                Tamamlandı
               </button>
               <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
@@ -726,12 +720,9 @@ const {
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="yor-actions-container flex items-center gap-2">
               <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
-              </button>
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
-                Tamamlandı
               </button>
               <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
@@ -756,12 +747,9 @@ const {
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
-                Kargoya Ver
-              </button>
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
-                Tamamlandı
+            <div class="yor-actions-container flex items-center gap-2">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamla
               </button>
               <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
@@ -997,19 +985,13 @@ const {
             infoDiv.append(topRow, detailsRow);
 
             const actionsDiv = document.createElement('div');
-            actionsDiv.className = 'flex items-center gap-2';
+            actionsDiv.className = 'yor-actions-container flex items-center gap-2';
 
             const shipBtn = document.createElement('button');
             shipBtn.type = 'button';
             shipBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer';
             shipBtn.setAttribute('data-action', 'ship');
             shipBtn.textContent = 'Kargoya Ver';
-
-            const completeBtn = document.createElement('button');
-            completeBtn.type = 'button';
-            completeBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer';
-            completeBtn.setAttribute('data-action', 'complete');
-            completeBtn.textContent = 'Tamamlandı';
 
             const cancelBtn = document.createElement('button');
             cancelBtn.type = 'button';
@@ -1018,7 +1000,7 @@ const {
             cancelBtn.setAttribute('aria-label', 'Siparişi Sil');
             cancelBtn.textContent = 'Sil';
 
-            actionsDiv.append(shipBtn, completeBtn, cancelBtn);
+            actionsDiv.append(shipBtn, cancelBtn);
             newCard.append(infoDiv, actionsDiv);
             panelList.insertBefore(newCard, panelList.firstChild);
             attachActionListeners(newCard);
@@ -1049,13 +1031,14 @@ const {
         });
       }
 
-      // Panel Durum Butonları (Kargoya Ver, Tamamlandı, İptal)
+      // Panel Durum Butonları (Kargoya Ver, Tamamla, Sil)
       function attachActionListeners(container) {
         container.querySelectorAll('.yor-action-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const action = btn.getAttribute('data-action');
             const row = btn.closest('.yor-panel-row');
             const statusTag = row ? row.querySelector('.yor-status-tag') : null;
+            const actionsDiv = row ? row.querySelector('.yor-actions-container') : null;
 
             if (action === 'cancel') {
               if (row) row.remove();
@@ -1069,9 +1052,34 @@ const {
                 pendingCount--;
                 if (kpiPending) kpiPending.textContent = pendingCount;
               }
+              if (actionsDiv) {
+                actionsDiv.textContent = '';
+                const compBtn = document.createElement('button');
+                compBtn.type = 'button';
+                compBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer';
+                compBtn.setAttribute('data-action', 'complete');
+                compBtn.textContent = 'Tamamla';
+
+                const canBtn = document.createElement('button');
+                canBtn.type = 'button';
+                canBtn.className = 'yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer';
+                canBtn.setAttribute('data-action', 'cancel');
+                canBtn.setAttribute('aria-label', 'Siparişi Sil');
+                canBtn.textContent = 'Sil';
+
+                actionsDiv.append(compBtn, canBtn);
+                attachActionListeners(actionsDiv);
+              }
             } else if (action === 'complete' && statusTag) {
               statusTag.textContent = 'Tamamlandı';
               statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag';
+              if (actionsDiv) {
+                actionsDiv.textContent = '';
+                const span = document.createElement('span');
+                span.className = 'text-[11px] text-slate-500 font-medium px-2 py-1';
+                span.textContent = 'Teslim Edildi';
+                actionsDiv.appendChild(span);
+              }
             }
           });
         });

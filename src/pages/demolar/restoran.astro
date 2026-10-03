@@ -385,6 +385,22 @@ const {
         <!-- Form Kartı -->
         <div class="rounded-3xl border border-emerald-950/60 bg-slate-900/80 p-5 sm:p-8 shadow-2xl relative">
           
+          <!-- Seçim Özeti Çipleri (Adım 2-4 arası görünür, tıklandığında ilgili adıma geri götürür) -->
+          <div id="selection-chips-bar" class="hidden mb-6 pb-4 border-b border-emerald-950/60 flex flex-wrap gap-2 text-xs" aria-label="Aktif rezervasyon seçimleriniz">
+            <button type="button" id="chip-table" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-label="Seçilen masayı değiştir">
+              <span>Masa: <strong id="chip-table-text"></strong></span>
+              <span class="text-[10px] text-emerald-400 underline font-semibold">Değiştir</span>
+            </button>
+            <button type="button" id="chip-datetime" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-label="Seçilen tarihi ve saati değiştir">
+              <span>Tarih-Saat: <strong id="chip-datetime-text"></strong></span>
+              <span class="text-[10px] text-emerald-400 underline font-semibold">Değiştir</span>
+            </button>
+            <button type="button" id="chip-preorder" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/20 transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-label="Ön siparişleri değiştir">
+              <span>Ön Sipariş: <strong id="chip-preorder-text"></strong></span>
+              <span class="text-[10px] text-emerald-400 underline font-semibold">Değiştir</span>
+            </button>
+          </div>
+
           <!-- ADIM 1: MASA SEÇİMİ -->
           <div id="rest-flow-1" class="space-y-6">
             <div>
@@ -392,7 +408,7 @@ const {
                 1. Oturmak İstediğiniz Masayı Seçin
               </label>
               
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Masa Seçenekleri">
                 {['bahce', 'teras', 'salon'].map(areaKey => {
                   const areaTables = TABLES.filter(t => t.area === areaKey);
                   const title = areaKey === 'bahce' ? 'Bahçe (Açık Alan)' : areaKey === 'teras' ? 'Teras (Deniz Manzara)' : 'İç Salon (Taş Fırın)';
@@ -403,12 +419,14 @@ const {
                         {areaTables.map(t => (
                           <button
                             type="button"
+                            role="radio"
+                            aria-checked="false"
                             data-table-id={t.id}
                             data-table-name={t.name}
                             data-table-cap={t.cap}
                             data-table-area={t.areaName}
                             disabled={t.status === 'busy'}
-                            class={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${
+                            class={`w-full min-h-[44px] p-2.5 rounded-xl border text-left flex items-center justify-between text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                               t.status === 'busy'
                                 ? 'border-transparent bg-rose-950/20 text-slate-500 cursor-not-allowed'
                                 : 'border-white/8 bg-slate-950/40 hover:border-emerald-500/40 text-slate-200 cursor-pointer rest-table-flow-btn'
@@ -461,7 +479,7 @@ const {
                   <button
                     type="button"
                     data-time={t}
-                    class="rest-time-btn py-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-emerald-500/40 text-xs font-semibold text-slate-200 text-center transition-all cursor-pointer"
+                    class="rest-time-btn min-h-[44px] py-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-emerald-500/40 text-xs font-semibold text-slate-200 text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
                     {t}
                   </button>
@@ -860,6 +878,14 @@ const {
     var stickyDetails = document.getElementById('rest-sticky-details');
     var stickyBtnCont = document.getElementById('rest-sticky-btn-continue');
 
+    var chipsBar = document.getElementById('selection-chips-bar');
+    var chipTable = document.getElementById('chip-table');
+    var chipTableText = document.getElementById('chip-table-text');
+    var chipDatetime = document.getElementById('chip-datetime');
+    var chipDatetimeText = document.getElementById('chip-datetime-text');
+    var chipPreorder = document.getElementById('chip-preorder');
+    var chipPreorderText = document.getElementById('chip-preorder-text');
+
     function updateStepIndicator(step) {
       for (var i = 1; i <= 4; i++) {
         var ind = document.getElementById('rest-step-ind-' + i);
@@ -880,6 +906,66 @@ const {
         }
       }
     }
+
+    function updateSelectionChips(currentStep) {
+      if (!chipsBar) return;
+      if (currentStep === 1 || currentStep === 5) {
+        chipsBar.classList.add('hidden');
+        return;
+      }
+
+      var hasAny = false;
+      if (state.currentBooking.tableId) {
+        chipTable && chipTable.classList.remove('hidden');
+        if (chipTableText) chipTableText.textContent = state.currentBooking.tableName + ' (' + state.currentBooking.tableId + ')';
+        hasAny = true;
+      } else {
+        chipTable && chipTable.classList.add('hidden');
+      }
+
+      if (state.currentBooking.day && state.currentBooking.time) {
+        chipDatetime && chipDatetime.classList.remove('hidden');
+        if (chipDatetimeText) chipDatetimeText.textContent = state.currentBooking.day + ' ' + state.currentBooking.time;
+        hasAny = true;
+      } else {
+        chipDatetime && chipDatetime.classList.add('hidden');
+      }
+
+      if (state.currentBooking.preOrders && state.currentBooking.preOrders.length > 0) {
+        chipPreorder && chipPreorder.classList.remove('hidden');
+        if (chipPreorderText) chipPreorderText.textContent = state.currentBooking.preOrders.length + ' ürün';
+        hasAny = true;
+      } else {
+        chipPreorder && chipPreorder.classList.add('hidden');
+      }
+
+      if (hasAny) {
+        chipsBar.classList.remove('hidden');
+      } else {
+        chipsBar.classList.add('hidden');
+      }
+    }
+
+    function goToStep(n) {
+      flow1 && flow1.classList.add('hidden');
+      flow2 && flow2.classList.add('hidden');
+      flow3 && flow3.classList.add('hidden');
+      flow4 && flow4.classList.add('hidden');
+      flow5 && flow5.classList.add('hidden');
+
+      if (n === 1) flow1 && flow1.classList.remove('hidden');
+      else if (n === 2) flow2 && flow2.classList.remove('hidden');
+      else if (n === 3) flow3 && flow3.classList.remove('hidden');
+      else if (n === 4) flow4 && flow4.classList.remove('hidden');
+      else if (n === 5) flow5 && flow5.classList.remove('hidden');
+
+      updateStepIndicator(n);
+      updateSelectionChips(n);
+    }
+
+    chipTable && chipTable.addEventListener('click', function() { goToStep(1); });
+    chipDatetime && chipDatetime.addEventListener('click', function() { goToStep(2); });
+    chipPreorder && chipPreorder.addEventListener('click', function() { goToStep(3); });
 
     function selectTable(id, name, cap, area) {
       state.currentBooking.tableId = id;
@@ -906,8 +992,10 @@ const {
       // Butonları güncelle
       document.querySelectorAll('.rest-table-btn, .rest-table-flow-btn').forEach(function(b) {
         if (b.dataset.tableId === id) {
+          b.setAttribute('aria-checked', 'true');
           b.classList.add('border-emerald-500', 'bg-emerald-500/20');
         } else {
+          b.setAttribute('aria-checked', 'false');
           b.classList.remove('border-emerald-500', 'bg-emerald-500/20');
         }
       });
@@ -934,17 +1022,13 @@ const {
     });
 
     function gotoStep2() {
-      flow1.classList.add('hidden');
-      flow2.classList.remove('hidden');
-      updateStepIndicator(2);
+      goToStep(2);
     }
     btnGo2 && btnGo2.addEventListener('click', gotoStep2);
     stickyBtnCont && stickyBtnCont.addEventListener('click', gotoStep2);
 
     btnBack1 && btnBack1.addEventListener('click', function() {
-      flow2.classList.add('hidden');
-      flow1.classList.remove('hidden');
-      updateStepIndicator(1);
+      goToStep(1);
     });
 
     // ── ADIM 2: GÜN VE SAAT ──
@@ -1005,15 +1089,11 @@ const {
     });
 
     btnGo3 && btnGo3.addEventListener('click', function() {
-      flow2.classList.add('hidden');
-      flow3.classList.remove('hidden');
-      updateStepIndicator(3);
+      goToStep(3);
     });
 
     btnBack2 && btnBack2.addEventListener('click', function() {
-      flow3.classList.add('hidden');
-      flow2.classList.remove('hidden');
-      updateStepIndicator(2);
+      goToStep(2);
     });
 
     // ── ADIM 3: ÖN SİPARİŞ ──
@@ -1032,15 +1112,11 @@ const {
     });
 
     btnGo4 && btnGo4.addEventListener('click', function() {
-      flow3.classList.add('hidden');
-      flow4.classList.remove('hidden');
-      updateStepIndicator(4);
+      goToStep(4);
     });
 
     btnBack3 && btnBack3.addEventListener('click', function() {
-      flow4.classList.add('hidden');
-      flow3.classList.remove('hidden');
-      updateStepIndicator(3);
+      goToStep(3);
     });
 
     // ── ADIM 4: GÖNDER VE ONAY ──
@@ -1086,7 +1162,7 @@ const {
       }
 
       flow4.classList.add('hidden');
-      flow5.classList.remove('hidden');
+      goToStep(5);
       stickyBar && stickyBar.classList.add('hidden');
 
       document.dispatchEvent(new CustomEvent('demo:new-record'));
@@ -1120,9 +1196,7 @@ const {
       if (btnGo2) btnGo2.disabled = true;
       if (btnGo3) btnGo3.disabled = true;
 
-      flow5.classList.add('hidden');
-      flow1.classList.remove('hidden');
-      updateStepIndicator(1);
+      goToStep(1);
     });
 
     // ── .ICS TAKVİM DIŞA AKTARIMI ──
