@@ -1,59 +1,84 @@
 ---
 /**
  * Yöresel Ürünler Demo — "Yöre Sofrası Doğal Ürünler"
- * Faz 2: Gramaj/ebat seçimi, tek seferlik vs düzenli gönderim, sepet özeti, sipariş talebi ve panel senkronu
+ * Doğal Şarküteri & Yayla Lezzetleri E-Ticaret Demosu
  * Kurgusal işletme · veriler örnek · gerçek bilgi girmeyin
  */
 import DemoShell from '../../layouts/DemoShell.astro';
+import Icon from '../../components/Icon.astro';
+import ExampleTag from '../../components/ExampleTag.astro';
 
 const DEMO_ID = 'yoresel-urunler';
 const BUSINESS_NAME = 'Yöre Sofrası Doğal Ürünler';
-const BUSINESS_SLUG = 'yore-sofrasi';
 
 const PRODUCTS = [
   {
     id: 'yor-101',
     name: 'Eski Kars Kaşarı (Dinlenmiş)',
-    desc: 'Geleneksel şirden mayası ile yayla sütünden',
-    basePrice500: 240,
-    basePrice1000: 440,
-    basePriceBox: 1650, // 4 x 1000g koli
+    desc: 'Geleneksel şirden mayası ile yüksek rakımlı yayla sütünden en az 8 ay mahzende dinlendirilmiş.',
     badge: 'Çok Satan',
     code: 'YOR-101',
-    stock: 24
+    prices: {
+      '500g': 240,
+      '1000g': 440,
+      '4000g': 1650
+    },
+    weightOpts: [
+      { label: '500 gr', key: '500g', priceFormatted: '₺ 240' },
+      { label: '1000 gr', key: '1000g', priceFormatted: '₺ 440' },
+      { label: '4 kg Koli', key: '4000g', priceFormatted: '₺ 1.650' }
+    ]
   },
   {
     id: 'yor-102',
     name: 'Yayla Karakovan Süzme Balı',
-    desc: 'Yüksek rakım yayla çiçek florası saf bal',
-    basePrice500: 310,
-    basePrice1000: 580,
-    basePriceBox: 2180, // 4 x 1000g koli
+    desc: 'Doğu Anadolu yüksek yaylalarının zengin kır çiçekleri florasından, ilave şekersiz saf süzme bal.',
     badge: 'Saf Bal',
     code: 'YOR-102',
-    stock: 18
+    prices: {
+      '500g': 310,
+      '1000g': 580,
+      '4000g': 2180
+    },
+    weightOpts: [
+      { label: '500 gr', key: '500g', priceFormatted: '₺ 310' },
+      { label: '1000 gr', key: '1000g', priceFormatted: '₺ 580' },
+      { label: '4 kg Koli', key: '4000g', priceFormatted: '₺ 2.180' }
+    ]
   },
   {
     id: 'yor-103',
     name: 'Trabzon Yayla Tereyağı',
-    desc: 'Tuzsuz, taze yayla kremasından dövülmüş',
-    basePrice500: 220,
-    basePrice1000: 410,
-    basePriceBox: 1540, // 4 x 1000g koli
-    badge: 'Taze',
+    desc: 'Tuzsuz, yayıkta taze sütten dövülen geleneksel Karadeniz köy tereyağı.',
+    badge: 'Taze Yayık',
     code: 'YOR-103',
-    stock: 30
+    prices: {
+      '500g': 220,
+      '1000g': 410,
+      '4000g': 1540
+    },
+    weightOpts: [
+      { label: '500 gr', key: '500g', priceFormatted: '₺ 220' },
+      { label: '1000 gr', key: '1000g', priceFormatted: '₺ 410' },
+      { label: '4 kg Koli', key: '4000g', priceFormatted: '₺ 1.540' }
+    ]
   },
   {
     id: 'yor-104',
     name: 'Kemah Deri Tulum Peyniri',
-    desc: 'Özel deri basım, dinlendirilmiş yayla lezzeti',
-    basePrice500: 270,
-    basePrice1000: 490,
-    basePriceBox: 1840, // 4 x 1000g koli
-    badge: 'Zanaat',
+    desc: 'Yayla koyun ve keçi sütünden, doğal deriye basılarak soğuk mağaralarda olgunlaştırılmış.',
+    badge: 'Usta İşi',
     code: 'YOR-104',
-    stock: 15
+    prices: {
+      '500g': 270,
+      '1000g': 490,
+      '4000g': 1840
+    },
+    weightOpts: [
+      { label: '500 gr', key: '500g', priceFormatted: '₺ 270' },
+      { label: '1000 gr', key: '1000g', priceFormatted: '₺ 490' },
+      { label: '4 kg Koli', key: '4000g', priceFormatted: '₺ 1.840' }
+    ]
   }
 ];
 ---
@@ -63,648 +88,1013 @@ const PRODUCTS = [
   demoTitle={`${BUSINESS_NAME} | Yöresel & Doğal Gıda Demosu — Senin Markan`}
   demoDesc="Yöresel ürünler ve şarküteri üreticileri için gramaj seçimi, düzenli sipariş ve sepet akışı demo örneği. Kurgusal işletme — veriler örnektir."
   sectorName="Yöresel Ürünler & Gıda"
-  primaryColor="emerald"
-  features={['gramaj/ebat seçici', 'düzenli gönderim', 'sepet özeti', 'kanal ve ödeme seçenekleri', 'işletme paneli']}
+  themeColor="emerald"
+  features={['Gramaj ve ebat seçici', 'Tek seferlik vs düzenli gönderim (%10 indirim)', 'Sepet ve anlık sipariş motoru', 'Kanal ve ödeme seçenekleri', 'Canlı sipariş ve sevk paneli', 'Kurgusal işletme ve sıfır veri sızıntısı']}
   defaultChannels={['form-email']}
   defaultPayment="none"
 >
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- MÜŞTERİ GÖRÜNÜMÜ                                    -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="customer" id="yoresel-customer" class="pb-24 sm:pb-0">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 1. MÜŞTERİ VİTRİNİ & ETKİLEŞİM MOTORU                       -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="customer" id="yoresel-customer" class="pb-24 sm:pb-16 text-slate-100 bg-[#09110a]">
 
-    <!-- Header / Hero -->
-    <header class="border-b border-white/8 bg-gradient-to-b from-slate-900/80 to-[#080d1a] py-8 sm:py-12">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-          <span>🌿</span>
-          <span>DOĞAL ŞARKÜTERİ & YAYLA LEZZETLERİ</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          {BUSINESS_NAME}
-        </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-          Gramaj veya avantajlı koli seçiminizi yapın, tek seferlik veya düzenli gönderim avantajıyla sipariş talebinizi iletin.
-        </p>
-
-        <!-- Kapsam Çipleri -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Katalog & Sipariş: <strong class="text-emerald-400">Standart</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Kapıda / Havale / Online: <strong class="text-blue-400">İsteğe bağlı</strong>
-          </span>
-          <span class="rounded-full bg-slate-800/80 border border-white/10 px-3 py-1 text-slate-300">
-            Mobil Uygulama: <strong class="text-purple-400">Ayrı proje</strong>
-          </span>
+    <!-- A) İŞLETME HEADER (56px) -->
+    <header class="h-14 w-full bg-[#09110a]/90 border-b border-white/8 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-9 z-30">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <!-- Botanical Leaf / Harvest SVG -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 01-9-9c0-4.97 4.03-9 9-9 4.97 0 9 4.03 9 9 0 4.97-4.03 9-9 9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M12 12c-3-2-5-1-6 2M12 8c3-2 5-1 6 2" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-sm font-bold text-white tracking-wide block leading-none">{BUSINESS_NAME}</span>
+          <span class="text-[10px] text-emerald-400/80 font-medium tracking-wider uppercase">Doğal Yayla & Köy Şarküterisi</span>
         </div>
       </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300 font-medium">
+        <a href="#urunler" class="hover:text-emerald-400 transition-colors">Ürünler</a>
+        <a href="#soguk-zincir" class="hover:text-emerald-400 transition-colors">Soğuk Muhafaza</a>
+        <a href="#sepet-alani" class="hover:text-emerald-400 transition-colors">Sepetim</a>
+      </nav>
+
+      <a
+        href="#sepet-alani"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors shadow-sm"
+      >
+        <span>Sipariş Ver</span>
+        <Icon name="arrow-right" size={13} />
+      </a>
     </header>
 
-    <section class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
-
-      <!-- Soğuk Zincir Bilgilendirmesi (Kırmızı Çizgi: Derece/Saat/Garanti Sözü Yok) -->
-      <div class="mb-8 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 flex items-start gap-3 text-xs">
-        <span class="text-xl">📦</span>
-        <div>
-          <strong class="text-white block font-medium">Özenli Paketleme &amp; Soğuk Muhafaza Bilgisi</strong>
-          <p class="text-slate-300 mt-0.5 leading-relaxed">
-            Ürünlerimiz tazeliğini koruması amacıyla özel strafor kutu ve buz aküleri ile özenle paketlenir.
-          </p>
-        </div>
+    <!-- B) HERO BÖLÜMÜ (DOĞAL YAYLA & ŞARKÜTERİ HİSSİ) -->
+    <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#111f13] via-[#09110a] to-[#09110a]">
+      
+      <!-- Subtle Botanical Texture SVG -->
+      <div class="absolute inset-0 pointer-events-none opacity-15">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50%" cy="0" r="500" fill="url(#herb-glow)" />
+          <defs>
+            <radialGradient id="herb-glow" cx="50%" cy="0" r="100%">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#09110a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
       </div>
 
-      <!-- ADIM 1: Ürünler & Gramaj / Ebat Seçimi -->
-      <div id="step-products-section" class="mb-12">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">ADIM 1</span>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Yöresel Ürünler &amp; Gramaj Tercihi</h2>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        
+        <!-- Sol Metin Alanı -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Doğrudan Üreticiden Sofranıza</span>
           </div>
-          <span class="text-xs text-slate-400">4 Lezzet</span>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {PRODUCTS.map((prod) => (
-            <div
-              class="yor-card rounded-2xl border border-white/10 bg-slate-900/60 p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-all"
-              data-id={prod.id}
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-serif">
+            Yaylaların Saf Kokusu, <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-400 to-amber-200">
+              Geleneksel Doğal Lezzetler
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Katkısız yayla peynirleri, saf karakovan balı ve taze yayık tereyağını dilediğiniz gramaj veya avantajlı koli seçeneğiyle sepetinize ekleyin; tek seferlik veya düzenli abonelik indirimiyle siparişinizi verin.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#urunler"
+              class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/15 flex items-center gap-2"
             >
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                    {prod.badge}
-                  </span>
-                  <span class="text-[11px] text-slate-500 font-mono">Stok: {prod.stock} adet</span>
-                </div>
+              <span>Ürünleri İncele</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a
+              href="#soguk-zincir"
+              class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm transition-all"
+            >
+              Paketleme Bilgisi
+            </a>
+          </div>
 
-                <h3 class="text-base font-bold text-white">
-                  {prod.name}
-                </h3>
-                <p class="text-xs text-slate-400 mt-1">{prod.desc}</p>
-
-                <!-- Gramaj / Ebat Seçici -->
-                <div class="mt-4 space-y-1.5">
-                  <label class="block text-[11px] font-medium text-slate-300">Gramaj / Koli Seçimi:</label>
-                  <div class="grid grid-cols-3 gap-1.5 text-xs">
-                    <button
-                      type="button"
-                      class="yor-size-btn py-1.5 px-2 rounded-lg border border-white/10 bg-slate-950 text-slate-300 hover:border-emerald-500 hover:text-white transition-all text-center cursor-pointer"
-                      data-size="500g"
-                      data-price={prod.basePrice500}
-                    >
-                      500g
-                      <span class="block text-[10px] text-emerald-400 font-bold">{prod.basePrice500} ₺</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="yor-size-btn py-1.5 px-2 rounded-lg border border-emerald-500 bg-emerald-950/40 text-white font-semibold text-center cursor-pointer"
-                      data-size="1000g"
-                      data-price={prod.basePrice1000}
-                    >
-                      1.000g
-                      <span class="block text-[10px] text-emerald-400 font-bold">{prod.basePrice1000} ₺</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="yor-size-btn py-1.5 px-2 rounded-lg border border-white/10 bg-slate-950 text-slate-300 hover:border-emerald-500 hover:text-white transition-all text-center cursor-pointer"
-                      data-size="koli"
-                      data-price={prod.basePriceBox}
-                    >
-                      Koli (4kg)
-                      <span class="block text-[10px] text-emerald-400 font-bold">{prod.basePriceBox} ₺</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sepete Ekle Butonu -->
-              <div class="mt-5 pt-3 border-t border-white/8 flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] text-slate-500 block">Seçili Birim:</span>
-                  <strong class="yor-active-price text-base font-extrabold text-white">{prod.basePrice1000} ₺</strong>
-                </div>
-                <button
-                  type="button"
-                  class="yor-add-cart-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-all cursor-pointer flex items-center gap-1.5"
-                  data-id={prod.id}
-                  data-name={prod.name}
-                  data-price={prod.basePrice1000}
-                  data-size="1.000g"
-                >
-                  <span>+ Sepete Ekle</span>
-                </button>
-              </div>
+          <!-- Micro Stats -->
+          <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">%100</div>
+              <div class="text-[11px] text-slate-400">Doğal & Katkısız</div>
             </div>
-          ))}
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono">Buz Akülü</div>
+              <div class="text-[11px] text-slate-400">Soğuk Muhafaza</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">%10</div>
+              <div class="text-[11px] text-slate-400">Abonelik İndirimi</div>
+            </div>
+          </div>
         </div>
+
+        <!-- Sağ Vektör Şarküteri Görseli (Handcrafted Rustic SVG) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-[#132316] to-[#0a140c] p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/8 text-[11px]">
+              <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Taze Yayık & Şarküteri
+              </span>
+              <span class="text-slate-400">Kars & Trabzon</span>
+            </div>
+
+            <!-- Rustic Harvest Vector Illustration -->
+            <div class="py-6 flex items-center justify-center">
+              <svg class="w-56 h-44" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Wooden Board -->
+                <ellipse cx="110" cy="120" rx="90" ry="25" fill="#2d2217" stroke="#4a3725" stroke-width="2" />
+                
+                <!-- Cheese Wedge -->
+                <path d="M 60 110 L 95 65 L 140 85 L 125 125 Z" fill="#d4af37" stroke="#aa7c11" stroke-width="1.75" />
+                <!-- Cheese Holes -->
+                <circle cx="85" cy="95" r="4" fill="#aa7c11" opacity="0.4" />
+                <circle cx="105" cy="85" r="3" fill="#aa7c11" opacity="0.4" />
+                <circle cx="115" cy="105" r="5" fill="#aa7c11" opacity="0.4" />
+
+                <!-- Honey Jar -->
+                <rect x="135" y="80" width="35" height="40" rx="6" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="1.5" />
+                <!-- Honey Jar Lid & Cloth -->
+                <path d="M 130 80 Q 152 72 175 80 L 172 85 L 133 85 Z" fill="#b45309" stroke="#78350f" stroke-width="1" />
+                <line x1="133" y1="85" x2="172" y2="85" stroke="#f59e0b" stroke-width="1" />
+
+                <!-- Wheat Spikes -->
+                <path d="M 45 130 Q 55 80 40 40" stroke="#84cc16" stroke-width="1.5" fill="none" />
+                <path d="M 40 45 Q 45 42 42 35 Q 35 40 40 45 Z" fill="#84cc16" />
+                <path d="M 43 55 Q 50 52 48 45 Q 40 50 43 55 Z" fill="#84cc16" />
+                <path d="M 45 68 Q 53 66 52 58 Q 42 62 45 68 Z" fill="#84cc16" />
+              </svg>
+            </div>
+
+            <div class="mt-2 pt-3 border-t border-white/8 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Ürün: <strong>Eski Kars Kaşarı</strong></span>
+              <span class="text-emerald-400 font-mono font-bold">₺ 240 / 500g</span>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-      <!-- ADIM 2: Sipariş Modeli (Tek Seferlik vs Düzenli Gönderim) -->
-      <div id="step-model-section" class="mb-12 rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8 space-y-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">ADIM 2</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Sipariş Gönderim Tercihi</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            İhtiyacınıza göre tek seferlik satın alabilir veya periyodik düzenli gönderim avantajından faydalanabilirsiniz.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <label class="flex items-start gap-3 p-4 rounded-2xl border border-emerald-500/50 bg-emerald-950/20 cursor-pointer">
-            <input type="radio" name="yor-delivery-model" value="once" checked class="mt-0.5 text-emerald-600 focus:ring-0" />
-            <div>
-              <strong class="text-white block text-sm font-bold">Tek Seferlik Sipariş</strong>
-              <span class="text-slate-400 block mt-0.5">Sepetinizdeki ürünler tek bir kargoda hazırlanır.</span>
-              <span class="text-[10px] text-slate-500 block mt-1">Standart fiyatlandırma</span>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-4 rounded-2xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
-            <input type="radio" name="yor-delivery-model" value="regular" class="mt-0.5 text-emerald-600 focus:ring-0" />
-            <div>
-              <div class="flex items-center gap-2">
-                <strong class="text-white block text-sm font-bold">Düzenli Gönderim (Abonelik)</strong>
-                <span class="rounded bg-emerald-500/20 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
-                  %10 Örnek İndirim
-                </span>
-              </div>
-              <span class="text-slate-400 block mt-0.5">Her ay belirlediğiniz günde otomatik taze paketlenir.</span>
-              <span class="text-[10px] text-emerald-400 block mt-1">İstediğiniz zaman iptal edilebilir</span>
-            </div>
-          </label>
-        </div>
-      </div>
-
-      <!-- ADIM 3: Sepet Özeti & Sipariş Tamamlama -->
-      <div id="step-cart-section" class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">ADIM 3</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Sepet Özeti &amp; Sipariş Talebi</h2>
-          <p class="text-xs text-slate-400 mt-1">Seçtiğiniz ürünler ve sipariş özeti.</p>
-        </div>
-
-        <!-- Sepet Listesi -->
-        <div id="yor-cart-items-container" class="space-y-2 text-xs">
-          <!-- Varsayılan 1 ürün ekli başlat -->
-          <div class="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-slate-950">
-            <div>
-              <strong class="text-white block">Eski Kars Kaşarı (Dinlenmiş)</strong>
-              <span class="text-[11px] text-slate-400">1.000g Paket</span>
-            </div>
-            <div class="text-right">
-              <span class="font-bold text-white">440 ₺</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hesaplama Özeti -->
-        <div class="p-4 rounded-2xl border border-white/8 bg-slate-950 space-y-2 text-xs">
-          <div class="flex justify-between text-slate-400">
-            <span>Ara Toplam:</span>
-            <span id="yor-cart-subtotal" class="text-white font-medium">440 ₺</span>
-          </div>
-          <div class="flex justify-between text-slate-400" id="yor-discount-row">
-            <span>Düzenli Gönderim İndirimi (%10):</span>
-            <span id="yor-cart-discount" class="text-emerald-400 font-medium">0 ₺</span>
-          </div>
-          <div class="pt-2 border-t border-white/10 flex justify-between text-sm font-bold text-white">
-            <span>Genel Toplam:</span>
-            <span id="yor-cart-grandtotal" class="text-emerald-300 font-extrabold text-base">440 ₺</span>
-          </div>
-        </div>
-
-        <!-- Kanal & Ödeme Seçenekleri -->
-        <div class="space-y-4 pt-2 border-t border-white/8">
-          <div>
-            <label class="block text-xs text-slate-300 font-medium mb-1.5">Sipariş Talebini İletme Kanalı</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <label class="flex items-center justify-between p-3 rounded-xl border border-emerald-500/50 bg-emerald-950/20 cursor-pointer">
-                <div class="flex items-center gap-2">
-                  <input type="radio" name="yor-channel" value="form-email" checked class="text-emerald-600 focus:ring-0" />
-                  <div>
-                    <strong class="text-white block">Sipariş Formu + E-posta</strong>
-                    <span class="text-[10px] text-slate-400">Panele ve maile anında düşer</span>
-                  </div>
-                </div>
-                <span class="text-[10px] text-emerald-400 font-semibold">Standart</span>
-              </label>
-
-              <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
-                <div class="flex items-center gap-2">
-                  <input type="radio" name="yor-channel" value="whatsapp" class="text-emerald-600 focus:ring-0" />
-                  <div>
-                    <strong class="text-white block">WhatsApp'a Yönlendirme</strong>
-                    <span class="text-[10px] text-slate-400">Sepet dökümü hazır mesaj olarak</span>
-                  </div>
-                </div>
-                <span class="text-[10px] text-blue-400 font-semibold">İsteğe bağlı</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Ödeme Yöntemi Tercihi -->
-          <div>
-            <label class="block text-xs text-slate-300 font-medium mb-1.5">Ödeme Yöntemi Tercihi (İsteğe Bağlı)</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                <input type="radio" name="yor-pay" value="door" checked class="text-emerald-600 focus:ring-0" />
-                <div>
-                  <span class="text-white font-medium block">Kapıda Ödeme</span>
-                  <span class="text-[10px] text-slate-400">Nakit / Kart</span>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                <input type="radio" name="yor-pay" value="wire" class="text-emerald-600 focus:ring-0" />
-                <div>
-                  <span class="text-white font-medium block">Havale / EFT</span>
-                  <span class="text-[10px] text-slate-400">Banka hesap bilgisi</span>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                <input type="radio" name="yor-pay" value="online" class="text-emerald-600 focus:ring-0" />
-                <div>
-                  <span class="text-white font-medium block">Online Ödeme</span>
-                  <span class="text-[10px] text-slate-400">Tek sağlayıcı (Örnek)</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Müşteri Bilgileri (Örnek Form) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label for="yor-name" class="block text-slate-300 mb-1 font-medium">Teslim Alacak Kişi (Örnek)</label>
-              <input
-                id="yor-name"
-                type="text"
-                value="Zeynep Kaya"
-                class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-emerald-500/50 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label for="yor-city" class="block text-slate-300 mb-1 font-medium">Teslimat İli / İlçe (Örnek)</label>
-              <input
-                id="yor-city"
-                type="text"
-                value="Kadıköy, İstanbul"
-                class="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-emerald-500/50 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <!-- Onayla Butonu -->
-          <button
-            type="button"
-            id="yor-submit-btn"
-            class="w-full rounded-xl bg-emerald-600 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-900/30 hover:bg-emerald-500 transition-all cursor-pointer flex items-center justify-center gap-2"
-          >
-            <span>Sipariş Talebini Oluştur (Örnek)</span>
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-
     </section>
 
-    <!-- ONAY MODAL / EKRANI -->
-    <div
-      id="yor-success-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-    >
-      <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-slate-900 p-6 sm:p-8 text-center shadow-2xl">
-        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-          ✓
+    <!-- C) SOĞUK MUHAFAZA BİLGİLENDİRMESİ -->
+    <section id="soguk-zincir" class="py-8 px-4 sm:px-8 border-b border-white/6 bg-[#0d170f]">
+      <div class="max-w-4xl mx-auto rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-5 flex flex-col sm:flex-row items-center gap-4 text-xs">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+          <!-- Cold Chain Package Box SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
         </div>
-        <h2 class="text-xl font-bold text-white">Sipariş Talebiniz Alındı!</h2>
-        <p class="mt-1.5 text-xs text-slate-300">
-          Sipariş kurgusal şarküteri paneline kaydedildi ve stok durumu güncellendi.
+        <div class="space-y-1 text-center sm:text-left">
+          <strong class="text-white text-sm block">Özenli Paketleme & Soğuk Muhafaza Güvencesi</strong>
+          <p class="text-slate-300 leading-relaxed">
+            Süt ve şarküteri ürünlerimiz tazeliğini koruması amacıyla kalınlaştırılmış özel strafor kutu ve gıdaya uygun buz aküleri ile sevk edilir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D) ÜRÜNLER & GRAMAJ SEÇİCİ -->
+    <section id="urunler" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+      <div class="max-w-6xl mx-auto space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Doğal Lezzetler</span>
+              <ExampleTag text="Örnek Fiyatlar" />
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif mt-1">Yöresel Ürünler & Gramaj Seçimi</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Dilediğiniz gramajı işaretleyip sepetinize ekleyin; sipariş motoru anında güncellenir.</p>
+          </div>
+          <span class="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            4 Geleneksel Ürün
+          </span>
+        </div>
+
+        <!-- Ürün Kartları Izgarası -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PRODUCTS.map((prod) => (
+            <article
+              class="yor-product-card rounded-3xl border border-white/10 bg-slate-900/70 hover:border-emerald-500/40 transition-all p-6 flex flex-col justify-between space-y-5"
+              data-id={prod.id}
+              data-name={prod.name}
+              data-base-price={prod.prices['500g']}
+            >
+              <div class="space-y-4">
+                
+                <!-- Üst Etiketler -->
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+                    {prod.badge}
+                  </span>
+                  <span class="text-xs font-mono text-slate-500">{prod.code}</span>
+                </div>
+
+                <!-- Başlık & Açıklama -->
+                <div>
+                  <h3 class="text-xl font-bold text-white font-serif">{prod.name}</h3>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">{prod.desc}</p>
+                </div>
+
+                <!-- Gramaj / Ebat Seçici Butonları -->
+                <div class="space-y-2 pt-2 border-t border-white/8">
+                  <label class="block text-[11px] font-semibold text-slate-400">Gramaj / Koli Tercihi:</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    {prod.weightOpts.map((w, idx) => (
+                      <button
+                        type="button"
+                        class={`yor-weight-btn py-2 px-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                          idx === 0
+                            ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold'
+                            : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30'
+                        }`}
+                        data-weight-key={w.key}
+                        data-weight-label={w.label}
+                        data-price={prod.prices[w.key as '500g' | '1000g' | '4000g']}
+                      >
+                        <span class="block text-[11px] text-slate-300">{w.label}</span>
+                        <strong class="block text-xs font-mono text-emerald-400 mt-0.5">{w.priceFormatted}</strong>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Alt Çubuk: Seçili Fiyat & Sepete Ekle -->
+              <div class="pt-4 border-t border-white/8 flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Seçilen Tutar</span>
+                  <div class="yor-card-price text-2xl font-extrabold text-emerald-400 font-mono tracking-tight">
+                    ₺ {prod.prices['500g']}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="yor-add-to-cart-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                  data-prod-id={prod.id}
+                  data-prod-name={prod.name}
+                  data-initial-price={prod.prices['500g']}
+                >
+                  <Icon name="plus" size={14} />
+                  <span>Sepete Ekle</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- E) SEPET & SİPARİŞ MOTORU -->
+    <section id="sepet-alani" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#09110a] via-[#101b12] to-[#09110a]">
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sipariş Akışı</span>
+            <ExampleTag text="Örnek Akış" />
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif">Sepetim ve Gönderim Tercihi</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Seçtiğiniz ürünleri inceleyin; dilerseniz düzenli gönderim avantajından faydalanın.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Sol: Sepet Ürünleri & Gönderim Tipi -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Sepet Kartı -->
+            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-white/8">
+                <h3 class="text-sm font-bold text-white font-serif">Sepetteki Ürünler</h3>
+                <span id="yor-cart-count-badge" class="text-xs font-mono text-emerald-400 font-semibold">1 Kalem</span>
+              </div>
+
+              <!-- Sepet Listesi -->
+              <div id="yor-cart-items-list" class="space-y-3">
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/6 flex items-center justify-between gap-3 text-xs">
+                  <div>
+                    <strong class="text-white block">Eski Kars Kaşarı (Dinlenmiş)</strong>
+                    <span class="text-[11px] text-slate-400">500 gr • 1 Adet</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-mono text-emerald-400 font-bold text-sm block">₺ 240</span>
+                    <span class="text-[10px] text-slate-500">Taze Paket</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gönderim Modeli Seçici (Abonelik vs Tek Seferlik) -->
+              <div class="pt-4 border-t border-white/8 space-y-3">
+                <label class="block text-xs font-semibold text-slate-300">Gönderim Modeli</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  
+                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-emerald-500 bg-emerald-500/10 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="yor-delivery-model" value="once" checked class="accent-emerald-500" />
+                      <div>
+                        <strong class="text-white block">Tek Seferlik Sipariş</strong>
+                        <span class="text-[10px] text-slate-400">Hemen hazırlandığında sevk</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="yor-delivery-model" value="sub" class="accent-emerald-500" />
+                      <div>
+                        <strong class="text-amber-300 block">Düzenli Yayla Paketi</strong>
+                        <span class="text-[10px] text-slate-400">Aylık düzenli gönderim</span>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      %10 İndirim
+                    </span>
+                  </label>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Ödeme & İletişim Tercihleri -->
+            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-4 text-xs">
+              <h3 class="text-sm font-bold text-white font-serif">Teslimat & Bildirim Tercihi</h3>
+
+              <!-- Kanal Tercihi -->
+              <div class="space-y-2">
+                <label class="block text-slate-300 font-semibold">Sipariş Bilgilendirme Kanalı</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="yor-channel" value="form-email" checked class="accent-emerald-500" />
+                      <div>
+                        <strong class="text-white block">E-posta + Panel</strong>
+                        <span class="text-[10px] text-slate-400">Şarküteri paneline anında düşer</span>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold text-emerald-400">Standart</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="yor-channel" value="whatsapp" class="accent-emerald-500" />
+                      <div>
+                        <strong class="text-white block">WhatsApp Bildirimi</strong>
+                        <span class="text-[10px] text-slate-400">Kargo takip linki ile</span>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold text-amber-400">İsteğe Bağlı</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Ödeme Yöntemi Tercihi (Kart Girişi Yok!) -->
+              <div class="space-y-2 pt-2">
+                <label class="block text-slate-300 font-semibold">Ödeme Seçeneği (Örnek Tercih)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="door" checked class="accent-emerald-500" />
+                    <div>
+                      <strong class="text-white block">Kapıda Ödeme</strong>
+                      <span class="text-[10px] text-slate-400">Nakit / POS</span>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="eft" class="accent-emerald-500" />
+                    <div>
+                      <strong class="text-white block">Havale / EFT</strong>
+                      <span class="text-[10px] text-slate-400">Banka IBAN</span>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="online" class="accent-emerald-500" />
+                    <div>
+                      <strong class="text-white block">Online Ödeme</strong>
+                      <span class="text-[10px] text-slate-400">Örnek Gösterge</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Müşteri Bilgileri Formu -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad (Örnek)</label>
+                  <input
+                    type="text"
+                    id="yor-input-name"
+                    value="Banu Yılmaz"
+                    class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Teslimat Şehri (Örnek)</label>
+                  <input
+                    type="text"
+                    id="yor-input-city"
+                    value="Beşiktaş / İstanbul"
+                    class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"
+                  />
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Sağ: Tutar Özeti & Siparişi Tamamla -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-5 sticky top-28">
+              <h3 class="text-sm font-bold text-white font-serif">Sipariş Özeti</h3>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-slate-400">
+                  <span>Ürünler Ara Toplamı:</span>
+                  <span id="yor-subtotal-text" class="font-mono text-white">₺ 240</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Soğuk Muhafaza & Sevk:</span>
+                  <span class="font-mono text-emerald-400 font-semibold">Ücretsiz (Örnek)</span>
+                </div>
+                <div id="yor-discount-row" class="hidden flex justify-between text-amber-400 font-semibold">
+                  <span>Düzenli Paket İndirimi (%10):</span>
+                  <span id="yor-discount-text" class="font-mono">-₺ 24</span>
+                </div>
+                <div class="pt-3 border-t border-white/8 flex justify-between items-baseline">
+                  <span class="text-sm font-bold text-white">Toplam Tutar:</span>
+                  <span id="yor-total-text" class="text-2xl font-extrabold text-emerald-400 font-mono">₺ 240</span>
+                </div>
+              </div>
+
+              <!-- Gönder Butonu -->
+              <button
+                type="button"
+                id="yor-submit-order-btn"
+                class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Sipariş Talebini Gönder</span>
+                <Icon name="arrow-right" size={15} />
+              </button>
+
+              <span class="text-[11px] text-slate-500 text-center block">
+                * Bu sipariş kurgusal şarküteri demosu içindir; gerçek ödeme tahsil edilmez.
+              </span>
+
+              <!-- Onay / Başarı Kutusu -->
+              <div id="yor-success-box" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Sipariş Talebiniz Alındı!</h4>
+                    <p class="text-xs text-slate-300">Şarküteri yönetim paneline eklendi.</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-black/40 border border-white/8 text-xs space-y-1.5">
+                  <div class="flex justify-between text-slate-400">
+                    <span>Sipariş Kodu:</span>
+                    <strong id="yor-res-code" class="text-amber-400 font-mono">YR-319</strong>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>Teslim Alacak:</span>
+                    <strong id="yor-res-name" class="text-white">Banu Yılmaz</strong>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>Model:</span>
+                    <strong id="yor-res-model" class="text-emerald-300">Tek Seferlik</strong>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    id="yor-btn-to-panel"
+                    class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer text-center"
+                  >
+                    Şarküteri Paneline Git →
+                  </button>
+                  <button
+                    type="button"
+                    id="yor-btn-reset-cart"
+                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors cursor-pointer"
+                  >
+                    Yeni Sipariş
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- F) KURGUSAL İŞLETME FOOTER & CTA BANDI -->
+    <footer class="py-12 px-4 sm:px-8 bg-black/60 text-center space-y-6">
+      <div class="max-w-xl mx-auto space-y-2">
+        <p class="text-xs text-slate-400">
+          {BUSINESS_NAME} — Kurgusal Şarküteri Demosu · Gerçek sipariş veya ödeme alınmaz.
         </p>
+      </div>
 
-        <div class="mt-4 p-4 rounded-2xl border border-white/10 bg-slate-950/70 text-left text-xs space-y-2">
-          <div class="flex justify-between text-slate-400">
-            <span>Sipariş Modeli:</span>
-            <strong id="yor-res-model" class="text-white">Tek Seferlik</strong>
-          </div>
-          <div class="flex justify-between text-slate-400">
-            <span>Ödeme Tercihi:</span>
-            <strong id="yor-res-pay" class="text-emerald-400">Kapıda Ödeme</strong>
-          </div>
-          <div class="flex justify-between text-slate-400">
-            <span>Toplam Tutar:</span>
-            <strong id="yor-res-total" class="text-white">440 ₺</strong>
-          </div>
-        </div>
-
-        <div class="mt-6 flex flex-col gap-2.5">
-          <button
-            type="button"
-            id="yor-switch-panel-btn"
-            class="w-full rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer"
+      <div class="p-6 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-emerald-400/5 to-transparent max-w-2xl mx-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white font-serif">Bu e-ticaret ve sipariş sistemini üretici markanıza kuralım</h3>
+        <p class="text-xs text-slate-300">
+          Ürün gramaj seçenekleriniz, düzenli sipariş altyapınız ve sevk yönetim panelinizle müşterilerinize ulaşın.
+        </p>
+        <div class="pt-2">
+          <a
+            href="/teklif"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors"
           >
-            İşletme Paneline Geçip Siparişi Gör →
-          </button>
-          <button
-            type="button"
-            id="yor-close-modal-btn"
-            class="text-xs text-slate-400 hover:text-white mt-1"
-          >
-            Kapat
-          </button>
+            <span>Yöresel Ürünler İçin Teklif Al</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
         </div>
       </div>
-    </div>
+    </footer>
 
   </div>
 
-  <!-- ═══════════════════════════════════════════════════ -->
-  <!-- İŞLETME PANELİ GÖRÜNÜMÜ                             -->
-  <!-- ═══════════════════════════════════════════════════ -->
-  <div slot="panel" id="yoresel-panel" class="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 2. İŞLETME YÖNETİM PANELİ (DOLU AÇILIR)                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div slot="panel" id="yoresel-panel-flow" class="w-full flex-1 bg-[#09110a] text-slate-100 p-4 sm:p-8 pb-28 sm:pb-12 space-y-6">
+    <div class="max-w-5xl mx-auto space-y-6">
 
-    <!-- Panel Başlık -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">ÖRNEK SİPARİŞ &amp; STOK PANELİ</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">{BUSINESS_NAME}</h2>
+      <!-- Panel Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h2 class="text-lg font-bold text-white font-serif">Yöre Sofrası Sipariş & Sevk Paneli</h2>
+            <ExampleTag text="Örnek Kayıtlar" />
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">{BUSINESS_NAME} gelen şarküteri siparişleri ve soğuk sevk çizelgesi</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Sevk Saatleri: 10:00 - 17:00</span>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Sipariş &amp; Stok Canlı Senkron
-        </span>
+
+      <!-- KPI Sayaç Kartları -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Sipariş</span>
+          <div class="flex items-baseline gap-2">
+            <span id="yor-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
+            <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Hazırlık</span>
+          <div class="flex items-baseline gap-2">
+            <span id="yor-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
+            <span class="text-[10px] text-slate-400">sipariş</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+          <span class="text-[11px] text-slate-400 font-medium">Sevk Edilen Ağırlık</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-white font-mono">18.5 kg</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-2">
+          <div class="flex justify-between items-center text-[11px] gap-2">
+            <span class="text-slate-400 font-medium">Soğuk Muhafaza Hazır</span>
+            <span class="text-emerald-400 font-bold font-mono whitespace-nowrap shrink-0">%92</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 w-[92%]"></div>
+          </div>
+        </div>
       </div>
+
+      <!-- Sipariş Çizelgesi & Talep Listesi -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-white/8 gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white font-serif">Gelen Şarküteri Siparişleri</h3>
+            <span class="text-[11px] text-slate-400">Müşteri arayüzünden oluşturulan siparişler canlı olarak listelenir</span>
+          </div>
+          <span class="text-xs text-emerald-400 font-semibold font-mono whitespace-nowrap shrink-0" id="yor-total-badge">4 Sipariş</span>
+        </div>
+
+        <!-- Kayıt Listesi Container -->
+        <div id="yor-panel-list" class="space-y-3">
+          <!-- Örnek Sipariş 1 -->
+          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Sevim Gürbüz</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YR-105)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag">Hazırlandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-emerald-300">2x Eski Kars Kaşarı (1000g) + 1x Karakovan Balı</span>
+                <span>•</span>
+                <span>Kadıköy / İstanbul</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 1.460</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+                Kargoya Ver
+              </button>
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Sipariş 2 -->
+          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Tahsin Polat</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YR-106)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold yor-status-tag">Bekliyor</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-emerald-300">1x Yayla Tereyağı (500g) + 1x Tulum Peyniri</span>
+                <span>•</span>
+                <span>Çankaya / Ankara</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 490</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+                Kargoya Ver
+              </button>
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Sipariş 3 -->
+          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Melike Dağ</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YR-107)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag">Hazırlandı</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-emerald-300">1x Avantaj Kolisi (4kg Kaşar) · Düzenli Paket</span>
+                <span>•</span>
+                <span>Karşıyaka / İzmir</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 1.485</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+                Kargoya Ver
+              </button>
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Örnek Sipariş 4 -->
+          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <strong class="text-white text-sm">Orhan Veli</strong>
+                <span class="text-[10px] font-mono text-slate-400">(YR-108)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold yor-status-tag">Kargoda</span>
+              </div>
+              <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                <span class="text-emerald-300">2x Karakovan Balı (1000g)</span>
+                <span>•</span>
+                <span>Nilüfer / Bursa</span>
+                <span>•</span>
+                <span class="font-mono text-white">₺ 1.160</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+                Kargoya Ver
+              </button>
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                Tamamlandı
+              </button>
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
-
-    <!-- Metrik Kartları -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Bugünkü Sipariş</span>
-        <div class="text-2xl font-extrabold text-white mt-1" id="pnl-yor-order-count">6</div>
-        <span class="text-[10px] text-emerald-400">4 kargoya hazır</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Abonelik (Düzenli)</span>
-        <div class="text-2xl font-extrabold text-emerald-400 mt-1">9</div>
-        <span class="text-[10px] text-slate-400">Aylık gönderim</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Kritik Stok Uyarısı</span>
-        <div class="text-2xl font-extrabold text-amber-300 mt-1">1</div>
-        <span class="text-[10px] text-slate-400">Kemah Tulum (15 adet)</span>
-      </div>
-      <div class="rounded-2xl border border-white/8 bg-slate-900/60 p-4">
-        <span class="text-[11px] text-slate-400 block">Günlük Ciro (Örnek)</span>
-        <div class="text-2xl font-extrabold text-white mt-1">4.820 ₺</div>
-        <span class="text-[10px] text-emerald-400">Tahmini ciro</span>
-      </div>
-    </div>
-
-    <!-- Gelen Siparişler Tablosu -->
-    <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden">
-      <div class="p-4 border-b border-white/8 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Gelen Siparişler</h3>
-        <span class="text-[10px] text-slate-400">Müşteri siparişi anında buraya yansır</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950/70 text-slate-400 border-b border-white/5">
-            <tr>
-              <th class="py-2.5 px-4 font-semibold">Müşteri</th>
-              <th class="py-2.5 px-4 font-semibold">Ürünler</th>
-              <th class="py-2.5 px-4 font-semibold">Tutar</th>
-              <th class="py-2.5 px-4 font-semibold">Model</th>
-              <th class="py-2.5 px-4 font-semibold">Ödeme</th>
-              <th class="py-2.5 px-4 font-semibold">Durum</th>
-              <th class="py-2.5 px-4 font-semibold text-right">Eylem</th>
-            </tr>
-          </thead>
-          <tbody id="pnl-yor-tbody" class="divide-y divide-white/5 text-slate-200">
-            <!-- Dinamik doldurulur -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
 
-</DemoShell>
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 3. İSTEMCİ SCRIPTLERİ (CANLI ETKİLEŞİM & SENKRONİZASYON)    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <script is:inline>
+    (function initYoreselDemo() {
+      // 1. Gramaj Butonları ve Fiyat Güncellemesi
+      const productCards = document.querySelectorAll('.yor-product-card');
 
-<!-- İstemci Tarafı Dinamik Mantık -->
-<script>
-  // @ts-nocheck
-  document.addEventListener('DOMContentLoaded', () => {
+      productCards.forEach(card => {
+        const weightBtns = card.querySelectorAll('.yor-weight-btn');
+        const priceDisplay = card.querySelector('.yor-card-price');
+        const addBtn = card.querySelector('.yor-add-to-cart-btn');
 
-    let cart = [
-      { id: 'yor-101', name: 'Eski Kars Kaşarı (Dinlenmiş)', size: '1.000g', price: 440 }
-    ];
+        weightBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            weightBtns.forEach(b => {
+              b.classList.remove('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300', 'font-bold');
+              b.classList.add('border-white/10', 'bg-slate-950', 'text-slate-300');
+            });
+            btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300', 'font-bold');
+            btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
 
-    let deliveryModel = 'once'; // 'once' | 'regular'
-    let paymentMethod = 'door';
+            const price = btn.getAttribute('data-price');
+            const weightLabel = btn.getAttribute('data-weight-label');
 
-    // 1. Gramaj butonları seçimi
-    const cards = document.querySelectorAll('.yor-card');
-    cards.forEach(card => {
-      const sizeBtns = card.querySelectorAll('.yor-size-btn');
-      const priceDisplay = card.querySelector('.yor-active-price');
-      const addBtn = card.querySelector('.yor-add-cart-btn');
-
-      sizeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          sizeBtns.forEach(b => {
-            b.classList.remove('border-emerald-500', 'bg-emerald-950/40', 'text-white', 'font-semibold');
-            b.classList.add('border-white/10', 'bg-slate-950', 'text-slate-300');
+            if (priceDisplay) priceDisplay.textContent = '₺ ' + Number(price).toLocaleString('tr-TR');
+            if (addBtn) {
+              addBtn.setAttribute('data-selected-price', price);
+              addBtn.setAttribute('data-selected-weight', weightLabel);
+            }
           });
-
-          btn.classList.add('border-emerald-500', 'bg-emerald-950/40', 'text-white', 'font-semibold');
-          btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
-
-          const size = btn.getAttribute('data-size');
-          const price = parseInt(btn.getAttribute('data-price') || '0', 10);
-
-          if (priceDisplay) priceDisplay.textContent = `${price} ₺`;
-          if (addBtn) {
-            addBtn.setAttribute('data-size', size);
-            addBtn.setAttribute('data-price', String(price));
-          }
         });
       });
 
-      // Sepete Ekle
-      addBtn?.addEventListener('click', () => {
-        const id = addBtn.getAttribute('data-id');
-        const name = addBtn.getAttribute('data-name');
-        const size = addBtn.getAttribute('data-size');
-        const price = parseInt(addBtn.getAttribute('data-price') || '0', 10);
+      // 2. Sepet Yönetimi
+      let cartItems = [
+        { name: 'Eski Kars Kaşarı (Dinlenmiş)', weight: '500 gr', price: 240 }
+      ];
 
-        cart.push({ id, name, size, price });
-        renderCart();
-      });
-    });
+      const cartList = document.getElementById('yor-cart-items-list');
+      const cartBadge = document.getElementById('yor-cart-count-badge');
+      const subtotalText = document.getElementById('yor-subtotal-text');
+      const discountRow = document.getElementById('yor-discount-row');
+      const discountText = document.getElementById('yor-discount-text');
+      const totalText = document.getElementById('yor-total-text');
 
-    // 2. Sipariş Modeli (Tek Seferlik vs Düzenli)
-    const modelRadios = document.querySelectorAll('input[name="yor-delivery-model"]');
-    modelRadios.forEach(r => {
-      r.addEventListener('change', () => {
-        deliveryModel = (document.querySelector('input[name="yor-delivery-model"]:checked') as HTMLInputElement).value;
-        renderCart();
-      });
-    });
+      let isSubscription = false;
 
-    // 3. Sepet Render & Matematik
-    function renderCart() {
-      const container = document.getElementById('yor-cart-items-container');
-      const subtotalEl = document.getElementById('yor-cart-subtotal');
-      const discountEl = document.getElementById('yor-cart-discount');
-      const grandtotalEl = document.getElementById('yor-cart-grandtotal');
+      function renderCart() {
+        if (!cartList) return;
+        cartList.innerHTML = '';
 
-      if (!container) return;
+        let subtotal = 0;
+        cartItems.forEach((item, idx) => {
+          subtotal += item.price;
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-black/40 border border-white/6 flex items-center justify-between gap-3 text-xs';
+          row.innerHTML = `
+            <div>
+              <strong class="text-white block">${item.name}</strong>
+              <span class="text-[11px] text-slate-400">${item.weight} • 1 Adet</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-emerald-400 font-bold text-sm">₺ ${item.price.toLocaleString('tr-TR')}</span>
+              <button type="button" class="yor-del-item text-slate-500 hover:text-rose-400 transition-colors p-1" data-idx="${idx}" title="Kaldır">✕</button>
+            </div>
+          `;
+          cartList.appendChild(row);
+        });
 
-      if (cart.length === 0) {
-        container.innerHTML = '<div class="p-3 text-center text-slate-500">Sepetiniz boş.</div>';
-        if (subtotalEl) subtotalEl.textContent = '0 ₺';
-        if (discountEl) discountEl.textContent = '0 ₺';
-        if (grandtotalEl) grandtotalEl.textContent = '0 ₺';
-        return;
+        // Silme dinleyicileri
+        cartList.querySelectorAll('.yor-del-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            cartItems.splice(idx, 1);
+            renderCart();
+          });
+        });
+
+        if (cartBadge) cartBadge.textContent = `${cartItems.length} Kalem`;
+        if (subtotalText) subtotalText.textContent = '₺ ' + subtotal.toLocaleString('tr-TR');
+
+        let discount = 0;
+        if (isSubscription && subtotal > 0) {
+          discount = Math.round(subtotal * 0.10);
+          if (discountRow) discountRow.classList.remove('hidden');
+          if (discountText) discountText.textContent = '-₺ ' + discount.toLocaleString('tr-TR');
+        } else {
+          if (discountRow) discountRow.classList.add('hidden');
+        }
+
+        const grandTotal = Math.max(0, subtotal - discount);
+        if (totalText) totalText.textContent = '₺ ' + grandTotal.toLocaleString('tr-TR');
       }
 
-      container.innerHTML = cart.map((item, idx) => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-slate-950">
-          <div>
-            <strong class="text-white block">${item.name}</strong>
-            <span class="text-[11px] text-slate-400">${item.size} Paket</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="font-bold text-white">${item.price} ₺</span>
-            <button type="button" class="yor-del-item text-slate-500 hover:text-rose-400 text-xs cursor-pointer" data-idx="${idx}">✕</button>
-          </div>
-        </div>
-      `).join('');
+      // Sepete Ekle Butonları
+      document.querySelectorAll('.yor-add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-prod-name') || 'Yöresel Ürün';
+          const price = Number(btn.getAttribute('data-selected-price')) || Number(btn.getAttribute('data-initial-price')) || 240;
+          const weight = btn.getAttribute('data-selected-weight') || '500 gr';
 
-      container.querySelectorAll('.yor-del-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const idx = parseInt((e.target as HTMLElement).getAttribute('data-idx') || '0', 10);
-          cart.splice(idx, 1);
+          cartItems.push({ name, weight, price });
+          renderCart();
+
+          const target = document.getElementById('sepet-alani');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Gönderim Modeli Değişimi (Abonelik %10 indirim)
+      const deliveryModelRadios = document.querySelectorAll('input[name="yor-delivery-model"]');
+      deliveryModelRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          isSubscription = radio.value === 'sub';
+          document.querySelectorAll('.yor-model-opt').forEach(opt => {
+            opt.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+            opt.classList.add('border-white/10', 'bg-slate-950');
+          });
+          const parent = radio.closest('.yor-model-opt');
+          if (parent) {
+            parent.classList.add('border-emerald-500', 'bg-emerald-500/10');
+            parent.classList.remove('border-white/10', 'bg-slate-950');
+          }
           renderCart();
         });
       });
 
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      let discount = 0;
-      if (deliveryModel === 'regular') {
-        discount = Math.round(subtotal * 0.10); // %10 örnek indirim, doğru matematik
+      // 3. Siparişi Gönder ve Şarküteri Paneline Canlı Ekle
+      const submitOrderBtn = document.getElementById('yor-submit-order-btn');
+      const successBox = document.getElementById('yor-success-box');
+      const resCodeEl = document.getElementById('yor-res-code');
+      const resNameEl = document.getElementById('yor-res-name');
+      const resModelEl = document.getElementById('yor-res-model');
+
+      const panelList = document.getElementById('yor-panel-list');
+      const kpiCount = document.getElementById('yor-kpi-count');
+      const kpiPending = document.getElementById('yor-kpi-pending');
+      const totalBadge = document.getElementById('yor-total-badge');
+
+      let orderCount = 4;
+      let pendingCount = 1;
+
+      if (submitOrderBtn) {
+        submitOrderBtn.addEventListener('click', () => {
+          const nameInput = document.getElementById('yor-input-name');
+          const cityInput = document.getElementById('yor-input-city');
+          const clientName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Müşteri';
+          const clientCity = cityInput && cityInput.value.trim() ? cityInput.value.trim() : 'İstanbul';
+          const randomCode = 'YR-' + Math.floor(100 + Math.random() * 900);
+
+          if (resCodeEl) resCodeEl.textContent = randomCode;
+          if (resNameEl) resNameEl.textContent = clientName;
+          if (resModelEl) resModelEl.textContent = isSubscription ? 'Düzenli Yayla Paketi (%10 İndirim)' : 'Tek Seferlik Sipariş';
+
+          if (successBox) {
+            successBox.classList.remove('hidden');
+            successBox.scrollIntoView({ behavior: 'smooth' });
+          }
+
+          // Şarküteri Paneline Canlı Ekle
+          if (panelList) {
+            orderCount++;
+            pendingCount++;
+            if (kpiCount) kpiCount.textContent = orderCount;
+            if (kpiPending) kpiPending.textContent = pendingCount;
+            if (totalBadge) totalBadge.textContent = orderCount + ' Sipariş';
+
+            const summaryItems = cartItems.map(i => `${i.name} (${i.weight})`).join(' + ') || 'Yöresel Lezzet Paketi';
+            const grandTotalVal = totalText ? totalText.textContent : '₺ 240';
+
+            const newCard = document.createElement('div');
+            newCard.className = 'yor-panel-row p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all animate-pulse';
+            newCard.innerHTML = `
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <strong class="text-white text-sm">${clientName}</strong>
+                  <span class="text-[10px] font-mono text-emerald-400">(${randomCode})</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold yor-status-tag">Yeni Sipariş</span>
+                </div>
+                <div class="text-slate-400 flex flex-wrap items-center gap-2">
+                  <span class="text-emerald-300 font-medium">${summaryItems}</span>
+                  <span>•</span>
+                  <span>${clientCity}</span>
+                  <span>•</span>
+                  <span class="font-mono text-white font-bold">${grandTotalVal}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+                  Kargoya Ver
+                </button>
+                <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+                  Tamamlandı
+                </button>
+                <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
+                  ✕
+                </button>
+              </div>
+            `;
+            panelList.insertBefore(newCard, panelList.firstChild);
+            attachActionListeners(newCard);
+
+            // Floating Toolbar yeşil bildirim rozetini yak
+            const badge = document.getElementById('panel-new-badge');
+            if (badge) badge.classList.remove('hidden');
+          }
+        });
       }
-      const grandtotal = subtotal - discount;
 
-      if (subtotalEl) subtotalEl.textContent = `${subtotal} ₺`;
-      if (discountEl) discountEl.textContent = `-${discount} ₺`;
-      if (grandtotalEl) grandtotalEl.textContent = `${grandtotal} ₺`;
-    }
-
-    renderCart();
-
-    // 4. Sipariş Gönder Butonu & Modal
-    const submitBtn = document.getElementById('yor-submit-btn');
-    const modal = document.getElementById('yor-success-modal');
-    const closeModalBtn = document.getElementById('yor-close-modal-btn');
-    const switchPanelBtn = document.getElementById('yor-switch-panel-btn');
-
-    submitBtn?.addEventListener('click', () => {
-      if (cart.length === 0) {
-        alert('Lütfen sepetinize en az bir ürün ekleyin.');
-        return;
+      // Panele Git Butonu
+      const toPanelBtn = document.getElementById('yor-btn-to-panel');
+      if (toPanelBtn) {
+        toPanelBtn.addEventListener('click', () => {
+          const tabBtn = document.getElementById('tab-panel');
+          if (tabBtn) tabBtn.click();
+        });
       }
 
-      const clientName = (document.getElementById('yor-name') as HTMLInputElement)?.value || 'Zeynep Kaya';
-      const payRadio = document.querySelector('input[name="yor-pay"]:checked') as HTMLInputElement;
-      const payVal = payRadio ? payRadio.value : 'door';
-      const payText = payVal === 'online' ? 'Online Ödeme (Örnek)' : (payVal === 'wire' ? 'Havale / EFT' : 'Kapıda Ödeme');
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      const discount = deliveryModel === 'regular' ? Math.round(subtotal * 0.10) : 0;
-      const grandtotal = subtotal - discount;
-
-      document.getElementById('yor-res-model').textContent = deliveryModel === 'regular' ? 'Düzenli Gönderim (Abonelik)' : 'Tek Seferlik Sipariş';
-      document.getElementById('yor-res-pay').textContent = payText;
-      document.getElementById('yor-res-total').textContent = `${grandtotal} ₺`;
-
-      // Store'a kaydet (panel senkronu)
-      const orderItem = {
-        client: clientName,
-        items: `${cart.length} parça (${cart.map(c => c.name.slice(0, 15)).join(', ')})`,
-        total: `${grandtotal} ₺`,
-        model: deliveryModel === 'regular' ? 'Abonelik' : 'Tek Seferlik',
-        pay: payText,
-        status: 'Hazırlanıyor'
-      };
-
-      if (window.__demoStore) {
-        const curList = window.__demoStore.get('yoresel_orders') || [];
-        window.__demoStore.set('yoresel_orders', [orderItem, ...curList]);
+      // Yeni Sipariş Sıfırlama
+      const resetCartBtn = document.getElementById('yor-btn-reset-cart');
+      if (resetCartBtn) {
+        resetCartBtn.addEventListener('click', () => {
+          if (successBox) successBox.classList.add('hidden');
+          const target = document.getElementById('urunler');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
       }
 
-      modal?.classList.remove('hidden');
-    });
+      // Panel Durum Butonları (Kargoya Ver, Tamamlandı, İptal)
+      function attachActionListeners(container) {
+        container.querySelectorAll('.yor-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const row = btn.closest('.yor-panel-row');
+            const statusTag = row ? row.querySelector('.yor-status-tag') : null;
 
-    closeModalBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+            if (action === 'cancel') {
+              if (row) row.remove();
+              orderCount = Math.max(0, orderCount - 1);
+              if (kpiCount) kpiCount.textContent = orderCount;
+              if (totalBadge) totalBadge.textContent = orderCount + ' Sipariş';
+            } else if (action === 'ship' && statusTag) {
+              statusTag.textContent = 'Kargoda';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold yor-status-tag';
+              if (pendingCount > 0) {
+                pendingCount--;
+                if (kpiPending) kpiPending.textContent = pendingCount;
+              }
+            } else if (action === 'complete' && statusTag) {
+              statusTag.textContent = 'Tamamlandı';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag';
+            }
+          });
+        });
+      }
 
-    switchPanelBtn?.addEventListener('click', () => {
-      modal?.classList.add('hidden');
-      const panelTab = document.getElementById('tab-btn-panel');
-      panelTab?.click();
-    });
+      attachActionListeners(document);
+    })();
+  </script>
 
-    // Panel tablosunu güncelleme
-    function renderPanel(orders) {
-      const tbody = document.getElementById('pnl-yor-tbody');
-      if (!tbody) return;
-
-      const initialMock = [
-        { client: 'Gökhan B.', items: 'Kars Kaşarı (1kg)', total: '440 ₺', model: 'Tek Seferlik', pay: 'Kapıda Ödeme', status: 'Kargoya Verildi' },
-        { client: 'Aylin D.', items: 'Karakovan Balı, Yayla Tereyağı', total: '990 ₺', model: 'Abonelik', pay: 'Havale/EFT', status: 'Onaylandı' }
-      ];
-
-      const fullList = [...(orders || []), ...initialMock];
-
-      tbody.innerHTML = fullList.map(o => `
-        <tr class="hover:bg-white/[0.02] transition-colors">
-          <td class="py-3 px-4 font-medium text-white">${o.client}</td>
-          <td class="py-3 px-4 text-slate-300">${o.items}</td>
-          <td class="py-3 px-4 font-bold text-emerald-400">${o.total}</td>
-          <td class="py-3 px-4 text-slate-300 font-mono text-[11px]">${o.model}</td>
-          <td class="py-3 px-4 text-slate-400">${o.pay}</td>
-          <td class="py-3 px-4">
-            <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-              ${o.status}
-            </span>
-          </td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" class="px-2 py-1 rounded bg-white/10 hover:bg-emerald-600/30 hover:text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">
-              Yazdır
-            </button>
-          </td>
-        </tr>
-      `).join('');
-
-      const countEl = document.getElementById('pnl-yor-order-count');
-      if (countEl) countEl.textContent = String(2 + (orders ? orders.length : 0));
-    }
-
-    if (window.__demoStore) {
-      window.__demoStore.subscribe((key, val) => {
-        if (key === 'yoresel_orders') {
-          renderPanel(val);
-        }
-      });
-      renderPanel(window.__demoStore.get('yoresel_orders') || []);
-    }
-
-  });
-</script>
+</DemoShell>
