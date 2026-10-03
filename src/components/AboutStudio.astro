@@ -65,7 +65,7 @@ const pillars = [
 
         <!-- Kurucu veya Stüdyo Yaklaşımı Bloğu -->
         {hasFounder ? (
-          <div class="mt-7 flex items-center gap-3.5 rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+          <div class="mt-7 flex items-center gap-3.5 rounded-xl border border-white/10 bg-[#0D1424] p-3.5">
             {SITE_CONFIG.founderPhoto && (
               <img
                 src={SITE_CONFIG.founderPhoto}
@@ -90,9 +90,25 @@ const pillars = [
             )}
           </div>
         ) : (
-          <div class="mt-7 flex items-center gap-2.5 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-xs text-blue-300">
-            <Icon name="check-circle" class="w-4 h-4 text-blue-400 shrink-0" />
-            <span>Şeffaf süreç, tam mülkiyet ve yerel işletmelere özel butik üretim yaklaşımı.</span>
+          <div class="mt-7 w-full rounded-2xl border border-white/10 bg-[#0D1424] p-5 card-gradient-border">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3 flex items-center gap-2">
+              <Icon name="check-circle" class="w-4 h-4 text-blue-400 shrink-0" />
+              <span>Stüdyo Yaklaşımı</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                <span>Baştan netleşen şeffaf kapsam ve takvim</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                <span>Tam dijital mülkiyet ve doğrudan iletişim</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                <span>Yerel esnaf ve işletmelere özel butik tasarım</span>
+              </li>
+            </ul>
           </div>
         )}
       </div>
@@ -100,16 +116,16 @@ const pillars = [
       <!-- Sağ Kolon: 3 Somut Güvence Maddesi -->
       <div class="lg:col-span-6 space-y-4">
         {pillars.map((item) => (
-          <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-5 transition-all duration-300 hover:border-blue-500/30 hover:bg-slate-900/80">
+          <div class="spotlight-card card-gradient-border rounded-2xl border border-white/10 bg-[#0D1424] p-5 transition-all duration-300 hover:border-blue-500/30 hover:bg-[#121B30]">
             <div class="flex items-start gap-4">
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
                 <Icon name={item.icon} class="h-5 w-5" />
               </div>
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-white">
+                <h3 class="text-sm sm:text-base font-display font-bold text-white">
                   {item.title}
                 </h3>
-                <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+                <p class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {item.desc}
                 </p>
               </div>

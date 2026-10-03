@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+const SECTORS = [
+  { name: 'Kuyumcu & Mücevher', icon: 'gem' as const },
+  { name: 'Restoran & Kafe', icon: 'utensils' as const },
+  { name: 'Berber & Kuaför', icon: 'scissors' as const },
+  { name: 'Güzellik & Estetik', icon: 'sparkles' as const },
+  { name: 'Emlak & Yatırım', icon: 'building' as const },
+  { name: 'Yöresel & Doğal Ürünler', icon: 'shopping-bag' as const },
+  { name: 'Butik & Perakende', icon: 'package' as const },
+  { name: 'Atölye & Hizmet', icon: 'settings' as const },
+];
+---
+
+<div class="relative w-full border-y border-white/[0.07] bg-[#070B14]/80 py-4 overflow-hidden backdrop-blur-sm" aria-label="Hizmet Verilen Sektörler">
+  <div class="marquee-container w-full">
+    <div class="marquee-track flex items-center">
+      <!-- Orijinal Satır -->
+      <div class="flex items-center gap-8 shrink-0">
+        {SECTORS.map((s) => (
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
+              <Icon name={s.icon} class="w-3.5 h-3.5" />
+            </span>
+            <span>{s.name}</span>
+            <span class="text-slate-600 ml-5" aria-hidden="true">•</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Kesintisiz Döngü İçin Kopya -->
+      <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+        {SECTORS.map((s) => (
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
+              <Icon name={s.icon} class="w-3.5 h-3.5" />
+            </span>
+            <span>{s.name}</span>
+            <span class="text-slate-600 ml-5">•</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

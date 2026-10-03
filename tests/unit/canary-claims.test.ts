@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, afterAll } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
@@ -7,14 +7,21 @@ describe('Content Claims Linter Canary Tests', () => {
   const canaryFilePath = path.resolve(process.cwd(), 'src', 'canary-claims-test-temp.ts');
 
   function cleanup() {
-    if (fs.existsSync(canaryFilePath)) {
+    for (let i = 0; i < 5; i++) {
+      if (!fs.existsSync(canaryFilePath)) break;
       try {
-        fs.unlinkSync(canaryFilePath);
+        fs.rmSync(canaryFilePath, { force: true });
+        break;
       } catch {
-        // ignore
+        const start = Date.now();
+        while (Date.now() - start < 50) {}
       }
     }
   }
+
+  beforeEach(cleanup);
+  afterEach(cleanup);
+  afterAll(cleanup);
 
   function runLinter() {
     execSync('node scripts/check-content-claims.mjs src', {

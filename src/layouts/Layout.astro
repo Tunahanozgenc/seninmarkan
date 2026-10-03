@@ -142,7 +142,7 @@ const jsonLdString = JSON.stringify({
       } catch (e) {}
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[#0b0f19] text-[#f8fafc] antialiased overflow-x-clip w-full m-0 font-sans">
+  <body class="min-h-screen flex flex-col bg-[#070B14] text-[#EAF0FA] antialiased overflow-x-clip w-full m-0 font-sans">
     <!-- Erişilebilirlik İçin İçeriğe Atla Bağlantısı -->
     <a
       href="#main-content"
@@ -156,7 +156,7 @@ const jsonLdString = JSON.stringify({
     <!-- Hızlı Gezinme & Arama Paleti (Ctrl+K / ⌘K) -->
     <CommandPalette />
 
-    <!-- Hafif IntersectionObserver & Reveal Sistemi (Tek Observer, Sayfa Yüklenişlerinde Yeniden Bağlanır) -->
+    <!-- Hafif IntersectionObserver & Reveal Sistemi + Bento Spotlight + Mesh Drift Observer -->
     <script is:inline>
       function setupLightweightReveal() {
         var elements = document.querySelectorAll('.reveal');
@@ -183,8 +183,52 @@ const jsonLdString = JSON.stringify({
         }
       }
 
-      setupLightweightReveal();
-      document.addEventListener('astro:page-load', setupLightweightReveal);
+      function setupSpotlights() {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        var cards = document.querySelectorAll('.spotlight-card');
+        if (!cards.length) return;
+
+        cards.forEach(function(card) {
+          var rafId = null;
+          card.addEventListener('pointermove', function(e) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(function() {
+              var rect = card.getBoundingClientRect();
+              var x = e.clientX - rect.left;
+              var y = e.clientY - rect.top;
+              card.style.setProperty('--spotlight-x', x + 'px');
+              card.style.setProperty('--spotlight-y', y + 'px');
+              card.style.setProperty('--spotlight-opacity', '1');
+            });
+          });
+          card.addEventListener('pointerleave', function() {
+            if (rafId) cancelAnimationFrame(rafId);
+            card.style.setProperty('--spotlight-opacity', '0');
+          });
+        });
+      }
+
+      function setupMeshDriftObserver() {
+        var containers = document.querySelectorAll('.mesh-drift-container');
+        if (!containers.length || !('IntersectionObserver' in window)) return;
+
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            entry.target.style.setProperty('--mesh-drift-play-state', entry.isIntersecting ? 'running' : 'paused');
+          });
+        }, { threshold: 0.05 });
+
+        containers.forEach(function(el) { observer.observe(el); });
+      }
+
+      function initLayoutEnhancements() {
+        setupLightweightReveal();
+        setupSpotlights();
+        setupMeshDriftObserver();
+      }
+
+      initLayoutEnhancements();
+      document.addEventListener('astro:page-load', initLayoutEnhancements);
     </script>
 
     <!-- Vercel Analytics & Cookie-Free Event Tracking -->

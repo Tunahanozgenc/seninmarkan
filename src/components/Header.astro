@@ -41,7 +41,8 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
 <!-- Ana Yüzen Header (Pill) -->
 <header
   id="site-header"
-  class="fixed left-0 right-0 z-50 mx-auto transition-[height,background-color,box-shadow,transform] duration-250 ease-out"
+  transition:persist
+  class="header-entry-anim fixed left-0 right-0 z-50 mx-auto transition-[height,background-color,box-shadow,transform] duration-250 ease-out"
   style="top: calc(var(--announce-h, 0px) + 12px);"
 >
   <!-- Cam Pill Gövdesi: grid auto 1fr auto -->

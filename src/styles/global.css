@@ -1124,3 +1124,192 @@ html {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) var(--bg);
 }
+
+/* ==========================================================================
+   AÇILIŞ KOREOGRAFİSİ (Non-blocking, LCP friendly, total <= 900ms)
+   ========================================================================== */
+
+/* 1. Header: 400ms yukarıdan fade+slide */
+.header-entry-anim {
+  animation: headerDrop 400ms var(--ease-out) both;
+}
+
+@keyframes headerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Hero Choreography */
+/* H1 ilk boyada TAM GÖRÜNÜR (opacity: 1, no hidden start, LCP korunur).
+   Vurgulu kelimede hafif gradyan shimmer kayması */
+.hero-anim-title {
+  opacity: 1;
+}
+
+.hero-anim-title .text-gradient-accent {
+  background-size: 200% auto;
+  animation: gradientShimmer 4s ease infinite;
+}
+
+@keyframes gradientShimmer {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* Eyebrow: 350ms fade + slide up */
+.hero-anim-eyebrow {
+  animation: heroItemIn 350ms var(--ease-out) both;
+}
+
+/* Alt metin: starts at 120ms */
+.hero-anim-desc {
+  animation: heroItemIn 400ms var(--ease-out) 120ms both;
+}
+
+/* CTA'lar: 80ms stagger (starts at 200ms) */
+.hero-anim-cta {
+  animation: heroItemIn 400ms var(--ease-out) 200ms both;
+}
+
+/* Mikro metin: starts at 280ms */
+.hero-anim-micro {
+  animation: heroItemIn 400ms var(--ease-out) 280ms both;
+}
+
+/* Tarayıcı Maketi: çerçeve çizilerek belirir, starts at 250ms */
+.hero-anim-mockup {
+  animation: mockupFrameIn 650ms var(--ease-premium) 250ms both;
+}
+
+@keyframes heroItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mockupFrameIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mesh gradyan yavaş sürüklenme (3 radial-gradient, statik; ::before katmanında transform ile 30sn) */
+.mesh-drift-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-drift-container::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  background: 
+    radial-gradient(circle 500px at 25% 30%, rgba(79, 124, 255, 0.14), transparent 70%),
+    radial-gradient(circle 450px at 75% 40%, rgba(124, 92, 255, 0.12), transparent 70%),
+    radial-gradient(circle 600px at 50% 80%, rgba(56, 189, 248, 0.08), transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  animation: meshDrift 30s ease-in-out infinite alternate;
+  animation-play-state: var(--mesh-drift-play-state, running);
+  will-change: transform;
+}
+
+@keyframes meshDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(3%, -3%) scale(1.05);
+  }
+  100% {
+    transform: translate(-3%, 2%) scale(0.98);
+  }
+}
+
+/* Soluk ızgara (radial maske - sadece arka plan katmanında, çocukları maskelemez) */
+.bg-grid-faint {
+  position: relative;
+}
+.bg-grid-faint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Düşük opaklıkta grain (%3-4) */
+.bg-grain {
+  position: relative;
+}
+.bg-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* View Transitions Fade + Slide 200ms */
+::view-transition-old(root) {
+  animation: 200ms cubic-bezier(0.16, 1, 0.3, 1) both vtFadeSlideOut;
+}
+::view-transition-new(root) {
+  animation: 200ms cubic-bezier(0.16, 1, 0.3, 1) both vtFadeSlideIn;
+}
+
+@keyframes vtFadeSlideOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes vtFadeSlideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-entry-anim,
+  .hero-anim-eyebrow,
+  .hero-anim-title .text-gradient-accent,
+  .hero-anim-desc,
+  .hero-anim-cta,
+  .hero-anim-micro,
+  .hero-anim-mockup,
+  .mesh-drift-container::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
