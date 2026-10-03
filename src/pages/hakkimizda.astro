@@ -6,13 +6,16 @@ import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
 import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, COMMITMENTS } from '../config/site';
 
-const values = [
+const hasFounder = Boolean(SITE_CONFIG.founderName && SITE_CONFIG.founderName.trim().length > 0);
+const verifiedCommitments = COMMITMENTS.filter((c) => c.verified);
+
+const studioPrinciples = [
   {
     icon: 'sparkles' as const,
     title: 'Özel Tasarım',
-    desc: 'Rastgele hazır şablonlar kullanmıyoruz. İşletmenizin sektörüne, kurumsal renklerine, vitrin zarafetine ve müşterinizin kullanım alışkanlığına özel arayüz inşa ediyoruz.'
+    desc: 'Rastgele hazır şablonlar kullanmıyoruz. İşletmenizin sektörüne, kurumsal renklerine ve vitrin zarafetine özel arayüz inşa ediyoruz.'
   },
   {
     icon: 'settings' as const,
@@ -22,7 +25,7 @@ const values = [
   {
     icon: 'handshake' as const,
     title: 'Şeffaf Süreç',
-    desc: 'Gizli maliyetler, karmaşık teknik sözleşmeler veya zorunlu aylık bakım abonelikleri yok. Neyin ne zaman teslim edileceğini baştan netleştirerek çalışıyoruz.'
+    desc: 'Neyin ne zaman teslim edileceğini baştan netleştirerek, sürpriz maliyetler olmadan planlı bir şekilde çalışıyoruz.'
   }
 ];
 
@@ -35,7 +38,7 @@ const philosophy = [
   {
     step: '02',
     title: 'Müşteri Odaklı Tasarlarız',
-    desc: 'Ziyaretçiyi uzun ve karmaşık menülerle boğmadan; doğrudan ürününüze, randevu takviminize veya WhatsApp hattınıza ulaştırırız.'
+    desc: 'Ziyaretçiyi uzun ve karmaşık menülerle boğmadan; doğrudan ürününüze, randevu takviminize veya iletişim kanalınıza ulaştırırız.'
   },
   {
     step: '03',
@@ -81,23 +84,31 @@ const philosophy = [
               </p>
             </div>
 
-            <!-- Stüdyo Kurucusu Bilgi Alanı (Fotoğrafsız / Metin Odaklı) -->
-            <div class="pt-4 border-t border-white/8 flex flex-wrap items-center gap-4">
-              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-sm">
-                SM
+            <!-- Stüdyo Kurucusu Bilgi Alanı (Yalnızca kurucu tanımlıysa görünür, sahte veri/monogram yok) -->
+            {hasFounder && (
+              <div class="pt-4 border-t border-white/8 flex flex-wrap items-center gap-4">
+                {SITE_CONFIG.founderPhoto && (
+                  <img
+                    src={SITE_CONFIG.founderPhoto}
+                    alt={`${SITE_CONFIG.founderName} - ${SITE_CONFIG.founderTitle}`}
+                    width="44"
+                    height="44"
+                    class="h-11 w-11 rounded-xl object-cover border border-white/10"
+                  />
+                )}
+                <div>
+                  <div class="text-sm font-semibold text-white">{SITE_CONFIG.founderName}</div>
+                  <div class="text-xs text-slate-400">{SITE_CONFIG.founderTitle}</div>
+                </div>
+                <div class="hidden sm:block h-6 w-px bg-white/10 mx-2"></div>
+                <div class="text-xs text-slate-400">
+                  <span>{SITE_CONFIG.serviceArea}</span>
+                </div>
               </div>
-              <div>
-                <div class="text-sm font-semibold text-white">{SITE_CONFIG.founderRole}</div>
-                <div class="text-xs text-slate-400">{SITE_CONFIG.founderTitle}</div>
-              </div>
-              <div class="hidden sm:block h-6 w-px bg-white/10 mx-2"></div>
-              <div class="text-xs text-slate-400">
-                <span>{SITE_CONFIG.city} · {SITE_CONFIG.serviceArea}</span>
-              </div>
-            </div>
+            )}
           </div>
 
-          <!-- 3 Temel Değerimiz -->
+          <!-- Stüdyo Yaklaşımı & 3 Çalışma İlkesi -->
           <div class="space-y-6">
             <div class="text-center max-w-2xl mx-auto">
               <h2 class="text-xl sm:text-2xl font-bold text-white">
@@ -109,7 +120,7 @@ const philosophy = [
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {values.map((val) => (
+              {studioPrinciples.map((val) => (
                 <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-6 space-y-3 hover:border-blue-500/30 transition-all">
                   <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
                     <Icon name={val.icon} class="h-5 w-5" />
@@ -120,6 +131,32 @@ const philosophy = [
               ))}
             </div>
           </div>
+
+          <!-- Doğrulanmış Taahhütlerimiz (site.ts COMMITMENTS listesinden) -->
+          {verifiedCommitments.length > 0 && (
+            <div class="space-y-6">
+              <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-xl sm:text-2xl font-bold text-white">
+                  Şeffaf Taahhütlerimiz
+                </h2>
+                <p class="mt-2 text-xs sm:text-sm text-slate-400">
+                  Müşterilerimize sunduğumuz net ve doğrulanmış prensiplerimiz:
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {verifiedCommitments.map((com) => (
+                  <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-6 space-y-3 hover:border-emerald-500/30 transition-all">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600/15 border border-emerald-500/30 text-emerald-400">
+                      <Icon name={com.icon as any} class="h-5 w-5" />
+                    </div>
+                    <h3 class="text-base font-bold text-white">{com.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">{com.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <!-- Nasıl Çalışıyoruz Felsefesi -->
           <div class="rounded-3xl border border-white/10 bg-slate-900/40 p-6 sm:p-10 space-y-6">

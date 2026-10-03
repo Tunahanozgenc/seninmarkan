@@ -7,6 +7,7 @@ export const yoreselConfig: YoreselConfig = {
   demoDesc: 'Yöresel ürünler ve şarküteri üreticileri için gramaj seçimi, düzenli sipariş ve sepet akışı demo örneği. Kurgusal işletme — veriler örnektir.',
   sectorName: 'Yöresel Ürünler & Gıda',
   themeColor: 'emerald',
+  inThisDemo: 'gramaj/koli seçimi • düzenli gönderim • sipariş paneli',
   features: {
     standard: [
       'Gramaj ve ebat seçici',

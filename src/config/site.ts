@@ -35,10 +35,51 @@ export interface SiteConfig {
   // Stüdyo & Kurucu Bilgisi
   founderName: string;
   founderTitle: string;
+  founderPhoto: string;
   founderRole: string;
 
   statusBadge: string;
 }
+
+export interface CommitmentItem {
+  id: string;
+  title: string;
+  desc: string;
+  icon: string;
+  verified: boolean;
+}
+
+/**
+ * /hakkimizda sayfasındaki taahhütler.
+ * verified: true olanlar gösterilir, false olanlar gizlenir.
+ */
+export const COMMITMENTS: CommitmentItem[] = [
+  {
+    id: 'ownership',
+    title: 'Mülkiyet Tamamen Sizde',
+    desc: 'Web siteniz, alan adınız ve yönetim erişimleriniz tamamen sizin mülkiyetinizde teslim edilir; bir platforma bağımlı kalmazsınız.',
+    icon: 'shield-check',
+    verified: true
+  },
+  {
+    id: 'no-hidden-costs',
+    title: 'Gizli Maliyet Yok',
+    desc: 'Tüm kapsam, teslim edilecek modüller ve başlangıç maliyeti ön analizde netleştirilir; sürpriz masraf çıkmaz.',
+    icon: 'check-circle',
+    verified: true
+  },
+  {
+    id: 'no-forced-maintenance',
+    title: 'Zorunlu Aylık Bakım Yok',
+    desc: 'Zorunlu aylık bakım aboneliği veya bağlayıcı sözleşme uygulanmaz.',
+    icon: 'lock',
+    verified: false // Kullanıcı onayı bekliyor (onaylanana kadar gösterilmez)
+  }
+];
+
+export const FOUNDER_NAME: string = '';
+export const FOUNDER_TITLE: string = '';
+export const FOUNDER_PHOTO: string = '';
 
 /**
  * ─── BAYRAK TABANLI İLETİŞİM SABİTLERİ ───
@@ -119,8 +160,9 @@ export const SITE_CONFIG: SiteConfig = {
   linkedin: '',
 
   // Kurumsal Yapı
-  founderName: '',
-  founderTitle: 'Dijital Ürün Geliştirici & Tasarımcı',
+  founderName: FOUNDER_NAME,
+  founderTitle: FOUNDER_TITLE || 'Dijital Ürün Geliştirici & Tasarımcı',
+  founderPhoto: FOUNDER_PHOTO,
   founderRole: 'Stüdyo Kurucusu',
 
   statusBadge: ''

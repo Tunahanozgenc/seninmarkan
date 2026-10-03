@@ -17,8 +17,13 @@ const PROHIBITED_RULES = [
   { id: 'kurulus-yili', pattern: /kuruluş\s*yılı/i, desc: 'Unverified foundation year claim' },
   { id: 'tecrube-yili', pattern: /\b\d+\+?\s*yıl(lık)?\b/i, desc: 'Unverified years claim' },
   { id: 'puan-memnuniyet', pattern: /\b\d(\.\d)?\s*\/\s*5\b|danışman\s*memnuniyeti/i, desc: 'Unverified star/score rating claim' },
-  { id: 'canli-iddiasi', pattern: /\bcanl[ıi]\s*(kroki|atölye|portföy|masa|veri)\b/i, desc: 'Fake real-time/live data claim' },
-  { id: 'sure-vaadi', pattern: /saniyeler\s*içinde|dakikalar\s*içinde|\banında\s*(teklif|randevu|çözüm)\b/i, desc: 'Immediate time promise' },
+  { id: 'canli-iddiasi', pattern: /\bcanl[ıi]\s*(kroki|atölye|portföy|masa|veri|demo|sosyal)\b/i, desc: 'Fake real-time/live data claim' },
+  { id: 'sure-vaadi', pattern: /saniyeler\s*içinde|dakikalar\s*içinde|dakika\s*içinde/i, desc: 'Immediate time promise' },
+  { id: 'aninda', pattern: /(?<!(gönderim|teslimat)\s+)\banında\b/i, desc: 'Prohibited immediate "anında" claim' },
+  { id: 'mutlak-sonuc', pattern: /\b(bitiren|sıfırlayan|sıfırlar)\b/i, desc: 'Absolute elimination claim ("bitiren", "sıfırlayan", "sıfırlar")' },
+  { id: 'aktif-hizli', pattern: /aktif\s*(&|ve)\s*hızlı/iu, desc: 'Unverified status metric ("Aktif & Hızlı")' },
+  { id: 'haritalar-uyumlu', pattern: /(Google\s*Haritalar\s*Uyumlu|Harita(lar)?\s*Uyumlu)/iu, desc: 'Unverified integration claim ("Google Haritalar Uyumlu")' },
+  { id: 'destek-7-24', pattern: /7\s*\/\s*24\s*(kesintisiz|canlı|destek|yardım|hizmet|müşteri|iletişim)/iu, desc: 'Unverified 24/7 human support promise' },
   { id: 'otomatik-iddiasi', pattern: /\botomatik\s*(şablon|mesaj|atölye|hatırlatma)\b/i, desc: 'Fake automation claim' },
   { id: 'sifir-veri', pattern: /sıfır\s*veri\s*sızıntısı/i, desc: 'Absolute security claim ("sıfır veri sızıntısı")' },
   { id: 'marka-adlari', pattern: /\b(Hydrafacial|Iyzico|PayTR|Shopier|Stripe|Visa|Mastercard)\b/i, desc: 'Third-party brand name in demo interface' },
@@ -33,11 +38,9 @@ const ALLOWLIST = [
   // capabilities.ts defines optional feature matrix for client quote wizard
   { filePattern: /capabilities\.ts/, ruleId: 'marka-adlari', reason: 'Feature capability matrix documentation' },
   { filePattern: /capabilities\.ts/, ruleId: 'garanti', reason: 'Documentation of optional SLA terms' },
-  { filePattern: /capabilities\.ts/, ruleId: 'sure-vaadi', reason: 'Capability speed descriptions' },
   { filePattern: /solutions\.ts/, ruleId: 'marka-adlari', reason: 'Service solution packages referencing supported payment integrations' },
   { filePattern: /solutions\.ts/, ruleId: 'sertifika', reason: 'Technical SSL certificate for domain hosting' },
   { filePattern: /solutions\.ts/, ruleId: 'garanti', reason: 'Disclaimer explicitly stating no ranking guarantee is provided' },
-  { filePattern: /solutions\.ts/, ruleId: 'sure-vaadi', reason: 'General web service benefit descriptions' },
   { filePattern: /src\/components\/QuoteCalculator\.astro/, ruleId: 'marka-adlari', reason: 'Quote wizard option label' },
   { filePattern: /(src\/pages\/hizmetler|dist\/hizmetler)/, ruleId: 'sertifika', reason: 'Technical SSL certificate included with hosting' },
   { filePattern: /(src\/pages\/surec|dist\/surec)/, ruleId: 'sertifika', reason: 'Technical SSL certificate setup' },
@@ -47,7 +50,6 @@ const ALLOWLIST = [
   { filePattern: /(src\/pages\/paketler|dist\/paketler)/, ruleId: 'garanti', reason: 'Service terms description' },
   { filePattern: /(src\/pages\/paketler|dist\/paketler)/, ruleId: 'sertifika', reason: 'Technical SSL certificate terms' },
   { filePattern: /(src\/pages\/paketler|dist\/paketler)/, ruleId: 'marka-adlari', reason: 'Supported payment integrations listed in solution package' },
-  { filePattern: /(src\/pages\/paketler|dist\/paketler)/, ruleId: 'sure-vaadi', reason: 'Package descriptions' },
   { filePattern: /src\/lib\/demo\/dates\.ts/, ruleId: 'hardcoded-tarih', reason: 'Date formatter regex pattern definition' },
   { filePattern: /scripts\/check-content-claims\.mjs/, ruleId: '*', reason: 'Content linter definition file' },
   { filePattern: /scratch\//, ruleId: '*', reason: 'Internal audit and scratch scripts' }
@@ -104,5 +106,5 @@ function checkContentClaims(targets) {
 }
 
 const args = process.argv.slice(2);
-const defaultTargets = args.length > 0 ? args : ['src/pages/demolar', 'src/layouts/DemoShell.astro', 'src/lib/demo'];
+const defaultTargets = args.length > 0 ? args : ['src', ...(fs.existsSync('dist') ? ['dist'] : [])];
 checkContentClaims(defaultTargets);

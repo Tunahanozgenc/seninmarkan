@@ -7,6 +7,7 @@ export const kuyumcuConfig: KuyumcuConfig = {
   demoDesc: 'Kuyumcu ve mücevher mağazaları için dijital vitrin, altın gramaj hesaplayıcı, özel sipariş teklif motoru ve atölye yönetim paneli. Kurgusal işletme — veriler örnektir.',
   sectorName: 'Kuyumcu & Mücevher',
   themeColor: 'amber',
+  inThisDemo: 'gramaj hesaplayıcı • teklif akışı • atölye paneli',
   features: {
     standard: [
       'Özel mücevher koleksiyon vitrini',

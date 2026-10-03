@@ -7,6 +7,7 @@ export const berberConfig: BerberConfig = {
   demoDesc: 'Erkek kuaförü ve berber salonları için online randevu akışı, personel seçimi ve salon yönetim paneli.',
   sectorName: 'Berber & Kuaför',
   themeColor: 'amber',
+  inThisDemo: 'randevu motoru • personel/uzman • panel',
   features: {
     standard: [
       'Hizmet & Usta seçimi adımları',

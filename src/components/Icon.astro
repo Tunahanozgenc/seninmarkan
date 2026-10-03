@@ -49,6 +49,7 @@ interface Props {
     | 'calculator'
     | 'info'
     | 'help-circle'
+    | 'globe'
     | 'x'
     | 'ruler';
   class?: string;
@@ -437,5 +438,13 @@ const dimensionProps = size ? { width: size, height: size } : {};
 {name === 'x' && (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {...dimensionProps}>
     <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+)}
+
+{name === 'globe' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {...dimensionProps}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="2" x2="22" y1="12" y2="12" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
   </svg>
 )}

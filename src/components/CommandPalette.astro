@@ -2,7 +2,7 @@
 /**
  * SENİN MARKAN — COMMAND PALETTE (Ctrl/⌘+K, "/")
  * 
- * Kesintisiz, anında açılan (SSR hazır), Türkçe çoklu kelime aramalı,
+ * Kesintisiz, hızlı açılan (SSR hazır), Türkçe çoklu kelime aramalı,
  * erişilebilir (Combobox ARIA, aria-activedescendant, aria-live),
  * ref-counted scroll kilidi korumalı hızlı gezinme paleti.
  */
@@ -181,7 +181,7 @@ const initialItems = SEARCH_INDEX.slice(0, 8);
     setTimeout(function() { loadEngine(); }, 1500);
   }
 
-  // Anında Modal Açma (Motor yüklenmemiş olsa bile anında açılır!)
+  // Hızlı Modal Açma (Motor yüklenmemiş olsa bile açılır)
   function openPalette(triggerEl) {
     lastActiveEl = triggerEl || document.activeElement;
     window.__closeMobileNav?.();

@@ -7,6 +7,7 @@ import PageNav from '../../components/PageNav.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { DEMO_ITEMS } from '../../config/solutions';
+import { getDemoConfig } from '../../data/demo';
 ---
 
 <Layout
@@ -139,7 +140,9 @@ import { DEMO_ITEMS } from '../../config/solutions';
 
       <!-- Demo Kartları Grid (6 Demo) -->
       <div class="mt-14 sm:mt-18 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="hub-demos-grid">
-        {DEMO_ITEMS.map((demo) => (
+        {DEMO_ITEMS.map((demo) => {
+          const inThisDemoText = getDemoConfig(demo.id)?.inThisDemo || 'Sektörel akış • İşletme paneli';
+          return (
           <article
             class="hub-demo-card group rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-white/20 hover:bg-slate-900 shadow-xl shadow-black/40"
             data-category={demo.category}
@@ -157,16 +160,18 @@ import { DEMO_ITEMS } from '../../config/solutions';
                   <span class="text-[9px] sm:text-[10px] text-amber-400 font-medium">ÖRNEK DEMO • kurgusal işletme</span>
                 </div>
                 <div class="h-44 sm:h-48 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center group-hover:scale-[1.02] transition-transform duration-500">
-                  <span class="text-5xl mb-2">{demo.icon}</span>
+                  <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 group-hover:scale-110 transition-transform">
+                    <Icon name={demo.icon as any} class="w-7 h-7" />
+                  </div>
                   <span class="font-serif text-lg font-bold text-white tracking-wide">{demo.title}</span>
                   <span class="text-xs text-slate-400 mt-1">{demo.sector}</span>
                 </div>
               </div>
 
-              <!-- Kalıcı demo şeridi -->
+              <!-- Kalıcı demo şeridi (DEMO CONFIG'den türetilmiş) -->
               <div class="mb-3 rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2 text-[11px] text-blue-200 leading-snug">
                 <span class="font-semibold text-blue-300 block mb-0.5">Bu demoda:</span>
-                Randevu/sipariş motoru • İşletme paneli • Kanal seçenekleri • Ödeme seçenekleri (İsteğe bağlı)
+                {inThisDemoText}
               </div>
 
               <div class="flex items-center justify-between">
@@ -209,7 +214,8 @@ import { DEMO_ITEMS } from '../../config/solutions';
               </a>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
 
       <!-- Alt Teklif Çağrısı -->
@@ -241,7 +247,7 @@ import { DEMO_ITEMS } from '../../config/solutions';
   <PageNav currentPath="/demolar" />
   <Footer />
 
-  <!-- Speculation Rules: Demo kartları üzerinde gezinirken anında prerender et -->
+  <!-- Speculation Rules: Demo kartları üzerinde gezinirken arka planda prerender et -->
   <script type="speculationrules" is:inline>
     {
       "prerender": [

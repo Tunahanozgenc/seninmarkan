@@ -86,7 +86,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'online-randevu',
     title: 'Online Randevu',
-    desc: 'Telefon trafiğini bitiren 7/24 rezervasyon motoru',
+    desc: 'Müşterileriniz için pratik online rezervasyon motoru',
     icon: 'calendar',
     href: '/hizmetler#online-randevu'
   },
@@ -265,7 +265,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     id: 's-web',
     title: 'Modern Web Vitrini',
-    desc: 'Hızlı ve harita uyumlu kurumsal site',
+    desc: 'Hızlı ve modern arayüzlü kurumsal site',
     category: 'Hizmetler',
     href: '/hizmetler#kurumsal-vitrin',
     icon: 'layout',

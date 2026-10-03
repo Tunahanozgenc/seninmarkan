@@ -168,7 +168,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
     title: 'İşletmenizi ilk bakışta güçlü gösterin.',
     lead: 'Ziyaretçiniz sizi Google’da, Instagram’da veya tavsiye üzerine aradığında karşısına hızlı ve güven veren bir deneyim çıkar.',
     description: 'İşletmenizin ciddiyetini ve kalitesini doğrudan ekrana yansıtan; telefon, tablet ve bilgisayarda uyumlu ve akıcı çalışan modern dijital vitrin.',
-    whyNeeded: 'İlk izlenim saniyeler içinde oluşur. Yavaş veya eski siteler işletmenizi olduğundan küçük ve güvensiz gösterir.',
+    whyNeeded: 'İlk izlenim çok hızlı oluşur. Yavaş veya eski siteler işletmenizi olduğundan küçük ve güvensiz gösterir.',
     targetAudience: 'Dijitalde kurumsal ve profesyonel görünmek isteyen tüm işletmeler.',
     coreFeatures: [
       'Özgün arayüz tasarımı',
@@ -221,14 +221,14 @@ export const SERVICE_SCENES: ServiceScene[] = [
   {
     step: '03',
     id: 'whatsapp',
-    badge: 'WHATSAPP ENTEGRASYONU',
-    title: 'Müşteriniz size tek dokunuşla ulaşsın.',
-    lead: 'Müşteriniz ilgilendiği ürünün detay sayfasındayken tek tıkla hattınıza bağlanır; ürün kodu ve adı mesaja otomatik eklenir.',
-    description: 'Gereksiz uzun iletişim formlarını ve cevapsız mailleri unutun. Ziyaretçiyi doğrudan Türkiye’nin en çok kullandığı iletişim kanalında karşılayın.',
-    whyNeeded: 'Ziyaretçiyi uzun formlarla yormak yerine anında sohbete çekerek satış ihtimalini artırır.',
+    badge: 'DOĞRUDAN İLETİŞİM KÖPRÜSÜ',
+    title: 'Müşteriniz size doğrudan kanallarla ulaşsın.',
+    lead: 'Müşteriniz ilgilendiği ürünün detay sayfasındayken tek tıkla tercih ettiğiniz iletişim kanalına yönlendirilir; ürün kodu ve adı hazır taslakta yer alır.',
+    description: 'Gereksiz uzun iletişim formlarını ve cevapsız mailleri geride bırakın. Ziyaretçiyi tercih ettiğiniz doğrudan kanalda (form, telefon veya mesaj) karşılayın.',
+    whyNeeded: 'Ziyaretçiyi uzun formlarla yormak yerine doğrudan iletişime çekerek dönüşüm ihtimalini artırır.',
     targetAudience: 'Hızlı iletişim, özel fiyatlandırma veya doğrudan sipariş alan yerel işletmeler.',
     coreFeatures: [
-      'Ürün bazlı otomatik WhatsApp mesaj taslağı',
+      'Ürün bazlı hazır mesaj veya talep taslağı',
       'Hızlı teklif ve bilgi alma bağlantısı',
       'Önceden tanımlı hazır soru kalıpları',
       'Mobil ekranda sabit hızlı erişim butonu',
@@ -236,12 +236,12 @@ export const SERVICE_SCENES: ServiceScene[] = [
     ],
     extraOptions: [
       'Çoklu temsilci / departman yönlendirme',
-      'Çalışma saatleri dışı otomatik karşılama',
-      'WhatsApp katalog entegrasyonu'
+      'Çalışma saatleri dışı bilgilendirme metni',
+      'Katalog yönlendirme entegrasyonu'
     ],
-    ctaText: 'WhatsApp Çözümünü İnceleyin',
+    ctaText: 'İletişim Çözümünü İnceleyin',
     demoRoute: '/demolar/kuyumcu',
-    demoLabel: 'Kuyumcu WhatsApp Demosu',
+    demoLabel: 'Kuyumcu İletişim Demosu',
     type: 'whatsapp'
   },
   {
@@ -250,7 +250,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
     badge: 'RANDEVU & REZERVASYON',
     title: 'Randevularınızı telefon trafiğinden çıkarın.',
     lead: 'Müşteriniz hizmeti, uzmanı ve takviminizdeki boş saat dilimlerini görerek 7/24 randevu veya masa rezervasyonu oluştursun.',
-    description: 'Hizmet süresi, çalışan bazlı müsaitlik ve randevu aralıkları sizin kontrolünüzdedir. Gelen talepler panelinize ve WhatsApp hattınıza anında iletilir.',
+    description: 'Hizmet süresi, çalışan bazlı müsaitlik ve randevu aralıkları sizin kontrolünüzdedir. Gelen talepler panelinize ve belirlediğiniz iletişim hattına iletilir.',
     whyNeeded: 'Telefon meşgulken veya dükkan kapalıyken bile müşteri kaybetmenizi önler.',
     targetAudience: 'Berber, kuaför, klinik, güzellik merkezi, restoran ve danışmanlık işletmeleri.',
     coreFeatures: [
@@ -276,12 +276,12 @@ export const SERVICE_SCENES: ServiceScene[] = [
     badge: 'KOLAY YÖNETİM PANELİ',
     title: 'Sitenizi her değişiklikte bize ihtiyaç duymadan yönetin.',
     lead: 'Ürünlerinizi, fiyatlarınızı, çalışma saatlerinizi ve fotoğraflarınızı telefonunuzdan bile güncelleyin.',
-    description: 'Teknik bilgiye, karmaşık eğitimlere veya her defasında yazılımcı çağırmaya son. Sade Türkçe yönetim ekranınızdan dakikalar içinde değişiklik yapabilirsiniz.',
+    description: 'Teknik bilgiye, karmaşık eğitimlere veya her defasında yazılımcı çağırmaya son. Sade Türkçe yönetim ekranınızdan kolayca değişiklik yapabilirsiniz.',
     whyNeeded: 'İşletmenizin hızını kesmez; her küçük değişiklik için bağımlı kalmazsınız.',
     targetAudience: 'Menüsünü, fiyatlarını veya ürün vitrinini sık güncelleyen tüm işletmeler.',
     coreFeatures: [
       'Sade ve anlaşılır Türkçe yönetim ekranı',
-      'Anında ürün ekleme, çıkarma ve fiyat güncelleme',
+      'Kolayca yeni ürün ekleme, çıkarma ve fiyat güncelleme',
       'Medya kütüphanesi & fotoğraf yükleme',
       'Gelen randevu ve teklif taleplerini listeleme',
       'Duyuru ve tatil bildirimleri yönetimi',
@@ -333,8 +333,8 @@ export const PACKAGES: PackageScope[] = [
     badge: 'Hızlı başlangıç',
     shortDesc: 'İşletmesini dijitalde profesyonelce temsil etmek ve müşteriyi doğrudan WhatsApp hattına bağlamak isteyenler için.',
     idealFor: 'Yerel dükkanlar, butik hizmetler, danışmanlar, atölyeler ve kurumsal ilk adım.',
-    whatProblemSolves: 'İşletmenizin internetteki dağınık veya eksik görüntüsünü bitirir; müşteriye güven veren, hızlı ve modern bir kurumsal varlık kazandırır.',
-    whatCanIDo: 'İşletmenizin internette profesyonel görünmesini ve Google / Haritalar üzerinden arayanların doğrudan WhatsApp hattınıza ulaşmasını sağlar.',
+    whatProblemSolves: 'İşletmenizin internetteki dağınık veya eksik görüntüsünü düzenli bir yapıya kavuşturur; müşteriye güven veren, hızlı ve modern bir kurumsal varlık kazandırır.',
+    whatCanIDo: 'İşletmenizin internette profesyonel görünmesini ve harita ya da arama motoru üzerinden arayanların doğrudan iletişim kanallarınıza ulaşmasını sağlar.',
     whenToChoose: 'Öncelikli ihtiyacınız zengin bir ürün kataloğu veya randevu değil, işletmenizi en güçlü şekilde tanıtan prestijli bir web sitesi ise.',
     scopeNote: 'Tüm temel bileşenleri kapsayan anahtar teslim kurulum.',
     core: [
@@ -522,22 +522,22 @@ export const PACKAGES: PackageScope[] = [
       'Kampanya ve duyuru bildirimleri yönetimi'
     ],
     deliverables: [
-      'Canlı ve mobil-first kurumsal web sitesi ve 7/24 randevu motoru',
+      'Mobil öncelikli kurumsal web sitesi ve online randevu motoru',
       'Yönetim erişimi (Gelen talepler, personel ve randevu takvimi kontrolü)',
       'Responsive arayüz (Stilist/uzman seçimi, müsait saat aralığı gösterimi)',
       'Temel SEO ve yerel randevu arama altyapısı yapılandırması',
       'Yayına alma hazırlığı ve randevu çakışma önleme testleri',
-      'Test edilmiş otomatik WhatsApp randevu bilgilendirme akışı',
+      'Test edilmiş randevu bilgilendirme akışı',
       'Takvim yönetimi, tatil kilitleri ve personel tanımlama anlatımı'
     ],
     growthStage: '03. Adım: Randevu & Operasyon',
     included: [
       'Katalog & Yönetim paketinin tüm yetenekleri',
-      '7/24 online randevu ve masa rezervasyon motoru',
+      'Online randevu ve masa rezervasyon motoru',
       'Personel / stilist / uzman tercih mekanizması',
       'Dinamik müsait saat aralığı göstergesi',
       'Operasyonel yönetim paneli & dashboard',
-      'Otomatik WhatsApp randevu bilgilendirme köprüsü'
+      'Randevu bilgilendirme ve yönlendirme köprüsü'
     ],
     optional: [
       'SMS bildirim entegrasyonu',
@@ -681,7 +681,7 @@ export const PACKAGE_COMPARISON_MATRIX: MatrixRow[] = [
   {
     category: 'Yönetim',
     feature: 'Ürün & Stok & Fiyat Yönetimi',
-    desc: 'Panelden saniyeler içinde yeni ürün ekleme, fiyat/stok güncelleme.',
+    desc: 'Panelden kolayca yeni ürün ekleme, fiyat/stok güncelleme.',
     vitrin: 'none',
     katalog: 'included',
     isletme: 'included',
@@ -784,7 +784,7 @@ export const MANAGEMENT_LEVELS: ManagementLevel[] = [
       'Dijital Vitrin seviyesindeki tüm yönetim yetenekleri',
       'Sınırsız yeni ürün/hizmet kartı ekleme, silme ve düzenleme',
       'Kategori ve alt kategori ağacını dinamik yönetme',
-      'Fiyat, gramaj, indirim ve stok durumu alanlarını anında güncelleme',
+      'Fiyat, gramaj, indirim ve stok durumu alanlarını dilediğiniz an güncelleme',
       'Doğrudan telefon kamerasından ürün fotoğrafı yükleme',
       'Ürünleri tek tıkla vitrinde öne çıkarma veya yayından kaldırma'
     ]
@@ -963,45 +963,45 @@ export const MODULE_ITEMS: ModuleItem[] = [
 
   // B — Ürün & Ticaret
   { id: 'urun-katalogu', name: 'Dijital Ürün Kataloğu', desc: 'Kategori, fotoğraf, açıklama ve fiyat alanlarıyla zengin vitrin.', benefit: 'Ürünlerinizi düzenli sergiler.', category: 'commerce' },
-  { id: 'kategori-filtre', name: 'Gelişmiş Kategori & Filtreleme', desc: 'Ziyaretçilerin aradığı ürüne saniyeler içinde ulaşması.', benefit: 'Kullanıcı deneyimini hızlandırır.', category: 'commerce', requiresModuleId: 'urun-katalogu' },
+  { id: 'kategori-filtre', name: 'Gelişmiş Kategori & Filtreleme', desc: 'Ziyaretçilerin aradığı ürüne hızla ve kolayca ulaşması.', benefit: 'Kullanıcı deneyimini hızlandırır.', category: 'commerce', requiresModuleId: 'urun-katalogu' },
   { id: 'sepet', name: 'Alışveriş Sepeti Modülü', desc: 'Birden fazla ürünü tek seferde sipariş verme imkanı.', benefit: 'Sipariş hacmini büyütür.', category: 'commerce', requiresModuleId: 'urun-katalogu' },
   { id: 'siparis-yonetimi', name: 'Gelen Sipariş Yönetimi', desc: 'Panelde sipariş listesi, müşteri bilgisi ve durum takibi.', benefit: 'Operasyonel karışıklığı önler.', category: 'commerce', requiresModuleId: 'sepet' },
   { id: 'kargo-takip', name: 'Kargo & Teslimat Bilgilendirme', desc: 'Soğuk zincir veya anlaşmalı kargo takip süreci.', benefit: 'Müşteri güvenini pekiştirir.', category: 'commerce' },
 
   // C — İletişim
-  { id: 'whatsapp-entegrasyon', name: 'WhatsApp Sipariş & Teklif Köprüsü', desc: 'Ürünün adı ve kodu hazır mesajla WhatsApp’a aktarılır.', benefit: 'Saniyeler içinde sohbete çeker.', category: 'contact' },
+  { id: 'whatsapp-entegrasyon', name: 'Sipariş & Teklif Köprüsü', desc: 'Ürünün adı ve kodu hazır mesajla belirlenen kanala aktarılır.', benefit: 'Müşteriyi doğrudan iletişime bağlar.', category: 'contact' },
   { id: 'iletisim-formu', name: 'Özel Alanlı İletişim Formu', desc: 'Ziyaretçinin ihtiyacına göre özelleştirilmiş form alanları.', benefit: 'Doğru talep toplar.', category: 'contact' },
-  { id: 'eposta-bildirim', name: 'Otomatik E-posta Bildirimi', desc: 'Her yeni teklifte veya formda anında e-posta uyarısı.', benefit: 'Hızlı geri dönüş sağlar.', category: 'contact' },
+  { id: 'eposta-bildirim', name: 'E-posta Bildirimi', desc: 'Her yeni teklifte veya formda e-posta bildirimi.', benefit: 'Hızlı geri dönüş sağlar.', category: 'contact' },
   { id: 'sms-bildirim', name: 'SMS Bilgilendirme Altyapısı', desc: 'Onay ve hatırlatma mesajlarının doğrudan SMS ile gitmesi.', benefit: 'Okunma oranını yükseltir.', category: 'contact' },
 
   // D — Randevu & Operasyon
-  { id: 'online-randevu', name: '7/24 Online Randevu Motoru', desc: 'Müşterinin takvimden boş saati seçerek randevu alması.', benefit: 'Telefon trafiğini sıfırlar.', category: 'operations' },
+  { id: 'online-randevu', name: 'Online Randevu Motoru', desc: 'Müşterinin takvimden boş saati seçerek randevu alması.', benefit: 'Telefon trafiğini hafifletir.', category: 'operations' },
   { id: 'masa-rezervasyon', name: 'Masa Rezervasyon Sistemi', desc: 'Restoran ve kafeler için kişi sayısı ve saat belirleme.', benefit: 'Salon doluluğunu dengeler.', category: 'operations' },
   { id: 'personel-yonetimi', name: 'Personel / Uzman Tercihi', desc: 'Müşterinin dilediği ustayı veya danışmanı seçebilmesi.', benefit: 'Hizmet memnuniyetini artırır.', category: 'operations' },
   { id: 'calisma-saatleri', name: 'Dinamik Çalışma Saatleri Takvimi', desc: 'Bayram, tatil ve özel saatlerin tek tıkla güncellenmesi.', benefit: 'Yanlış randevuları engeller.', category: 'operations' },
 
   // E — Pazarlama & SEO & Analiz
-  { id: 'temel-seo', name: 'Temel Teknik SEO', desc: 'Hızlı sayfa yüklenmesi, meta etiketleri ve mobil indeksleme temeli.', benefit: 'Google arama motoruna doğru tanıtır.', category: 'marketing' },
-  { id: 'yerel-seo', name: 'Google Haritalar & Yerel SEO', desc: 'Bölgenizdeki aramalar ve harita konumu için yapılandırma.', benefit: 'Dükkana fiziksel müşteri çeker.', category: 'marketing' },
+  { id: 'temel-seo', name: 'Temel Teknik SEO', desc: 'Hızlı sayfa yüklenmesi, meta etiketleri ve mobil indeksleme temeli.', benefit: 'Arama motorlarına doğru tanıtır.', category: 'marketing' },
+  { id: 'yerel-seo', name: 'Harita Kaydı & Yerel SEO', desc: 'Bölgenizdeki aramalar ve harita konumu için yapılandırma.', benefit: 'Dükkana fiziksel müşteri çeker.', category: 'marketing' },
   { id: 'gelismis-seo', name: 'Gelişmiş SEO & Yapılandırılmış Veri', desc: 'Schema kodları, zengin snippet ve detaylı içerik optimizasyonu (Sıralama garantisi verilmez, teknik altyapıdır).', benefit: 'Arama görünürlüğünü artırır.', category: 'marketing' },
   { id: 'temel-analitik', name: 'Temel Ziyaret Analitiği', desc: 'Sitenize kaç kişinin girdiğini ve hangi sayfaların gezildiğini izleme altyapısı.', benefit: 'Ziyaretçi trafiğini görmenizi sağlar.', category: 'marketing' },
-  { id: 'gelismis-donusum-analitigi', name: 'Gelişmiş Dönüşüm Analizi', desc: 'Hangi butonun, WhatsApp hattının veya formun kaç kez tıklandığını takip etme.', benefit: 'Satışa dönüşen kanalları netleştirir.', category: 'marketing' },
+  { id: 'gelismis-donusum-analitigi', name: 'Gelişmiş Dönüşüm Analizi', desc: 'Hangi butonun, iletişim hattının veya formun kaç kez tıklandığını takip etme.', benefit: 'Dönüşüm sağlayan kanalları netleştirir.', category: 'marketing' },
   { id: 'kampanya-kupon', name: 'İndirim & Kampanya Bannerları', desc: 'Sezonluk veya haftalık indirimlerin öne çıkarılması.', benefit: 'Satış hızını artırır.', category: 'marketing' },
 
   // F — Yönetim
-  { id: 'admin-paneli', name: 'Türkçe Sade Yönetim Paneli', desc: 'Fiyat, ürün ve içerikleri bağımsız yönetme ekranı.', benefit: 'Yazılımcıya bağımlılığı bitirir.', category: 'management' },
+  { id: 'admin-paneli', name: 'Türkçe Sade Yönetim Paneli', desc: 'Fiyat, ürün ve içerikleri bağımsız yönetme ekranı.', benefit: 'İçerik yönetiminde bağımsızlık sağlar.', category: 'management' },
   { id: 'roller-yetkiler', name: 'Personel Rolleri ve Yetkilendirme', desc: 'Kim hangi menüyü veya bilgiyi görebilir kuralı.', benefit: 'Güvenlik ve iş bölümü sağlar.', category: 'management', requiresModuleId: 'admin-paneli' },
   { id: 'medya-yonetimi', name: 'Medya & Fotoğraf Yükleyici', desc: 'Sitedeki görselleri telefon galerisinden yükleme.', benefit: 'Görsel güncellemeyi hızlandırır.', category: 'management', requiresModuleId: 'admin-paneli' },
 
   // G — Entegrasyon (Özel Entegrasyonlar)
-  { id: 'google-maps', name: 'Etkileşimli Google Harita', desc: 'Müşterinin tek tıkla navigasyona bağlanabilmesi.', benefit: 'Adres sorma zahmetini bitirir.', category: 'integration' },
-  { id: 'instagram-feed', name: 'Instagram Canlı Sosyal Vitrini', desc: 'Sosyal medya paylaşımlarınızın sitede güncel akması.', benefit: 'Canlı ve dinamik hava katar.', category: 'integration' },
-  { id: 'crm-erp-entegrasyon', name: 'Özel CRM / ERP / Muhasebe Köprüsü', desc: 'İşletmenizin kullandığı ticari yazılımlarla özel API bağlantısı (Belirli marka garantisi olmadan özel geliştirilir).', benefit: 'Manuel veri girişini ortadan kaldırır.', category: 'integration' },
+  { id: 'google-maps', name: 'Etkileşimli Harita', desc: 'Müşterinin tek tıkla navigasyona bağlanabilmesi.', benefit: 'Yol tarifi almayı kolaylaştırır.', category: 'integration' },
+  { id: 'instagram-feed', name: 'Sosyal Medya Vitrini', desc: 'Sosyal medya paylaşımlarınızın sitede güncel akması.', benefit: 'Dinamik bir görünüm katar.', category: 'integration' },
+  { id: 'crm-erp-entegrasyon', name: 'Özel CRM / ERP / Muhasebe Köprüsü', desc: 'İşletmenizin kullandığı ticari yazılımlarla özel API bağlantısı (Belirli marka garantisi olmadan özel geliştirilir).', benefit: 'Tekrarlayan veri girişini azaltır.', category: 'integration' },
 
   // H — Mobil
   { id: 'mobil-android', name: 'Android Native Mobil Uygulama', desc: 'Google Play Store’da yer alan bağımsız Flutter uygulaması.', benefit: 'Doğrudan ana ekranda yer alır.', category: 'mobile', exclusiveGroup: 'mobile-platform' },
-  { id: 'mobil-ios', name: 'iOS Native Mobil Uygulama', desc: 'Apple App Store’da yer alan bağımsız Flutter uygulaması.', benefit: 'Premium marka prestiji sunar.', category: 'mobile', exclusiveGroup: 'mobile-platform' },
-  { id: 'mobil-push', name: 'Mobil Anlık Bildirim (Push Notification)', desc: 'Native mobil uygulama kullanıcılarının telefonuna anlık bildirim gönderebilme.', benefit: 'Tekrar satışı tetikler.', category: 'mobile' }
+  { id: 'mobil-ios', name: 'iOS Native Mobil Uygulama', desc: 'Apple App Store’da yer alan bağımsız Flutter uygulaması.', benefit: 'Mobil ekosistemde prestij sunar.', category: 'mobile', exclusiveGroup: 'mobile-platform' },
+  { id: 'mobil-push', name: 'Mobil Bildirim Altyapısı', desc: 'Native mobil uygulama kullanıcılarının telefonuna bildirim gönderebilme.', benefit: 'Tekrar etkileşimi destekler.', category: 'mobile' }
 ];
 
 // 6. CANLI SEKTÖR DEMOLARI (6 Sektör Tam Liste)
@@ -1041,7 +1041,7 @@ export const DEMO_ITEMS: DemoItem[] = [
     badgeColor: 'border-sky-400/30 bg-sky-500/10 text-sky-300',
     description: 'Saç & sakal bakımı, usta seçimi, gün ve saat dilimiyle online randevu motoru.',
     highlights: ['Hizmet Seçimi', 'Personel Durumu', 'Kanal Seçici & Takvim'],
-    featuresInDemo: ['Hizmet ve ek hizmet seçimi', 'Personel ve saat dilimi', 'Kapora güvencesi (İsteğe bağlı)', 'İşletme paneli anlık yansıma'],
+    featuresInDemo: ['Hizmet ve ek hizmet seçimi', 'Personel ve saat dilimi', 'Kapora güvencesi (İsteğe bağlı)', 'İşletme paneli entegrasyonu'],
     route: '/demolar/berber',
     icon: 'scissors'
   },
@@ -1097,13 +1097,13 @@ export interface GrowthStep {
 }
 
 export const GROWTH_LADDER_STEPS: GrowthStep[] = [
-  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Google ve sosyal medyada güven veren, hızlı ve mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: 'layout' },
+  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Arama motorlarında ve sosyal medyada güven veren, hızlı ve mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: 'layout' },
   { step: '02', name: 'Catalog', badge: 'Ürün & Portföy', desc: 'Ürünlerinizi kategorilerle sergileyin; fiyat ve stokları telefonunuzdan kendiniz güncelleyin.', capability: 'Dinamik Ürün Yönetimi', icon: 'package' },
-  { step: '03', name: 'Randevu', badge: '7/24 Rezervasyon', desc: 'Telefon trafiğini azaltın; müşteriniz uygun saati ve uzmanı seçerek anında randevu alsın.', capability: 'Otomatik Takvim Motoru', icon: 'calendar' },
-  { step: '04', name: 'Sipariş', badge: 'Sepet & Talep Toplama', desc: 'Çoklu ürün seçimi ve doğrudan WhatsApp veya yönetim paneline düşen organize sipariş akışı.', capability: 'Sepet & Sipariş Akışı', icon: 'shopping-bag' },
-  { step: '05', name: 'Payment', badge: 'Tek Sağlayıcı Ödeme', desc: 'Shopier, iyzico veya Stripe ile sepette veya randevuda kapora/ödeme tahsilatı.', capability: 'Güvenli Sanal POS', icon: 'credit-card' },
+  { step: '03', name: 'Randevu', badge: 'Online Rezervasyon', desc: 'Telefon trafiğini azaltın; müşteriniz uygun saati ve uzmanı seçerek kolayca randevu alsın.', capability: 'Online Takvim Motoru', icon: 'calendar' },
+  { step: '04', name: 'Sipariş', badge: 'Sepet & Talep Toplama', desc: 'Çoklu ürün seçimi ve doğrudan belirlediğiniz kanala veya panele iletilen organize sipariş akışı.', capability: 'Sepet & Sipariş Akışı', icon: 'shopping-bag' },
+  { step: '05', name: 'Payment', badge: 'Tek Sağlayıcı Ödeme', desc: 'Anlaşmalı ödeme kuruluşu altyapısıyla sepette veya randevuda kapora/ödeme tahsilatı.', capability: 'Güvenli Sanal POS', icon: 'credit-card' },
   { step: '06', name: 'Mobile', badge: 'Native iOS & Android', desc: 'Web sitesinden bağımsız, Play Store ve App Store mağazalarında yayınlanan Flutter uygulaması.', capability: 'Push Bildirim & Mağaza', icon: 'smartphone' },
-  { step: '07', name: 'Custom System', badge: 'Özel Mimari & Dashboard', desc: 'Şubeler, muhasebe/ERP bağlantısı, bayi portali ve işletmenize has süreç otomasyonları.', capability: 'Uçtan Uca Dijital Operasyon', icon: 'zap' }
+  { step: '07', name: 'Custom System', badge: 'Özel Mimari & Dashboard', desc: 'Şubeler, muhasebe/ERP bağlantısı, bayi portali ve işletmenize has süreç yapılandırmaları.', capability: 'Uçtan Uca Dijital Operasyon', icon: 'zap' }
 ];
 
 // 8. PROJEYE BAŞLAMADAN ÖNCE MÜŞTERİDEN GEREKENLER (#proje-hazirligi)
@@ -1197,7 +1197,7 @@ export const RESPONSIVE_VS_NATIVE = {
       'Telefon, tablet, dizüstü ve masaüstünde tam uyumlu açılır',
       'Kullanıcının marketten uygulama indirmesi gerekmez',
       'Google aramalarında doğrudan görünür ve indekslenir',
-      'Güncellemeler anında tüm ziyaretçilere yansır'
+      'Güncellemeler tarayıcı yenilendiğinde ziyaretçilere yansır'
     ]
   },
   native: {
@@ -1206,7 +1206,7 @@ export const RESPONSIVE_VS_NATIVE = {
     items: [
       'Google Play Store ve Apple App Store mağazalarında yayınlanır',
       'Müşterinin telefonunun ana ekranında doğrudan simge olarak yer alır',
-      'Kullanıcıya telefon üzerinden anlık Push Bildirim gönderme imkanı',
+      'Kullanıcıya telefon üzerinden mobil bildirim gönderme imkanı',
       'Kamera, konum ve cihaz donanımlarıyla derin entegrasyon',
       'Ayrı mağaza onay süreçleri ve mağaza geliştirici hesabı gerektirir'
     ]

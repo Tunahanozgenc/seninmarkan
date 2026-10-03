@@ -8,6 +8,7 @@ export const guzellikConfig: GuzellikConfig = {
   demoDesc: 'Güzellik merkezleri için online seans rezervasyonu, uzman estetisyen seçimi ve salon yönetim paneli.',
   sectorName: 'Güzellik & Estetik',
   themeColor: 'rose',
+  inThisDemo: 'randevu motoru • personel/uzman • panel',
   features: {
     standard: [
       'Tek seans ve çoklu paket rezervasyon akışı',

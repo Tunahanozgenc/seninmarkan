@@ -7,6 +7,7 @@ export const restoranConfig: RestoranConfig = {
   demoDesc: 'Restoran ve kafeler için interaktif salon planı, masa seçimi ve mutfak yönetim paneli.',
   sectorName: 'Restoran & Gastronomi',
   themeColor: 'emerald',
+  inThisDemo: 'salon planı • masa seçimi • rezervasyon paneli',
   features: {
     standard: [
       'İnteraktif SVG salon ve masa krokisi',

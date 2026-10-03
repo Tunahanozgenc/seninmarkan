@@ -2,22 +2,23 @@
 /**
  * QuoteWizard.astro — "Paketini Kendin Tasarla"
  * 9 adımlı soru tabanlı sihirbaz.
- * - Fiyat/süre/tarih YOK
+ * - Fiyat/süre/tarih vaadi YOK
+ * - Emojiler SVG ikonlarla değiştirildi (Icon.astro)
  * - Durum bellekte (localStorage/sessionStorage yok)
  * - Web3Forms ile gönderim
  * - URL parametrelerinden adım doldurma (izin listesi)
  */
-import MobileClarity from './MobileClarity.astro';
+import Icon from './Icon.astro';
 
 const SECTORS = [
-  { id: 'kuyumcu',        label: 'Kuyumcu & Mücevher',    icon: '💎' },
-  { id: 'berber',         label: 'Berber & Güzellik',      icon: '✂️' },
-  { id: 'restoran',       label: 'Restoran & Kafe',        icon: '🍽️' },
-  { id: 'yoresel',        label: 'Yöresel & Gıda Ürünleri',icon: '🌿' },
-  { id: 'emlak',          label: 'Emlak & Gayrimenkul',    icon: '🏠' },
-  { id: 'saglik',         label: 'Sağlık & Klinik',        icon: '🏥' },
-  { id: 'egitim',         label: 'Eğitim & Kurs',          icon: '📚' },
-  { id: 'diger',          label: 'Diğer / Farklı sektör',  icon: '🔧' },
+  { id: 'kuyumcu',        label: 'Kuyumcu & Mücevher',    icon: 'gem' as const },
+  { id: 'berber',         label: 'Berber & Güzellik',      icon: 'scissors' as const },
+  { id: 'restoran',       label: 'Restoran & Kafe',        icon: 'utensils' as const },
+  { id: 'yoresel',        label: 'Yöresel & Gıda Ürünleri',icon: 'sprout' as const },
+  { id: 'emlak',          label: 'Emlak & Gayrimenkul',    icon: 'building' as const },
+  { id: 'saglik',         label: 'Sağlık & Klinik',        icon: 'stethoscope' as const },
+  { id: 'egitim',         label: 'Eğitim & Kurs',          icon: 'graduation-cap' as const },
+  { id: 'diger',          label: 'Diğer / Farklı sektör',  icon: 'settings' as const },
 ];
 ---
 
@@ -51,10 +52,12 @@ const SECTORS = [
               data-wz-select="sector"
               data-value={s.id}
               data-label={s.label}
-              class="wz-option-btn group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-center text-xs font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-2"
+              class="wz-option-btn group flex flex-col items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-center text-xs font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-2"
               aria-pressed="false"
             >
-              <span class="text-2xl leading-none" aria-hidden="true">{s.icon}</span>
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                <Icon name={s.icon} class="w-5 h-5" />
+              </span>
               <span>{s.label}</span>
             </button>
           ))}
@@ -73,14 +76,16 @@ const SECTORS = [
         </h2>
         <div class="flex flex-col gap-3">
           {[
-            { value: 'no',      label: 'Hayır, hiç web sitem yok', icon: '🆕' },
-            { value: 'renewal', label: 'Var, yenilemek / güncellemek istiyorum', icon: '🔄' },
-            { value: 'uncertain', label: 'Emin değilim, birlikte karar verelim', icon: '🤔' },
+            { value: 'no',      label: 'Hayır, hiç web sitem yok', icon: 'sparkles' as const },
+            { value: 'renewal', label: 'Var, yenilemek / güncellemek istiyorum', icon: 'refresh-cw' as const },
+            { value: 'uncertain', label: 'Emin değilim, birlikte karar verelim', icon: 'help-circle' as const },
           ].map(o => (
             <button type="button" data-wz-select="existing" data-value={o.value} data-label={o.label}
-              class="wz-option-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
+              class="wz-option-btn group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
-              <span class="text-xl" aria-hidden="true">{o.icon}</span>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                <Icon name={o.icon} class="w-4 h-4" />
+              </span>
               <span>{o.label}</span>
             </button>
           ))}
@@ -95,18 +100,20 @@ const SECTORS = [
         <p class="text-xs text-slate-400 mb-6">Birden fazla seçebilirsiniz.</p>
         <div class="flex flex-col gap-3" role="group" aria-label="Müşteri aksiyonları">
           {[
-            { value: 'info',     label: 'Sizi bulsun ve bilgi alsın',               icon: '📍' },
-            { value: 'catalog',  label: 'Ürün veya hizmetleri incelesin',           icon: '📋' },
-            { value: 'booking',  label: 'Randevu veya masa ayırtsın',               icon: '📅' },
-            { value: 'order',    label: 'Sipariş versin',                           icon: '🛍️' },
-            { value: 'payment',  label: 'Online ödeme yapsın',                      icon: '💳' },
-            { value: 'uncertain',label: 'Emin değilim, birlikte karar verelim',     icon: '🤔' },
+            { value: 'info',     label: 'Sizi bulsun ve bilgi alsın',               icon: 'map-pin' as const },
+            { value: 'catalog',  label: 'Ürün veya hizmetleri incelesin',           icon: 'shopping-bag' as const },
+            { value: 'booking',  label: 'Randevu veya masa ayırtsın',               icon: 'calendar' as const },
+            { value: 'order',    label: 'Sipariş versin',                           icon: 'package' as const },
+            { value: 'payment',  label: 'Online ödeme yapsın',                      icon: 'credit-card' as const },
+            { value: 'uncertain',label: 'Emin değilim, birlikte karar verelim',     icon: 'help-circle' as const },
           ].map(o => (
             <button type="button" data-wz-multi="actions" data-value={o.value} data-label={o.label}
-              class="wz-multi-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
+              class="wz-multi-btn group flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
               <span class="flex-1 flex items-center gap-3">
-                <span class="text-xl" aria-hidden="true">{o.icon}</span>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                  <Icon name={o.icon} class="w-4 h-4" />
+                </span>
                 <span>{o.label}</span>
               </span>
               <span class="wz-check h-5 w-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0 transition-all">
@@ -127,22 +134,33 @@ const SECTORS = [
         </p>
         <div class="flex flex-col gap-3">
           {[
-            { value: 'form-email', label: 'E-posta bildirimi (talep formu)',         icon: '📧' },
-            { value: 'whatsapp',   label: 'WhatsApp\'a yönlendirme (tıkla-yaz)',     icon: '💬',
-              note: 'WhatsApp Business API entegrasyonu değildir.' },
-            { value: 'phone',      label: 'Telefon araması',                         icon: '📞' },
-            { value: 'panel',      label: 'Yönetim panelinde takip',                 icon: '🗂️' },
-            { value: 'uncertain',  label: 'Emin değilim, birlikte karar verelim',    icon: '🤔' },
+            { value: 'form-email', label: 'E-posta bildirimi (talep formu)',         icon: 'mail' as const },
+            { value: 'whatsapp',   label: 'WhatsApp\'a yönlendirme',                 icon: 'whatsapp' as const,
+              infoTooltip: 'WhatsApp Business API entegrasyonu değildir; müşteriyi hazır mesajla sohbet ekranınıza aktarır.' },
+            { value: 'phone',      label: 'Telefon araması',                         icon: 'phone' as const },
+            { value: 'panel',      label: 'Yönetim panelinde takip',                 icon: 'layout' as const },
+            { value: 'uncertain',  label: 'Emin değilim, birlikte karar verelim',    icon: 'help-circle' as const },
           ].map(o => (
             <button type="button" data-wz-multi="channels" data-value={o.value} data-label={o.label}
-              class="wz-multi-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
+              class="wz-multi-btn group flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
               <span class="flex-1">
                 <span class="flex items-center gap-3">
-                  <span class="text-xl" aria-hidden="true">{o.icon}</span>
-                  <span class="font-medium">{o.label}</span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                    <Icon name={o.icon} class="w-4 h-4" />
+                  </span>
+                  <span class="font-medium flex items-center gap-2">
+                    {o.label}
+                    {o.infoTooltip && (
+                      <span class="group/tip relative inline-flex items-center text-slate-400 hover:text-blue-300 focus:outline-none" tabindex="0" role="button" aria-label="Ek açıklama">
+                        <Icon name="info" class="w-3.5 h-3.5 text-slate-400" />
+                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden w-56 rounded-lg bg-slate-950 border border-white/15 p-2 text-[10px] text-slate-200 shadow-xl group-hover/tip:block group-focus/tip:block z-30">
+                          {o.infoTooltip}
+                        </span>
+                      </span>
+                    )}
+                  </span>
                 </span>
-                {o.note && <span class="block mt-0.5 ml-9 text-[11px] text-slate-500">{o.note}</span>}
               </span>
               <span class="wz-check h-5 w-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0 transition-all">
                 <svg class="hidden w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -164,19 +182,21 @@ const SECTORS = [
         </div>
         <div class="flex flex-col gap-3">
           {[
-            { value: 'none',      label: 'Ödeme almayacağım',                        icon: '🚫' },
-            { value: 'doorstep',  label: 'Kapıda ödeme',                             icon: '🚪' },
-            { value: 'transfer',  label: 'Havale / EFT bilgisi',                     icon: '🏦' },
-            { value: 'instore',   label: 'Mağazada ödeme',                           icon: '🏪' },
-            { value: 'deposit',   label: 'Kapora',                                   icon: '🔐' },
-            { value: 'online',    label: 'Online ödeme (tek sağlayıcı)',              icon: '💳' },
-            { value: 'uncertain', label: 'Emin değilim, birlikte karar verelim',      icon: '🤔' },
+            { value: 'none',      label: 'Ödeme almayacağım',                        icon: 'x' as const },
+            { value: 'doorstep',  label: 'Kapıda ödeme',                             icon: 'package' as const },
+            { value: 'transfer',  label: 'Havale / EFT bilgisi',                     icon: 'building' as const },
+            { value: 'instore',   label: 'Mağazada ödeme',                           icon: 'shopping-bag' as const },
+            { value: 'deposit',   label: 'Kapora',                                   icon: 'shield-check' as const },
+            { value: 'online',    label: 'Online ödeme (tek sağlayıcı)',              icon: 'credit-card' as const },
+            { value: 'uncertain', label: 'Emin değilim, birlikte karar verelim',      icon: 'help-circle' as const },
           ].map(o => (
             <button type="button" data-wz-multi="payment" data-value={o.value} data-label={o.label}
-              class="wz-multi-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
+              class="wz-multi-btn group flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
               <span class="flex-1 flex items-center gap-3">
-                <span class="text-xl" aria-hidden="true">{o.icon}</span>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                  <Icon name={o.icon} class="w-4 h-4" />
+                </span>
                 <span>{o.label}</span>
               </span>
               <span class="wz-check h-5 w-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0 transition-all">
@@ -195,17 +215,19 @@ const SECTORS = [
         <p class="text-xs text-slate-400 mb-6">Birden fazla seçebilirsiniz.</p>
         <div class="flex flex-col gap-3">
           {[
-            { value: 'text-photo', label: 'Metin ve fotoğraflar',                icon: '✏️' },
-            { value: 'product',    label: 'Ürün, fiyat ve stok',                 icon: '🏷️' },
-            { value: 'booking-mgmt', label: 'Randevu / rezervasyon takibi',      icon: '📅' },
-            { value: 'no',         label: 'Hayır, siz yapın',                    icon: '👐' },
-            { value: 'uncertain',  label: 'Emin değilim, birlikte karar verelim', icon: '🤔' },
+            { value: 'text-photo', label: 'Metin ve fotoğraflar',                icon: 'settings' as const },
+            { value: 'product',    label: 'Ürün, fiyat ve stok',                 icon: 'shopping-bag' as const },
+            { value: 'booking-mgmt', label: 'Randevu / rezervasyon takibi',      icon: 'calendar' as const },
+            { value: 'no',         label: 'Hayır, siz yapın',                    icon: 'x' as const },
+            { value: 'uncertain',  label: 'Emin değilim, birlikte karar verelim', icon: 'help-circle' as const },
           ].map(o => (
             <button type="button" data-wz-multi="cms" data-value={o.value} data-label={o.label}
-              class="wz-multi-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
+              class="wz-multi-btn group flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
               <span class="flex-1 flex items-center gap-3">
-                <span class="text-xl" aria-hidden="true">{o.icon}</span>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                  <Icon name={o.icon} class="w-4 h-4" />
+                </span>
                 <span>{o.label}</span>
               </span>
               <span class="wz-check h-5 w-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0 transition-all">
@@ -216,31 +238,106 @@ const SECTORS = [
         </div>
       </div>
 
-      <!-- ── ADIM 7: Mobil seçenekleri ── -->
+      <!-- ── ADIM 7: Mobil seçenekleri (Açıklama kartları = Seçenekler) ── -->
       <div id="wz-step-7" class="wz-step hidden" role="group" aria-labelledby="wz-q7">
-        <h2 id="wz-q7" class="text-xl font-bold text-white mb-6">
+        <h2 id="wz-q7" class="text-xl font-bold text-white mb-2">
           Mobil için ne düşünüyorsunuz?
         </h2>
-        <div class="mb-5">
-          <MobileClarity />
+        <p class="text-xs text-slate-400 mb-6">
+          İşletmenizin ihtiyacına uygun mobil yapıyı doğrudan aşağıdaki seçeneklerden belirleyin.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- 1) Responsive Web -->
+          <button
+            type="button"
+            data-wz-select="mobile"
+            data-value="web"
+            data-label="Responsive Web (Standart)"
+            class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5 text-left transition-all cursor-pointer hover:border-emerald-500/50 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-emerald-400"
+            aria-pressed="false"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-400">
+                  <Icon name="globe" class="w-4 h-4" />
+                </span>
+                <span class="text-xs font-bold text-white">Responsive Web</span>
+                <span class="ml-auto rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Standart</span>
+              </div>
+              <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" /><span>Telefon, tablet ve masaüstünde tam uyumlu</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" /><span>Tarayıcıda çalışır; indirme gerekmez</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" /><span>Her web paketinde varsayılan dahildir</span></li>
+              </ul>
+            </div>
+            <p class="mt-3 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
+              Mağaza uygulaması değildir; tarayıcıdan doğrudan açılır.
+            </p>
+          </button>
+
+          <!-- 2) PWA -->
+          <button
+            type="button"
+            data-wz-select="mobile"
+            data-value="pwa"
+            data-label="PWA (İsteğe bağlı)"
+            class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5 text-left transition-all cursor-pointer hover:border-blue-500/50 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-blue-400"
+            aria-pressed="false"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25 text-blue-400">
+                  <Icon name="smartphone" class="w-4 h-4" />
+                </span>
+                <span class="text-xs font-bold text-white">PWA</span>
+                <span class="ml-auto rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-semibold text-blue-300">İsteğe bağlı</span>
+              </div>
+              <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" /><span>Ana ekrana uygulama simgesi ekleme</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" /><span>Hızlı önbellekleme ve pratik erişim</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" /><span>Mağaza onay süreci ve komisyon yok</span></li>
+              </ul>
+            </div>
+            <p class="mt-3 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
+              Tarayıcı tabanlıdır; App Store / Play Store hesabı gerektirmez.
+            </p>
+          </button>
+
+          <!-- 3) Native -->
+          <button
+            type="button"
+            data-wz-select="mobile"
+            data-value="flutter"
+            data-label="Native Mobil (Ayrı proje)"
+            class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5 text-left transition-all cursor-pointer hover:border-purple-500/50 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-purple-400"
+            aria-pressed="false"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-400">
+                  <Icon name="building" class="w-4 h-4" />
+                </span>
+                <span class="text-xs font-bold text-white">Native Mobil</span>
+                <span class="ml-auto rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-[10px] font-semibold text-purple-300">Ayrı proje</span>
+              </div>
+              <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 shrink-0" /><span>App Store / Google Play yayını</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 shrink-0" /><span>Flutter ile Android + iOS çift platform</span></li>
+                <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 shrink-0" /><span>Tam cihaz donanımı ve bildirim erişimi</span></li>
+              </ul>
+            </div>
+            <p class="mt-3 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
+              Web paketine dahil değildir; geliştirici hesabı gerektirir.
+            </p>
+          </button>
         </div>
-        <div class="flex flex-col gap-3 mt-4">
-          {[
-            { value: 'web',       label: 'Yalnızca web (responsive, standart)',              icon: '🌐' },
-            { value: 'pwa',       label: 'Ana ekrana eklenebilir web (PWA, isteğe bağlı)',  icon: '📱' },
-            { value: 'android',   label: 'Native Android uygulaması (Ayrı proje)',          icon: '🤖' },
-            { value: 'ios',       label: 'Native iOS uygulaması (Ayrı proje)',              icon: '🍎' },
-            { value: 'flutter',   label: 'Android + iOS / Flutter (Ayrı proje)',            icon: '🏪' },
-            { value: 'uncertain', label: 'Emin değilim, birlikte karar verelim',            icon: '🤔' },
-          ].map(o => (
-            <button type="button" data-wz-select="mobile" data-value={o.value} data-label={o.label}
-              class="wz-option-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
-              aria-pressed="false">
-              <span class="text-xl" aria-hidden="true">{o.icon}</span>
-              <span>{o.label}</span>
-            </button>
-          ))}
-        </div>
+
+        <button type="button" data-wz-select="mobile" data-value="uncertain" data-label="Emin değilim"
+          class="wz-option-btn mt-3.5 w-full rounded-xl border border-white/8 bg-white/5 py-2.5 text-xs text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+          aria-pressed="false">
+          Emin değilim, birlikte karar verelim
+        </button>
       </div>
 
       <!-- ── ADIM 8: Ek özellikler (akordeon çoklu) ── -->
@@ -251,24 +348,26 @@ const SECTORS = [
         <p class="text-xs text-slate-400 mb-6">Birden fazla seçebilirsiniz. Hepsini seçmek zorunda değilsiniz.</p>
         <div class="flex flex-col gap-2.5">
           {[
-            { value: 'multilang',   label: 'Çoklu dil desteği',           icon: '🌍' },
-            { value: 'blog',        label: 'Blog / duyuru sayfası',        icon: '📝' },
-            { value: 'map-seo',     label: 'Harita ve yerel SEO',          icon: '📍' },
-            { value: 'analytics',   label: 'Ziyaretçi analitiği',          icon: '📊' },
-            { value: 'sms',         label: 'SMS bildirimi (İsteğe bağlı)', icon: '💬',
+            { value: 'multilang',   label: 'Çoklu dil desteği',           icon: 'globe' as const },
+            { value: 'blog',        label: 'Blog / duyuru sayfası',        icon: 'layout' as const },
+            { value: 'map-seo',     label: 'Harita ve yerel SEO',          icon: 'map-pin' as const },
+            { value: 'analytics',   label: 'Ziyaretçi analitiği',          icon: 'activity' as const },
+            { value: 'sms',         label: 'SMS bildirimi (İsteğe bağlı)', icon: 'phone' as const,
               note: 'Bildirim sağlayıcısı ücretleri ayrıdır.' },
-            { value: 'crm',         label: 'Özel entegrasyon (CRM/muhasebe)', icon: '🔗' },
-            { value: 'none',        label: 'Başka bir şey yok şimdilik',   icon: '✅' },
+            { value: 'crm',         label: 'Özel entegrasyon (CRM/muhasebe)', icon: 'settings' as const },
+            { value: 'none',        label: 'Başka bir şey yok şimdilik',   icon: 'check' as const },
           ].map(o => (
             <button type="button" data-wz-multi="extras" data-value={o.value} data-label={o.label}
               class="wz-multi-btn flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-left text-sm font-medium text-slate-300 hover:border-blue-500/50 hover:bg-slate-900 hover:text-white transition-all cursor-pointer"
               aria-pressed="false">
               <span class="flex-1">
                 <span class="flex items-center gap-3">
-                  <span class="text-lg" aria-hidden="true">{o.icon}</span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400" aria-hidden="true">
+                    <Icon name={o.icon} class="w-4 h-4" />
+                  </span>
                   <span>{o.label}</span>
                 </span>
-                {o.note && <span class="block mt-0.5 ml-8 text-[11px] text-slate-500">{o.note}</span>}
+                {o.note && <span class="block mt-0.5 ml-11 text-[11px] text-slate-500">{o.note}</span>}
               </span>
               <span class="wz-check h-5 w-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0 transition-all">
                 <svg class="hidden w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -385,6 +484,47 @@ const SECTORS = [
             <span id="wz-copy-text">Özeti Kopyala</span>
           </button>
         </form>
+
+        <!-- Başarı Ekranı (Form gönderildikten sonra görünür) -->
+        <div id="wz-success-screen" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-6 sm:p-8 text-center space-y-6">
+          <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto">
+            <Icon name="check" class="w-7 h-7" />
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Talebiniz Alındı</h3>
+            <p class="text-sm text-slate-300 max-w-md mx-auto">
+              Proje detaylarınız başarıyla iletildi. Talebiniz doğrultusunda işletmenize özel ön analiz hazırlanacaktır.
+            </p>
+          </div>
+
+          <!-- Ne olacak? 3 adım -->
+          <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5 text-left space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Bundan sonraki süreç nasıl işler?</h4>
+            <div class="grid gap-3 sm:grid-cols-3 text-xs">
+              <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-emerald-400 font-bold block mb-1">01. İnceleme</span>
+                <span class="text-slate-300">Belirttiğiniz sektör ve gereksinimler teknik ekibimiz tarafından detaylı incelenir.</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-emerald-400 font-bold block mb-1">02. Kapsam Önerisi</span>
+                <span class="text-slate-300">İşletmenizin operasyonuna en uygun modüller ve net mimari önerisi oluşturulur.</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-emerald-400 font-bold block mb-1">03. İletişim</span>
+                <span class="text-slate-300">Talebinizdeki iletişim kanalı üzerinden kapsam ve takvim hakkında bilgi paylaşılır.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a href="/demolar" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors">
+              Demoları İnceleyin
+            </a>
+            <a href="/" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-semibold transition-colors">
+              Ana Sayfaya Dön
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -761,9 +901,15 @@ const SECTORS = [
       });
       clearTimeout(t);
       if (res.ok) {
-        showStatus('success', '✓ Talebiniz alındı. En kısa sürede size dönüş yapılacak.');
-        form.reset();
-        submitText.textContent = 'Gönderildi ✓';
+        form.classList.add('hidden');
+        const summaryCard = document.getElementById('wz-summary-card');
+        if (summaryCard) summaryCard.classList.add('hidden');
+        const successScreen = document.getElementById('wz-success-screen');
+        if (successScreen) successScreen.classList.remove('hidden');
+        if (prevBtn) prevBtn.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+        const wzTitle = document.getElementById('wz-q9');
+        if (wzTitle) wzTitle.classList.add('hidden');
         (window as any).va?.('event', { name: 'wizard_submit' });
       } else {
         throw new Error('err');

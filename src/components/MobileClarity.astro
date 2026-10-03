@@ -7,6 +7,8 @@
  * Props:
  *   compact?: boolean  — Demo altı chip modu (tek satır, çok daha küçük)
  */
+import Icon from './Icon.astro';
+
 interface Props {
   compact?: boolean;
 }
@@ -41,7 +43,9 @@ const { compact = false } = Astro.props;
       {/* 1) Responsive Web */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 text-sm">🌐</span>
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 text-sm">
+            <Icon name="globe" class="w-4 h-4" />
+          </span>
           <span class="text-xs font-bold text-white">Responsive Web</span>
           <span class="ml-auto rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Standart</span>
         </div>
@@ -58,7 +62,9 @@ const { compact = false } = Astro.props;
       {/* 2) PWA */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25 text-blue-400 text-sm">📱</span>
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25 text-blue-400 text-sm">
+            <Icon name="smartphone" class="w-4 h-4" />
+          </span>
           <span class="text-xs font-bold text-white">PWA</span>
           <span class="ml-auto rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-semibold text-blue-300">İsteğe bağlı</span>
         </div>
@@ -75,7 +81,9 @@ const { compact = false } = Astro.props;
       {/* 3) Native */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-400 text-sm">🏪</span>
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-400 text-sm">
+            <Icon name="building" class="w-4 h-4" />
+          </span>
           <span class="text-xs font-bold text-white">Native Mobil</span>
           <span class="ml-auto rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-[10px] font-semibold text-purple-300">Ayrı proje</span>
         </div>
@@ -92,7 +100,7 @@ const { compact = false } = Astro.props;
     </div>
 
     <div class="px-5 py-2.5 border-t border-white/8 bg-slate-950/40 text-[10px] text-slate-400">
-      Veri tabanı ve panel altyapısı ihtiyaca göre seçilir; belirli bir servis ya da platform adı vaat edilmez.
+      Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir.
     </div>
   </div>
 )}

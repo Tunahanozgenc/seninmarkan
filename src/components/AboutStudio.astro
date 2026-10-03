@@ -3,9 +3,7 @@ import Container from './Container.astro';
 import Icon from './Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 
-const founderDisplayName = SITE_CONFIG.founderName && SITE_CONFIG.founderName.trim().length > 0
-  ? SITE_CONFIG.founderName
-  : SITE_CONFIG.founderRole;
+const hasFounder = Boolean(SITE_CONFIG.founderName && SITE_CONFIG.founderName.trim().length > 0);
 
 const pillars = [
   {
@@ -65,21 +63,38 @@ const pillars = [
           </p>
         </div>
 
-        <!-- Kurucu & Stüdyo Rozeti -->
-        <div class="mt-7 flex items-center gap-3.5 rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-xs">
-            SM
+        <!-- Kurucu veya Stüdyo Yaklaşımı Bloğu -->
+        {hasFounder ? (
+          <div class="mt-7 flex items-center gap-3.5 rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+            {SITE_CONFIG.founderPhoto && (
+              <img
+                src={SITE_CONFIG.founderPhoto}
+                alt={`${SITE_CONFIG.founderName} - ${SITE_CONFIG.founderTitle}`}
+                width="40"
+                height="40"
+                class="h-10 w-10 rounded-lg object-cover border border-white/10"
+              />
+            )}
+            <div>
+              <div class="text-xs font-semibold text-white">{SITE_CONFIG.founderName}</div>
+              <div class="text-[11px] text-slate-400">{SITE_CONFIG.founderTitle}</div>
+            </div>
+            {SITE_CONFIG.statusBadge && (
+              <>
+                <div class="h-6 w-px bg-white/10 mx-1"></div>
+                <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  <span>{SITE_CONFIG.statusBadge}</span>
+                </div>
+              </>
+            )}
           </div>
-          <div>
-            <div class="text-xs font-semibold text-white">{founderDisplayName}</div>
-            <div class="text-[11px] text-slate-400">{SITE_CONFIG.founderTitle}</div>
+        ) : (
+          <div class="mt-7 flex items-center gap-2.5 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-xs text-blue-300">
+            <Icon name="check-circle" class="w-4 h-4 text-blue-400 shrink-0" />
+            <span>Şeffaf süreç, tam mülkiyet ve yerel işletmelere özel butik üretim yaklaşımı.</span>
           </div>
-          <div class="h-6 w-px bg-white/10 mx-1"></div>
-          <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-            <span>{SITE_CONFIG.statusBadge}</span>
-          </div>
-        </div>
+        )}
       </div>
 
       <!-- Sağ Kolon: 3 Somut Güvence Maddesi -->

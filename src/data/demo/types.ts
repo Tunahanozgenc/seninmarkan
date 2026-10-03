@@ -12,6 +12,7 @@ export interface BaseDemoConfig {
   demoDesc: string;
   sectorName: string;
   themeColor: DemoThemeColor;
+  inThisDemo: string;
   features: DemoFeatures;
   defaultChannels: string[];
   defaultPayment: string;
