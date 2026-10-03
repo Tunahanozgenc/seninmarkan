@@ -34,15 +34,6 @@ const PRE_ORDER_ITEMS = [
   { id: 'po-sarap', name: 'Kıyı Özel Şişe Şarap Eşleşmesi', desc: 'Rezerv yerli bağ seçkisi kırmızı veya beyaz', price: 650 },
 ];
 
-const DAYS = [
-  { day: 'Bu Akşam', date: 'Pzt' },
-  { day: 'Yarın Akşam', date: 'Sal' },
-  { day: '3 Eki', date: 'Çar' },
-  { day: '4 Eki', date: 'Per' },
-  { day: '5 Eki', date: 'Cum' },
-  { day: '6 Eki', date: 'Cmt' },
-];
-
 const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
 ---
 
@@ -57,12 +48,12 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
       'İnteraktif SVG salon ve masa krokisi',
       'Masa kapasitesi ve anlık doluluk seçimi',
       'Rezervasyon kodu (RZV) üretimi',
-      'Canlı restoran yönetim paneli senkronu'
+      'İşletme paneli anlık senkronu'
     ],
     optional: [
       'Rezervasyon güvencesi için kuver kaporası',
       'Masaya oturmadan önce meze/içecek ön siparişi',
-      'SMS / WhatsApp rezervasyon hatırlatması',
+      'WhatsApp rezervasyon yönlendirmesi',
       'Özel gün (doğum günü, yıl dönümü) kutlama notları'
     ]
   }}
@@ -263,7 +254,7 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
         
         <div class="text-center max-w-xl mx-auto space-y-2">
           <div class="flex items-center justify-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Canlı Masa Durumu</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Örnek Masa Düzeni</span>
             <ExampleTag text="Örnek Kroki" />
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white font-serif">Salon Krokisi & Masalar</h2>
@@ -480,19 +471,13 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
               <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block mb-3">
                 2. Rezervasyon Gününü Seçin
               </label>
-              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                {DAYS.map((d, idx) => (
-                  <button
-                    type="button"
-                    data-day={`${d.day} (${d.date})`}
-                    class={`rest-day-btn p-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-emerald-500/40 text-center transition-all cursor-pointer ${
-                      idx === 0 ? 'border-emerald-500/50 bg-emerald-500/10' : ''
-                    }`}
-                  >
-                    <span class="block text-[11px] text-slate-400">{d.date}</span>
-                    <span class="block text-xs font-bold text-white mt-0.5">{d.day}</span>
-                  </button>
-                ))}
+              <div id="rest-day-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
               </div>
             </div>
 
@@ -716,7 +701,7 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
           <div class="p-5 rounded-2xl border border-white/6 bg-slate-900/40 space-y-2">
             <span class="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">1</span>
             <h3 class="font-bold text-sm text-white">Masanızı Seçin</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">Canlı kroki üzerinden deniz gören teras veya bahçe masanızı seçin.</p>
+            <p class="text-xs text-slate-400 leading-relaxed">İnteraktif kroki üzerinden deniz gören teras veya bahçe masanızı seçin.</p>
           </div>
 
           <div class="p-5 rounded-2xl border border-white/6 bg-slate-900/40 space-y-2">
@@ -911,7 +896,7 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
         if (!ind) continue;
         if (i < step) {
           ind.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all bg-emerald-500 border-emerald-400 text-slate-950 font-bold';
-          ind.innerHTML = '✓';
+          ind.textContent = '✓';
           if (lbl) lbl.className = 'hidden sm:inline text-xs font-medium text-emerald-400';
         } else if (i === step) {
           ind.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all bg-emerald-500 border-emerald-400 text-slate-950 font-bold shadow-sm';
@@ -992,15 +977,50 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
     });
 
     // ── ADIM 2: GÜN VE SAAT ──
-    document.querySelectorAll('.rest-day-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.rest-day-btn').forEach(function(b) {
-          b.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+    // ── ADIM 2: GÜN VE SAAT ──
+    function initDynamicDays() {
+      var grid = document.getElementById('rest-day-grid');
+      if (!grid) return;
+      var dayFormatter = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: 'Europe/Istanbul' });
+      var monthFormatter = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'Europe/Istanbul' });
+      var now = new Date();
+      grid.textContent = '';
+      for (var i = 0; i < 6; i++) {
+        var d = new Date(now.getTime() + i * 24 * 60 * 60 * 1000);
+        var weekday = dayFormatter.format(d);
+        var label = i === 0 ? 'Bu Akşam' : (i === 1 ? 'Yarın Akşam' : monthFormatter.format(d));
+        var fullDayStr = label + ' (' + weekday + ')';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.day = fullDayStr;
+        btn.className = 'rest-day-btn p-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-emerald-500/40 text-center transition-all cursor-pointer' + (i === 0 ? ' border-emerald-500/50 bg-emerald-500/10' : '');
+        
+        var spanDay = document.createElement('span');
+        spanDay.className = 'block text-[11px] text-slate-400';
+        spanDay.textContent = weekday;
+
+        var spanLabel = document.createElement('span');
+        spanLabel.className = 'block text-xs font-bold text-white mt-0.5';
+        spanLabel.textContent = label;
+
+        btn.appendChild(spanDay);
+        btn.appendChild(spanLabel);
+
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.rest-day-btn').forEach(function(b) {
+            b.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+          });
+          this.classList.add('border-emerald-500', 'bg-emerald-500/10');
+          state.currentBooking.day = this.dataset.day;
         });
-        this.classList.add('border-emerald-500', 'bg-emerald-500/10');
-        state.currentBooking.day = this.dataset.day;
-      });
-    });
+
+        grid.appendChild(btn);
+        if (i === 0) {
+          state.currentBooking.day = fullDayStr;
+        }
+      }
+    }
+    initDynamicDays();
 
     document.querySelectorAll('.rest-time-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -1181,70 +1201,144 @@ const TIME_SLOTS = ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30
       if (kpiRateText) kpiRateText.textContent = '%' + rate;
       if (kpiRateBar) kpiRateBar.style.width = rate + '%';
 
+      container.textContent = '';
+
       if (state.records.length === 0) {
-        container.innerHTML = '<div class="p-8 text-center text-xs text-slate-500">Kayıtlı rezervasyon bulunmuyor.</div>';
+        var emptyDiv = document.createElement('div');
+        emptyDiv.className = 'p-8 text-center text-xs text-slate-500';
+        emptyDiv.textContent = 'Kayıtlı rezervasyon bulunmuyor.';
+        container.appendChild(emptyDiv);
         return;
       }
 
-      var html = '';
       state.records.forEach(function(r) {
-        var statusBadge = '';
-        if (r.status === 'pending') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">Bekliyor</span>';
-        } else if (r.status === 'confirmed') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Onaylandı</span>';
-        } else if (r.status === 'seated') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-300 border border-sky-500/20">Masada</span>';
-        } else {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/10 text-red-300 border border-red-500/20">İptal</span>';
+        var row = document.createElement('div');
+        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-emerald-500/[0.04]' : '');
+
+        var infoCol = document.createElement('div');
+        infoCol.className = 'space-y-1';
+
+        var titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-2';
+
+        if (r.isNew) {
+          var newTag = document.createElement('span');
+          newTag.className = 'inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 animate-pulse';
+          newTag.textContent = 'Yeni';
+          titleRow.appendChild(newTag);
         }
 
-        var newTag = r.isNew
-          ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 animate-pulse">Yeni</span>'
-          : '';
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'font-bold text-sm text-white';
+        nameSpan.textContent = r.name;
+        titleRow.appendChild(nameSpan);
 
-        html += [
-          '<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-emerald-500/[0.04]' : '') + '">',
-          '  <div class="space-y-1">',
-          '    <div class="flex items-center gap-2">',
-          '      ' + newTag,
-          '      <span class="font-bold text-sm text-white">' + r.name + '</span>',
-          '      <span class="font-mono text-xs text-slate-400">(' + r.code + ')</span>',
-          '      <span class="text-xs text-slate-500">· Saat ' + r.time + '</span>',
-          '    </div>',
-          '    <div class="text-xs text-slate-400 flex items-center gap-2">',
-          '      <span class="text-emerald-300 font-semibold">' + r.table + '</span>',
-          '      <span>•</span>',
-          '      <span>' + r.area + '</span>',
-          '      <span>•</span>',
-          '      <span>' + r.guests + ' Konuk</span>',
-          '    </div>',
-          '  </div>',
-          '  <div class="flex items-center gap-2 self-end sm:self-center shrink-0">',
-          '    ' + statusBadge,
-          '    <button type="button" data-action="confirm" data-id="' + r.id + '" class="rest-action-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 text-[11px] font-semibold text-slate-300 transition-colors cursor-pointer">Onayla</button>',
-          '    <button type="button" data-action="seated" data-id="' + r.id + '" class="rest-action-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 hover:text-sky-300 text-[11px] font-semibold text-slate-300 transition-colors cursor-pointer">Oturdu</button>',
-          '    <button type="button" data-action="cancel" data-id="' + r.id + '" class="rest-action-btn px-2 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-[11px] text-slate-500 transition-colors cursor-pointer">✕</button>',
-          '  </div>',
-          '</div>'
-        ].join('\n');
-      });
+        var codeSpan = document.createElement('span');
+        codeSpan.className = 'font-mono text-xs text-slate-400';
+        codeSpan.textContent = '(' + r.code + ')';
+        titleRow.appendChild(codeSpan);
 
-      container.innerHTML = html;
+        var timeSpan = document.createElement('span');
+        timeSpan.className = 'text-xs text-slate-500';
+        timeSpan.textContent = '· Saat ' + r.time;
+        titleRow.appendChild(timeSpan);
+        infoCol.appendChild(titleRow);
 
-      container.querySelectorAll('.rest-action-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = this.dataset.id;
-          var action = this.dataset.action;
-          var targetRec = state.records.find(function(x) { return x.id === id; });
-          if (!targetRec) return;
+        var metaRow = document.createElement('div');
+        metaRow.className = 'text-xs text-slate-400 flex items-center gap-2';
 
-          if (action === 'confirm') targetRec.status = 'confirmed';
-          else if (action === 'seated') targetRec.status = 'seated';
-          else if (action === 'cancel') targetRec.status = 'cancelled';
-          targetRec.isNew = false;
-          renderPanel();
-        });
+        var tableSpan = document.createElement('span');
+        tableSpan.className = 'text-emerald-300 font-semibold';
+        tableSpan.textContent = r.table;
+        metaRow.appendChild(tableSpan);
+
+        var dot1 = document.createElement('span');
+        dot1.textContent = '•';
+        metaRow.appendChild(dot1);
+
+        var areaSpan = document.createElement('span');
+        areaSpan.textContent = r.area;
+        metaRow.appendChild(areaSpan);
+
+        var dot2 = document.createElement('span');
+        dot2.textContent = '•';
+        metaRow.appendChild(dot2);
+
+        var guestSpan = document.createElement('span');
+        guestSpan.textContent = r.guests + ' Konuk';
+        metaRow.appendChild(guestSpan);
+        infoCol.appendChild(metaRow);
+
+        row.appendChild(infoCol);
+
+        var actionCol = document.createElement('div');
+        actionCol.className = 'flex items-center gap-2 self-end sm:self-center shrink-0';
+
+        var statusBadge = document.createElement('span');
+        statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold';
+        if (r.status === 'pending') {
+          statusBadge.className += ' bg-amber-500/10 text-amber-300 border border-amber-500/20';
+          statusBadge.textContent = 'Bekliyor';
+        } else if (r.status === 'confirmed') {
+          statusBadge.className += ' bg-emerald-500/10 text-emerald-300 border border-emerald-500/20';
+          statusBadge.textContent = 'Onaylandı';
+        } else if (r.status === 'seated') {
+          statusBadge.className += ' bg-sky-500/10 text-sky-300 border border-sky-500/20';
+          statusBadge.textContent = 'Masada';
+        } else {
+          statusBadge.className += ' bg-red-500/10 text-red-300 border border-red-500/20';
+          statusBadge.textContent = 'İptal';
+        }
+        actionCol.appendChild(statusBadge);
+
+        if (r.status === 'pending') {
+          var btnConfirm = document.createElement('button');
+          btnConfirm.type = 'button';
+          btnConfirm.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition-colors cursor-pointer';
+          btnConfirm.textContent = 'Onayla';
+          btnConfirm.addEventListener('click', function() {
+            r.status = 'confirmed';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnConfirm);
+
+          var btnReject = document.createElement('button');
+          btnReject.type = 'button';
+          btnReject.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-300 text-slate-400 text-[11px] transition-colors cursor-pointer';
+          btnReject.textContent = 'Reddet';
+          btnReject.addEventListener('click', function() {
+            r.status = 'cancelled';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnReject);
+        } else if (r.status === 'confirmed') {
+          var btnSeated = document.createElement('button');
+          btnSeated.type = 'button';
+          btnSeated.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer';
+          btnSeated.textContent = 'Masada';
+          btnSeated.addEventListener('click', function() {
+            r.status = 'seated';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnSeated);
+
+          var btnCancel = document.createElement('button');
+          btnCancel.type = 'button';
+          btnCancel.className = 'px-2.5 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-slate-500 text-[11px] transition-colors cursor-pointer';
+          btnCancel.textContent = 'İptal';
+          btnCancel.addEventListener('click', function() {
+            r.status = 'cancelled';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnCancel);
+        }
+
+        row.appendChild(actionCol);
+        container.appendChild(row);
       });
     }
 

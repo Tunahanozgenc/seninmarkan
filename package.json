@@ -7,10 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src",
+    "prebuild": "node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src && node scripts/check-content-claims.mjs src",
     "build": "astro build",
-    "postbuild": "node scripts/check-no-pii.mjs --dist",
+    "postbuild": "node scripts/check-no-pii.mjs --dist && node scripts/check-content-claims.mjs dist",
     "preview": "astro preview",
+    "test:unit": "vitest run",
+    "test:e2e": "node scripts/test-e2e-demolar.mjs",
+    "test": "vitest run",
+    "check:claims": "node scripts/check-content-claims.mjs src dist",
+    "check:pii": "node scripts/check-no-pii.mjs --src && node scripts/check-no-pii.mjs --dist",
+    "check:data": "node scripts/validate-demo-data.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -25,6 +31,9 @@
     "esbuild": true
   },
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "@astrojs/check": "^0.9.10",
+    "playwright": "^1.63.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
   }
 }

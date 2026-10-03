@@ -643,7 +643,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
             wizardForm.reset();
             submitText.textContent = 'Gönderildi ✓';
             // Analytics
-            window.va?.('event', { name: 'wizard_form_submit' });
+            (window as any).va?.('event', { name: 'wizard_form_submit' });
           } else {
             throw new Error('Sunucu hatası');
           }

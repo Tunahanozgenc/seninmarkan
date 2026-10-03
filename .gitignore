@@ -26,3 +26,5 @@ pnpm-debug.log*
 # temporary scratch scripts
 scratch/
 .pii-patterns
+public/scripts/palette-engine.js
+src/config/palette-meta.json

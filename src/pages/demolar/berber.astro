@@ -7,9 +7,9 @@ const DEMO_ID = 'berber';
 const BUSINESS_NAME = 'Zirve Erkek Kuaförü';
 
 const STAFF = [
-  { id: 'ali',   name: 'Ali Usta',    title: 'Kıdemli Stilist',        initials: 'AU', exp: '12 yıl deneyim', status: 'available' },
-  { id: 'kemal', name: 'Kemal Bey',   title: 'Sakal & Ustura Uzmanı',  initials: 'KB', exp: '8 yıl deneyim',  status: 'busy' },
-  { id: 'mert',  name: 'Mert Demir',  title: 'Saç Tasarımcısı & Renk', initials: 'MD', exp: '6 yıl deneyim',  status: 'available' },
+  { id: 'ali',   name: 'Ali Usta',    title: 'Kıdemli Stilist',        initials: 'AU', spec: 'Klasik Kesim & Şekillendirme', status: 'available' },
+  { id: 'kemal', name: 'Kemal Bey',   title: 'Sakal & Ustura Uzmanı',  initials: 'KB', spec: 'Sakal Tasarımı & Kontur',      status: 'busy' },
+  { id: 'mert',  name: 'Mert Demir',  title: 'Saç Tasarımcısı & Renk', initials: 'MD', spec: 'Modern Tasarım & Bakım',      status: 'available' },
 ];
 
 const SERVICES = [
@@ -25,36 +25,26 @@ const EXTRA_SERVICES = [
   { id: 'tonik',    name: 'Biberiye Saç Toniği',    duration: 5,  price: 40, desc: 'Kök güçlendirici ferahlatıcı losyon' },
 ];
 
-const DAYS = [
-  { day: 'Bugün', date: 'Pzt' },
-  { day: 'Yarın', date: 'Sal' },
-  { day: '3 Eki', date: 'Çar' },
-  { day: '4 Eki', date: 'Per' },
-  { day: '5 Eki', date: 'Cum' },
-  { day: '6 Eki', date: 'Cmt' },
-];
-
 const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'];
 ---
 
 <DemoShell
   demoId={DEMO_ID}
-  demoTitle={`${BUSINESS_NAME} | Erkek Kuaförü & Randevu Demosu`}
-  demoDesc="Erkek kuaförü ve berber salonları için online randevu akışı, personel seçimi ve canlı salon yönetim paneli."
+  demoTitle={`${BUSINESS_NAME} | Erkek Kuaförü Randevu Demosu`}
+  demoDesc="Erkek kuaförü ve berber salonları için online randevu akışı, personel seçimi ve salon yönetim paneli."
   sectorName="Berber & Kuaför"
   themeColor="amber"
   features={{
     standard: [
       'Hizmet & Usta seçimi adımları',
-      'Anlık gün/saat müsaitlik motoru',
-      'İşletme paneli anlık çift yönlü senkron',
-      'Mobil cihazlarda tek elle hızlı randevu'
+      'Gün ve saat tercih motoru',
+      'İşletme paneli anlık senkronu',
+      'Mobil uyumlu randevu adımları'
     ],
     optional: [
-      'SMS / WhatsApp onay ve hatırlatma mesajı',
-      'Randevu güvencesi için kapora tahsilatı',
-      'Google / Apple Takvim (.ics) otomatik entegrasyonu',
-      'Sadakat puanı ve paket seans sistemi'
+      'WhatsApp yönlendirmesi (hazır mesaj)',
+      'Randevu güvencesi için kapora seçeneği',
+      'Gelişmiş salon yönetim paneli'
     ]
   }}
   defaultChannels={['form-email']}
@@ -116,7 +106,7 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
           </h1>
 
           <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Sıra beklemeden, dilediğiniz gün ve saatte koltuğunuz hazır olsun. Hizmetinizi ve ustanızı seçin, saniyeler içinde randevunuzu oluşturun.
+            Sıra beklemeden, dilediğiniz gün ve saatte koltuğunuz hazır olsun. Hizmetinizi ve ustanızı seçin, adım adım randevunuzu planlayın.
           </p>
 
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
@@ -136,19 +126,19 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
             </a>
           </div>
 
-          <!-- Mini İstatistik Çizgisi -->
+          <!-- Mini Bilgilendirme Çizgisi -->
           <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/6 max-w-md mx-auto lg:mx-0 text-center">
             <div>
-              <span class="block text-lg font-bold text-white font-serif">12+</span>
-              <span class="text-[11px] text-slate-400">Yıllık Ustalık</span>
+              <span class="block text-lg font-bold text-white font-serif">4 Adım</span>
+              <span class="text-[11px] text-slate-400">Kolay Randevu</span>
             </div>
             <div>
-              <span class="block text-lg font-bold text-white font-serif">0 dk</span>
-              <span class="text-[11px] text-slate-400">Sıra Bekleme</span>
+              <span class="block text-lg font-bold text-white font-serif">3 Usta</span>
+              <span class="text-[11px] text-slate-400">Tercih İmkanı</span>
             </div>
             <div>
-              <span class="block text-lg font-bold text-white font-serif">%100</span>
-              <span class="text-[11px] text-slate-400">Özenli Hijyen</span>
+              <span class="block text-lg font-bold text-white font-serif">.ics</span>
+              <span class="text-[11px] text-slate-400">Takvime Ekle</span>
             </div>
           </div>
         </div>
@@ -278,7 +268,7 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
               <div>
                 <h3 class="font-bold text-base text-white">{s.name}</h3>
                 <span class="block text-xs text-amber-400/90 font-medium mt-0.5">{s.title}</span>
-                <span class="block text-[11px] text-slate-500 mt-1">{s.exp}</span>
+                <span class="block text-[11px] text-slate-500 mt-1">{s.spec}</span>
               </div>
 
               <div class="pt-2 border-t border-white/6">
@@ -423,7 +413,7 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
                     </div>
                     <div class="flex-1">
                       <span class="block text-sm font-bold text-white">{s.name}</span>
-                      <span class="block text-xs text-slate-400">{s.title} ({s.exp})</span>
+                      <span class="block text-xs text-slate-400">{s.title} · {s.spec}</span>
                     </div>
                     <span class={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                       s.status === 'available' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-300'
@@ -476,19 +466,13 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
               <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block mb-3">
                 3. Randevu Gününü Seçin
               </label>
-              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                {DAYS.map((d, idx) => (
-                  <button
-                    type="button"
-                    data-day={`${d.day} (${d.date})`}
-                    class={`berber-day-btn p-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-amber-500/40 text-center transition-all cursor-pointer ${
-                      idx === 0 ? 'border-amber-500/50 bg-amber-500/10' : ''
-                    }`}
-                  >
-                    <span class="block text-[11px] text-slate-400">{d.date}</span>
-                    <span class="block text-xs font-bold text-white mt-0.5">{d.day}</span>
-                  </button>
-                ))}
+              <div id="berber-day-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
               </div>
             </div>
 
@@ -868,7 +852,7 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
         if (!ind) continue;
         if (i < step) {
           ind.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all bg-emerald-500 border-emerald-400 text-slate-950 font-bold';
-          ind.innerHTML = '✓';
+          ind.textContent = '✓';
           if (lbl) lbl.className = 'hidden sm:inline text-xs font-medium text-emerald-400';
         } else if (i === step) {
           ind.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all bg-amber-500 border-amber-400 text-slate-950 font-bold shadow-sm';
@@ -981,15 +965,49 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
     });
 
     // ── ADIM 3: GÜN & SAAT ──
-    document.querySelectorAll('.berber-day-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.berber-day-btn').forEach(function(b) {
-          b.classList.remove('border-amber-500', 'bg-amber-500/10');
+    function initDynamicDays() {
+      var grid = document.getElementById('berber-day-grid');
+      if (!grid) return;
+      var dayFormatter = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: 'Europe/Istanbul' });
+      var monthFormatter = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'Europe/Istanbul' });
+      var now = new Date();
+      grid.textContent = '';
+      for (var i = 0; i < 6; i++) {
+        var d = new Date(now.getTime() + i * 24 * 60 * 60 * 1000);
+        var weekday = dayFormatter.format(d);
+        var label = i === 0 ? 'Bugün' : (i === 1 ? 'Yarın' : monthFormatter.format(d));
+        var fullDayStr = label + ' (' + weekday + ')';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.day = fullDayStr;
+        btn.className = 'berber-day-btn p-2.5 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-amber-500/40 text-center transition-all cursor-pointer' + (i === 0 ? ' border-amber-500/50 bg-amber-500/10' : '');
+        
+        var spanDay = document.createElement('span');
+        spanDay.className = 'block text-[11px] text-slate-400';
+        spanDay.textContent = weekday;
+
+        var spanLabel = document.createElement('span');
+        spanLabel.className = 'block text-xs font-bold text-white mt-0.5';
+        spanLabel.textContent = label;
+
+        btn.appendChild(spanDay);
+        btn.appendChild(spanLabel);
+
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.berber-day-btn').forEach(function(b) {
+            b.classList.remove('border-amber-500', 'bg-amber-500/10');
+          });
+          this.classList.add('border-amber-500', 'bg-amber-500/10');
+          state.currentBooking.day = this.dataset.day;
         });
-        this.classList.add('border-amber-500', 'bg-amber-500/10');
-        state.currentBooking.day = this.dataset.day;
-      });
-    });
+
+        grid.appendChild(btn);
+        if (i === 0) {
+          state.currentBooking.day = fullDayStr;
+        }
+      }
+    }
+    initDynamicDays();
 
     document.querySelectorAll('.berber-time-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -1146,70 +1164,140 @@ const TIME_SLOTS = ['10:00', '11:00', '12:00', '13:30', '14:30', '15:30', '16:30
       if (kpiRateText) kpiRateText.textContent = '%' + rate;
       if (kpiRateBar) kpiRateBar.style.width = rate + '%';
 
+      container.textContent = '';
+
       if (state.records.length === 0) {
-        container.innerHTML = '<div class="p-8 text-center text-xs text-slate-500">Kayıtlı randevu bulunmuyor.</div>';
+        var emptyDiv = document.createElement('div');
+        emptyDiv.className = 'p-8 text-center text-xs text-slate-500';
+        emptyDiv.textContent = 'Kayıtlı randevu bulunmuyor.';
+        container.appendChild(emptyDiv);
         return;
       }
 
-      var html = '';
       state.records.forEach(function(r) {
-        var statusBadge = '';
-        if (r.status === 'pending') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">Bekliyor</span>';
-        } else if (r.status === 'confirmed') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Onaylandı</span>';
-        } else if (r.status === 'completed') {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-white/8">Tamamlandı</span>';
-        } else {
-          statusBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/10 text-red-300 border border-red-500/20">İptal</span>';
+        var row = document.createElement('div');
+        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-amber-500/[0.04]' : '');
+
+        var infoCol = document.createElement('div');
+        infoCol.className = 'space-y-1';
+
+        var titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-2';
+
+        if (r.isNew) {
+          var newTag = document.createElement('span');
+          newTag.className = 'inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 animate-pulse';
+          newTag.textContent = 'Yeni';
+          titleRow.appendChild(newTag);
         }
 
-        var newTag = r.isNew
-          ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 animate-pulse">Yeni</span>'
-          : '';
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'font-bold text-sm text-white';
+        nameSpan.textContent = r.name;
+        titleRow.appendChild(nameSpan);
 
-        html += [
-          '<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-amber-500/[0.04]' : '') + '">',
-          '  <div class="space-y-1">',
-          '    <div class="flex items-center gap-2">',
-          '      ' + newTag,
-          '      <span class="font-bold text-sm text-white">' + r.name + '</span>',
-          '      <span class="text-xs text-slate-500">· Saat ' + r.time + '</span>',
-          '    </div>',
-          '    <div class="text-xs text-slate-400 flex items-center gap-2">',
-          '      <span>' + r.service + '</span>',
-          '      <span>•</span>',
-          '      <span class="text-amber-300">' + r.staff + '</span>',
-          '      <span>•</span>',
-          '      <span class="font-bold text-white">₺ ' + r.price + '</span>',
-          '    </div>',
-          '  </div>',
-          '  <div class="flex items-center gap-2 self-end sm:self-center shrink-0">',
-          '    ' + statusBadge,
-          '    <button type="button" data-action="confirm" data-id="' + r.id + '" class="panel-action-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 text-[11px] font-semibold text-slate-300 transition-colors cursor-pointer">Onayla</button>',
-          '    <button type="button" data-action="complete" data-id="' + r.id + '" class="panel-action-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-slate-300 transition-colors cursor-pointer">Tamamla</button>',
-          '    <button type="button" data-action="cancel" data-id="' + r.id + '" class="panel-action-btn px-2 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-[11px] text-slate-500 transition-colors cursor-pointer">✕</button>',
-          '  </div>',
-          '</div>'
-        ].join('\n');
-      });
+        var timeSpan = document.createElement('span');
+        timeSpan.className = 'text-xs text-slate-500';
+        timeSpan.textContent = '· Saat ' + r.time;
+        titleRow.appendChild(timeSpan);
+        infoCol.appendChild(titleRow);
 
-      container.innerHTML = html;
+        var metaRow = document.createElement('div');
+        metaRow.className = 'text-xs text-slate-400 flex items-center gap-2';
+        
+        var svcSpan = document.createElement('span');
+        svcSpan.textContent = r.service;
+        metaRow.appendChild(svcSpan);
 
-      // Aksiyon Butonları Dinleyicisi
-      container.querySelectorAll('.panel-action-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = this.dataset.id;
-          var action = this.dataset.action;
-          var targetRec = state.records.find(function(x) { return x.id === id; });
-          if (!targetRec) return;
+        var dot1 = document.createElement('span');
+        dot1.textContent = '•';
+        metaRow.appendChild(dot1);
 
-          if (action === 'confirm') targetRec.status = 'confirmed';
-          else if (action === 'complete') targetRec.status = 'completed';
-          else if (action === 'cancel') targetRec.status = 'cancelled';
-          targetRec.isNew = false;
-          renderPanel();
-        });
+        var staffSpan = document.createElement('span');
+        staffSpan.className = 'text-amber-300';
+        staffSpan.textContent = r.staff;
+        metaRow.appendChild(staffSpan);
+
+        var dot2 = document.createElement('span');
+        dot2.textContent = '•';
+        metaRow.appendChild(dot2);
+
+        var priceSpan = document.createElement('span');
+        priceSpan.className = 'font-bold text-white';
+        priceSpan.textContent = '₺ ' + r.price;
+        metaRow.appendChild(priceSpan);
+        infoCol.appendChild(metaRow);
+
+        row.appendChild(infoCol);
+
+        var actionCol = document.createElement('div');
+        actionCol.className = 'flex items-center gap-2 self-end sm:self-center shrink-0';
+
+        var statusBadge = document.createElement('span');
+        statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold';
+        if (r.status === 'pending') {
+          statusBadge.className += ' bg-amber-500/10 text-amber-300 border border-amber-500/20';
+          statusBadge.textContent = 'Bekliyor';
+        } else if (r.status === 'confirmed') {
+          statusBadge.className += ' bg-emerald-500/10 text-emerald-300 border border-emerald-500/20';
+          statusBadge.textContent = 'Onaylandı';
+        } else if (r.status === 'completed') {
+          statusBadge.className += ' bg-slate-800 text-slate-400 border border-white/8';
+          statusBadge.textContent = 'Tamamlandı';
+        } else {
+          statusBadge.className += ' bg-red-500/10 text-red-300 border border-red-500/20';
+          statusBadge.textContent = 'İptal';
+        }
+        actionCol.appendChild(statusBadge);
+
+        if (r.status === 'pending') {
+          var btnConfirm = document.createElement('button');
+          btnConfirm.type = 'button';
+          btnConfirm.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition-colors cursor-pointer';
+          btnConfirm.textContent = 'Onayla';
+          btnConfirm.addEventListener('click', function() {
+            r.status = 'confirmed';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnConfirm);
+
+          var btnReject = document.createElement('button');
+          btnReject.type = 'button';
+          btnReject.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-300 text-slate-400 text-[11px] transition-colors cursor-pointer';
+          btnReject.textContent = 'Reddet';
+          btnReject.addEventListener('click', function() {
+            r.status = 'cancelled';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnReject);
+        } else if (r.status === 'confirmed') {
+          var btnComplete = document.createElement('button');
+          btnComplete.type = 'button';
+          btnComplete.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer';
+          btnComplete.textContent = 'Tamamla';
+          btnComplete.addEventListener('click', function() {
+            r.status = 'completed';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnComplete);
+
+          var btnCancel = document.createElement('button');
+          btnCancel.type = 'button';
+          btnCancel.className = 'px-2.5 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-slate-500 text-[11px] transition-colors cursor-pointer';
+          btnCancel.textContent = 'İptal';
+          btnCancel.addEventListener('click', function() {
+            r.status = 'cancelled';
+            r.isNew = false;
+            renderPanel();
+          });
+          actionCol.appendChild(btnCancel);
+        }
+
+        row.appendChild(actionCol);
+        container.appendChild(row);
       });
     }
 

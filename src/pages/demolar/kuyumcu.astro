@@ -35,7 +35,7 @@ const JEWELRY_ITEMS = [
   },
   {
     id: 'kym-102',
-    title: '22 Ayar Trabzon Hasır Kelepçe',
+    title: '22 Ayar Örgü Hasır Kelepçe',
     category: 'Altın Kelepçe',
     spec: '28.5 Gram • 22 Ayar Sarı Altın',
     badge: 'Geleneksel El İşi',
@@ -44,7 +44,7 @@ const JEWELRY_ITEMS = [
     code: 'KRT-202',
     metal: '22 Ayar Sarı Altın',
     weight: '28.50 gr',
-    description: 'Geleneksel el örmesi hasır doku, kilit sistemi güvenlik emniyetli ve patent mühürlüdür.'
+    description: 'Geleneksel el örmesi hasır doku, çift kademeli kilit yapısı ve usta işçiliği.'
   },
   {
     id: 'kym-103',
@@ -80,8 +80,8 @@ const JEWELRY_ITEMS = [
   demoTitle={`${BUSINESS_NAME} | Kuyumcu & Mücevherat Demosu — Senin Markan`}
   demoDesc="Kuyumcu ve mücevher mağazaları için dijital vitrin, altın gramaj hesaplayıcı, özel sipariş teklif motoru ve atölye yönetim paneli. Kurgusal işletme — veriler örnektir."
   sectorName="Kuyumcu & Mücevher"
-  primaryColor="amber"
-  features={['Özel mücevher koleksiyon vitrini', 'Sabit gösterge kurları', 'Matematiksel gramaj & işçilik hesaplayıcı', 'Özel sipariş fiyat teklifi akışı', 'Canlı atölye sipariş yönetim paneli', 'Kurgusal işletme ve sıfır veri sızıntısı']}
+  themeColor="amber"
+  features={['Özel mücevher koleksiyon vitrini', 'Sabit gösterge kurları', 'Matematiksel gramaj & işçilik hesaplayıcı', 'Özel sipariş fiyat teklifi akışı', 'Atölye sipariş yönetim paneli', 'Demo hiçbir kişisel veri toplamaz']}
   defaultChannels={['form-email']}
   defaultPayment="none"
 >
@@ -145,7 +145,7 @@ const JEWELRY_ITEMS = [
         <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            <span>Usta Eliyle İşlenen Saf Zarafet</span>
+            <span>Usta Eliyle İşlenen Zarif Tasarımlar</span>
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-serif">
@@ -156,7 +156,7 @@ const JEWELRY_ITEMS = [
           </h1>
 
           <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Seçkin pırlanta ve altın koleksiyonumuzu dijital vitrinde inceleyin, ayar ve gramaja göre anlık atölye maliyeti hesaplayın ve özel siparişiniz için dakikalar içinde fiyat teklifi alın.
+            Örnek pırlanta ve altın koleksiyonumuzu vitrinde inceleyin, ayar ve gramaja göre tahmini atölye maliyeti hesaplayın ve özel siparişiniz için teklif talebi oluşturun.
           </p>
 
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
@@ -178,16 +178,16 @@ const JEWELRY_ITEMS = [
           <!-- Micro Stats -->
           <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">1988</div>
-              <div class="text-[11px] text-slate-400">Kuruluş Yılı</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">4 Parça</div>
+              <div class="text-[11px] text-slate-400">Örnek Vitrin</div>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono">%100</div>
-              <div class="text-[11px] text-slate-400">Sertifikalı Taş</div>
+              <div class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono">Gramaj & Ayar</div>
+              <div class="text-[11px] text-slate-400">Atölye Hesabı</div>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">Ömür Boyu</div>
-              <div class="text-[11px] text-slate-400">Bakım & Cila</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">Özel Tasarım</div>
+              <div class="text-[11px] text-slate-400">Teklif Talebi</div>
             </div>
           </div>
         </div>
@@ -553,7 +553,7 @@ const JEWELRY_ITEMS = [
                     <input type="radio" name="kym-channel" value="whatsapp" class="accent-amber-500" />
                     <div>
                       <strong class="text-white block">WhatsApp İle Teklif</strong>
-                      <span class="text-[10px] text-slate-400">Otomatik atölye mesajı</span>
+                      <span class="text-[10px] text-slate-400">WhatsApp yönlendirme (hazır mesaj)</span>
                     </div>
                   </div>
                   <span class="text-[10px] font-bold text-amber-400">İsteğe Bağlı</span>
@@ -750,8 +750,8 @@ const JEWELRY_ITEMS = [
               <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
                 Tamamlandı
               </button>
-              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
-                ✕
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Talebi Sil">
+                Sil
               </button>
             </div>
           </div>
@@ -765,7 +765,7 @@ const JEWELRY_ITEMS = [
                 <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold kym-status-tag">İnceleniyor</span>
               </div>
               <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                <span class="text-amber-300">22 Ayar Trabzon Hasır Kelepçe</span>
+                <span class="text-amber-300">22 Ayar Örgü Hasır Kelepçe</span>
                 <span>•</span>
                 <span>28.5 Gram • Sarı Altın</span>
                 <span>•</span>
@@ -780,8 +780,8 @@ const JEWELRY_ITEMS = [
               <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
                 Tamamlandı
               </button>
-              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
-                ✕
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Talebi Sil">
+                Sil
               </button>
             </div>
           </div>
@@ -810,8 +810,8 @@ const JEWELRY_ITEMS = [
               <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
                 Tamamlandı
               </button>
-              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
-                ✕
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Talebi Sil">
+                Sil
               </button>
             </div>
           </div>
@@ -840,8 +840,8 @@ const JEWELRY_ITEMS = [
               <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
                 Tamamlandı
               </button>
-              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
-                ✕
+              <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Talebi Sil">
+                Sil
               </button>
             </div>
           </div>
@@ -970,33 +970,65 @@ const JEWELRY_ITEMS = [
 
             const newCard = document.createElement('div');
             newCard.className = 'kym-panel-row p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all animate-pulse';
-            newCard.innerHTML = `
-              <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                  <strong class="text-white text-sm">${clientName}</strong>
-                  <span class="text-[10px] font-mono text-amber-400">(${randomCode})</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold kym-status-tag">Yeni Talep</span>
-                </div>
-                <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                  <span class="text-amber-300 font-medium">${modelVal}</span>
-                  <span>•</span>
-                  <span>Özel İnceleme</span>
-                  <span>•</span>
-                  <span class="text-white font-medium">Bugün</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ready">
-                  Hazır
-                </button>
-                <button type="button" class="kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
-                  Tamamlandı
-                </button>
-                <button type="button" class="kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel">
-                  ✕
-                </button>
-              </div>
-            `;
+
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'space-y-1';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex items-center gap-2';
+            const nameEl = document.createElement('strong');
+            nameEl.className = 'text-white text-sm';
+            nameEl.textContent = clientName;
+            const codeEl = document.createElement('span');
+            codeEl.className = 'text-[10px] font-mono text-amber-400';
+            codeEl.textContent = `(${randomCode})`;
+            const statusEl = document.createElement('span');
+            statusEl.className = 'text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold kym-status-tag';
+            statusEl.textContent = 'Yeni Talep';
+            topRow.append(nameEl, codeEl, statusEl);
+
+            const detailsRow = document.createElement('div');
+            detailsRow.className = 'text-slate-400 flex flex-wrap items-center gap-2';
+            const modelEl = document.createElement('span');
+            modelEl.className = 'text-amber-300 font-medium';
+            modelEl.textContent = modelVal;
+            const dot1 = document.createElement('span');
+            dot1.textContent = '•';
+            const reviewEl = document.createElement('span');
+            reviewEl.textContent = 'Özel İnceleme';
+            const dot2 = document.createElement('span');
+            dot2.textContent = '•';
+            const timeEl = document.createElement('span');
+            timeEl.className = 'text-white font-medium';
+            timeEl.textContent = 'Bugün';
+            detailsRow.append(modelEl, dot1, reviewEl, dot2, timeEl);
+
+            infoDiv.append(topRow, detailsRow);
+
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'flex items-center gap-2';
+
+            const readyBtn = document.createElement('button');
+            readyBtn.type = 'button';
+            readyBtn.className = 'kym-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer';
+            readyBtn.setAttribute('data-action', 'ready');
+            readyBtn.textContent = 'Hazır';
+
+            const completeBtn = document.createElement('button');
+            completeBtn.type = 'button';
+            completeBtn.className = 'kym-action-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs transition-colors cursor-pointer';
+            completeBtn.setAttribute('data-action', 'complete');
+            completeBtn.textContent = 'Tamamlandı';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'kym-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer';
+            cancelBtn.setAttribute('data-action', 'cancel');
+            cancelBtn.setAttribute('aria-label', 'Talebi Sil');
+            cancelBtn.textContent = 'Sil';
+
+            actionsDiv.append(readyBtn, completeBtn, cancelBtn);
+            newCard.append(infoDiv, actionsDiv);
             panelList.insertBefore(newCard, panelList.firstChild);
             attachActionListeners(newCard);
 
