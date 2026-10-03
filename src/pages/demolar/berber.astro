@@ -1,444 +1,854 @@
 ---
-import DemoLayout from '../../layouts/DemoLayout.astro';
-import Icon from '../../components/Icon.astro';
-import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../../config/site';
+/**
+ * Berber Demo — "Zirve Erkek Kuaförü"
+ * Faz 1: BookingEngine tabanlı randevu demosu
+ * Kurgusal işletme · veriler örnek · gerçek bilgi girmeyin
+ */
+import DemoShell from '../../layouts/DemoShell.astro';
 
-const services = [
-  {
-    name: 'Klasik & Modern Saç Kesimi',
-    duration: '35 Dakika',
-    desc: 'Kafa yapısına uygun kişiselleştirilmiş saç tasarımı, saç yıkama ve stil şekillendirme.',
-    badge: 'Popüler'
-  },
-  {
-    name: 'Sakal Tasarımı & Sıcak Havlu Bakımı',
-    duration: '25 Dakika',
-    desc: 'Geleneksel ustura tıraşı, buharlı sıcak havlu kompresi ve doğal sakal yağı masajı.',
-    badge: 'İmza Hizmet'
-  },
-  {
-    name: 'VIP Komple Bakım Paketi',
-    duration: '60 Dakika',
-    desc: 'Saç kesimi, sakal tıraşı, cilt toniği, kil maskesi ve kafa derisi ferahlatıcı masaj.',
-    badge: 'Tavsiye Edilen'
-  },
-  {
-    name: 'Saç & Kafa Derisi Detoks Bakımı',
-    duration: '30 Dakika',
-    desc: 'Kepek önleyici ve saç köklerini canlandırıcı organik nane özlü keratin bakımı.',
-    badge: 'Özel Bakım'
-  }
+const DEMO_ID = 'berber';
+const BUSINESS_NAME = 'Zirve Erkek Kuaförü';
+const BUSINESS_SLUG = 'zirve-erkek-kuaforu';
+
+const STAFF = [
+  { id: 'ali',    name: 'Ali Usta',    title: 'Kıdemli Stilist',   status: 'available' },
+  { id: 'kemal',  name: 'Kemal Bey',   title: 'Sakal Uzmanı',      status: 'busy' },
+  { id: 'mert',   name: 'Mert Demir',  title: 'Saç Tasarımcısı',   status: 'available' },
 ];
 
-const timeSlots = ['10:00', '11:00', '12:00', '14:00', '15:30', '17:00', '18:30', '19:30'];
+const SERVICES = [
+  { id: 'haircut',  name: 'Klasik Saç Kesimi',         duration: 35, price: 280, badge: 'Popüler' },
+  { id: 'beard',    name: 'Sakal Tasarımı & Bakım',     duration: 25, price: 200, badge: '' },
+  { id: 'combo',    name: 'Komple Bakım (Saç + Sakal)', duration: 55, price: 430, badge: 'Tavsiye' },
+  { id: 'detox',    name: 'Saç & Kafa Derisi Detoks',   duration: 30, price: 240, badge: '' },
+];
+
+const EXTRA_SERVICES = [
+  { id: 'cilt',     name: 'Kil Maskesi',    duration: 10, price: 80  },
+  { id: 'masaj',    name: 'Kafa Masajı',    duration: 10, price: 60  },
+  { id: 'tonik',    name: 'Saç Toniği',     duration: 5,  price: 40  },
+];
+
+const DAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+const TIME_SLOTS = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:30', '18:00', '19:30'];
 ---
 
-<DemoLayout
-  title="The Gentleman Barber | Premium Erkek Kuaförü & Randevu Demosu"
-  description="Senin Markan tarafından berber ve kuaför salonları için hazırlanan online randevu, hizmet kataloğu ve mobil uyumlu salon web demosu."
+<DemoShell
+  demoId={DEMO_ID}
+  demoTitle={`${BUSINESS_NAME} | Berber Randevu Demosu — Senin Markan`}
+  demoDesc="Berber ve erkek kuaförü işletmeleri için online randevu, personel ve hizmet yönetimi demo örneği. Kurgusal işletme — veriler örnektir."
   sectorName="Berber & Kuaför"
-  badgeColor="bg-sky-500"
+  primaryColor="sky"
+  features={['randevu motoru', 'personel seçimi', 'ek hizmetler', 'kanal seçenekleri', 'kapora (İsteğe bağlı)', 'işletme paneli']}
+  defaultChannels={['form-email']}
+  defaultPayment="none"
 >
-  <!-- Berber Salonu Header -->
-  <header class="border-b border-white/10 bg-slate-950/90 px-6 py-4">
-    <div class="mx-auto flex max-w-6xl items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
-          <Icon name="scissors" class="w-5 h-5" />
-        </div>
-        <div>
-          <span class="font-mono text-base font-extrabold tracking-widest text-white">THE GENTLEMAN</span>
-          <span class="block text-[10px] text-sky-400 uppercase tracking-wider">Erkek Kuaförü & Bakım Stüdyosu</span>
-        </div>
-      </div>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300">
-        <a href="#hizmetler" class="hover:text-sky-400 transition-colors">Hizmetlerimiz</a>
-        <a href="#randevu" class="hover:text-sky-400 transition-colors">Online Randevu</a>
-        <a href="#saatler" class="hover:text-sky-400 transition-colors">Çalışma Saatleri</a>
-        <a href="#iletisim" class="hover:text-sky-400 transition-colors">Konum</a>
-      </nav>
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- MÜŞTERİ GÖRÜNÜMÜ                                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div slot="customer" id="booking-customer" class="pb-24 sm:pb-0">
 
-      <a
-        href="#randevu"
-        class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 transition-colors shadow-sm"
-      >
-        Hemen Randevu Al
-      </a>
-    </div>
-  </header>
-
-  <!-- Hero Alanı -->
-  <section class="relative py-20 lg:py-28 border-b border-white/8 bg-gradient-to-b from-black via-slate-950 to-[#0b1329]">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <span class="inline-block rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300">
-        Geleneksel Berber Zanaatı & Modern Tasarım
-      </span>
-      <h1 class="mt-6 text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        Tarzınıza Uygun Kesim, <span class="text-sky-400">Özenli Hizmet Deneyimi</span>
-      </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-        Sıra beklemeden, telefon trafiğine girmeden müsait koltuğu seçin; randevunuzu 7/24 tek tıkla takvimimizden oluşturun.
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="#randevu"
-          class="rounded-xl bg-sky-600 px-7 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-sky-500 transition-colors shadow-lg shadow-sky-900/40"
-        >
-          Takvimden Saat Seç
-        </a>
-        <a
-          href={buildWhatsAppUrl('Merhaba, The Gentleman Barber salonu hakkında bilgi almak istiyorum.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-        >
-          WhatsApp ile Ulaş
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hizmet Menüsü -->
-  <section id="hizmetler" class="py-16 sm:py-20 max-w-5xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">USTALIKLA HAZIRLANAN</span>
-      <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Hizmet Detayları</h2>
-      <p class="mt-2 text-xs sm:text-sm text-slate-400">
-        Tüm hizmetlerimiz hijyenik ve kişiye özel tek kullanımlık ekipmanlarla uygulanır.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {services.map((srv) => (
-        <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-5 flex flex-col justify-between">
+    <!-- Demo İşletme Header -->
+    <header class="border-b border-white/10 bg-[#0b1220]/90 px-4 sm:px-6 py-4">
+      <div class="mx-auto flex max-w-5xl items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 text-lg">✂️</div>
           <div>
-            <div class="flex items-center justify-between">
-              <span class="rounded bg-sky-500/10 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
-                {srv.badge}
-              </span>
-              <span class="text-xs font-mono text-slate-400">⏱ {srv.duration}</span>
-            </div>
-            <h3 class="mt-3 text-base font-bold text-white">{srv.name}</h3>
-            <p class="mt-1 text-xs text-slate-300 leading-relaxed">{srv.desc}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between">
-            <span class="text-xs text-slate-400">Kişiselleştirilmiş Bakım</span>
-            <a href="#randevu" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
-              Bu Hizmeti Seç →
-            </a>
+            <span class="block font-bold text-sm text-white">{BUSINESS_NAME}</span>
+            <span class="block text-[10px] text-sky-400 uppercase tracking-wider">Erkek Kuaförü — Örnek Demo</span>
           </div>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Online Randevu Motoru (Gerçek Hissiyat Veren Demo Modülü) -->
-  <section id="randevu" class="py-16 border-t border-white/8 bg-slate-950">
-    <div class="max-w-xl mx-auto px-4">
-      <div class="text-center mb-8">
-        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">7/24 KOLAY REZERVASYON</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Online Randevu Talebi</h2>
-        <p class="mt-2 text-xs text-slate-400">
-          Aşağıdaki adımları takip ederek uygun saati belirleyin, randevunuz anında sisteme kaydedilsin.
-        </p>
+        <nav class="hidden md:flex items-center gap-5 text-xs text-slate-300">
+          <a href="#hizmetler" class="hover:text-sky-400 transition-colors">Hizmetler</a>
+          <a href="#randevu"   class="hover:text-sky-400 transition-colors">Randevu</a>
+          <a href="#kadro"     class="hover:text-sky-400 transition-colors">Kadromuz</a>
+        </nav>
+        <a href="#randevu" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 transition-colors">Randevu Al</a>
       </div>
+    </header>
 
-      <form id="berber-randevu-form" data-whatsapp-number={WHATSAPP_NUMBER} class="rounded-2xl border border-white/12 bg-slate-900 p-6 sm:p-8 space-y-5">
-        <!-- Hizmet Seçimi -->
-        <div>
-          <label for="berber-service" class="block text-xs font-semibold text-slate-300 mb-1.5">1. Hizmet Seçin</label>
-          <select id="berber-service" name="service" class="w-full rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white outline-none focus:border-sky-400">
-            <option>Klasik & Modern Saç Kesimi (35 dk)</option>
-            <option>Sakal Tasarımı & Sıcak Havlu (25 dk)</option>
-            <option>VIP Komple Bakım Paketi (60 dk)</option>
-            <option>Saç & Kafa Derisi Detoks Bakımı (30 dk)</option>
-          </select>
+    <!-- Hero -->
+    <section class="relative py-16 sm:py-24 bg-gradient-to-b from-[#0b1220] to-[#080d1a] border-b border-white/8">
+      <div class="mx-auto max-w-3xl px-4 text-center">
+        <span class="inline-block rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300 mb-4">
+          Örnek Demo — Kurgusal İşletme
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight mb-4">
+          Tarzınıza Uygun Kesim,<br><span class="text-sky-400">Özenli Hizmet</span>
+        </h1>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed mb-8">
+          Hizmet seçin, personeli ve gün/saati belirleyin. Tüm veriler yalnızca bellekte; hiçbir şey gönderilmez.
+        </p>
+        <a href="#randevu" class="inline-flex h-11 items-center gap-2 rounded-xl bg-sky-600 px-6 text-sm font-semibold text-white hover:bg-sky-500 transition-colors">
+          Randevu Al →
+        </a>
+      </div>
+    </section>
+
+    <!-- Kadro -->
+    <section id="kadro" class="py-12 sm:py-16 border-b border-white/8">
+      <div class="mx-auto max-w-5xl px-4">
+        <div class="text-center mb-8">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">KADROMUZ</span>
+          <h2 class="mt-1 text-lg font-bold text-white">Ustalarımız</h2>
+          <p class="text-xs text-slate-400 mt-1">Durum bilgileri örnek gösterimdir; gerçek doluluk yansıtmaz.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {STAFF.map(s => (
+            <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5 text-center">
+              <div class="h-14 w-14 mx-auto rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-2xl mb-3">✂️</div>
+              <p class="font-bold text-sm text-white">{s.name}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">{s.title}</p>
+              <span class={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                s.status === 'available'
+                  ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-300'
+                  : 'bg-amber-500/10 border border-amber-500/20 text-amber-300'
+              }`}>
+                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                {s.status === 'available' ? 'Müsait' : 'Şu an randevuda (örnek)'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Randevu Motoru -->
+    <section id="randevu" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-3xl px-4">
+        <div class="text-center mb-8">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">ONLINE RANDEVU</span>
+          <h2 class="mt-1 text-xl font-bold text-white">Randevu Oluştur</h2>
+          <p class="text-xs text-slate-400 mt-1">Örnek demo — gerçek bilgi girmeyin; hiçbir şey gönderilmez.</p>
         </div>
 
-        <!-- Berber Tercihi -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">2. Usta / Berber Tercihi</label>
-          <input type="hidden" id="berber-stylist-input" name="stylist" value="Fark Etmez" />
-          <div class="grid grid-cols-3 gap-2 text-xs text-center font-medium" id="berber-stylist-list">
+        <!-- Adım göstergesi -->
+        <div class="flex items-center justify-center gap-2 mb-8 text-xs" aria-label="Randevu adımları">
+          {['Hizmet', 'Personel', 'Gün & Saat', 'Onay'].map((label, i) => (
+            <div class="flex items-center gap-2">
+              <span id={`bk-dot-${i+1}`} class={`flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-bold transition-all ${
+                i === 0 ? 'bg-sky-600 border-sky-500 text-white' : 'border-white/20 text-slate-500'
+              }`}>{i+1}</span>
+              <span id={`bk-label-${i+1}`} class={`hidden sm:block font-medium transition-colors ${i === 0 ? 'text-white' : 'text-slate-500'}`}>{label}</span>
+              {i < 3 && <span class="text-slate-600" aria-hidden="true">›</span>}
+            </div>
+          ))}
+        </div>
+
+        <div id="booking-flow" class="rounded-2xl border border-white/10 bg-slate-900/60">
+
+          <!-- ADIM 1: Hizmet Seçimi -->
+          <div id="bk-step-1" class="p-6">
+            <h3 class="text-sm font-bold text-white mb-4">Hizmet Seçin</h3>
+            <div class="space-y-3">
+              {SERVICES.map(s => (
+                <button
+                  type="button"
+                  data-bk-service={s.id}
+                  data-price={s.price}
+                  data-duration={s.duration}
+                  data-name={s.name}
+                  class="bk-service-btn w-full flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3.5 text-left text-sm hover:border-sky-500/50 hover:bg-slate-950 transition-all cursor-pointer group"
+                  aria-pressed="false"
+                >
+                  <div>
+                    <span class="font-semibold text-white group-hover:text-sky-300 transition-colors">{s.name}</span>
+                    <span class="block text-[11px] text-slate-400 mt-0.5">{s.duration} dk</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block font-bold text-white">{s.price} ₺ <span class="text-[10px] font-normal text-slate-500">(örnek)</span></span>
+                    {s.badge && <span class="inline-block rounded-full bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[10px] text-sky-300">{s.badge}</span>}
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <!-- Ek hizmetler -->
+            <div class="mt-5 border-t border-white/8 pt-5">
+              <p class="text-xs font-semibold text-slate-300 mb-3">Ek Hizmetler <span class="text-slate-500 font-normal">(İsteğe bağlı, birden fazla seçilebilir)</span></p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {EXTRA_SERVICES.map(e => (
+                  <label class="flex items-center gap-2.5 rounded-xl border border-white/10 bg-slate-950/40 px-3 py-2.5 cursor-pointer hover:border-white/20 transition-all group">
+                    <input
+                      type="checkbox"
+                      data-bk-extra={e.id}
+                      data-extra-price={e.price}
+                      data-extra-duration={e.duration}
+                      data-extra-name={e.name}
+                      class="h-4 w-4 accent-sky-500 cursor-pointer"
+                    >
+                    <div>
+                      <span class="block text-xs font-medium text-slate-200 group-hover:text-white transition-colors">{e.name}</span>
+                      <span class="block text-[10px] text-slate-500">+{e.duration}dk · +{e.price}₺ <span class="text-slate-600">(örnek)</span></span>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <!-- Özet çubuğu -->
+            <div id="bk-summary-bar" class="hidden mt-5 rounded-xl border border-sky-500/20 bg-sky-500/5 px-4 py-3 flex items-center justify-between">
+              <div class="text-xs">
+                <span id="bk-summary-service" class="font-semibold text-white"></span>
+                <span id="bk-summary-extras" class="text-slate-400"></span>
+              </div>
+              <div class="text-right text-xs">
+                <span id="bk-total-time" class="text-sky-300 font-medium"></span>
+                <span class="text-slate-500"> · </span>
+                <span id="bk-total-price" class="text-white font-bold"></span>
+                <span class="text-slate-500 text-[10px]"> (örnek)</span>
+              </div>
+            </div>
+
             <button
               type="button"
-              data-stylist="Fark Etmez"
-              class="stylist-btn rounded-xl border border-sky-400 bg-sky-500/20 p-2.5 text-white cursor-pointer transition-colors"
+              id="bk-next-1"
+              disabled
+              class="mt-5 w-full h-11 rounded-xl bg-sky-600 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
-              <span class="block font-bold">Fark Etmez</span>
-              <span class="text-[10px] text-sky-300">İlk müsait koltuk</span>
-            </button>
-            <button
-              type="button"
-              data-stylist="Ahmet Usta"
-              class="stylist-btn rounded-xl border border-white/10 bg-white/4 p-2.5 text-slate-300 cursor-pointer hover:bg-white/10 transition-colors"
-            >
-              <span class="block font-bold">Ahmet Usta</span>
-              <span class="text-[10px] text-slate-400">Kıdemli Stilist</span>
-            </button>
-            <button
-              type="button"
-              data-stylist="Emre Bey"
-              class="stylist-btn rounded-xl border border-white/10 bg-white/4 p-2.5 text-slate-300 cursor-pointer hover:bg-white/10 transition-colors"
-            >
-              <span class="block font-bold">Emre Bey</span>
-              <span class="text-[10px] text-slate-400">Sakal Uzmanı</span>
+              Devam Et: Personel Seç →
             </button>
           </div>
-        </div>
 
-        <!-- Saat Dilimleri -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">3. Müsait Saat Seçin (Bugün)</label>
-          <input type="hidden" id="berber-slot-input" name="timeslot" value="14:00" />
-          <div class="grid grid-cols-4 gap-2 text-xs text-center font-mono" id="berber-slot-list">
-            {timeSlots.map((slot, i) => (
+          <!-- ADIM 2: Personel Seçimi -->
+          <div id="bk-step-2" class="hidden p-6">
+            <h3 class="text-sm font-bold text-white mb-4">Personel Seçin</h3>
+            <div class="space-y-3">
+              {STAFF.map(s => (
+                <button
+                  type="button"
+                  data-bk-staff={s.id}
+                  data-staff-name={s.name}
+                  class="bk-staff-btn w-full flex items-center gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3.5 text-left hover:border-sky-500/50 hover:bg-slate-950 transition-all cursor-pointer"
+                  aria-pressed="false"
+                >
+                  <div class="h-9 w-9 shrink-0 rounded-full bg-sky-500/10 flex items-center justify-center text-lg">✂️</div>
+                  <div class="flex-1">
+                    <span class="block font-semibold text-sm text-white">{s.name}</span>
+                    <span class="block text-[11px] text-slate-400">{s.title}</span>
+                  </div>
+                  <span class={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                    s.status === 'available'
+                      ? 'bg-emerald-500/10 text-emerald-300'
+                      : 'bg-amber-500/10 text-amber-300'
+                  }`}>
+                    {s.status === 'available' ? 'Müsait' : 'Randevuda (örnek)'}
+                  </span>
+                </button>
+              ))}
               <button
                 type="button"
-                data-slot={slot}
-                disabled={i === 0 || i === 1}
-                class:list={[
-                  'berber-slot-btn rounded-lg p-2 transition-colors cursor-pointer',
-                  i === 3
-                    ? 'border border-sky-400 bg-sky-500/30 text-white font-bold is-selected'
-                    : i === 0 || i === 1
-                    ? 'bg-white/3 text-slate-600 line-through cursor-not-allowed opacity-50'
-                    : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-                ]}
+                data-bk-staff="any"
+                data-staff-name="Müsait personel"
+                class="bk-staff-btn w-full flex items-center gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3.5 text-left hover:border-sky-500/50 hover:bg-slate-950 transition-all cursor-pointer"
+                aria-pressed="false"
               >
-                {slot}
+                <div class="h-9 w-9 shrink-0 rounded-full bg-slate-700/50 flex items-center justify-center text-lg">🎯</div>
+                <div class="flex-1">
+                  <span class="block font-semibold text-sm text-white">Müsait personel yeter</span>
+                  <span class="block text-[11px] text-slate-400">Önce müsait olan ustaya bağlanır</span>
+                </div>
               </button>
+            </div>
+            <div class="flex gap-3 mt-5">
+              <button type="button" id="bk-prev-2" class="h-11 flex-1 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-slate-300 hover:bg-white/10 cursor-pointer transition-all">← Geri</button>
+              <button type="button" id="bk-next-2" disabled class="h-11 flex-1 rounded-xl bg-sky-600 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all">Devam Et →</button>
+            </div>
+          </div>
+
+          <!-- ADIM 3: Gün & Saat Seçimi -->
+          <div id="bk-step-3" class="hidden p-6">
+            <h3 class="text-sm font-bold text-white mb-4">Gün & Saat Seçin</h3>
+
+            <!-- Gün seçici -->
+            <div class="mb-5">
+              <p class="text-xs text-slate-400 mb-2.5">Gün <span class="text-slate-500">(bu hafta — örnek veri)</span></p>
+              <div class="grid grid-cols-6 gap-2">
+                {DAYS.map((d, i) => (
+                  <button
+                    type="button"
+                    data-bk-day={i}
+                    data-day-name={d}
+                    class="bk-day-btn rounded-lg border border-white/10 bg-slate-950/50 py-2.5 text-center text-xs font-medium text-slate-300 hover:border-sky-500/50 hover:text-white transition-all cursor-pointer aria-pressed:border-sky-500 aria-pressed:bg-sky-600/20 aria-pressed:text-white"
+                    aria-pressed="false"
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Saat seçici -->
+            <div>
+              <p class="text-xs text-slate-400 mb-2.5">Saat dilimi <span class="text-slate-500">(örnek veri, gerçek doluluk değil)</span></p>
+              <div class="grid grid-cols-4 gap-2">
+                {TIME_SLOTS.map((t, i) => (
+                  <button
+                    type="button"
+                    data-bk-time={t}
+                    class={`bk-time-btn rounded-lg border py-2.5 text-center text-xs font-medium transition-all cursor-pointer ${
+                      i === 3 || i === 6
+                        ? 'border-white/5 bg-slate-800/30 text-slate-600 cursor-not-allowed'
+                        : 'border-white/10 bg-slate-950/50 text-slate-300 hover:border-sky-500/50 hover:text-white'
+                    }`}
+                    aria-pressed="false"
+                    disabled={i === 3 || i === 6}
+                    title={i === 3 || i === 6 ? 'Örnek: Dolu' : t}
+                  >
+                    {t}
+                    {(i === 3 || i === 6) && <span class="block text-[9px] text-slate-600">Dolu(örnek)</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Kapora (İsteğe bağlı) -->
+            <div id="bk-deposit-section" class="hidden mt-5 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+              <div class="flex items-start gap-3">
+                <span class="text-amber-400 text-lg mt-0.5">🔐</span>
+                <div>
+                  <p class="text-xs font-semibold text-amber-200 mb-1">Kapora ile Randevu <span class="rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-medium ml-1">İsteğe bağlı</span></p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed mb-3">
+                    Gelmeme durumunda rezervasyon güvencesi. Kapora tutarı hizmet fiyatından düşülür.
+                    Örnek iptal politikası: 24 saat öncesi tam iade (bu bir demo örnektir; gerçek politika işletmenin tercihine göre belirlenir).
+                  </p>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="bk-deposit-check" class="h-4 w-4 accent-amber-500 cursor-pointer">
+                    <span class="text-xs text-slate-300">Kapora ile randevu oluşturmak istiyorum (online ödeme seçeneği gerektirir)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-5">
+              <button type="button" id="bk-prev-3" class="h-11 flex-1 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-slate-300 hover:bg-white/10 cursor-pointer">← Geri</button>
+              <button type="button" id="bk-next-3" disabled class="h-11 flex-1 rounded-xl bg-sky-600 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Özete Git →</button>
+            </div>
+          </div>
+
+          <!-- ADIM 4: Onay -->
+          <div id="bk-step-4" class="hidden p-6">
+            <div class="text-center mb-6">
+              <!-- CSS checkmark animasyonu -->
+              <div class="mx-auto mb-4 h-16 w-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 flex items-center justify-center" role="img" aria-label="Randevu hazır">
+                <svg class="h-8 w-8 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-white">Randevu Özeti</h3>
+              <p class="text-xs text-slate-400 mt-1">Demo — gerçek bilgi girmeyin; hiçbir şey gönderilmez.</p>
+            </div>
+
+            <div class="space-y-3 text-sm mb-6">
+              <div class="flex justify-between py-2 border-b border-white/8">
+                <span class="text-slate-400">Hizmet</span>
+                <span id="conf-service" class="font-semibold text-white text-right max-w-[60%]">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/8">
+                <span class="text-slate-400">Personel</span>
+                <span id="conf-staff" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/8">
+                <span class="text-slate-400">Gün & Saat</span>
+                <span id="conf-time" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/8">
+                <span class="text-slate-400">Toplam süre</span>
+                <span id="conf-duration" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-slate-400">Toplam tutar</span>
+                <span id="conf-price" class="font-bold text-white">—</span>
+                <span class="text-[10px] text-slate-500 ml-1 self-end">(örnek)</span>
+              </div>
+            </div>
+
+            <!-- Kanal Seçici -->
+            <div class="rounded-xl border border-white/10 bg-slate-950/50 p-4 mb-4">
+              <p class="text-xs font-semibold text-white mb-3">Randevu talebini nasıl tamamlamak istersiniz?</p>
+              <div class="space-y-2" id="channel-selector">
+                {[
+                  { id: 'form-email', icon: '📧', label: 'E-posta bildirimi (demo form)',
+                    note: 'Demo: form alanları görünür, gerçek bilgi girmeyin' },
+                  { id: 'whatsapp',   icon: '💬', label: 'WhatsApp\'a yönlendirme (örnek)',
+                    note: 'Demo: dış yönlendirme yok' },
+                  { id: 'phone',      icon: '📞', label: 'Telefon araması',
+                    note: 'Demo: gerçek arama yapılmaz' },
+                ].map((ch, i) => (
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input type="radio" name="confirm-channel" value={ch.id}
+                      checked={i === 0}
+                      class="mt-0.5 h-4 w-4 accent-sky-500 cursor-pointer shrink-0">
+                    <div>
+                      <span class="text-xs font-medium text-slate-200 group-hover:text-white transition-colors">
+                        {ch.icon} {ch.label}
+                      </span>
+                      <span class="block text-[10px] text-slate-500">{ch.note}</span>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <!-- Demo form (görünür / form-email kanalı seçiliyken) -->
+            <div id="conf-form-area" class="space-y-3 mb-4">
+              <input type="text" placeholder="Ad Soyad (demo — gerçek bilgi girmeyin)" readonly
+                class="w-full rounded-xl border border-white/10 bg-slate-900 text-sm text-slate-500 px-4 py-3 cursor-not-allowed" tabindex="-1">
+              <input type="text" placeholder="Telefon (demo — gerçek bilgi girmeyin)" readonly
+                class="w-full rounded-xl border border-white/10 bg-slate-900 text-sm text-slate-500 px-4 py-3 cursor-not-allowed" tabindex="-1">
+            </div>
+
+            <!-- .ics örnek -->
+            <button type="button" id="bk-ics-btn" class="w-full mb-3 h-10 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer">
+              📅 Takvime Ekle (.ics örnek dosyası)
+            </button>
+
+            <button type="button" id="bk-confirm-btn"
+              class="w-full h-12 rounded-xl bg-sky-600 text-sm font-semibold text-white hover:bg-sky-500 transition-colors cursor-pointer">
+              Randevu Oluştur (Demo)
+            </button>
+
+            <div id="bk-success" class="hidden mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-center">
+              <p class="text-sm font-bold text-emerald-300">✓ Randevu oluşturuldu (örnek)</p>
+              <p class="text-[11px] text-slate-400 mt-1">İşletme panelinde görünecek. Panel sekmesine geçin.</p>
+              <p id="bk-booking-code" class="font-mono text-xs text-sky-400 mt-1"></p>
+            </div>
+
+            <button type="button" id="bk-restart" class="hidden mt-3 w-full h-10 rounded-xl border border-white/10 bg-white/5 text-xs text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+              ← Yeni randevu oluştur
+            </button>
+          </div>
+        </div>
+
+        <!-- Paket etiketleri -->
+        <div class="mt-8 rounded-xl border border-white/8 bg-slate-900/40 p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Bu demoda gördüğünüz özellikler</p>
+          <div class="flex flex-wrap gap-2">
+            {[
+              { label: 'Online randevu motoru',    tag: 'Standart (İşletme Araçları)' },
+              { label: 'Personel seçimi',          tag: 'Standart' },
+              { label: 'Ek hizmetler',             tag: 'Standart' },
+              { label: 'Kapora ile randevu',       tag: 'İsteğe bağlı' },
+              { label: 'Kanal seçenekleri',        tag: 'İsteğe bağlı' },
+              { label: 'İşletme paneli',           tag: 'Standart' },
+            ].map(item => (
+              <span class="flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900 px-3 py-1 text-[11px]">
+                <span class="text-white">{item.label}</span>
+                <span class={`text-[10px] ${
+                  item.tag.includes('İsteğe') ? 'text-blue-400' :
+                  item.tag.includes('Ayrı') ? 'text-purple-400' : 'text-emerald-400'
+                }`}>— {item.tag}</span>
+              </span>
             ))}
           </div>
-        </div>
-
-        <!-- İletişim -->
-        <div class="grid grid-cols-2 gap-3 text-xs">
-          <div>
-            <label for="berber-name" class="block text-slate-300 mb-1">Adınız *</label>
-            <input
-              id="berber-name"
-              name="fullname"
-              type="text"
-              required
-              placeholder="Ad Soyad"
-              class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-sky-400"
-            />
-          </div>
-          <div>
-            <label for="berber-tel" class="block text-slate-300 mb-1">Telefon *</label>
-            <input
-              id="berber-tel"
-              name="phone"
-              type="tel"
-              required
-              placeholder="0553 000 00 00"
-              class="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-white outline-none focus:border-sky-400"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          id="btn-berber-submit"
-          class="w-full rounded-xl bg-sky-600 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-sky-500 transition-colors shadow-md shadow-sky-950 cursor-pointer"
-        >
-          Randevu Talebini Oluştur
-        </button>
-
-        <!-- Dürüst Demo Geri Bildirim Alanı (Sahte backend yok) -->
-        <div id="berber-form-status" class="hidden mt-4 rounded-xl border border-sky-500/30 bg-sky-950/30 p-4 text-xs space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-            <span class="font-bold text-sky-300 uppercase font-mono tracking-wider">Demo Randevu Talebi Hazırlandı</span>
-          </div>
-          <p id="berber-status-desc" class="text-slate-300 text-[11px] leading-relaxed">
-            Bu sayfa bir Senin Markan berber/randevu sistemi vitrin demosu olduğu için doğrudan veritabanı kaydı atılmamıştır. Gerçek sistemde bu randevu anında salon takvimine işlenir ve SMS/WhatsApp onayı gider.
+          <p class="mt-3 text-[10px] text-slate-500">
+            Hiçbir özellik otomatik dahil değildir. Kapsam ön analizde belirlenir.
+            <a href="/teklif?demo=berber&channels=form-email" class="text-blue-400 hover:underline ml-1">Teklif al →</a>
           </p>
-          <a
-            id="berber-whatsapp-transfer"
-            href={buildWhatsAppUrl('Merhaba, The Gentleman Barber randevu talebim hakkında görüşmek istiyorum.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
-          >
-            <span>Randevuyu WhatsApp ile İlet</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </div>
-      </form>
+      </div>
+    </section>
+
+    <!-- Demo Footer -->
+    <section class="py-12 border-t border-white/8 bg-gradient-to-b from-slate-900 to-black text-center">
+      <div class="mx-auto max-w-2xl px-4 space-y-4">
+        <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-400">
+          SENİN MARKAN
+        </span>
+        <h2 class="text-xl font-bold text-white">Bu deneyimi kendi işletmenize uyarlayabiliriz.</h2>
+        <p class="text-xs text-slate-300 max-w-md mx-auto">Seçtiğiniz kanal ve ödeme yöntemleriyle özelleştirilmiş randevu sistemi.</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="/teklif?demo=berber&channels=form-email" class="rounded-xl bg-blue-600 px-6 py-3 text-xs font-semibold text-white hover:bg-blue-500 transition-colors">Benzer Proje İstiyorum →</a>
+          <a href="/demolar" class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors">Diğer Demolar</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- İŞLETME PANELİ (lazy-rendered)                     -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div slot="panel" id="booking-panel" class="p-4 sm:p-6 pb-24 sm:pb-6">
+    <div class="mx-auto max-w-4xl">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-white">İşletme Paneli</h2>
+          <p class="text-xs text-slate-400">Örnek panel — veriler yalnızca bellekte</p>
+        </div>
+        <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-bold text-amber-300">ÖRNEK PANEL</span>
+      </div>
+
+      <!-- Özet kartlar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        {[
+          { label: 'Bugünkü Randevu', id: 'panel-count',  value: '0', color: 'blue' },
+          { label: 'Bekleyen',        id: 'panel-pending', value: '0', color: 'amber' },
+          { label: 'Tamamlanan',      id: 'panel-done',    value: '0', color: 'emerald' },
+          { label: 'Kapora Bekleyen', id: 'panel-deposit', value: '0', color: 'purple' },
+        ].map(card => (
+          <div class={`rounded-xl border border-white/10 bg-slate-900/60 p-4 text-center`}>
+            <p class={`text-2xl font-bold text-${card.color}-400`} id={card.id}>{card.value}</p>
+            <p class="text-[11px] text-slate-400 mt-1">{card.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Personel doluluk şeridi -->
+      <div class="rounded-xl border border-white/10 bg-slate-900/60 p-4 mb-6">
+        <p class="text-xs font-semibold text-white mb-3">Personel Doluluk Durumu <span class="text-slate-500 font-normal">(örnek)</span></p>
+        <div class="space-y-3">
+          {STAFF.map(s => (
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-300">{s.name}</span>
+                <span id={`panel-staff-${s.id}-pct`} class="text-slate-400">0%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id={`panel-staff-${s.id}-bar`} class="h-full rounded-full bg-sky-500 transition-all duration-500" style="width:0%"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Randevu listesi (anında yansır) -->
+      <div class="rounded-xl border border-white/10 bg-slate-900/60 overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-white/8">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider">Randevular</h3>
+          <span class="text-[10px] text-slate-500">Müşteri görünümünde randevu oluşturun, burada görün</span>
+        </div>
+        <div id="panel-booking-list" class="divide-y divide-white/5">
+          <div id="panel-empty" class="py-12 text-center text-sm text-slate-500">
+            <p>Henüz randevu yok.</p>
+            <p class="text-xs mt-1 text-slate-600">Müşteri görünümünde randevu oluşturun.</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <script>
-    function setupBerberForm() {
-      const form = document.getElementById('berber-randevu-form') as HTMLFormElement | null;
-      const stylistBtns = document.querySelectorAll<HTMLButtonElement>('.stylist-btn');
-      const stylistInput = document.getElementById('berber-stylist-input') as HTMLInputElement | null;
-      const slotBtns = document.querySelectorAll<HTMLButtonElement>('.berber-slot-btn:not([disabled])');
-      const slotInput = document.getElementById('berber-slot-input') as HTMLInputElement | null;
-      const statusBox = document.getElementById('berber-form-status');
-      const transferBtn = document.getElementById('berber-whatsapp-transfer') as HTMLAnchorElement | null;
+</DemoShell>
 
-      if (!form) return;
+<script>
+(function() {
+  'use strict';
+  var store = window.__demoStore || { get: function(){}, set: function(){}, on: function(){} };
 
-      const allSlotBtns = document.querySelectorAll<HTMLButtonElement>('.berber-slot-btn');
-      
-      const stylistSchedules: Record<string, string[]> = {
-        'Fark Etmez': ['11:30', '14:00', '15:30', '17:00', '18:30'],
-        'Ahmet Usta': ['10:00', '14:00', '17:00', '19:15'],
-        'Emre Bey': ['11:30', '13:15', '15:30', '18:30']
-      };
+  // ── Booking State ──
+  var bk = {
+    serviceId: '', serviceName: '', servicePrice: 0, serviceDuration: 0,
+    extras: [],
+    staffId: '', staffName: '',
+    day: '', dayName: '', time: '',
+    totalPrice: 0, totalDuration: 0,
+    deposit: false,
+  };
+  var bookings = [];
 
-      function updateSlotsForStylist(stylist: string) {
-        const availableSlots = stylistSchedules[stylist] || stylistSchedules['Fark Etmez'];
-        let firstAvailable: HTMLButtonElement | null = null;
-
-        allSlotBtns.forEach((btn) => {
-          const slot = btn.getAttribute('data-slot') || '';
-          const isAvailable = availableSlots.includes(slot);
-
-          btn.disabled = !isAvailable;
-          btn.classList.remove('border-sky-400', 'bg-sky-500/30', 'text-white', 'font-bold', 'is-selected');
-
-          if (isAvailable) {
-            btn.classList.remove('bg-white/3', 'text-slate-600', 'line-through', 'cursor-not-allowed', 'opacity-50');
-            btn.classList.add('border', 'border-white/10', 'bg-white/5', 'text-slate-300', 'hover:bg-white/10', 'cursor-pointer');
-            if (!firstAvailable) {
-              firstAvailable = btn;
-            }
-          } else {
-            btn.classList.remove('border-sky-400', 'bg-sky-500/30', 'hover:bg-white/10', 'cursor-pointer', 'border');
-            btn.classList.add('bg-white/3', 'text-slate-600', 'line-through', 'cursor-not-allowed', 'opacity-50');
-          }
-        });
-
-        if (firstAvailable) {
-          (firstAvailable as HTMLButtonElement).classList.remove('border-white/10', 'bg-white/5', 'text-slate-300');
-          (firstAvailable as HTMLButtonElement).classList.add('border-sky-400', 'bg-sky-500/30', 'text-white', 'font-bold', 'is-selected');
-          if (slotInput) slotInput.value = (firstAvailable as HTMLButtonElement).getAttribute('data-slot') || '14:00';
-        }
+  // ── Step navigation helpers ──
+  function showStep(n) {
+    [1,2,3,4].forEach(function(i) {
+      var el = document.getElementById('bk-step-' + i);
+      if (el) el.classList.toggle('hidden', i !== n);
+    });
+    [1,2,3,4].forEach(function(i) {
+      var dot = document.getElementById('bk-dot-' + i);
+      var label = document.getElementById('bk-label-' + i);
+      if (dot) {
+        dot.className = i <= n
+          ? 'flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-bold transition-all bg-sky-600 border-sky-500 text-white'
+          : 'flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-bold transition-all border-white/20 text-slate-500';
       }
+      if (label) {
+        label.className = i <= n
+          ? 'hidden sm:block font-medium transition-colors text-white'
+          : 'hidden sm:block font-medium transition-colors text-slate-500';
+      }
+    });
+  }
 
-      stylistBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stylistBtns.forEach(b => {
-            b.classList.remove('border-sky-400', 'bg-sky-500/20', 'text-white');
-            b.classList.add('border-white/10', 'bg-white/4', 'text-slate-300');
-          });
-          btn.classList.add('border-sky-400', 'bg-sky-500/20', 'text-white');
-          btn.classList.remove('border-white/10', 'bg-white/4', 'text-slate-300');
-          const chosenStylist = btn.getAttribute('data-stylist') || 'Fark Etmez';
-          if (stylistInput) stylistInput.value = chosenStylist;
-          updateSlotsForStylist(chosenStylist);
-        });
+  function calcTotals() {
+    var ep = bk.extras.reduce(function(s, e) { return s + e.price; }, 0);
+    var ed = bk.extras.reduce(function(s, e) { return s + e.duration; }, 0);
+    bk.totalPrice = bk.servicePrice + ep;
+    bk.totalDuration = bk.serviceDuration + ed;
+  }
+
+  function updateSummaryBar() {
+    calcTotals();
+    var bar = document.getElementById('bk-summary-bar');
+    var svc = document.getElementById('bk-summary-service');
+    var ext = document.getElementById('bk-summary-extras');
+    var t   = document.getElementById('bk-total-time');
+    var p   = document.getElementById('bk-total-price');
+    if (!bk.serviceId) { bar && bar.classList.add('hidden'); return; }
+    bar && bar.classList.remove('hidden');
+    if (svc) svc.textContent = bk.serviceName;
+    if (ext) ext.textContent = bk.extras.length ? ' + ' + bk.extras.map(function(e){return e.name;}).join(', ') : '';
+    if (t)   t.textContent   = bk.totalDuration + ' dk';
+    if (p)   p.textContent   = bk.totalPrice + ' ₺';
+  }
+
+  // ── ADIM 1: Hizmet ──
+  document.querySelectorAll('.bk-service-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.bk-service-btn').forEach(function(b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('border-sky-500', 'bg-sky-500/5');
       });
+      this.setAttribute('aria-pressed', 'true');
+      this.classList.add('border-sky-500', 'bg-sky-500/5');
+      bk.serviceId       = this.dataset.bkService;
+      bk.serviceName     = this.dataset.name;
+      bk.servicePrice    = parseInt(this.dataset.price)    || 0;
+      bk.serviceDuration = parseInt(this.dataset.duration) || 0;
+      updateSummaryBar();
+      var next1 = document.getElementById('bk-next-1');
+      if (next1) next1.disabled = false;
+    });
+  });
 
-      allSlotBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (btn.disabled) return;
-          allSlotBtns.forEach(b => {
-            if (!b.disabled) {
-              b.classList.remove('border-sky-400', 'bg-sky-500/30', 'text-white', 'font-bold', 'is-selected');
-              b.classList.add('border-white/10', 'bg-white/5', 'text-slate-300');
-            }
-          });
-          btn.classList.add('border-sky-400', 'bg-sky-500/30', 'text-white', 'font-bold', 'is-selected');
-          btn.classList.remove('border-white/10', 'bg-white/5', 'text-slate-300');
-          if (slotInput) slotInput.value = btn.getAttribute('data-slot') || '14:00';
-        });
+  document.querySelectorAll('[data-bk-extra]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      var id = this.dataset.bkExtra;
+      if (this.checked) {
+        bk.extras.push({ id: id, name: this.dataset.extraName, price: parseInt(this.dataset.extraPrice)||0, duration: parseInt(this.dataset.extraDuration)||0 });
+      } else {
+        bk.extras = bk.extras.filter(function(e) { return e.id !== id; });
+      }
+      updateSummaryBar();
+    });
+  });
+
+  document.getElementById('bk-next-1') && document.getElementById('bk-next-1').addEventListener('click', function() { showStep(2); });
+
+  // ── ADIM 2: Personel ──
+  document.querySelectorAll('.bk-staff-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.bk-staff-btn').forEach(function(b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('border-sky-500', 'bg-sky-500/5');
       });
+      this.setAttribute('aria-pressed', 'true');
+      this.classList.add('border-sky-500', 'bg-sky-500/5');
+      bk.staffId   = this.dataset.bkStaff;
+      bk.staffName = this.dataset.staffName;
+      var next2 = document.getElementById('bk-next-2');
+      if (next2) next2.disabled = false;
+    });
+  });
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        const name = (data.get('fullname') as string || '').trim();
-        const tel = (data.get('phone') as string || '').trim();
-        const service = data.get('service') as string;
-        const stylist = data.get('stylist') as string;
-        const slot = data.get('timeslot') as string;
+  document.getElementById('bk-prev-2') && document.getElementById('bk-prev-2').addEventListener('click', function() { showStep(1); });
+  document.getElementById('bk-next-2') && document.getElementById('bk-next-2').addEventListener('click', function() { showStep(3); });
 
-        if (!name || !tel) return;
+  // ── ADIM 3: Gün & Saat ──
+  document.querySelectorAll('.bk-day-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.bk-day-btn').forEach(function(b) { b.setAttribute('aria-pressed','false'); b.classList.remove('border-sky-500','bg-sky-600/20','text-white'); });
+      this.setAttribute('aria-pressed','true');
+      this.classList.add('border-sky-500','bg-sky-600/20','text-white');
+      bk.day = this.dataset.bkDay; bk.dayName = this.dataset.dayName;
+      checkStep3();
+    });
+  });
 
-        if (transferBtn && statusBox) {
-          const msg = `Merhaba, The Gentleman Barber için randevu oluşturmak istiyorum:\n\nHizmet: ${service}\nBerber/Stilist: ${stylist}\nSaat: ${slot}\nİsim: ${name}\nTelefon: ${tel}\n\nRandevu kaydımı onaylayabilir misiniz?`;
-          const waNum = form.getAttribute('data-whatsapp-number') || '';
-          transferBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-          statusBox.classList.remove('hidden');
-          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-    }
+  document.querySelectorAll('.bk-time-btn:not([disabled])').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.bk-time-btn:not([disabled])').forEach(function(b) { b.setAttribute('aria-pressed','false'); b.classList.remove('border-sky-500','bg-sky-600/20','text-white'); });
+      this.setAttribute('aria-pressed','true');
+      this.classList.add('border-sky-500','bg-sky-600/20','text-white');
+      bk.time = this.dataset.bkTime;
+      checkStep3();
+    });
+  });
 
-    setupBerberForm();
-    document.addEventListener('astro:page-load', setupBerberForm);
-  </script>
+  function checkStep3() {
+    var next3 = document.getElementById('bk-next-3');
+    if (next3) next3.disabled = !(bk.day !== '' && bk.time);
+    // Show deposit section if payment is 'deposit' or 'online'
+    var ch = store.get('payment') || 'none';
+    var depSec = document.getElementById('bk-deposit-section');
+    if (depSec) depSec.classList.toggle('hidden', !(ch === 'deposit' || ch === 'online'));
+  }
 
-  <!-- Çalışma Saatleri & Konum (#saatler ve #iletisim) -->
-  <section id="saatler" class="py-16 border-t border-white/8 bg-slate-950">
-    <div id="iletisim" class="max-w-4xl mx-auto px-4 text-center">
-      <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">STUDİO BİLGİLERİ</span>
-      <h2 class="mt-2 text-2xl sm:text-3xl text-white font-bold">Çalışma Saatleri & Salon Konumu</h2>
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-left">
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-sky-400 font-bold block mb-1">Adres & Ulaşım</span>
-          <p class="text-slate-300">Bağdat Caddesi No: 188/A, Kadıköy / İstanbul</p>
-          <span class="mt-2 inline-block text-[11px] text-slate-500">Vale ve otopark hizmeti mevcuttur.</span>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-sky-400 font-bold block mb-1">Çalışma Saatleri</span>
-          <p class="text-slate-300">Salı - Cumartesi: 09:30 - 20:30<br>Pazar: 11:00 - 18:30<br><span class="text-rose-400">Pazartesi: Kapalı</span></p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/80 p-5">
-          <span class="text-sky-400 font-bold block mb-1">Danışma & WhatsApp</span>
-          <p class="text-slate-300">Grup rezervasyonu veya özel etkinlik hazırlıkları için bize WhatsApp'tan yazabilirsiniz.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  document.getElementById('bk-prev-3') && document.getElementById('bk-prev-3').addEventListener('click', function() { showStep(2); });
+  document.getElementById('bk-next-3') && document.getElementById('bk-next-3').addEventListener('click', function() {
+    calcTotals();
+    // Populate confirmation step
+    var days = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+    var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+    var extNames = bk.extras.map(function(e){return e.name;}).join(', ');
+    set('conf-service', bk.serviceName + (extNames ? ' + ' + extNames : ''));
+    set('conf-staff',   bk.staffName);
+    set('conf-time',    (days[parseInt(bk.day)] || '') + ' ' + bk.time);
+    set('conf-duration', bk.totalDuration + ' dk');
+    set('conf-price',    bk.totalPrice + ' ₺');
+    showStep(4);
+  });
 
-  <!-- ========================================================================= -->
-  <!-- BU DEMODA NELER GÖRÜYORSUNUZ? (Tanıtım & Satış Sunum Alanı)               -->
-  <!-- ========================================================================= -->
-  <section class="py-16 sm:py-20 border-t border-white/8 bg-slate-950">
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">SİSTEM ÖZELLİKLERİ</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl text-white font-bold">Bu Demoda Neler Görüyorsunuz?</h2>
-        <p class="mt-2 text-xs sm:text-sm text-slate-400">
-          Berber, kuaför ve bakım salonları için telefon trafiğini sıfırlayan akıllı randevu altyapısı.
-        </p>
-      </div>
+  document.getElementById('bk-deposit-check') && document.getElementById('bk-deposit-check').addEventListener('change', function() {
+    bk.deposit = this.checked;
+  });
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-sky-400">01</span>
-          <h3 class="text-sm font-bold text-white">Hizmet Menüsü & Süreler</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Saç, sakal, bakım ve tahmini işlem sürelerinin net listesi.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-sky-400">02</span>
-          <h3 class="text-sm font-bold text-white">Usta & Berber Seçimi</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Müşterinin sürekli gittiği ustaya özel takvimden randevu alabilmesi.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-sky-400">03</span>
-          <h3 class="text-sm font-bold text-white">Dinamik Saat Dilimleri</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Dolu saatlerin pasifleştiği, anlık güncellenen interaktif zaman seçici.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-sky-400">04</span>
-          <h3 class="text-sm font-bold text-white">WhatsApp / SMS Teyit Akışı</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Oluşturulan randevunun tek tıkla işletmeye bildirilmesi ve teyit mesajı.</p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5 space-y-2">
-          <span class="font-mono text-sm font-bold text-sky-400">05</span>
-          <h3 class="text-sm font-bold text-white">Çalışma Saatleri & Salon Konumu</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Tatil günleri, açık saatler ve harita rotası ile güven veren kurumsal kimlik.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</DemoLayout>
+  // ── ADIM 4: Onay ──
+  document.getElementById('bk-confirm-btn') && document.getElementById('bk-confirm-btn').addEventListener('click', function() {
+    var code = 'RNV-' + Math.random().toString(36).slice(2,8).toUpperCase() + ' (örnek)';
+    var booking = {
+      id: Date.now(), code: code,
+      service: bk.serviceName + (bk.extras.length ? ' + ek' : ''),
+      staff: bk.staffName, day: bk.dayName, time: bk.time,
+      price: bk.totalPrice, duration: bk.totalDuration,
+      status: 'pending',
+      channel: document.querySelector('[name="confirm-channel"]:checked')?.value || 'form-email',
+      deposit: bk.deposit, ts: new Date().toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}),
+    };
+    bookings.push(booking);
+    store.set('bookings', bookings);
+
+    var success = document.getElementById('bk-success');
+    var restart = document.getElementById('bk-restart');
+    var confirmBtn = document.getElementById('bk-confirm-btn');
+    var codeEl = document.getElementById('bk-booking-code');
+    if (success) { success.classList.remove('hidden'); }
+    if (codeEl)  { codeEl.textContent = code; }
+    if (confirmBtn) { confirmBtn.classList.add('hidden'); }
+    if (restart) { restart.classList.remove('hidden'); }
+    this.disabled = true;
+  });
+
+  document.getElementById('bk-restart') && document.getElementById('bk-restart').addEventListener('click', function() {
+    bk = { serviceId:'', serviceName:'', servicePrice:0, serviceDuration:0, extras:[], staffId:'', staffName:'', day:'', dayName:'', time:'', totalPrice:0, totalDuration:0, deposit:false };
+    document.querySelectorAll('.bk-service-btn, .bk-staff-btn, .bk-day-btn, .bk-time-btn').forEach(function(b) { b.setAttribute('aria-pressed','false'); b.classList.remove('border-sky-500','bg-sky-500/5','bg-sky-600/20','text-white'); });
+    document.querySelectorAll('[data-bk-extra]').forEach(function(c) { c.checked = false; });
+    var confirmBtn = document.getElementById('bk-confirm-btn');
+    var success = document.getElementById('bk-success');
+    var restart = document.getElementById('bk-restart');
+    if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.classList.remove('hidden'); }
+    if (success)    { success.classList.add('hidden'); }
+    if (restart)    { restart.classList.add('hidden'); }
+    showStep(1);
+    updateSummaryBar();
+  });
+
+  // .ics download
+  document.getElementById('bk-ics-btn') && document.getElementById('bk-ics-btn').addEventListener('click', function() {
+    var d = ['PAZARTESI','SALI','CARSAMBA','PERSEMBE','CUMA','CUMARTESI'][parseInt(bk.day||0)] || 'GUN';
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Senin Markan Demo//TR',
+      'BEGIN:VEVENT',
+      'SUMMARY:ÖRNEK RANDEVU — ' + (bk.serviceName || 'Hizmet'),
+      'DESCRIPTION:Bu bir örnek .ics dosyasıdır. Gerçek randevu değildir.',
+      'DTSTART:20260101T' + (bk.time||'1000').replace(':','') + '00',
+      'DTEND:20260101T' + (bk.time||'1000').replace(':','') + '00',
+      'STATUS:TENTATIVE',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    var blob = new Blob([ics], {type:'text/calendar'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ornek-randevu.ics';
+    a.click();
+  });
+
+  // ── PANEL: Bookings'i dinle ──
+  store.on('bookings', function(list) {
+    updatePanel(list);
+  });
+
+  // Panel render event
+  document.getElementById('panel-view') && document.getElementById('panel-view').addEventListener('demo:panel-render', function() {
+    updatePanel(bookings);
+  });
+
+  function updatePanel(list) {
+    var countEl = document.getElementById('panel-count');
+    var pendingEl = document.getElementById('panel-pending');
+    var doneEl = document.getElementById('panel-done');
+    var depositEl = document.getElementById('panel-deposit');
+    var listEl = document.getElementById('panel-booking-list');
+    var emptyEl = document.getElementById('panel-empty');
+
+    if (countEl)   countEl.textContent   = list.length;
+    if (pendingEl) pendingEl.textContent  = list.filter(function(b){return b.status==='pending';}).length;
+    if (doneEl)    doneEl.textContent     = list.filter(function(b){return b.status==='done';}).length;
+    if (depositEl) depositEl.textContent  = list.filter(function(b){return b.deposit;}).length;
+
+    if (!listEl) return;
+    if (!list.length) { if (emptyEl) emptyEl.style.display = ''; return; }
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    // Re-render bookings
+    var existingItems = listEl.querySelectorAll('.panel-booking-item');
+    existingItems.forEach(function(e) { e.remove(); });
+
+    list.forEach(function(b) {
+      var row = document.createElement('div');
+      row.className = 'panel-booking-item flex items-center justify-between gap-3 px-5 py-4 hover:bg-white/[0.02] transition-colors';
+      row.innerHTML = [
+        '<div class="flex-1 min-w-0">',
+          '<p class="text-sm font-semibold text-white truncate">' + escHtml(b.service) + '</p>',
+          '<p class="text-[11px] text-slate-400">' + escHtml(b.staff) + ' · ' + escHtml(b.day) + ' ' + escHtml(b.time) + ' · ' + b.price + '₺</p>',
+          '<p class="text-[10px] text-slate-500 font-mono">' + escHtml(b.code) + '</p>',
+        '</div>',
+        '<div class="flex items-center gap-2 shrink-0">',
+          '<span class="rounded-full px-2 py-0.5 text-[10px] font-bold ' + (b.status==='done' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-300') + '">' + (b.status==='done' ? 'Tamamlandı' : 'Bekliyor') + '</span>',
+          '<button type="button" data-bid="' + b.id + '" class="panel-done-btn rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[10px] text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-300 hover:border-emerald-500/20 transition-colors cursor-pointer" ' + (b.status==='done' ? 'disabled' : '') + '>Tamamla</button>',
+          '<button type="button" data-bid="' + b.id + '" class="panel-cancel-btn rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[10px] text-slate-300 hover:bg-rose-500/10 hover:text-rose-300 hover:border-rose-500/20 transition-colors cursor-pointer">İptal</button>',
+        '</div>',
+      ].join('');
+      listEl.appendChild(row);
+    });
+
+    // Personel şeritleri
+    ['ali','kemal','mert'].forEach(function(sid) {
+      var staffBookings = list.filter(function(b){return b.staff && b.staff.toLowerCase().includes(sid==='ali'?'ali':sid==='kemal'?'kemal':'mert');}).length;
+      var pct = Math.min(100, staffBookings * 25);
+      var barEl = document.getElementById('panel-staff-' + sid + '-bar');
+      var pctEl = document.getElementById('panel-staff-' + sid + '-pct');
+      if (barEl) barEl.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    });
+
+    // Event delegation for panel actions
+    listEl.addEventListener('click', function(e) {
+      var doneBtn = e.target.closest('.panel-done-btn');
+      var cancelBtn = e.target.closest('.panel-cancel-btn');
+      if (doneBtn) {
+        var bid = parseInt(doneBtn.dataset.bid);
+        var booking = bookings.find(function(b){return b.id===bid;});
+        if (booking) { booking.status = 'done'; store.set('bookings', bookings); updatePanel(bookings); }
+      }
+      if (cancelBtn) {
+        var bid2 = parseInt(cancelBtn.dataset.bid);
+        bookings = bookings.filter(function(b){return b.id!==bid2;});
+        store.set('bookings', bookings);
+        updatePanel(bookings);
+      }
+    }, { once: false });
+  }
+
+  function escHtml(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── RESET ──
+  document.addEventListener('demo:reset', function() {
+    bookings = [];
+    store.set('bookings', bookings);
+    bk = { serviceId:'', serviceName:'', servicePrice:0, serviceDuration:0, extras:[], staffId:'', staffName:'', day:'', dayName:'', time:'', totalPrice:0, totalDuration:0, deposit:false };
+    showStep(1);
+    updateSummaryBar();
+    updatePanel([]);
+  });
+
+  // channel store sync
+  store.on('channel', function(ch) {
+    var depSec = document.getElementById('bk-deposit-section');
+    if (depSec) depSec.classList.toggle('hidden', !(ch === 'deposit' || ch === 'online'));
+    var radios = document.querySelectorAll('[name="confirm-channel"]');
+    radios.forEach(function(r) { r.checked = (r.value === ch); });
+  });
+
+})();
+</script>
