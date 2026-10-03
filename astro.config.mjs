@@ -6,7 +6,11 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://seninmarkan.vercel.app',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/demolar\/.+/.test(page),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()]
   }
