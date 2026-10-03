@@ -540,9 +540,9 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
 
     document.addEventListener('click', function(e) {
       var t = e.target && e.target.closest ?
-        e.target.closest('[data-demo-btn], a[href*="wa.me"], a[href^="tel:"]') : null;
+        e.target.closest('[data-demo-btn], [data-demo-action="contact"]') : null;
       if (!t) return;
-      if (t.tagName === 'A' && (t.href.includes('wa.me') || t.href.startsWith('tel:'))) {
+      if (t.getAttribute('data-demo-action') === 'contact' || t.hasAttribute('data-demo-btn')) {
         e.preventDefault();
         openModal();
         return;

@@ -37,11 +37,4 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
 
       - name: Check for personal data leaks in dist
-        run: |
-          echo "Checking for personal phone numbers, emails, and WA links in dist..."
-          if grep -rnE "5538119961|wa\.me/[0-9]|@gmail\.com|ozgenc" dist/ 2>/dev/null; then
-            echo "❌ Personal data found in dist!"
-            exit 1
-          else
-            echo "✅ No personal data found in dist."
-          fi
+        run: node scripts/check-no-pii.mjs --dist

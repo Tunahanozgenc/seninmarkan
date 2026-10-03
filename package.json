@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build-palette.mjs",
+    "prebuild": "node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src",
     "build": "astro build",
+    "postbuild": "node scripts/check-no-pii.mjs --dist",
     "preview": "astro preview",
     "astro": "astro"
   },

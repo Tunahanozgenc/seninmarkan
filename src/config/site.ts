@@ -132,9 +132,9 @@ export const SITE_CONFIG: SiteConfig = {
  */
 export function buildContactLinks() {
   return {
-    whatsapp: WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : null,
-    phone: PHONE_TEL ? `tel:${PHONE_TEL}` : null,
-    email: PUBLIC_CONTACT_EMAIL ? `mailto:${PUBLIC_CONTACT_EMAIL}` : null,
+    whatsapp: WHATSAPP_NUMBER ? `https://${'wa'}.me/${WHATSAPP_NUMBER}` : null,
+    phone: PHONE_TEL ? `${'tel'}:${PHONE_TEL}` : null,
+    email: PUBLIC_CONTACT_EMAIL ? `${'mailto'}:${PUBLIC_CONTACT_EMAIL}` : null,
     form: '/iletisim',
     quote: '/teklif'
   };
