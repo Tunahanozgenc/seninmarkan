@@ -6,6 +6,7 @@ import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
 import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
+import MobileClarity from '../components/MobileClarity.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const services = [
@@ -20,7 +21,7 @@ const services = [
     deliverables: [
       'Özel responsive tasarım (Telefon, tablet, masaüstü)',
       'Google SEO ve Google Haritalar yerel entegrasyonu',
-      'Doğrudan arama ve WhatsApp iletişim butonları',
+      'İşletmenizin tercih ettiği iletişim butonları (arama, form, WhatsApp yönlendirmesi)',
       'Kurumsal tanıtım, galeri ve hizmet listeleme',
       'Yüksek hızlı bulut altyapı ve ücretsiz SSL sertifikası'
     ],
@@ -33,13 +34,13 @@ const services = [
     badge: 'DİJİTAL KATALOG & SATIŞ',
     icon: 'shopping-bag' as const,
     title: 'Dijital Ürün & Hizmet Kataloğu',
-    lead: 'Ürünlerinizi kategori, fiyat ve görsellerle sergileyin; müşterinizi tek tıkla sepetsiz WhatsApp siparişine bağlayın.',
-    whatItDoes: 'Sosyal medya mesaj karmaşasını bitirir. Ziyaretçi aradığı ürünü filtreler, fotoğraf ve fiyat detayını inceler ve doğrudan o ürünün adıyla WhatsApp hattınıza sipariş mesajı gönderir.',
+    lead: 'Ürünlerinizi kategori, fiyat ve görsellerle sergileyin; müşterinizi tek tıkla sipariş ve talep akışına bağlayın.',
+    whatItDoes: 'Sosyal medya mesaj karmaşasını bitirir. Ziyaretçi aradığı ürünü filtreler, fotoğraf ve fiyat detayını inceler; sipariş ve talep işletmenizin seçtiği kanaldan (form, WhatsApp yönlendirmesi, e-posta) iletilir.',
     idealFor: 'Kuyumcular, yöresel gıda üreticileri, butikler, şarküteriler, mobilya ve toptan/perakende mağazaları.',
     deliverables: [
       'Kategori, alt kategori ve hızlı arama filtreleri',
       'Zengin ürün detay kartları ve çoklu fotoğraf galerisi',
-      'Ürüne özel otomatik WhatsApp sipariş köprüsü',
+      'Ürüne özel sipariş/talep akışı',
       'Telefondan ürün ve fiyat güncelleme paneli',
       'İsteğe bağlı varyant (gramaj, ebat, renk) altyapısı'
     ],
@@ -52,13 +53,13 @@ const services = [
     badge: '7/24 REZERVASYON MOTORU',
     icon: 'calendar' as const,
     title: 'Online Randevu & Rezervasyon',
-    lead: 'Telefon meşgulken bile randevularınızı toplayın; uzman ve saat bazlı takvim sistemiyle çalışma düzeninizi koruyun.',
+    lead: 'Telefon meşgulken bile randevularınızı toplayın; personel ve saat bazlı takvim sistemiyle çalışma düzeninizi koruyun.',
     whatItDoes: 'Müşterilerinizin istedikleri hizmeti, personeli ve boş saat dilimini seçerek randevu almasını sağlar. Talepler panelinize düzenli bildirim olarak düşer.',
-    idealFor: 'Berber, kuaför salonları, güzellik merkezleri, diş klinikleri, diyetisyenler ve danışmanlık hizmetleri.',
+    idealFor: 'Berber, kuaför salonları, güzellik merkezleri, klinikler ve danışmanlık hizmetleri.',
     deliverables: [
-      'Personel / stilist / hekim seçimi mekanizması',
+      'Personel / stilist / uzman seçimi mekanizması',
       'Müsait saat aralıklarını gösteren dinamik takvim',
-      'WhatsApp otomatik randevu onay köprüsü',
+      'Randevu bildirim ve onay yönlendirmesi',
       'Panel üzerinden randevu kabul, ret ve durum yönetimi',
       'Tatil günleri ve mola saatleri kilit sistemi'
     ],
@@ -71,38 +72,38 @@ const services = [
     badge: 'GASTRONOMİ & RESTORAN',
     icon: 'smartphone' as const,
     title: 'Masa & QR Dijital Menü Sistemi',
-    lead: 'Baskı maliyetini sıfırlayın. Menünüzü, fiyatlarınızı ve günün lezzetlerini telefonunuzdan saniyeler içinde güncelleyin.',
+    lead: 'Baskı maliyetini sıfırlayın. Menünüzü, fiyatlarınızı ve günün lezzetlerini telefonunuzdan kolayca güncelleyin.',
     whatItDoes: 'Masalara yerleştirilen QR kodlar üzerinden müşterilere hızlı, şık ve iştah açıcı bir menü deneyimi sunar. Fiyat değişikliklerinde yeniden baskı masrafı yapmazsınız; masa rezervasyonu modülüyle de desteklenir.',
-    idealFor: 'Restoranlar, kafeler, pastaneler, fırınlar, bistrolar ve otel yeme-içme mekanları.',
+    idealFor: 'Restoranlar, kafeler, pastaneler, bistrolar ve yeme-içme mekanları.',
     deliverables: [
       'Kategorize edilmiş dinamik menü mimarisi',
       'Yüksek çözünürlüklü ürün fotoğrafları ve içerik detayları',
       'Telefondan tek tıkla fiyat ve stok güncelleme',
       'Masa rezervasyonu kişi sayısı & tercih modülü',
-      'WhatsApp hızlı paket sipariş yönlendirmesi'
+      'Paket sipariş ve talep yönlendirmesi'
     ],
     demoRoute: '/demolar/restoran',
     demoLabel: 'Restoran Menü Demosu',
     teklifParam: 'qr-menu'
   },
   {
-    id: 'whatsapp-kopru',
-    badge: 'ANINDA İLETİŞİM',
+    id: 'iletisim-kanallari',
+    badge: 'ESNEK KANALLAR',
     icon: 'whatsapp' as const,
-    title: 'WhatsApp Sipariş & İletişim Köprüsü',
-    lead: 'Gereksiz uzun iletişim formlarını unutun. Ziyaretçilerinizi doğrudan Türkiye\'nin en çok kullandığı kanalda karşılayın.',
-    whatItDoes: 'Ziyaretçinin hangi ürün veya hizmetle ilgilendiğini baştan bilen otomatik mesaj kalıplarıyla satış sürecinizi hızlandırır. Müşteri sitenizden ayrılmadan sıcak sohbete dahil olur.',
-    idealFor: 'Hızlı teklif veren, özel fiyatlandırma yapan veya doğrudan sipariş toplayan tüm işletmeler.',
+    title: 'Sipariş ve İletişim Kanalları',
+    lead: 'Müşteri talebini işletmenizin seçtiği kanaldan iletir; tek bir yönteme bağlı kalmazsınız.',
+    whatItDoes: 'Talep formu + e-posta bildirimi, WhatsApp\'a yönlendirme (tıkla-yaz bağlantısı ve hazır mesaj), telefon araması veya yönetim panelinde takip gibi yöntemlerden dilediğinizi seçin.',
+    idealFor: 'Müşteri taleplerini organize toplamak ve esnek iletişim kanallarıyla çalışmak isteyen tüm işletmeler.',
     deliverables: [
-      'Ürüne/hizmete özel hazır WhatsApp mesaj taslağı',
-      'Mobil ekranda sabit ve ergonomik hızlı erişim butonu',
-      'Departman veya şube bazlı yönlendirme altyapısı',
-      'Çalışma saatleri dışı otomatik bilgilendirme yönü',
+      'Talep formu ve anlık e-posta bildirimi',
+      'WhatsApp\'a yönlendirme (tıkla-yaz bağlantısı ve hazır mesaj)',
+      'Doğrudan telefon arama butonları',
+      'Yönetim panelinde talep takibi seçeneği',
       'Tıklama ve dönüşüm takip altyapısı'
     ],
     demoRoute: '/demolar/kuyumcu',
-    demoLabel: 'Kuyumcu WhatsApp Demosu',
-    teklifParam: 'whatsapp-kopru'
+    demoLabel: 'Kuyumcu Demosu',
+    teklifParam: 'iletisim-kanallari'
   },
   {
     id: 'yonetim-paneli',
@@ -148,8 +149,11 @@ const services = [
           {services.map((item, idx) => (
             <div
               id={item.id}
-              class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-white/20 shadow-xl"
+              class="relative rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-white/20 shadow-xl"
             >
+              {item.id === 'iletisim-kanallari' && (
+                <span id="whatsapp-kopru" class="absolute -top-24 left-0"></span>
+              )}
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 
                 <!-- Sol Kolon: Başlık, Ne İşe Yarar, Kimler İçin -->
@@ -221,6 +225,11 @@ const services = [
               </div>
             </div>
           ))}
+        </div>
+
+        <!-- Mobil Ayrımı (Responsive / PWA / Native) -->
+        <div id="mobil" class="mt-14 max-w-5xl mx-auto scroll-mt-20">
+          <MobileClarity />
         </div>
       </Container>
     </section>

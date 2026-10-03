@@ -1,0 +1,98 @@
+---
+/**
+ * MobileClarity.astro
+ * Web / PWA / Native ayrımını netleştiren 3 sütunlu kompakt bileşen.
+ * Yerleştirme: /paketler, /hizmetler, /sss, sihirbaz 7. adım, demo altları.
+ *
+ * Props:
+ *   compact?: boolean  — Demo altı chip modu (tek satır, çok daha küçük)
+ */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+{compact && (
+  <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="text-slate-400">Mobil:</span>
+    <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300 font-medium">
+      Responsive web — Standart
+    </span>
+    <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-blue-300 font-medium">
+      PWA — İsteğe bağlı
+    </span>
+    <span class="rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-0.5 text-purple-300 font-medium">
+      Native mobil — Ayrı proje
+    </span>
+    <a href="/hizmetler#mobil" class="text-blue-400 hover:underline ml-1">Fark nedir? →</a>
+  </div>
+)}
+
+{!compact && (
+  <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden">
+    <div class="px-5 py-3 border-b border-white/8 flex items-center gap-2">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Mobil Seçenekleri Anlamak</span>
+      <span class="ml-auto text-[10px] text-slate-500">Mağaza uygulaması farklıdır</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/8">
+
+      {/* 1) Responsive Web */}
+      <div class="p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 text-sm">🌐</span>
+          <span class="text-xs font-bold text-white">Responsive Web</span>
+          <span class="ml-auto rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Standart</span>
+        </div>
+        <ul class="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+          <li>✓ Telefon, tablet ve masaüstünde uyumlu</li>
+          <li>✓ Tarayıcıda çalışır; uygulama indirme yok</li>
+          <li>✓ Her web paketinde varsayılan olarak gelir</li>
+        </ul>
+        <p class="text-[10px] text-slate-500 leading-snug pt-1">
+          Mağaza uygulaması değildir; App Store / Google Play'de yer almaz.
+        </p>
+      </div>
+
+      {/* 2) PWA */}
+      <div class="p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25 text-blue-400 text-sm">📱</span>
+          <span class="text-xs font-bold text-white">PWA</span>
+          <span class="ml-auto rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-semibold text-blue-300">İsteğe bağlı</span>
+        </div>
+        <ul class="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+          <li>✓ Ana ekrana uygulama gibi eklenebilir</li>
+          <li>✓ Çevrimdışı çalışma (bazı özellikler)</li>
+          <li>✓ Uygulama inceleme süreci yok</li>
+        </ul>
+        <p class="text-[10px] text-slate-500 leading-snug pt-1">
+          Bildirim ve bazı özellikler cihaza/tarayıcıya göre sınırlı olabilir. Mağaza uygulaması değildir.
+        </p>
+      </div>
+
+      {/* 3) Native */}
+      <div class="p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-400 text-sm">🏪</span>
+          <span class="text-xs font-bold text-white">Native Mobil</span>
+          <span class="ml-auto rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-[10px] font-semibold text-purple-300">Ayrı proje</span>
+        </div>
+        <ul class="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+          <li>✓ App Store / Google Play yayını</li>
+          <li>✓ Flutter ile Android + iOS</li>
+          <li>✓ Tam donanım erişimi</li>
+        </ul>
+        <p class="text-[10px] text-slate-500 leading-snug pt-1">
+          Web paketine dahil değildir. Mağaza hesapları ve onay süreçleri gereklidir.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="px-5 py-2.5 border-t border-white/8 bg-slate-950/40 text-[10px] text-slate-400">
+      Veri tabanı ve panel altyapısı ihtiyaca göre seçilir; belirli bir servis ya da platform adı vaat edilmez.
+    </div>
+  </div>
+)}

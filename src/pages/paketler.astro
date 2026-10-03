@@ -6,6 +6,7 @@ import Container from '../components/Container.astro';
 import PageHero from '../components/PageHero.astro';
 import PageNav from '../components/PageNav.astro';
 import Icon from '../components/Icon.astro';
+import MobileClarity from '../components/MobileClarity.astro';
 import { SITE_CONFIG, PACKAGE_STARTING_PRICES } from '../config/site';
 import {
   PACKAGES,
@@ -15,7 +16,7 @@ import {
 
 const guideItems = [
   {
-    target: 'Sadece kurumsal tanıtım, Google Harita kaydı ve doğrudan WhatsApp iletişimi istiyorsanız:',
+    target: 'Sadece kurumsal tanıtım, Google Harita kaydı ve doğrudan iletişim kanalları istiyorsanız:',
     packageName: 'Dijital Vitrin',
     packageId: 'vitrin'
   },
@@ -110,7 +111,7 @@ const guideItems = [
                   <!-- 5 Teslim Maddesi -->
                   <div class="mt-5 space-y-2.5 flex-1">
                     <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-400">
-                      Neler Dahil?
+                      Standart Özellikler
                     </div>
                     <ul class="space-y-2">
                       {topDeliverables.map((item) => (
@@ -248,17 +249,17 @@ const guideItems = [
                           {val === 'included' && (
                             <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">
                               <Icon name="check" class="h-3.5 w-3.5" />
-                              Dahil
+                              Standart
                             </span>
                           )}
                           {val === 'optional' && (
-                            <span class="text-amber-400/90 text-[11px] font-medium">
-                              Opsiyonel
+                            <span class="rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-blue-300 text-[11px] font-medium">
+                              İsteğe bağlı
                             </span>
                           )}
                           {val === 'custom' && (
-                            <span class="text-blue-400 text-[11px] font-medium">
-                              Özel Mimari
+                            <span class="rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-purple-300 text-[11px] font-medium">
+                              Ayrı proje
                             </span>
                           )}
                           {val === 'none' && (
@@ -272,6 +273,11 @@ const guideItems = [
               </tbody>
             </table>
           </div>
+        </div>
+
+        <!-- Mobil Seçenekleri Ayrımı (Responsive / PWA / Native) -->
+        <div class="mt-14 max-w-5xl mx-auto">
+          <MobileClarity />
         </div>
 
       </Container>
