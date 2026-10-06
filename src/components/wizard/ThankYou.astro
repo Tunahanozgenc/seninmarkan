@@ -1,0 +1,73 @@
+---
+/**
+ * ThankYou.astro — Başarı Ekranı & Şeffaf Takip Süreci
+ * Süre vaatsiz 3 şeffaf adım, iCalendar (.ics) hatırlatıcı dışa aktarma ve dönüş bağlantıları.
+ */
+import Icon from '../Icon.astro';
+---
+
+<div id="wz-success-screen" class="hidden rounded-3xl border border-emerald-500/30 bg-emerald-950/20 p-6 sm:p-10 text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
+  <div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-xl shadow-emerald-500/20 mx-auto">
+    <Icon name="check" class="w-8 h-8" />
+  </div>
+
+  <div>
+    <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-2">
+      Talebiniz Alındı — Ön Analiz Başlatıldı
+    </h3>
+    <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+      Belirttiğiniz sektör ve gereksinim detayları başarıyla iletildi. Talebiniz doğrultusunda işletmenize özel ön analiz hazırlanacaktır.
+    </p>
+  </div>
+
+  <!-- Süre Vaatsiz Şeffaf 3 Adım -->
+  <div class="rounded-2xl border border-white/10 bg-[#070B14]/80 p-5 text-left space-y-3.5">
+    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+      Bundan sonraki süreç nasıl işler?
+    </h4>
+    <div class="grid gap-3 sm:grid-cols-3 text-xs">
+      <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+        <span class="text-emerald-400 font-bold block mb-1">01. İnceleme</span>
+        <span class="text-slate-300 leading-relaxed">
+          Belirttiğiniz sektör ve fonksiyonel tercihler teknik ekibimiz tarafından detaylı incelenir.
+        </span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+        <span class="text-emerald-400 font-bold block mb-1">02. Kapsam Önerisi</span>
+        <span class="text-slate-300 leading-relaxed">
+          İşletmenizin operasyonuna en uygun modüller ve net mimari önerisi oluşturulur.
+        </span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+        <span class="text-emerald-400 font-bold block mb-1">03. İletişim</span>
+        <span class="text-slate-300 leading-relaxed">
+          Talebinizdeki iletişim kanalı üzerinden kapsam ve çalışma takvimi hakkında bilgi paylaşılır.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Takvim Hatırlatıcısı (.ics İndir) -->
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+    <button
+      type="button"
+      id="wz-download-ics-btn"
+      class="w-full sm:w-auto px-5 py-3 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
+    >
+      <Icon name="calendar" class="w-4 h-4 text-blue-400" />
+      <span>Takvime Hatırlatıcı Ekle (.ics)</span>
+    </button>
+    <a
+      href="/demolar"
+      class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/30 transition-all cursor-pointer text-center"
+    >
+      Demoları İnceleyin
+    </a>
+    <a
+      href="/"
+      class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer text-center"
+    >
+      Ana Sayfaya Dön
+    </a>
+  </div>
+</div>

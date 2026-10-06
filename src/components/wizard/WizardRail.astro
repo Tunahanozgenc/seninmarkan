@@ -1,0 +1,57 @@
+---
+/**
+ * WizardRail.astro — 3 Aşamalı İlerleme Rayı & İlerleme Çubuğu
+ * Desktop & Mobil görünüm, faz rozetleri ve dinamik yüzde gösterimi.
+ */
+---
+
+<div class="mb-8 sm:mb-10 rounded-2xl border border-white/10 bg-[#0D1424]/80 p-3 sm:p-5 backdrop-blur-md shadow-xl" aria-label="İlerleme Aşamaları">
+  <div class="grid grid-cols-3 gap-1.5 sm:gap-4 text-left">
+    <!-- Faz 1 -->
+    <div id="wz-phase-1" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-blue-500/40 bg-blue-500/10 transition-all">
+      <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-[11px] sm:text-xs font-bold text-white shadow-md shadow-blue-500/30">
+        1
+      </div>
+      <div class="min-w-0">
+        <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-blue-400">01. Aşama</span>
+        <span class="block text-[11px] sm:text-sm font-bold text-white truncate">İşletmeniz</span>
+      </div>
+    </div>
+
+    <!-- Faz 2 -->
+    <div id="wz-phase-2" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-white/5 bg-white/[0.02] transition-all">
+      <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[11px] sm:text-xs font-bold text-slate-400">
+        2
+      </div>
+      <div class="min-w-0">
+        <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">02. Aşama</span>
+        <span class="block text-[11px] sm:text-sm font-bold text-slate-300 truncate">İhtiyacınız</span>
+      </div>
+    </div>
+
+    <!-- Faz 3 -->
+    <div id="wz-phase-3" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-white/5 bg-white/[0.02] transition-all">
+      <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[11px] sm:text-xs font-bold text-slate-400">
+        3
+      </div>
+      <div class="min-w-0">
+        <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">03. Aşama</span>
+        <span class="block text-[11px] sm:text-sm font-bold text-slate-300 truncate">İletişim & Özet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt İlerleme Çubuğu & Sayaç -->
+  <div class="mt-4 pt-4 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs text-slate-300">
+      <span class="inline-flex h-2 w-2 rounded-full bg-blue-400 animate-pulse"></span>
+      <span id="wz-step-label" class="font-medium">Adım 1 / 9 — İşletme Alanı</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="h-1.5 w-36 sm:w-56 rounded-full bg-slate-800 overflow-hidden">
+        <div id="wz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 transition-all duration-300" style="width: 11%"></div>
+      </div>
+      <span id="wz-step-pct" class="text-xs font-bold text-blue-400 tabular-nums">11%</span>
+    </div>
+  </div>
+</div>

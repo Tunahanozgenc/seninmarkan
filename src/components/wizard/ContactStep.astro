@@ -1,0 +1,120 @@
+---
+/**
+ * ContactStep.astro — Adım 9: İletişim Formu, Anti-Spam & Başarı Ekranı
+ * Şeffaf ön analiz talebi, Honeypot, KVKK onayı ve Web3Forms entegrasyonu.
+ */
+import Icon from '../Icon.astro';
+import ThankYou from './ThankYou.astro';
+---
+
+<div id="wz-step-9" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl transition-all duration-300" role="group" aria-labelledby="wz-q9">
+  <div class="mb-6">
+    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400 block mb-1">
+      03. Aşama — İletişim & Özet
+    </span>
+    <h2 id="wz-q9" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
+      Ön analiz sonucunu size nasıl ulaştıralım?
+    </h2>
+    <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+      Belirttiğiniz gereksinimleri inceleyip işletmenize özel şeffaf çalışma planını ileteceğiz.
+    </p>
+  </div>
+
+  <form id="wz-contact-form" novalidate class="space-y-4">
+    <!-- Honeypot -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
+      <input type="text" name="botfield" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- Web3Forms Parametreleri -->
+    <input type="hidden" name="access_key" id="wz-access-key" value="" />
+    <input type="hidden" name="subject" value="Yeni teklif talebi — Senin Markan Sihirbaz" />
+    <input type="hidden" name="from_name" value="Senin Markan Sihirbaz" />
+    <input type="hidden" name="redirect" value="false" />
+    <input type="hidden" id="wz-scope-summary" name="scope_summary" value="" />
+    <input type="hidden" id="wz-suggested-package" name="suggested_package" value="" />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="wz-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          Adınız & Soyadınız <span class="text-rose-400">*</span>
+        </label>
+        <input
+          type="text"
+          id="wz-name"
+          name="name"
+          required
+          autocomplete="name"
+          placeholder="Örn: Ahmet Yılmaz"
+          class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+        />
+      </div>
+      <div>
+        <label for="wz-business" class="block text-xs font-semibold text-slate-300 mb-1.5">
+          İşletme Adınız <span class="text-slate-400 font-normal">(İsteğe bağlı)</span>
+        </label>
+        <input
+          type="text"
+          id="wz-business"
+          name="business_name"
+          autocomplete="organization"
+          placeholder="Örn: Moda Butik"
+          class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="wz-contact-info" class="block text-xs font-semibold text-slate-300 mb-1.5">
+        Telefon Numaranız veya E-posta Adresiniz <span class="text-rose-400">*</span>
+      </label>
+      <input
+        type="text"
+        id="wz-contact-info"
+        name="contact_info"
+        required
+        autocomplete="email"
+        placeholder="Telefon (05XX...) veya e-posta adresi"
+        class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+      />
+    </div>
+
+    <div class="pt-1">
+      <label class="flex items-start gap-3 cursor-pointer group">
+        <input
+          type="checkbox"
+          id="wz-kvkk"
+          name="kvkk"
+          required
+          class="mt-1 h-4 w-4 rounded border-white/20 bg-[#070B14] text-blue-500 focus:ring-blue-500/20 accent-blue-500 cursor-pointer shrink-0"
+        />
+        <span class="text-xs text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors">
+          <a href="/kvkk" class="text-blue-400 underline hover:text-blue-300" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; paylaştığım iletişim bilgilerimin teklif ve ön analiz talebi amacıyla işlenmesine onay veriyorum.
+        </span>
+      </label>
+    </div>
+
+    <div id="wz-form-status" class="hidden text-xs rounded-xl px-4 py-3" role="alert" aria-live="polite"></div>
+
+    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+      <button
+        type="submit"
+        id="wz-submit-btn"
+        class="btn-primary-interaction flex-1 h-12 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-sm font-bold text-white shadow-xl shadow-blue-600/30 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-2"
+      >
+        <Icon name="check-circle" class="w-4 h-4" />
+        <span id="wz-submit-text">Ön Analiz Talebini Gönder</span>
+      </button>
+      <button
+        type="button"
+        id="wz-copy-btn"
+        class="h-12 px-5 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
+      >
+        <Icon name="layout" class="w-4 h-4 text-slate-400" />
+        <span id="wz-copy-text">Özeti Kopyala</span>
+      </button>
+    </div>
+  </form>
+
+  <ThankYou />
+</div>

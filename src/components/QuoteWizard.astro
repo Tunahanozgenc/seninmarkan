@@ -1,1519 +1,175 @@
 ---
 /**
  * QuoteWizard.astro — "Paketini Kendin Tasarla"
- * Design System v3 & Motion System v3 Overhaul.
- * - 3-Phase Rail (Desktop) & Sticky Progress Bar (Mobile)
- * - Sector Selection Cards with Sector-Color Glow
- * - Form Controls with Real Radio/Checkbox :has() Selected States
- * - Live Summary Drawer (Desktop Sticky Sidebar + Mobile Bottom Sheet)
- * - Success Screen with SVG Checkmark & Transparent 3-Step Next Process
- * - Zero Duration / Price Promises: "Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir."
- * - Zero PII Leaks, Zero Fake Counters
- * - Honeypot & Anti-Spam Protected Web3Forms Submission
+ * Mimari parçalama ile modüler, hafif (<400 satır) ve test edilebilir yapı.
+ * - 3 Aşamalı İlerleme Rayı (WizardRail)
+ * - Dokunmatik Dostu Kartlar (OptionGrid & OptionCard)
+ * - İletişim Formu ve Başarı Takibi (ContactStep)
+ * - Canlı Kapsam Paneli & Mobil Bottom Sheet (SummaryPanel & MobileSummarySheet)
+ * - 250ms Yön Duyarlı Geçişler & Dinamik Sektör Aurora Işıması
  */
 import Icon from './Icon.astro';
-
-interface SectorOption {
-  id: string;
-  label: string;
-  sublabel: string;
-  icon: 'gem' | 'scissors' | 'utensils' | 'sprout' | 'building' | 'stethoscope' | 'graduation-cap' | 'settings';
-  color: string;
-  glow: string;
-  badge: string;
-}
-
-const SECTORS: SectorOption[] = [
-  {
-    id: 'kuyumcu',
-    label: 'Kuyumcu & Mücevher',
-    sublabel: 'Katalog + Canlı Kur & Fiyat Teklifi',
-    icon: 'gem',
-    color: '#F59E0B',
-    glow: 'rgba(245, 158, 11, 0.25)',
-    badge: 'Vitrin & Kur'
-  },
-  {
-    id: 'berber',
-    label: 'Berber & Güzellik',
-    sublabel: 'Online Randevu + Personel & Hizmetler',
-    icon: 'scissors',
-    color: '#3B82F6',
-    glow: 'rgba(59, 130, 246, 0.25)',
-    badge: 'Randevu & Hizmet'
-  },
-  {
-    id: 'restoran',
-    label: 'Restoran & Kafe',
-    sublabel: 'Masa QR Menü + Hızlı Sipariş Akışı',
-    icon: 'utensils',
-    color: '#F97316',
-    glow: 'rgba(249, 115, 22, 0.25)',
-    badge: 'QR Menü & Sipariş'
-  },
-  {
-    id: 'yoresel',
-    label: 'Yöresel & Gıda',
-    sublabel: 'Online Katalog + Koli / Gramaj Siparişi',
-    icon: 'sprout',
-    color: '#10B981',
-    glow: 'rgba(16, 185, 129, 0.25)',
-    badge: 'Katalog & Sipariş'
-  },
-  {
-    id: 'emlak',
-    label: 'Emlak & Gayrimenkul',
-    sublabel: 'İlan Portföyü + Filtreleme & Danışman Kartı',
-    icon: 'building',
-    color: '#8B5CF6',
-    glow: 'rgba(139, 92, 246, 0.25)',
-    badge: 'Portföy & İlan'
-  },
-  {
-    id: 'saglik',
-    label: 'Sağlık & Klinik',
-    sublabel: 'Tedavi Tanıtımı + Ön Talep & Danışma',
-    icon: 'stethoscope',
-    color: '#06B6D4',
-    glow: 'rgba(6, 182, 212, 0.25)',
-    badge: 'Danışma & Randevu'
-  },
-  {
-    id: 'egitim',
-    label: 'Eğitim & Kurs',
-    sublabel: 'Program Tanıtımı + Ön Kayıt Formu',
-    icon: 'graduation-cap',
-    color: '#6366F1',
-    glow: 'rgba(99, 102, 241, 0.25)',
-    badge: 'Kayıt & Program'
-  },
-  {
-    id: 'diger',
-    label: 'Diğer / Özel İşletme',
-    sublabel: 'Özel İhtiyaca Uygun Esnek Mimari',
-    icon: 'settings',
-    color: '#94A3B8',
-    glow: 'rgba(148, 163, 184, 0.25)',
-    badge: 'Özel Mimari'
-  },
-];
+import WizardRail from './wizard/WizardRail.astro';
+import OptionCard from './wizard/OptionCard.astro';
+import OptionGrid from './wizard/OptionGrid.astro';
+import ContactStep from './wizard/ContactStep.astro';
+import SummaryPanel from './wizard/SummaryPanel.astro';
+import MobileSummarySheet from './wizard/MobileSummarySheet.astro';
+import {
+  SECTOR_OPTIONS,
+  EXISTING_SITE_OPTIONS,
+  ACTION_OPTIONS,
+  CHANNEL_OPTIONS,
+  PAYMENT_OPTIONS,
+  CMS_OPTIONS,
+  MOBILE_OPTIONS,
+  EXTRAS_OPTIONS
+} from '../data/wizard/steps';
 ---
 
-<section id="wizard-root" class="relative py-10 sm:py-16 bg-[#070B14] overflow-hidden scroll-mt-24" aria-label="Teklif sihirbazı">
-  <!-- Arka plan ince grid ve aurora ışıması -->
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(79,124,255,0.12),transparent_70%)]" aria-hidden="true"></div>
+<section id="wizard-root" class="relative py-10 sm:py-16 bg-[#070B14] overflow-hidden scroll-mt-24" aria-label="Teklif sihirbazı" style="--sector-glow: rgba(59, 130, 246, 0.15);">
+  <div id="wz-aurora-bg" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,var(--sector-glow),transparent_70%)] transition-all duration-700" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <WizardRail />
 
-    <!-- ── 3-PHASE STEPPER RAIL (Masaüstü & Tablet) ── -->
-    <div class="mb-8 sm:mb-10 rounded-2xl border border-white/10 bg-[#0D1424]/80 p-3 sm:p-5 backdrop-blur-md shadow-xl" aria-label="İlerleme Aşamaları">
-      <div class="grid grid-cols-3 gap-1.5 sm:gap-4 text-left">
-        <!-- Faz 1 -->
-        <div id="wz-phase-1" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-blue-500/40 bg-blue-500/10 transition-all">
-          <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-[11px] sm:text-xs font-bold text-white shadow-md shadow-blue-500/30">
-            1
-          </div>
-          <div class="min-w-0">
-            <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-blue-400">01. Aşama</span>
-            <span class="block text-[11px] sm:text-sm font-bold text-white truncate">İşletmeniz</span>
-          </div>
-        </div>
-
-        <!-- Faz 2 -->
-        <div id="wz-phase-2" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-white/5 bg-white/[0.02] transition-all">
-          <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[11px] sm:text-xs font-bold text-slate-400">
-            2
-          </div>
-          <div class="min-w-0">
-            <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">02. Aşama</span>
-            <span class="block text-[11px] sm:text-sm font-bold text-slate-300 truncate">İhtiyacınız</span>
-          </div>
-        </div>
-
-        <!-- Faz 3 -->
-        <div id="wz-phase-3" class="phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border border-white/5 bg-white/[0.02] transition-all">
-          <div class="phase-badge flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[11px] sm:text-xs font-bold text-slate-400">
-            3
-          </div>
-          <div class="min-w-0">
-            <span class="block text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">03. Aşama</span>
-            <span class="block text-[11px] sm:text-sm font-bold text-slate-300 truncate">İletişim & Özet</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Alt İlerleme Çubuğu & Sayaç -->
-      <div class="mt-4 pt-4 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs text-slate-300">
-          <span class="inline-flex h-2 w-2 rounded-full bg-blue-400 animate-pulse"></span>
-          <span id="wz-step-label" class="font-medium">Adım 1 / 9 — İşletme Alanı</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="h-1.5 w-36 sm:w-56 rounded-full bg-slate-800 overflow-hidden">
-            <div id="wz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 transition-all duration-300" style="width: 11%"></div>
-          </div>
-          <span id="wz-step-pct" class="text-xs font-bold text-blue-400 tabular-nums">11%</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── 2 KOLONLU ANA YAPI (Masaüstü: Soru Alanı + Canlı Özet Çekmecesi) ── -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-      <!-- SOL KOLON: Soru Adımları & Butonlar (lg:col-span-8) -->
+      <!-- SOL KOLON: Soru Adımları & Butonlar -->
       <div class="lg:col-span-8 flex flex-col min-w-0">
         <div id="wz-steps" class="space-y-6">
 
-          <!-- ── ADIM 1: Sektör ── -->
-          <div id="wz-step-1" class="wz-step spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q1">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400 block mb-1">01. İşletmeniz</span>
-              <h2 id="wz-q1" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                İşletmeniz hangi alanda faaliyet gösteriyor?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Sektörünüze özel hazır iş akışlarını ve sayfa mimarilerini yapılandırmamız için seçin.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {SECTORS.map((s) => (
-                <button
-                  type="button"
-                  data-wz-select="sector"
-                  data-value={s.id}
-                  data-label={s.label}
-                  style={`--sector-color: ${s.color}; --sector-glow: ${s.glow};`}
-                  class="wz-option-btn sector-card group relative flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <span
-                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 transition-transform group-hover:scale-105"
-                    style={`background-color: ${s.glow}; color: ${s.color}; border-color: ${s.color}40;`}
-                    aria-hidden="true"
-                  >
-                    <Icon name={s.icon} class="w-5 h-5" />
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs sm:text-sm font-bold text-white group-hover:text-blue-200 transition-colors">
-                        {s.label}
-                      </span>
-                      <span class="text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-md border border-white/10 text-slate-400 bg-white/[0.03] shrink-0">
-                        {s.badge}
-                      </span>
-                    </div>
-                    <span class="mt-0.5 block text-[11px] sm:text-xs text-slate-400 line-clamp-1">
-                      {s.sublabel}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              data-wz-select="sector"
-              data-value="uncertain"
-              data-label="Emin değilim"
-              class="wz-option-btn mt-4 w-full rounded-xl border border-white/8 bg-white/[0.03] py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-white/8 transition-all cursor-pointer"
-              aria-pressed="false"
-            >
+          <!-- ADIM 1: Sektör -->
+          <OptionGrid step={1} phase="01. Aşama — İşletmeniz" title="İşletmeniz hangi alanda faaliyet gösteriyor?" subtitle="Sektörünüze özel hazır iş akışlarını ve sayfa mimarilerini yapılandırmamız için seçin." cols="grid-cols-1 sm:grid-cols-2">
+            {SECTOR_OPTIONS.map(s => (
+              <OptionCard name="sector" value={s.value} label={s.label} desc={s.desc} badge={s.badge} icon={s.icon} color={s.color} glow={s.glow} isSector={true} />
+            ))}
+            <button slot="footer" type="button" data-wz-select="sector" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-white/8 bg-white/[0.03] py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
               Farklı bir sektördeyim / Emin değilim, birlikte karar verelim
             </button>
-          </div>
+          </OptionGrid>
 
-          <!-- ── ADIM 2: Mevcut Durum ── -->
-          <div id="wz-step-2" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q2">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400 block mb-1">01. İşletmeniz</span>
-              <h2 id="wz-q2" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Şu an aktif bir web siteniz var mı?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Sıfırdan bir kurulum mu yapacağız yoksa mevcut altyapınızı mı yenileyeceğiz?
-              </p>
-            </div>
+          <!-- ADIM 2: Mevcut Durum -->
+          <OptionGrid step={2} phase="01. Aşama — İşletmeniz" title="Şu an aktif bir web siteniz var mı?" subtitle="Sıfırdan bir kurulum mu yapacağız yoksa mevcut altyapınızı mı yenileyeceğiz?" cols="grid-cols-1">
+            {EXISTING_SITE_OPTIONS.map(o => (
+              <OptionCard name="existing" value={o.value} label={o.label} desc={o.desc} icon={o.icon} />
+            ))}
+          </OptionGrid>
 
-            <div class="flex flex-col gap-3">
-              {[
-                { value: 'no', label: 'Hayır, hiç web sitemiz yok (Sıfırdan kurulum)', desc: 'Alan adı, sunucu ve modern web vitrininiz sıfırdan oluşturulur.', icon: 'sparkles' as const },
-                { value: 'renewal', label: 'Var, yenilemek ve modernleştirmek istiyoruz', desc: 'Mevcut içeriğiniz taşınır, mobil uyumlu ve modern tasarıma kavuşturulur.', icon: 'refresh-cw' as const },
-                { value: 'uncertain', label: 'Emin değilim, birlikte değerlendirelim', desc: 'Mevcut durumunuzu analiz edip en mantıklı çözümü belirleriz.', icon: 'help-circle' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-select="existing"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-option-btn group flex items-start gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 sm:p-5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                    <Icon name={o.icon} class="w-5 h-5" />
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-sm font-bold text-white group-hover:text-blue-200 transition-colors block">
-                      {o.label}
-                    </span>
-                    <span class="mt-1 text-xs text-slate-400 block leading-relaxed">
-                      {o.desc}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+          <!-- ADIM 3: Müşteri Aksiyonları (Çoklu) -->
+          <OptionGrid step={3} phase="02. Aşama — İhtiyacınız" title="Müşterileriniz sitenizde neler yapabilsin?" subtitle="Birden fazla seçenek belirleyebilirsiniz. İhtiyacınıza uygun olanları işaretleyin." cols="grid-cols-1">
+            {ACTION_OPTIONS.map(o => (
+              <OptionCard type="multi" name="actions" value={o.value} label={o.label} icon={o.icon} />
+            ))}
+          </OptionGrid>
 
-          <!-- ── ADIM 3: Müşteri Aksiyonları (Çoklu) ── -->
-          <div id="wz-step-3" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q3">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q3" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Müşterileriniz sitenizde neler yapabilsin?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Birden fazla seçenek belirleyebilirsiniz. İhtiyacınıza uygun olanları işaretleyin.
-              </p>
-            </div>
+          <!-- ADIM 4: Talep Kanalları (Çoklu) -->
+          <OptionGrid step={4} phase="02. Aşama — İhtiyacınız" title="Müşteri talepleri size nasıl ulaşsın?" subtitle="Talepleri işletmenizin alıştığı kanallardan iletiriz; tek bir yönteme mecbur kalmazsınız." cols="grid-cols-1">
+            {CHANNEL_OPTIONS.map(o => (
+              <OptionCard type="multi" name="channels" value={o.value} label={o.label} tip={o.tip} icon={o.icon} />
+            ))}
+          </OptionGrid>
 
-            <div class="flex flex-col gap-3" role="group" aria-label="Müşteri aksiyonları">
-              {[
-                { value: 'info', label: 'Bizi kolayca bulsun, güven duysun ve adres/iletişim alsın', icon: 'map-pin' as const },
-                { value: 'catalog', label: 'Ürün ve hizmet kataloğumuzu detaylıca incelesin', icon: 'shopping-bag' as const },
-                { value: 'booking', label: 'Online randevu veya masa rezervasyonu oluştursun', icon: 'calendar' as const },
-                { value: 'order', label: 'Sipariş versin (Masadan / Paket / Gel-Al / Adrese Gönderim)', icon: 'package' as const },
-                { value: 'payment', label: 'Online ödeme / kapora gönderebilsin', icon: 'credit-card' as const },
-                { value: 'uncertain', label: 'Emin değilim, işletmeme en uygun akışı birlikte kuralım', icon: 'help-circle' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-multi="actions"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-multi-btn group flex items-center justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                      <Icon name={o.icon} class="w-4 h-4" />
-                    </span>
-                    <span class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">
-                      {o.label}
-                    </span>
-                  </div>
-                  <span class="wz-check flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5 transition-all">
-                    <svg class="hidden w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <!-- ADIM 5: Ödeme Yöntemi (Çoklu) -->
+          <OptionGrid step={5} phase="02. Aşama — İhtiyacınız" title="Ödemeyi müşteriden nasıl tahsil etmek istersiniz?" subtitle="Ödeme tercihlerini operasyonunuza göre belirleyin." notice="Ödeme yöntemleri işletmenizin tercihine göre yapılandırılır; online ödeme isteğe bağlıdır. Sağlayıcı üyelikleri işletmeye aittir. Kapsam ve takvim ön analizin ardından netleşir." cols="grid-cols-1">
+            {PAYMENT_OPTIONS.map(o => (
+              <OptionCard type="multi" name="payment" value={o.value} label={o.label} icon={o.icon} />
+            ))}
+          </OptionGrid>
 
-          <!-- ── ADIM 4: Talep Kanalları (Çoklu) ── -->
-          <div id="wz-step-4" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q4">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q4" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Müşteri talepleri size nasıl ulaşsın?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Talepleri işletmenizin alıştığı kanallardan iletiriz; tek bir yönteme mecbur kalmazsınız.
-              </p>
-            </div>
+          <!-- ADIM 6: İçerik Yönetimi (Çoklu) -->
+          <OptionGrid step={6} phase="02. Aşama — İhtiyacınız" title="Sitenizde hangi bölümleri kendiniz güncellemek istersiniz?" subtitle="Türkçe yönetim paneli ihtiyacınızı belirleyin; gereksiz karmaşıklıktan kaçının." cols="grid-cols-1">
+            {CMS_OPTIONS.map(o => (
+              <OptionCard type="multi" name="cms" value={o.value} label={o.label} icon={o.icon} />
+            ))}
+          </OptionGrid>
 
-            <div class="flex flex-col gap-3">
-              {[
-                { value: 'form-email', label: 'E-posta bildirimi (Talep & teklif formu)', icon: 'mail' as const, tip: 'Gelen kutunuza detaylı müşteri talebi olarak düşer.' },
-                { value: 'whatsapp', label: 'WhatsApp yönlendirmesi', icon: 'whatsapp' as const, tip: 'Müşteri tek tıkla hazır sipariş/talep metniyle WhatsApp sohbetinize geçer.' },
-                { value: 'phone', label: 'Doğrudan telefon araması', icon: 'phone' as const, tip: 'Mobil cihazlarda tek dokunuşla işletme numaranızı aratır.' },
-                { value: 'panel', label: 'Türkçe yönetim panelinde sipariş/randevu takibi', icon: 'layout' as const, tip: 'Panelden gelen tüm talepleri listeler ve durum güncellersiniz.' },
-                { value: 'uncertain', label: 'Emin değilim, işletmemize en pratik kanalı önerin', icon: 'help-circle' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-multi="channels"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-multi-btn group flex items-center justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                      <Icon name={o.icon} class="w-4 h-4" />
-                    </span>
-                    <div>
-                      <span class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors block">
-                        {o.label}
-                      </span>
-                      {o.tip && (
-                        <span class="text-[11px] text-slate-400 mt-0.5 block">
-                          {o.tip}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <span class="wz-check flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5 transition-all">
-                    <svg class="hidden w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <!-- ── ADIM 5: Ödeme Yöntemi (Çoklu) ── -->
-          <div id="wz-step-5" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q5">
-            <div class="mb-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q5" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Ödemeyi müşteriden nasıl tahsil etmek istersiniz?
-              </h2>
-            </div>
-
-            <!-- Şeffaf Sorumluluk Kutusu -->
-            <div class="mb-5 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 sm:p-4 text-xs text-amber-300 leading-relaxed">
-              <div class="flex items-start gap-2.5">
-                <Icon name="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>
-                  Ödeme yöntemleri işletmenizin tercihine göre yapılandırılır; online ödeme isteğe bağlıdır.
-                  Sağlayıcı üyelikleri işletmeye aittir. Kapsam ve takvim ön analizin ardından netleşir.
-                </span>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-3">
-              {[
-                { value: 'none', label: 'Ödeme almayacağım (Yalnızca bilgi & talep alma)', icon: 'x' as const },
-                { value: 'doorstep', label: 'Kapıda ödeme (Nakit veya POS)', icon: 'package' as const },
-                { value: 'transfer', label: 'Havale / EFT bilgisi paylaşımı', icon: 'building' as const },
-                { value: 'instore', label: 'Mağazada / kasada ödeme', icon: 'shopping-bag' as const },
-                { value: 'deposit', label: 'Randevu veya sipariş öncesi kapora', icon: 'shield-check' as const },
-                { value: 'online', label: 'Online ödeme altyapısı (Kredi kartı / Tek sağlayıcı)', icon: 'credit-card' as const },
-                { value: 'uncertain', label: 'Emin değilim, işletmeme en uygun yöntemi konuşalım', icon: 'help-circle' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-multi="payment"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-multi-btn group flex items-center justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                      <Icon name={o.icon} class="w-4 h-4" />
-                    </span>
-                    <span class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">
-                      {o.label}
-                    </span>
-                  </div>
-                  <span class="wz-check flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5 transition-all">
-                    <svg class="hidden w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <!-- ── ADIM 6: İçerik Yönetimi (Çoklu) ── -->
-          <div id="wz-step-6" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q6">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q6" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Site içeriklerini kendiniz güncellemek ister misiniz?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Sade Türkçe panelimiz üzerinden hangi alanları yönetmek istediğinizi seçin.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-3">
-              {[
-                { value: 'text-photo', label: 'Metin, fotoğraf ve duyuruları güncellemek istiyorum', icon: 'settings' as const },
-                { value: 'product', label: 'Ürün, menü, fiyat ve stok bilgilerini düzenlemek istiyorum', icon: 'shopping-bag' as const },
-                { value: 'booking-mgmt', label: 'Randevu ve rezervasyon takvimini kontrol etmek istiyorum', icon: 'calendar' as const },
-                { value: 'no', label: 'Hayır, içerik güncellemelerini de ekibiniz üstlensin', icon: 'x' as const },
-                { value: 'uncertain', label: 'Emin değilim, birlikte değerlendirelim', icon: 'help-circle' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-multi="cms"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-multi-btn group flex items-center justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                      <Icon name={o.icon} class="w-4 h-4" />
-                    </span>
-                    <span class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">
-                      {o.label}
-                    </span>
-                  </div>
-                  <span class="wz-check flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5 transition-all">
-                    <svg class="hidden w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <!-- ── ADIM 7: Mobil Seçenekleri ── -->
-          <div id="wz-step-7" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q7">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q7" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Mobil deneyim için ne düşünüyorsunuz?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                İşletmenizin ihtiyacına uygun mobil yapıyı doğrudan aşağıdaki seçeneklerden belirleyin.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <!-- 1) Responsive Web -->
-              <button
-                type="button"
-                data-wz-select="mobile"
-                data-value="web"
-                data-label="Responsive Web (Standart)"
-                class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 sm:p-5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
-                aria-pressed="false"
-              >
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400">
-                      <Icon name="globe" class="w-4 h-4" />
-                    </span>
-                    <span class="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Standart</span>
-                  </div>
-                  <div>
-                    <span class="text-sm font-bold text-white block">Responsive Web</span>
-                    <span class="text-[11px] text-slate-400 block mt-0.5">Telefon & Tablet Tam Uyum</span>
-                  </div>
-                  <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" /><span>Tarayıcıda akıcı çalışır; indirme gerekmez</span></li>
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" /><span>Tüm paketlerimizde standart dahildir</span></li>
-                  </ul>
-                </div>
-                <p class="mt-4 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
-                  Mağaza uygulaması değildir; mobil tarayıcıdan doğrudan açılır.
-                </p>
-              </button>
-
-              <!-- 2) PWA -->
-              <button
-                type="button"
-                data-wz-select="mobile"
-                data-value="pwa"
-                data-label="PWA (İsteğe bağlı)"
-                class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 sm:p-5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                aria-pressed="false"
-              >
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-400">
-                      <Icon name="smartphone" class="w-4 h-4" />
-                    </span>
-                    <span class="rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-bold text-blue-300 uppercase tracking-wider">İsteğe Bağlı</span>
-                  </div>
-                  <div>
-                    <span class="text-sm font-bold text-white block">PWA (Web Uygulaması)</span>
-                    <span class="text-[11px] text-slate-400 block mt-0.5">Ana Ekran Kısayolu</span>
-                  </div>
-                  <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" /><span>Ana ekrana tek tıkla simge ekleme</span></li>
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" /><span>Mağaza onay süreci ve komisyon yok</span></li>
-                  </ul>
-                </div>
-                <p class="mt-4 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
-                  Tarayıcı tabanlıdır; App Store / Play Store hesabı gerekmez.
-                </p>
-              </button>
-
-              <!-- 3) Native -->
-              <button
-                type="button"
-                data-wz-select="mobile"
-                data-value="flutter"
-                data-label="Native Mobil (Ayrı proje)"
-                class="wz-option-btn group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#070B14]/80 p-4 sm:p-5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400"
-                aria-pressed="false"
-              >
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/15 border border-purple-500/25 text-purple-400">
-                      <Icon name="building" class="w-4 h-4" />
-                    </span>
-                    <span class="rounded-full bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 text-[10px] font-bold text-purple-300 uppercase tracking-wider">Ayrı Proje</span>
-                  </div>
-                  <div>
-                    <span class="text-sm font-bold text-white block">Native Mobil</span>
-                    <span class="text-[11px] text-slate-400 block mt-0.5">iOS & Android Mağaza</span>
-                  </div>
-                  <ul class="space-y-1.5 text-[11px] text-slate-300 leading-relaxed pt-1">
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 shrink-0" /><span>App Store & Google Play yayını</span></li>
-                    <li class="flex items-start gap-1.5"><Icon name="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 shrink-0" /><span>Cihaz bildirim ve donanım yetenekleri</span></li>
-                  </ul>
-                </div>
-                <p class="mt-4 pt-2 border-t border-white/8 text-[10px] text-slate-400 leading-snug">
-                  Web paketine dahil değildir; geliştirici hesabı gerektirir.
-                </p>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              data-wz-select="mobile"
-              data-value="uncertain"
-              data-label="Emin değilim"
-              class="wz-option-btn mt-4 w-full rounded-xl border border-white/8 bg-white/[0.03] py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-white/8 transition-all cursor-pointer"
-              aria-pressed="false"
-            >
+          <!-- ADIM 7: Mobil Seçenekleri -->
+          <OptionGrid step={7} phase="02. Aşama — İhtiyacınız" title="Mobil cihazlarda nasıl bir deneyim hedefliyorsunuz?" subtitle="İşletmenizin operasyon ölçeğine ve bütçesine uygun mobil altyapıyı seçin." cols="grid-cols-1 sm:grid-cols-3">
+            {MOBILE_OPTIONS.filter(o => o.value !== 'uncertain').map(o => (
+              <OptionCard name="mobile" value={o.value} label={o.label} desc={o.desc} badge={o.badge} icon={o.icon} />
+            ))}
+            <button slot="footer" type="button" data-wz-select="mobile" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-white/8 bg-white/[0.03] py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
               Emin değilim, işletmeme en uygun mobil yapıyı birlikte belirleyelim
             </button>
-          </div>
+          </OptionGrid>
 
-          <!-- ── ADIM 8: Ek Özellikler ── -->
-          <div id="wz-step-8" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q8">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 block mb-1">02. İhtiyacınız</span>
-              <h2 id="wz-q8" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Eklemek istediğiniz ilave özellikler var mı?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Birden fazla işaretleyebilirsiniz. İhtiyaç duymadıklarınızı boş bırakabilirsiniz.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-2.5">
-              {[
-                { value: 'multilang', label: 'Çoklu dil desteği (TR / EN / vb.)', icon: 'globe' as const },
-                { value: 'blog', label: 'Blog, duyuru ve haberler sayfası', icon: 'layout' as const },
-                { value: 'map-seo', label: 'Harita kaydı ve yerel Google SEO optimizasyonu', icon: 'map-pin' as const },
-                { value: 'analytics', label: 'Ziyaretçi analitiği ve raporlama', icon: 'activity' as const },
-                { value: 'sms', label: 'SMS bildirimi (İsteğe bağlı, sağlayıcı ücretleri hariç)', icon: 'phone' as const },
-                { value: 'crm', label: 'Özel entegrasyon (CRM / muhasebe / harici API)', icon: 'settings' as const },
-                { value: 'none', label: 'Şimdilik başka bir eklemeye gerek yok', icon: 'check' as const },
-              ].map(o => (
-                <button
-                  type="button"
-                  data-wz-multi="extras"
-                  data-value={o.value}
-                  data-label={o.label}
-                  class="wz-multi-btn group flex items-center justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#070B14]/80 p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-                  aria-pressed="false"
-                >
-                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
-                      <Icon name={o.icon} class="w-4 h-4" />
-                    </span>
-                    <span class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">
-                      {o.label}
-                    </span>
-                  </div>
-                  <span class="wz-check flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/5 transition-all">
-                    <svg class="hidden w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <!-- Serbest Not -->
-            <div class="mt-5 pt-4 border-t border-white/8">
+          <!-- ADIM 8: Ek Özellikler (Çoklu) -->
+          <OptionGrid step={8} phase="02. Aşama — İhtiyacınız" title="Eklemek istediğiniz ilave özellikler var mı?" subtitle="Birden fazla işaretleyebilirsiniz. İhtiyaç duymadıklarınızı boş bırakabilirsiniz." cols="grid-cols-1 sm:grid-cols-2">
+            {EXTRAS_OPTIONS.filter(o => o.value !== 'uncertain').map(o => (
+              <OptionCard type="multi" name="extras" value={o.value} label={o.label} icon={o.icon} />
+            ))}
+            <div slot="footer" class="mt-5 pt-4 border-t border-white/8">
               <label for="wz-extras-note" class="block text-xs font-semibold text-slate-300 mb-2">
                 Aklınızdaki özel bir detayı veya isteği belirtmek ister misiniz? <span class="text-slate-400 font-normal">(İsteğe bağlı, max. 300 karakter)</span>
               </label>
-              <textarea
-                id="wz-extras-note"
-                name="extras_note"
-                maxlength="300"
-                rows="3"
-                placeholder="Örneğin: '2 farklı şubemiz için ortak menü istiyoruz' veya 'Mevcut logomuzu korumak istiyoruz'..."
-                class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-slate-200 placeholder:text-slate-500 p-3.5 focus:border-blue-500 focus:outline-none resize-none transition-colors"
-              ></textarea>
+              <textarea id="wz-extras-note" name="extras_note" maxlength="300" rows="3" placeholder="Örneğin: '2 farklı şubemiz için ortak menü istiyoruz' veya 'Mevcut logomuzu korumak istiyoruz'..." class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-slate-200 placeholder:text-slate-500 p-3.5 focus:border-blue-500 focus:outline-none resize-none transition-colors"></textarea>
               <p id="wz-extras-counter" class="text-right text-[11px] text-slate-400 mt-1 tabular-nums">0 / 300</p>
             </div>
-          </div>
+          </OptionGrid>
 
-          <!-- ── ADIM 9: İletişim & Gönderim ── -->
-          <div id="wz-step-9" class="wz-step hidden spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 shadow-2xl" role="group" aria-labelledby="wz-q9">
-            <div class="mb-6">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400 block mb-1">03. İletişim & Özet</span>
-              <h2 id="wz-q9" class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                Ön analiz sonucunu size nasıl ulaştıralım?
-              </h2>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
-                Belirttiğiniz gereksinimleri inceleyip işletmenize özel şeffaf çalışma planını ileteceğiz.
-              </p>
-            </div>
-
-            <!-- İletişim Formu -->
-            <form id="wz-contact-form" novalidate class="space-y-4">
-              <!-- Honeypot -->
-              <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
-                <input type="text" name="botfield" tabindex="-1" autocomplete="off" />
-              </div>
-              <!-- Web3Forms Parametreleri -->
-              <input type="hidden" name="access_key" id="wz-access-key" value="" />
-              <input type="hidden" name="subject" value="Yeni teklif talebi — Senin Markan Sihirbaz" />
-              <input type="hidden" name="from_name" value="Senin Markan Sihirbaz" />
-              <input type="hidden" name="redirect" value="false" />
-              <input type="hidden" id="wz-scope-summary" name="scope_summary" value="" />
-              <input type="hidden" id="wz-suggested-package" name="suggested_package" value="" />
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="wz-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Adınız & Soyadınız <span class="text-rose-400">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="wz-name"
-                    name="name"
-                    required
-                    autocomplete="name"
-                    placeholder="Örn: Ahmet Yılmaz"
-                    class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label for="wz-business" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                    İşletme Adınız <span class="text-slate-400 font-normal">(İsteğe bağlı)</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="wz-business"
-                    name="business_name"
-                    autocomplete="organization"
-                    placeholder="Örn: Moda Butik"
-                    class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="wz-contact-info" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Telefon Numaranız veya E-posta Adresiniz <span class="text-rose-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="wz-contact-info"
-                  name="contact_info"
-                  required
-                  autocomplete="email"
-                  placeholder="Telefon (05XX...) veya e-posta adresi"
-                  class="w-full rounded-xl border border-white/10 bg-[#070B14] text-xs sm:text-sm text-white px-4 py-3 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
-                />
-              </div>
-
-              <!-- KVKK Checkbox -->
-              <div class="pt-1">
-                <label class="flex items-start gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    id="wz-kvkk"
-                    name="kvkk"
-                    required
-                    class="mt-1 h-4 w-4 rounded border-white/20 bg-[#070B14] text-blue-500 focus:ring-blue-500/20 accent-blue-500 cursor-pointer shrink-0"
-                  />
-                  <span class="text-xs text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors">
-                    <a href="/kvkk" class="text-blue-400 underline hover:text-blue-300" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum;
-                    paylaştığım iletişim bilgilerimin teklif ve ön analiz talebi amacıyla işlenmesine onay veriyorum.
-                  </span>
-                </label>
-              </div>
-
-              <!-- Durum Bildirimi -->
-              <div id="wz-form-status" class="hidden text-xs rounded-xl px-4 py-3" role="alert" aria-live="polite"></div>
-
-              <!-- Butonlar -->
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                <button
-                  type="submit"
-                  id="wz-submit-btn"
-                  class="btn-primary-interaction flex-1 h-12 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-sm font-bold text-white shadow-xl shadow-blue-600/30 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Icon name="check-circle" class="w-4 h-4" />
-                  <span id="wz-submit-text">Ön Analiz Talebini Gönder</span>
-                </button>
-
-                <button
-                  type="button"
-                  id="wz-copy-btn"
-                  class="h-12 px-5 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Icon name="layout" class="w-4 h-4 text-slate-400" />
-                  <span id="wz-copy-text">Özeti Kopyala</span>
-                </button>
-              </div>
-            </form>
-
-            <!-- Başarı Ekranı (Form gönderildikten sonra görünür) -->
-            <div id="wz-success-screen" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-6 sm:p-8 text-center space-y-6">
-              <div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-xl shadow-emerald-500/20 mx-auto">
-                <Icon name="check" class="w-8 h-8" />
-              </div>
-
-              <div>
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-2">Talebiniz Alındı — Ön Analiz Başlatıldı</h3>
-                <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-                  Belirttiğiniz sektör ve gereksinim detayları başarıyla iletildi. Talebiniz doğrultusunda işletmenize özel ön analiz hazırlanacaktır.
-                </p>
-              </div>
-
-              <!-- Bundan Sonra Ne Olacak? 3 Adım (Süre vaatsiz şeffaf süreç) -->
-              <div class="rounded-2xl border border-white/10 bg-[#070B14]/80 p-5 text-left space-y-3.5">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Bundan sonraki süreç nasıl işler?</h4>
-                <div class="grid gap-3 sm:grid-cols-3 text-xs">
-                  <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-                    <span class="text-emerald-400 font-bold block mb-1">01. İnceleme</span>
-                    <span class="text-slate-300 leading-relaxed">Belirttiğiniz sektör ve fonksiyonel tercihler teknik ekibimiz tarafından detaylı incelenir.</span>
-                  </div>
-                  <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-                    <span class="text-emerald-400 font-bold block mb-1">02. Kapsam Önerisi</span>
-                    <span class="text-slate-300 leading-relaxed">İşletmenizin operasyonuna en uygun modüller ve net mimari önerisi oluşturulur.</span>
-                  </div>
-                  <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-                    <span class="text-emerald-400 font-bold block mb-1">03. İletişim</span>
-                    <span class="text-slate-300 leading-relaxed">Talebinizdeki iletişim kanalı üzerinden kapsam ve çalışma takvimi hakkında bilgi paylaşılır.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                <a href="/demolar" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/30 transition-all cursor-pointer">
-                  Demoları İnceleyin
-                </a>
-                <a href="/" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
-                  Ana Sayfaya Dön
-                </a>
-              </div>
-            </div>
-          </div>
+          <!-- ADIM 9: İletişim Formu & Başarı Ekranı -->
+          <ContactStep />
         </div>
 
-        <!-- ── NAVİGASYON BUTONLARI (Geri / Devam Et) ── -->
+        <!-- NAVİGASYON BUTONLARI -->
         <div class="flex items-center gap-3 mt-6">
-          <button
-            type="button"
-            id="wz-prev-btn"
-            class="hidden h-12 flex-1 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2"
-            aria-label="Önceki adım"
-          >
+          <button type="button" id="wz-prev-btn" class="hidden h-12 flex-1 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2" aria-label="Önceki adım">
             <Icon name="arrow-left" class="w-4 h-4" />
             <span>Geri</span>
           </button>
-          <button
-            type="button"
-            id="wz-next-btn"
-            class="h-12 flex-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-xs font-bold text-white shadow-lg shadow-blue-600/25 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2"
-            aria-label="Sonraki adım"
-          >
+          <button type="button" id="wz-next-btn" class="h-12 flex-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-xs font-bold text-white shadow-lg shadow-blue-600/25 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2" aria-label="Sonraki adım">
             <span>Devam Et</span>
             <Icon name="arrow-right" class="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      <!-- SAĞ KOLON: Canlı Kapsam Özeti Çekmecesi (lg:col-span-4 / Masaüstünde Yapışkan) -->
-      <aside id="wz-summary-sidebar" class="lg:col-span-4 sticky top-28" aria-label="Canlı seçim özeti">
-        <div id="wz-summary-card" class="spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424]/90 p-6 backdrop-blur-md shadow-2xl space-y-4">
-          <div class="flex items-center justify-between border-b border-white/8 pb-3.5">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-white">Canlı Kapsam Özeti</span>
-            </div>
-            <span class="text-[10px] text-slate-400">Otomatik güncellenir</span>
-          </div>
-
-          <!-- Canlı Seçim Listesi -->
-          <div class="space-y-3 text-xs">
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Sektör</span>
-              <span id="sum-sector" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Mevcut Durum</span>
-              <span id="sum-existing" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Müşteri Aksiyonları</span>
-              <span id="sum-actions" class="font-semibold text-blue-300 text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Talep Kanalları</span>
-              <span id="sum-channels" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Ödeme Tercihi</span>
-              <span id="sum-payment" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">İçerik Yönetimi</span>
-              <span id="sum-cms" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Mobil Yapı</span>
-              <span id="sum-mobile" class="font-semibold text-white text-right">—</span>
-            </div>
-            <div class="flex items-start justify-between gap-3 border-b border-white/5 pb-2.5">
-              <span class="text-slate-400">Ekstralar</span>
-              <span id="sum-extras" class="font-semibold text-white text-right">—</span>
-            </div>
-          </div>
-
-          <!-- Önerilen Başlangıç Paketi Rozeti -->
-          <div class="pt-3 border-t border-white/8">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-              Önerilen Başlangıç Paketi
-            </span>
-            <div class="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
-              <p id="sum-package" class="font-bold text-sm text-blue-300">Ön analizde netleşir</p>
-              <p class="text-[10px] text-slate-400 mt-1 leading-tight">
-                Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir.
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
+      <!-- SAĞ KOLON: Canlı Kapsam Paneli -->
+      <SummaryPanel />
     </div>
   </div>
 
-  <!-- ── MOBİL ALT ÇEKMECE TETİKLEYİCİSİ (Mobile Floating Drawer Trigger) ── -->
-  <div class="lg:hidden fixed bottom-4 right-4 z-40">
-    <button
-      type="button"
-      id="wz-mobile-drawer-btn"
-      class="flex items-center gap-2 rounded-full border border-blue-500/40 bg-[#0D1424]/95 px-4 py-2.5 text-xs font-bold text-white shadow-2xl shadow-blue-500/30 backdrop-blur-md cursor-pointer"
-      aria-label="Seçim özetini aç"
-    >
-      <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span>Seçim Özeti</span>
-      <span id="wz-mobile-drawer-count" class="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white">1</span>
-    </button>
-  </div>
-
-  <!-- ── MOBİL BOTTOM SHEET MODAL (Seçim Özeti Sayfası) ── -->
-  <div
-    id="wz-mobile-modal"
-    class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
-    aria-hidden="true"
-  >
-    <div class="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#0D1424] p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-400 block">Canlı Kapsam Özeti</span>
-          <span class="text-[11px] text-slate-400">Seçimlerinize göre otomatik şekillenir</span>
-        </div>
-        <button
-          type="button"
-          id="wz-mobile-modal-close"
-          class="rounded-lg p-2 text-slate-400 hover:text-white bg-white/5 cursor-pointer"
-          aria-label="Kapat"
-        >
-          <Icon name="x" class="w-5 h-5" />
-        </button>
-      </div>
-
-      <!-- Mobil Özet İçeriği -->
-      <div class="space-y-3 text-xs">
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Sektör</span><span id="mob-sum-sector" class="font-semibold text-white">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Mevcut Durum</span><span id="mob-sum-existing" class="font-semibold text-white">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Müşteri Aksiyonları</span><span id="mob-sum-actions" class="font-semibold text-blue-300 text-right max-w-[60%]">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Talep Kanalları</span><span id="mob-sum-channels" class="font-semibold text-white text-right max-w-[60%]">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Ödeme Tercihi</span><span id="mob-sum-payment" class="font-semibold text-white text-right max-w-[60%]">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">İçerik Yönetimi</span><span id="mob-sum-cms" class="font-semibold text-white text-right max-w-[60%]">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Mobil Yapı</span><span id="mob-sum-mobile" class="font-semibold text-white">—</span></div>
-        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-slate-400">Ekstralar</span><span id="mob-sum-extras" class="font-semibold text-white text-right max-w-[60%]">—</span></div>
-      </div>
-
-      <div class="mt-5 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Önerilen Başlangıç Paketi</span>
-        <p id="mob-sum-package" class="font-bold text-sm text-blue-300">Ön analizde netleşir</p>
-        <p class="text-[10px] text-slate-400 mt-1">Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir.</p>
-      </div>
-
-      <button
-        type="button"
-        id="wz-mobile-modal-continue"
-        class="mt-4 w-full h-11 rounded-xl bg-blue-600 text-xs font-bold text-white hover:bg-blue-500 transition-colors cursor-pointer"
-      >
-        Forma Geri Dön
-      </button>
-    </div>
-  </div>
+  <MobileSummarySheet />
 </section>
 
-<!-- ── STİLLER (Seçim Parlamaları & Etkileşimler) ── -->
 <style>
-  /* Masaüstü Canlı Özet Çekmecesi */
-  #wz-summary-sidebar {
-    display: none;
-  }
+  #wz-summary-sidebar { display: none; }
   @media (min-width: 1024px) {
-    #wz-summary-sidebar {
-      display: flex !important;
-      flex-direction: column;
-    }
+    #wz-summary-sidebar { display: flex !important; flex-direction: column; }
   }
-
-  /* Sektör Kartı Özel Renk Parlaması */
+  .wz-slide-forward { animation: wzSlideFwd 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .wz-slide-backward { animation: wzSlideBwd 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes wzSlideFwd {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes wzSlideBwd {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
   .sector-card[aria-pressed="true"] {
-    border-color: var(--sector-color) !important;
+    border-color: var(--sector-color, #3B82F6) !important;
     background-color: rgba(13, 20, 36, 0.95) !important;
-    box-shadow: 0 0 25px var(--sector-glow), 0 0 0 1px var(--sector-color) !important;
+    box-shadow: 0 0 25px var(--sector-glow, rgba(59,130,246,0.25)), 0 0 0 1px var(--sector-color, #3B82F6) !important;
   }
-
-  /* Tekli Seçim Kartı Seçili Durumu */
   .wz-option-btn[aria-pressed="true"]:not(.sector-card) {
     border-color: rgba(59, 130, 246, 0.6) !important;
     background-color: rgba(13, 20, 36, 0.95) !important;
     box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(59, 130, 246, 0.4) !important;
   }
-
-  /* Çoklu Seçim Kartı Seçili Durumu */
   .wz-multi-btn[aria-pressed="true"] {
     border-color: rgba(59, 130, 246, 0.6) !important;
     background-color: rgba(13, 20, 36, 0.95) !important;
     box-shadow: 0 0 20px rgba(59, 130, 246, 0.15) !important;
   }
-
   .wz-multi-btn[aria-pressed="true"] .wz-check {
     border-color: #3B82F6 !important;
     background-color: #2563EB !important;
   }
-
-  .wz-multi-btn[aria-pressed="true"] .wz-check svg {
-    display: block !important;
-  }
-
-  /* Faz Çizgisi Aktif Durumu */
-  .phase-indicator.active {
-    border-color: rgba(59, 130, 246, 0.5) !important;
-    background-color: rgba(59, 130, 246, 0.1) !important;
-  }
-
-  .phase-indicator.active .phase-badge {
-    background-color: #2563EB !important;
-    color: #FFFFFF !important;
-    border-color: transparent !important;
-    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
-  }
-
-  .phase-indicator.completed {
-    border-color: rgba(16, 185, 129, 0.4) !important;
-    background-color: rgba(16, 185, 129, 0.08) !important;
-  }
-
-  .phase-indicator.completed .phase-badge {
-    background-color: #059669 !important;
-    color: #FFFFFF !important;
-    border-color: transparent !important;
-  }
+  .wz-multi-btn[aria-pressed="true"] .wz-check svg { display: block !important; }
 </style>
 
-<!-- ── İSTEMCİ SCRİPTİ (State, Doğrulama & Web3Forms) ── -->
 <script>
-(function() {
-  'use strict';
-
-  const TOTAL_STEPS = 9;
-  const STEP_LABELS = [
-    'İşletme Alanı',
-    'Mevcut Altyapı',
-    'Müşteri Aksiyonları',
-    'Talep Kanalları',
-    'Ödeme Tercihi',
-    'İçerik Yönetimi',
-    'Mobil Seçenekleri',
-    'Ek Özellikler',
-    'İletişim & Özet'
-  ];
-
-  // Güvenlik: İzin listesi (XSS & Enjeksiyon koruması)
-  const ALLOWED = {
-    sector: ['kuyumcu', 'berber', 'restoran', 'yoresel', 'emlak', 'saglik', 'egitim', 'diger', 'uncertain'],
-    existing: ['no', 'renewal', 'uncertain'],
-    mobile: ['web', 'pwa', 'flutter', 'uncertain'],
-    actions: ['info', 'catalog', 'booking', 'order', 'payment', 'uncertain'],
-    channels: ['form-email', 'whatsapp', 'phone', 'panel', 'uncertain'],
-    payment: ['none', 'doorstep', 'transfer', 'instore', 'deposit', 'online', 'uncertain'],
-    cms: ['text-photo', 'product', 'booking-mgmt', 'no', 'uncertain'],
-    extras: ['multilang', 'blog', 'map-seo', 'analytics', 'sms', 'crm', 'none'],
-    package: ['vitrin', 'katalog', 'isletme', 'ozel'],
-  };
-
-  // Durum Yönetimi (Bellekte)
-  const state = {
-    currentStep: 1,
-    sector: '',          sectorLabel: '',
-    existing: '',        existingLabel: '',
-    mobile: '',          mobileLabel: '',
-    actions: [] as string[],  actionsLabels: [] as string[],
-    channels: [] as string[], channelsLabels: [] as string[],
-    payment: [] as string[],  paymentLabels: [] as string[],
-    cms: [] as string[],      cmsLabels: [] as string[],
-    extras: [] as string[],   extrasLabels: [] as string[],
-    extrasNote: '',
-    pageLoadTime: Date.now(),
-  };
-
-  // DOM Elemanları
-  const root            = document.getElementById('wizard-root');
-  const progressBar     = document.getElementById('wz-progress-bar');
-  const stepLabel       = document.getElementById('wz-step-label');
-  const stepPct         = document.getElementById('wz-step-pct');
-  const prevBtn         = document.getElementById('wz-prev-btn') as HTMLButtonElement | null;
-  const nextBtn         = document.getElementById('wz-next-btn') as HTMLButtonElement | null;
-  const form            = document.getElementById('wz-contact-form') as HTMLFormElement | null;
-  const formStatus      = document.getElementById('wz-form-status');
-  const submitBtn       = document.getElementById('wz-submit-btn') as HTMLButtonElement | null;
-  const submitText      = document.getElementById('wz-submit-text');
-  const copyBtn         = document.getElementById('wz-copy-btn');
-  const copyText        = document.getElementById('wz-copy-text');
-  const noteTa          = document.getElementById('wz-extras-note') as HTMLTextAreaElement | null;
-  const noteCounter     = document.getElementById('wz-extras-counter');
-
-  // Mobil Drawer
-  const mobileDrawerBtn = document.getElementById('wz-mobile-drawer-btn');
-  const mobileDrawerCount = document.getElementById('wz-mobile-drawer-count');
-  const mobileModal     = document.getElementById('wz-mobile-modal');
-  const mobileModalClose = document.getElementById('wz-mobile-modal-close');
-  const mobileModalContinue = document.getElementById('wz-mobile-modal-continue');
-
-  if (!root) return;
-
-  // ── URL Parametre Ön Yüklemesi ──
-  const params = new URLSearchParams(location.search);
-  function prefillSingle(key: keyof typeof ALLOWED, stateKey: string, labelKey: string) {
-    const val = params.get(key);
-    if (val && (ALLOWED[key] as string[]).includes(val)) {
-      (state as any)[stateKey] = val;
-      const btn = document.querySelector(`[data-wz-select="${stateKey}"][data-value="${val}"]`) as HTMLElement;
-      if (btn) (state as any)[labelKey] = btn.dataset.label || val;
-    }
-  }
-
-  function prefillMulti(key: keyof typeof ALLOWED, stateKey: string, labelKey: string) {
-    const val = params.get(key);
-    if (!val) return;
-    const allowed = ALLOWED[key] as string[];
-    val.split(',').forEach(v => {
-      if (allowed.includes(v)) {
-        (state as any)[stateKey].push(v);
-        const btn = document.querySelector(`[data-wz-multi="${stateKey}"][data-value="${v}"]`) as HTMLElement;
-        if (btn) (state as any)[labelKey].push(btn.dataset.label || v);
-      }
-    });
-  }
-
-  prefillSingle('sector', 'sector', 'sectorLabel');
-  prefillSingle('existing', 'existing', 'existingLabel');
-  prefillSingle('mobile', 'mobile', 'mobileLabel');
-  prefillMulti('channels', 'channels', 'channelsLabels');
-  prefillMulti('payment', 'payment', 'paymentLabels');
-
-  // Paket parametresi gelirse aksiyonları ön tanımla
-  const legacyPkg = params.get('package');
-  if (legacyPkg && (ALLOWED.package as string[]).includes(legacyPkg)) {
-    const pkgToActions: Record<string, string[]> = {
-      vitrin: ['info'],
-      katalog: ['info', 'catalog', 'order'],
-      isletme: ['info', 'booking'],
-      ozel: []
-    };
-    state.actions = pkgToActions[legacyPkg] || [];
-  }
-
-  // ── Faz ve Adım Çizgisi Güncellemesi ──
-  function updatePhaseRail() {
-    const p1 = document.getElementById('wz-phase-1');
-    const p2 = document.getElementById('wz-phase-2');
-    const p3 = document.getElementById('wz-phase-3');
-
-    // Faz 1: Adım 1-2
-    // Faz 2: Adım 3-8
-    // Faz 3: Adım 9
-    if (p1 && p2 && p3) {
-      p1.className = 'phase-indicator flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-3 rounded-xl border transition-all ' +
-        (state.currentStep > 2 ? 'completed border-emerald-500/40 bg-emerald-500/10' : state.currentStep <= 2 ? 'active border-blue-500/40 bg-blue-500/10' : 'border-white/5 bg-white/[0.02]');
-      
-      p2.className = 'phase-indicator flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-3 rounded-xl border transition-all ' +
-        (state.currentStep > 8 ? 'completed border-emerald-500/40 bg-emerald-500/10' : (state.currentStep >= 3 && state.currentStep <= 8) ? 'active border-blue-500/40 bg-blue-500/10' : 'border-white/5 bg-white/[0.02]');
-
-      p3.className = 'phase-indicator flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-3 rounded-xl border transition-all ' +
-        (state.currentStep === 9 ? 'active border-purple-500/40 bg-purple-500/10' : 'border-white/5 bg-white/[0.02]');
-    }
-  }
-
-  // ── Adım Render Fonksiyonu ──
-  function renderStep(isTransition = false) {
-    for (let i = 1; i <= TOTAL_STEPS; i++) {
-      const el = document.getElementById(`wz-step-${i}`);
-      if (el) el.classList.toggle('hidden', i !== state.currentStep);
-    }
-
-    const pct = Math.round((state.currentStep / TOTAL_STEPS) * 100);
-    if (progressBar) progressBar.style.width = `${pct}%`;
-    if (stepLabel) stepLabel.textContent = `Adım ${state.currentStep} / ${TOTAL_STEPS} — ${STEP_LABELS[state.currentStep - 1]}`;
-    if (stepPct) stepPct.textContent = `${pct}%`;
-
-    updatePhaseRail();
-
-    if (prevBtn) prevBtn.classList.toggle('hidden', state.currentStep === 1);
-    if (nextBtn) nextBtn.classList.toggle('hidden', state.currentStep === TOTAL_STEPS);
-
-    syncButtonStates();
-    updateSummary();
-
-    if (isTransition && root) {
-      // Sayfa tepeye yumuşak kaydır (header payını koruyarak)
-      const headerOffset = 90;
-      const rootEl = root as HTMLElement;
-      const rootRect = rootEl.getBoundingClientRect();
-      window.scrollTo({
-        top: window.scrollY + rootRect.top - headerOffset,
-        behavior: 'smooth'
-      });
-
-      // İlk etkileşimli öğeye odaklan
-      const stepEl = document.getElementById(`wz-step-${state.currentStep}`);
-      const firstBtn = stepEl?.querySelector('button, input, textarea') as HTMLElement;
-      setTimeout(() => firstBtn?.focus(), 80);
-    }
-  }
-
-  // ── Seçili Buton Görsel Senkronu ──
-  function syncButtonStates() {
-    // Tekli seçim butonları
-    document.querySelectorAll('[data-wz-select]').forEach(el => {
-      const btn = el as HTMLButtonElement;
-      const key = btn.dataset.wzSelect as string;
-      const val = btn.dataset.value as string;
-      const isSelected = (state as any)[key] === val;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-    });
-
-    // Çoklu seçim butonları
-    document.querySelectorAll('[data-wz-multi]').forEach(el => {
-      const btn = el as HTMLButtonElement;
-      const key = btn.dataset.wzMulti as string;
-      const val = btn.dataset.value as string;
-      const arr: string[] = (state as any)[key] || [];
-      const isSelected = arr.includes(val);
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-    });
-  }
-
-  // ── Başlangıç Paketi Öneri Mantığı ──
-  function suggestPackage(): string {
-    const a = state.actions;
-    const ch = state.channels;
-    const cms = state.cms;
-    if (a.includes('uncertain') || a.length === 0) return 'Ön analizde netleşir';
-    if (cms.includes('booking-mgmt') || a.includes('booking')) return 'İşletme Araçları';
-    if (a.includes('order') && (cms.includes('product') || ch.includes('panel'))) return 'Katalog & Yönetim';
-    if (state.extras.includes('crm') || state.mobile === 'flutter') return 'Özel Sistem veya Ayrı Proje';
-    if (a.includes('catalog') || a.includes('order')) return 'Katalog & Yönetim';
-    return 'Dijital Vitrin';
-  }
-
-  function buildScopeSummary(): string {
-    return [
-      `Sektör: ${state.sectorLabel || '—'}`,
-      `Mevcut Altyapı: ${state.existingLabel || '—'}`,
-      `Aksiyonlar: ${state.actionsLabels.join(', ') || '—'}`,
-      `Kanallar: ${state.channelsLabels.join(', ') || '—'}`,
-      `Ödeme: ${state.paymentLabels.join(', ') || '—'}`,
-      `CMS: ${state.cmsLabels.join(', ') || '—'}`,
-      `Mobil: ${state.mobileLabel || '—'}`,
-      `Ekstralar: ${state.extrasLabels.join(', ') || '—'}`,
-      state.extrasNote ? `Not: ${state.extrasNote}` : '',
-    ].filter(Boolean).join(' | ');
-  }
-
-  // ── Canlı Özet Çekmecesi Güncellemesi ──
-  function updateSummary() {
-    const setBoth = (deskId: string, mobId: string, val: string) => {
-      const d = document.getElementById(deskId);
-      const m = document.getElementById(mobId);
-      if (d) d.textContent = val || '—';
-      if (m) m.textContent = val || '—';
-    };
-
-    setBoth('sum-sector', 'mob-sum-sector', state.sectorLabel);
-    setBoth('sum-existing', 'mob-sum-existing', state.existingLabel);
-    setBoth('sum-actions', 'mob-sum-actions', state.actionsLabels.join(', '));
-    setBoth('sum-channels', 'mob-sum-channels', state.channelsLabels.join(', '));
-    setBoth('sum-payment', 'mob-sum-payment', state.paymentLabels.join(', '));
-    setBoth('sum-cms', 'mob-sum-cms', state.cmsLabels.join(', '));
-    setBoth('sum-mobile', 'mob-sum-mobile', state.mobileLabel);
-    setBoth('sum-extras', 'mob-sum-extras', state.extrasLabels.join(', '));
-
-    const pkg = suggestPackage();
-    setBoth('sum-package', 'mob-sum-package', pkg);
-
-    // Gizli input alanlarını güncelle
-    const scopeEl = document.getElementById('wz-scope-summary') as HTMLInputElement | null;
-    if (scopeEl) scopeEl.value = buildScopeSummary();
-    const pkgEl = document.getElementById('wz-suggested-package') as HTMLInputElement | null;
-    if (pkgEl) pkgEl.value = pkg;
-
-    // Web3Forms anahtarını meta etiketinden oku
-    const keyMeta = document.querySelector('meta[name="web3forms-key"]');
-    const keyEl = document.getElementById('wz-access-key') as HTMLInputElement | null;
-    if (keyEl && keyMeta) keyEl.value = keyMeta.getAttribute('content') || '';
-
-    // Mobil buton üzerindeki toplam seçim sayısını güncelle
-    if (mobileDrawerCount) {
-      let count = 0;
-      if (state.sector) count++;
-      if (state.existing) count++;
-      count += state.actions.length;
-      count += state.channels.length;
-      count += state.payment.length;
-      count += state.cms.length;
-      if (state.mobile) count++;
-      count += state.extras.length;
-      mobileDrawerCount.textContent = String(count || 1);
-    }
-  }
-
-  // ── Buton Tıklama Olayları ──
-  // Tekli Seçim
-  document.querySelectorAll('[data-wz-select]').forEach(el => {
-    el.addEventListener('click', () => {
-      const btn = el as HTMLButtonElement;
-      const key = btn.dataset.wzSelect as string;
-      const val = btn.dataset.value as string;
-      const labelKey = key + 'Label';
-      if (!(ALLOWED as any)[key]?.includes(val)) return;
-
-      (state as any)[key] = val;
-      (state as any)[labelKey] = btn.dataset.label || val;
-      syncButtonStates();
-      updateSummary();
-
-      // Kullanıcının tıklama görselini hissetmesi için hafif gecikmeyle sonraki adıma geç
-      setTimeout(() => {
-        if (state.currentStep < TOTAL_STEPS) {
-          state.currentStep++;
-          renderStep(true);
-        }
-      }, 180);
-    });
-  });
-
-  // Çoklu Seçim
-  document.querySelectorAll('[data-wz-multi]').forEach(el => {
-    el.addEventListener('click', () => {
-      const btn = el as HTMLButtonElement;
-      const key = btn.dataset.wzMulti as string;
-      const val = btn.dataset.value as string;
-      const labelsKey = key + 'Labels';
-      const arr: string[] = (state as any)[key];
-      const labels: string[] = (state as any)[labelsKey];
-      if (!(ALLOWED as any)[key]?.includes(val)) return;
-
-      if (val === 'uncertain' || val === 'none' || val === 'no') {
-        // Özel / Sıfırlayıcı seçenek seçildiğinde diğerlerini temizle
-        (state as any)[key] = [val];
-        (state as any)[labelsKey] = [btn.dataset.label || val];
-      } else {
-        const excl = arr.filter(v => v !== 'uncertain' && v !== 'none' && v !== 'no');
-        const exclLabels = labels.filter((_, i) => arr[i] !== 'uncertain' && arr[i] !== 'none' && arr[i] !== 'no');
-
-        const idx = excl.indexOf(val);
-        if (idx >= 0) {
-          excl.splice(idx, 1);
-          exclLabels.splice(idx, 1);
-        } else {
-          excl.push(val);
-          exclLabels.push(btn.dataset.label || val);
-        }
-        (state as any)[key] = excl;
-        (state as any)[labelsKey] = exclLabels;
-      }
-
-      syncButtonStates();
-      updateSummary();
-    });
-  });
-
-  // Not Alanı Sayacı
-  if (noteTa && noteCounter) {
-    noteTa.addEventListener('input', () => {
-      const len = noteTa.value.length;
-      noteCounter.textContent = `${len} / 300`;
-      state.extrasNote = noteTa.value.slice(0, 300);
-      updateSummary();
-    });
-  }
-
-  // Önceki / Sonraki Butonları
-  prevBtn?.addEventListener('click', () => {
-    if (state.currentStep > 1) {
-      state.currentStep--;
-      renderStep(true);
-    }
-  });
-
-  nextBtn?.addEventListener('click', () => {
-    if (state.currentStep < TOTAL_STEPS) {
-      state.currentStep++;
-      renderStep(true);
-    }
-  });
-
-  // Klavye Desteği (Alt + Sağ / Sol Ok)
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' && e.altKey && state.currentStep < TOTAL_STEPS) {
-      state.currentStep++;
-      renderStep(true);
-    }
-    if (e.key === 'ArrowLeft' && e.altKey && state.currentStep > 1) {
-      state.currentStep--;
-      renderStep(true);
-    }
-  });
-
-  // ── Mobil Bottom Sheet Etkileşimi ──
-  mobileDrawerBtn?.addEventListener('click', () => {
-    mobileModal?.classList.remove('hidden');
-  });
-
-  mobileModalClose?.addEventListener('click', () => {
-    mobileModal?.classList.add('hidden');
-  });
-
-  mobileModalContinue?.addEventListener('click', () => {
-    mobileModal?.classList.add('hidden');
-  });
-
-  mobileModal?.addEventListener('click', e => {
-    if (e.target === mobileModal) {
-      mobileModal.classList.add('hidden');
-    }
-  });
-
-  // ── Form Gönderimi (Web3Forms API) ──
-  form?.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!submitBtn || !submitText || !formStatus) return;
-
-    // Spam Koruması (Minimum 3 saniye sayfa ömrü)
-    if (Date.now() - state.pageLoadTime < 3000) {
-      showStatus('warning', 'Lütfen formu göndermeden önce bilgilerinizi kontrol edin.');
-      return;
-    }
-
-    // Honeypot Alanı
-    const honeypot = form.querySelector('[name="botfield"]') as HTMLInputElement;
-    if (honeypot?.value) return;
-
-    // Alan Doğrulamaları
-    const nameEl = document.getElementById('wz-name') as HTMLInputElement;
-    const contactEl = document.getElementById('wz-contact-info') as HTMLInputElement;
-    const kvkkEl = document.getElementById('wz-kvkk') as HTMLInputElement;
-
-    if (!nameEl.value.trim()) {
-      showStatus('error', 'Lütfen adınızı ve soyadınızı girin.');
-      nameEl.focus();
-      return;
-    }
-    if (!contactEl.value.trim()) {
-      showStatus('error', 'Lütfen telefon numaranızı veya e-posta adresinizi girin.');
-      contactEl.focus();
-      return;
-    }
-    if (!kvkkEl.checked) {
-      showStatus('error', 'Lütfen KVKK metnini onaylayın.');
-      kvkkEl.focus();
-      return;
-    }
-
-    const keyEl = document.getElementById('wz-access-key') as HTMLInputElement;
-    if (!keyEl?.value) {
-      showStatus('warning', 'Form sistemi şu an meşgul; lütfen doğrudan iletişim sayfamızdan bize ulaşın.');
-      return;
-    }
-
-    updateSummary();
-
-    submitBtn.disabled = true;
-    submitText.textContent = 'Gönderiliyor…';
-    formStatus.className = 'hidden';
-
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 10000);
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: new FormData(form),
-        signal: ctrl.signal
-      });
-      clearTimeout(t);
-
-      if (res.ok) {
-        form.classList.add('hidden');
-        const summaryCard = document.getElementById('wz-summary-card');
-        if (summaryCard) summaryCard.classList.add('hidden');
-        const successScreen = document.getElementById('wz-success-screen');
-        if (successScreen) successScreen.classList.remove('hidden');
-        if (prevBtn) prevBtn.classList.add('hidden');
-        if (nextBtn) nextBtn.classList.add('hidden');
-        const wzTitle = document.getElementById('wz-q9');
-        if (wzTitle) wzTitle.classList.add('hidden');
-        (window as any).va?.('event', { name: 'wizard_submit' });
-      } else {
-        throw new Error('Web3Forms response not ok');
-      }
-    } catch {
-      submitBtn.disabled = false;
-      submitText.textContent = 'Ön Analiz Talebini Gönder';
-      showStatus('error', 'Talep iletilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.');
-    }
-  });
-
-  function showStatus(type: 'success' | 'error' | 'warning', msg: string) {
-    if (!formStatus) return;
-    const cls = {
-      success: 'bg-emerald-900/40 border border-emerald-500/40 text-emerald-300',
-      error:   'bg-rose-900/40 border border-rose-500/40 text-rose-300',
-      warning: 'bg-yellow-900/40 border border-yellow-500/40 text-yellow-300',
-    };
-    formStatus.className = `text-xs rounded-xl px-4 py-3 ${cls[type]}`;
-    formStatus.textContent = msg;
-  }
-
-  // Özeti Panoya Kopyalama
-  copyBtn?.addEventListener('click', async () => {
-    const txt = buildScopeSummary();
-    try {
-      await navigator.clipboard.writeText(`Senin Markan Teklif Özeti:\n${txt}`);
-      if (copyText) {
-        copyText.textContent = 'Kopyalandı!';
-        setTimeout(() => { copyText.textContent = 'Özeti Kopyala'; }, 2000);
-      }
-    } catch {
-      if (copyText) copyText.textContent = 'Kopyalanamadı';
-    }
-  });
-
-  // Başlat
-  renderStep();
-})();
+  import { initWizard } from '../lib/wizard/client';
+  initWizard();
 </script>
