@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG, ANNOUNCEMENT } from '../config/site';
 import CommandPalette from '../components/CommandPalette.astro';
+import PwaInstallPrompt from '../components/PwaInstallPrompt.astro';
 
 interface BreadcrumbItem {
   name: string;
@@ -147,15 +148,11 @@ const jsonLdString = JSON.stringify({
     <!-- Progressive Enhancement: JS Durumu & Duyuru Çubuğu CSS Değişkeni -->
     <script is:inline define:vars={{ hasAnnouncement: Boolean(ANNOUNCEMENT) }}>
       document.documentElement.classList.add('js-ready');
-      try {
-        if (sessionStorage.getItem('announcement_dismissed') === 'true') {
-          document.documentElement.style.setProperty('--announce-h', '0px');
-        } else if (hasAnnouncement) {
-          document.documentElement.style.setProperty('--announce-h', '36px');
-        } else {
-          document.documentElement.style.setProperty('--announce-h', '0px');
-        }
-      } catch (e) {}
+      if (hasAnnouncement) {
+        document.documentElement.style.setProperty('--announce-h', '36px');
+      } else {
+        document.documentElement.style.setProperty('--announce-h', '0px');
+      }
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[#070B14] text-[#EAF0FA] antialiased overflow-x-clip w-full m-0 font-sans">
@@ -171,6 +168,9 @@ const jsonLdString = JSON.stringify({
 
     <!-- Hızlı Gezinme & Arama Paleti (Ctrl+K / ⌘K) -->
     <CommandPalette />
+
+    <!-- PWA Kurulum Bildirimi & iOS Rehberi -->
+    <PwaInstallPrompt />
 
     <!-- Hafif IntersectionObserver & Reveal Sistemi + Bento Spotlight + Mesh Drift Observer -->
     <script is:inline>

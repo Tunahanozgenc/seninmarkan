@@ -16,7 +16,7 @@ const KNOWN_JS_STATE_HOOKS = new Set([
   // JavaScript dinamik durum ve geçiş sınıfları
   'active', 'is-active', 'open', 'is-open', 'selected', 'is-selected',
   'disabled', 'is-revealed', 'current', 'completed', 'hidden',
-  'lite-mode', 'custom-scroll', 'p-enter',
+  'lite-mode', 'custom-scroll', 'p-enter', 'p-icon', 'p-title', 'p-desc', 'p-cat',
   // Bileşen kancaları (CSS kuralı olmayan, JS querySelector için kullanılanlar)
   'wz-step', 'wz-multi-btn', 'wz-single-btn', 'wz-sector-btn', 'wz-check',
   'phase-indicator', 'phase-badge',
