@@ -175,3 +175,47 @@ npx astro check         # Tip denetimi
 npm run build           # Statik üretim doğrulaması
 ```
 Tüm kontroller yeşil olduğunda demo yayına hazırdır.
+
+---
+
+## 5. Teklif Sihirbazı Mimarisi (Quote Wizard Architecture)
+
+Teklif sihirbazı (`/teklif`), karmaşık monolitik yapı yerine sorumlulukları ayrıştırılmış modüler bir mimariye sahiptir (her dosya <= 400 satır):
+
+```text
+src/
+├── data/wizard/
+│   └── steps.ts            # Sektör, aksiyon, kanal, ödeme, cms, mobil ve ekstralar (WIZARD_ALLOWED)
+├── lib/wizard/
+│   ├── recommend.ts        # Saf kural tabanlı paket öneri motoru (pure function)
+│   ├── state.ts            # Bellek-içi durum ve URL sorgu senkronizasyonu
+│   └── client.ts           # İstemci animasyon, geçiş (250ms slide) ve DOM etkileşim yöneticisi
+└── components/wizard/
+    ├── WizardRail.astro    # 3 aşamalı stepper rayı ve yapışkan ilerleme çubuğu
+    ├── OptionCard.astro    # Dokunmatik dostu (min 44px) tekli/çoklu seçim kartları
+    ├── OptionGrid.astro    # Adım başlık ve kart ızgarası konteyneri
+    ├── SummaryPanel.astro  # Masaüstü yapışkan canlı özet paneli
+    ├── MobileSummarySheet.astro # Mobil yüzen buton ve alt çekmece modalı
+    ├── ContactStep.astro   # İletişim formu, Honeypot ve Web3Forms API
+    └── ThankYou.astro      # Şeffaf 3 aşamalı takip ve RFC 5545 .ics takvim dışa aktarımı
+```
+
+---
+
+## 6. PWA ve Çevrimdışı (Offline) Mimarisi
+
+Senin Markan, hem Android hem iOS cihazlarda yerel uygulama (standalone) deneyimi sunacak şekilde yapılandırılmıştır:
+
+1. **Vanilla Service Worker (`public/sw.js`):**
+   - Boyut bütçesi: <= 3KB gzip (gerçek boyut: ~1.27 KB gzip).
+   - `Navigation requests` (`req.mode === 'navigate'`): Network-First; bağlantı koptuğunda önbellekteki sayfa veya `/cevrimdisi` şablonu sunulur.
+   - `Static assets` (CSS, JS, Fonts, Images): Cache-First / Stale-While-Revalidate.
+   - Üçüncü taraf veya analitik istekleri asla önbelleğe alınmaz.
+
+2. **Kurulum Deneyimi (`PwaInstallPrompt.astro`):**
+   - **Android / Chromium:** `beforeinstallprompt` olayı dinlenerek kullanıcıya zarif bir yükleme kartı gösterilir.
+   - **iOS Safari:** iOS tarayıcıları `beforeinstallprompt` desteklemediğinden, Safari'nin "Paylaş > Ana Ekrana Ekle" adımlarını gösteren rehber modal çekmecesi sunulur.
+
+3. **Güvenlik Politikası (CSP):**
+   - `vercel.json` içerisinde `worker-src 'self'` ve `manifest-src 'self'` direktifleri tanımlıdır.
+   - `/sw.js` dosyası için `Cache-Control: public, max-age=0, must-revalidate` başlığı ile anında güncelleme garanti edilir.
