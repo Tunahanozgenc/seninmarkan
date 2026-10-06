@@ -7,9 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src && node scripts/check-content-claims.mjs src",
+    "prebuild": "node scripts/check-encoding.mjs && node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src && node scripts/check-content-claims.mjs src",
     "build": "astro build",
-    "postbuild": "node scripts/check-no-pii.mjs --dist && node scripts/check-content-claims.mjs dist",
+    "postbuild": "node scripts/check-encoding.mjs --dist && node scripts/check-no-pii.mjs --dist && node scripts/check-content-claims.mjs dist",
     "preview": "astro preview",
     "test:unit": "vitest run",
     "test:e2e": "node scripts/test-e2e-demolar.mjs",
@@ -17,6 +17,7 @@
     "check:claims": "node scripts/check-content-claims.mjs src dist",
     "check:pii": "node scripts/check-no-pii.mjs --src && node scripts/check-no-pii.mjs --dist",
     "check:data": "node scripts/validate-demo-data.mjs",
+    "check:encoding": "node scripts/check-encoding.mjs",
     "astro": "astro"
   },
   "dependencies": {

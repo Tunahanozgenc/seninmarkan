@@ -258,7 +258,7 @@ import {
   const initPackageSelectButtons = () => {
     const buttons = document.querySelectorAll('[data-package-select]');
     buttons.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         const pkgId = (btn as HTMLElement).getAttribute('data-package-select');
         if (!pkgId) return;
 

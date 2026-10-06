@@ -409,7 +409,7 @@ export const PACKAGES: PackageScope[] = [
     shortDesc: 'Ürün veya hizmetlerini kategorilerle sergilemek, fiyatlarını ve stoklarını telefonundan kolayca güncellemek isteyenler için.',
     idealFor: 'Kuyumcu, şarküteri, emlak ofisi, butik üretici ve zengin ürün gamına sahip işletmeler.',
     whatProblemSolves: 'Ürünlerinizi sosyal medya karmaşasından kurtarır; fotoğrafları, fiyatları, kategorileri ve stok durumunu kendi kontrol edebileceğiniz organize bir dijital vitrine dönüştürür.',
-    whatCanIDo: 'Ürünlerinizi kendiniz yönetebileceğiniz, ziyaretçinin kategorilere göre inceleyip tek tıkla ürünün adıyla WhatsApp siparişi verebileceği dinamik vitrin sağlar.',
+    whatCanIDo: 'Ürünlerinizi kendiniz yönetebileceğiniz, ziyaretçinin kategorilere göre inceleyip ürünün adıyla sipariş veya bilgi talebi iletebileceği (Form, WhatsApp veya telefon; siz seçersiniz) dinamik vitrin sağlar.',
     whenToChoose: 'Çok sayıda ürün, model veya portföy sergiliyorsanız ve fiyat/stok güncellemelerini yazılımcıya bağımlı olmadan telefonunuzdan kendiniz yapmak istiyorsanız.',
     scopeNote: 'Katalog modülü ve bağımsız yönetim panelini içeren tam paket.',
     core: [
@@ -423,11 +423,11 @@ export const PACKAGES: PackageScope[] = [
       'Telefon ve tabletten kolay yönetim',
       'Fiyat, stok ve açıklama güncelleme',
       'Medya ve fotoğraf yükleme alanı',
-      'Ürün bazlı otomatik WhatsApp mesajı'
+      'Ürün bazlı doğrudan sipariş ve mesaj yönlendirmesi'
     ],
     integrations: [
       'Google Haritalar',
-      'Ürün Bazlı WhatsApp Entegrasyonu',
+      'Doğrudan Sipariş & Mesaj Entegrasyonu (Form / WhatsApp / Telefon)',
       'Sosyal Medya Vitrini'
     ],
     optionalUpgrades: [
@@ -450,7 +450,7 @@ export const PACKAGES: PackageScope[] = [
       'Responsive zengin filtreleme ve görsel ürün kartları',
       'Temel SEO ve ürün sayfaları Google arama indeksleme hazırlığı',
       'Yayına alma hazırlığı ve telefon uyumluluk testleri',
-      'Test edilmiş ürün bazlı otomatik WhatsApp sipariş köprüsü',
+      'Ürün bazlı doğrudan sipariş ve talep köprüsü (Form, WhatsApp veya telefon)',
       'Telefondan ürün ekleme ve fiyat güncelleme video/görsel rehberi'
     ],
     growthStage: '02. Adım: Katalog & Satış',
@@ -460,7 +460,7 @@ export const PACKAGES: PackageScope[] = [
       'Kategori, alt kategori ve hızlı arama filtreleri',
       'Detaylı ürün kartları ve fotoğraf galerisi',
       'Gelişmiş ürün yönetim paneli (Mobil uyumlu)',
-      'Ürüne özel otomatik WhatsApp sipariş köprüsü'
+      'Ürüne özel doğrudan sipariş veya talep köprüsü (seçtiğiniz kanal)'
     ],
     optional: [
       'Alışveriş sepeti ve sipariş toplama modülü',
@@ -689,8 +689,8 @@ export const PACKAGE_COMPARISON_MATRIX: MatrixRow[] = [
   },
   {
     category: 'İletişim',
-    feature: 'Ürüne Özel WhatsApp Sipariş Köprüsü',
-    desc: 'Ziyaretçinin ilgilendiği ürün adı ve koduyla tek tıkla mesaj açılması.',
+    feature: 'Ürüne Özel Sipariş ve Talep Köprüsü',
+    desc: 'Ziyaretçinin ilgilendiği ürün adı ve koduyla seçtiğiniz kanaldan (Form, WhatsApp veya telefon) mesaj açılması.',
     vitrin: 'none',
     katalog: 'included',
     isletme: 'included',
@@ -1166,7 +1166,7 @@ export const DECISION_GUIDE_ITEMS = [
     targetNeed: 'Ürünlerinizi düzenli sergilemek ve fiyat/stokları telefonunuzdan kendiniz yönetmek istiyorsanız',
     matchPackage: 'Katalog & Yönetim',
     packageId: 'katalog',
-    summary: 'Kategorili dinamik vitrin, ürün detayları ve ürüne özel WhatsApp sipariş köprüsü içerir.',
+    summary: 'Kategorili dinamik vitrin, ürün detayları ve seçtiğiniz kanalla (Form, WhatsApp veya telefon) doğrudan sipariş köprüsü içerir.',
     tag: 'Zengin Vitrin & Satış'
   },
   {

@@ -3,28 +3,26 @@ import Container from './Container.astro';
 import Icon from './Icon.astro';
 import {
   BUSINESS_TYPES,
-  PACKAGES,
   MODULE_ITEMS
 } from '../config/solutions';
-import { SITE_CONFIG } from '../config/site';
 
 const GOALS = [
   {
     id: 'vitrin',
-    title: 'Kurumsal Görünüm & WhatsApp İletişimi',
-    desc: 'Hızlı açılan prestijli vitrin, Google Harita kaydı ve doğrudan WhatsApp hattı.',
+    title: 'Kurumsal Görünüm & Doğrudan İletişim',
+    desc: 'Hızlı açılan prestijli vitrin, Google Harita kaydı ve seçtiğiniz iletişim kanalı (Form, WhatsApp, Telefon).',
     packageId: 'vitrin'
   },
   {
     id: 'katalog',
     title: 'Ürün Kataloğu & Telefondan Yönetim',
-    desc: 'Fiyat ve ürünleri kendiniz güncelleyin, ürün bazlı WhatsApp siparişi alın.',
+    desc: 'Fiyat ve ürünleri kendiniz güncelleyin, ürün bazlı doğrudan sipariş ve talep toplayın.',
     packageId: 'katalog'
   },
   {
     id: 'isletme',
-    title: '7/24 Online Randevu & Rezervasyon',
-    desc: 'Uzman/hizmet seçimi, müsait takvim ve otomatik randevu bildirimi.',
+    title: 'Online Randevu & Rezervasyon',
+    desc: 'Uzman/hizmet seçimi, müsait takvim ve randevu bildirimi.',
     packageId: 'isletme'
   },
   {
@@ -167,7 +165,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
           <div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Önerilen Paket</div>
             <div class="text-sm font-bold text-white" id="selected-package-title">Katalog & Yönetim</div>
-            <div class="text-[11px] text-slate-300" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.</div>
+            <div class="text-[11px] text-slate-300" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, doğrudan sipariş ve talep toplayın.</div>
           </div>
           <span class="inline-flex items-center gap-1 rounded-md border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 shrink-0" id="selected-package-time">
             Ön Analizle Netleşir
@@ -189,7 +187,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
             <span>Paketinize Dahil Olan Standartlar:</span>
           </div>
           <p class="text-xs text-slate-300" id="included-deliverables-text">
-            Özel kurumsal tasarım, mobil-first kodlama, Türkçe yönetim paneli, WhatsApp bağlantısı ve temel Google SEO altyapısı.
+            Özel kurumsal tasarım, mobil-first kodlama, Türkçe yönetim paneli, tercih ettiğiniz iletişim kanalı ve temel Google SEO altyapısı.
           </p>
         </div>
 
@@ -229,7 +227,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
             </div>
             <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-slate-900/40">
               <span>Ödeme Modeli</span>
-              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">WhatsApp Sipariş (Dahil) / Opsiyonel Shopier</span>
+              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">Doğrudan Sipariş (Dahil) / Opsiyonel Shopier</span>
             </div>
           </div>
         </details>
@@ -397,9 +395,9 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
     };
 
     const packageData: Record<string, { name: string; time: string; desc: string }> = {
-      vitrin: { name: 'Dijital Vitrin', time: 'Ön analizle netleşir', desc: 'Kurumsal görünüm, Google Harita kaydı ve doğrudan WhatsApp hattı.' },
-      katalog: { name: 'Katalog & Yönetim', time: 'Ön analizle netleşir', desc: 'Ürünlerinizi kendiniz güncelleyin, WhatsApp siparişi alın.' },
-      isletme: { name: 'İşletme Araçları', time: 'Ön analizle netleşir', desc: '7/24 randevu veya masa rezervasyonu motoru.' },
+      vitrin: { name: 'Dijital Vitrin', time: 'Ön analizle netleşir', desc: 'Kurumsal görünüm, Google Harita kaydı ve tercih ettiğiniz iletişim kanalı.' },
+      katalog: { name: 'Katalog & Yönetim', time: 'Ön analizle netleşir', desc: 'Ürünlerinizi kendiniz güncelleyin, doğrudan sipariş ve talep toplayın.' },
+      isletme: { name: 'İşletme Araçları', time: 'Ön analizle netleşir', desc: 'Online randevu veya masa rezervasyonu motoru.' },
       ozel: { name: 'Özel Sistem', time: 'Kapsama göre', desc: 'Özel mimari ve işletmenize özel entegrasyonlar.' }
     };
 

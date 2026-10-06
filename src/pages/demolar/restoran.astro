@@ -461,12 +461,12 @@ const {
                 2. Rezervasyon Gününü Seçin
               </label>
               <div id="rest-day-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
-                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02] animate-pulse"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
+                <div class="h-14 rounded-xl border border-white/8 bg-white/[0.02]"></div>
               </div>
             </div>
 
@@ -625,8 +625,8 @@ const {
             </div>
 
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-mono text-xs font-bold mb-2">
-                <span>Kod: </span><span id="rest-res-code">RZV-784</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-sans text-xs font-bold mb-2">
+                <span>Kod: </span><span id="rest-res-code" class="font-mono">RZV-784</span>
               </div>
               <h3 class="text-xl font-bold text-white font-serif">Masanız Hazırlandı!</h3>
               <p class="text-xs text-slate-400 max-w-sm mx-auto">
@@ -764,7 +764,7 @@ const {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
         <div>
           <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
             <h2 class="text-lg font-bold text-white font-serif">Kıyı Restoran Masa & Rezervasyon Paneli</h2>
             <ExampleTag text="Örnek Kayıtlar" />
           </div>
@@ -1268,7 +1268,7 @@ const {
 
         if (r.isNew) {
           var newTag = document.createElement('span');
-          newTag.className = 'inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 animate-pulse';
+          newTag.className = 'inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wide mr-1.5 ';
           newTag.textContent = 'Yeni';
           titleRow.appendChild(newTag);
         }

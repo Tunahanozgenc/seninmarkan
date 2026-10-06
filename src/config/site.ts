@@ -37,8 +37,6 @@ export interface SiteConfig {
   founderTitle: string;
   founderPhoto: string;
   founderRole: string;
-
-  statusBadge: string;
 }
 
 export interface CommitmentItem {
@@ -163,9 +161,7 @@ export const SITE_CONFIG: SiteConfig = {
   founderName: FOUNDER_NAME,
   founderTitle: FOUNDER_TITLE || 'Dijital Ürün Geliştirici & Tasarımcı',
   founderPhoto: FOUNDER_PHOTO,
-  founderRole: 'Stüdyo Kurucusu',
-
-  statusBadge: ''
+  founderRole: 'Stüdyo Kurucusu'
 };
 
 /**

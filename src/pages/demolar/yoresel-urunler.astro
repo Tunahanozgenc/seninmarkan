@@ -126,15 +126,15 @@ const {
           <!-- Micro Stats -->
           <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">4 Çeşit</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-sans">4 Çeşit</div>
               <div class="text-[11px] text-slate-400">Örnek Seçki</div>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono">Yalıtımlı Kutu</div>
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-400 font-sans">Yalıtımlı Kutu</div>
               <div class="text-[11px] text-slate-400">Soğuk Muhafaza</div>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-mono">%10</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white font-sans">%10</div>
               <div class="text-[11px] text-slate-400">Düzenli Paket İndirimi</div>
             </div>
           </div>
@@ -145,7 +145,7 @@ const {
           <div class="relative w-full max-w-sm rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-[#132316] to-[#0a140c] p-6 shadow-2xl">
             <div class="flex items-center justify-between pb-4 border-b border-white/8 text-[11px]">
               <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 Taze Yayık & Şarküteri
               </span>
               <span class="text-slate-400">Kars & Trabzon</span>
@@ -589,7 +589,7 @@ const {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
         <div>
           <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
             <h2 class="text-lg font-bold text-white font-serif">Yöre Sofrası Sipariş & Sevk Paneli</h2>
             <ExampleTag text="Örnek Kayıtlar" />
           </div>
@@ -948,7 +948,7 @@ const {
             const grandTotalVal = totalText ? totalText.textContent : '₺240';
 
             const newCard = document.createElement('div');
-            newCard.className = 'yor-panel-row p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all animate-pulse';
+            newCard.className = 'yor-panel-row p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all';
 
             const infoDiv = document.createElement('div');
             infoDiv.className = 'space-y-1';

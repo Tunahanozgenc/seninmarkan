@@ -391,10 +391,7 @@ async function runE2E() {
       const buttons = Array.from(document.querySelectorAll('button'));
       return buttons.filter(btn => {
         const text = btn.innerText.trim();
-        const hasOnClick = Boolean(btn.onclick);
         const hasAria = btn.hasAttribute('aria-label') || btn.hasAttribute('aria-expanded') || btn.hasAttribute('aria-controls');
-        const hasData = Object.keys(btn.dataset).length > 0;
-        const isTypeSubmit = btn.type === 'submit';
         // Needs at least text or aria, and not disabled or hidden
         if (!text && !hasAria && !btn.querySelector('svg')) return true;
         return false;
