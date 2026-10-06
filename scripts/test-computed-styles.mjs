@@ -54,9 +54,9 @@ async function run() {
 
   let browser;
   try {
-    browser = await chromium.launch({ channel: 'chrome' });
+    browser = await chromium.launch();
   } catch {
-    browser = await chromium.launch({ channel: 'msedge' });
+    browser = await chromium.launch({ channel: 'chrome' });
   }
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });

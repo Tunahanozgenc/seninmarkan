@@ -1,5 +1,6 @@
 ---
 import Container from './Container.astro';
+import { nbspAmp } from '../lib/text';
 
 interface BreadcrumbItem {
   label: string;
@@ -100,11 +101,11 @@ const activeTint = TINT_STYLES[tint] || TINT_STYLES.blue;
                   href={item.href}
                   class="hover:text-white transition-colors"
                 >
-                  <span itemprop="name">{item.label}</span>
+                  <span itemprop="name">{nbspAmp(item.label)}</span>
                 </a>
               ) : (
                 <span class="text-slate-200 font-semibold" aria-current="page" itemprop="name">
-                  {item.label}
+                  {nbspAmp(item.label)}
                 </span>
               )}
               <meta itemprop="position" content={String(idx + 1)} />
@@ -117,10 +118,10 @@ const activeTint = TINT_STYLES[tint] || TINT_STYLES.blue;
       {badge && (
         <div class="mb-4">
           <span
-            class={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold tracking-wider uppercase ${activeTint.badge}`}
+            class={`badge eyebrow inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold tracking-wider uppercase whitespace-nowrap ${activeTint.badge}`}
           >
             <span class={`h-1.5 w-1.5 rounded-full ${activeTint.dot}`} aria-hidden="true"></span>
-            {badge}
+            {nbspAmp(badge)}
           </span>
         </div>
       )}

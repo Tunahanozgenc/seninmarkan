@@ -13,12 +13,14 @@
     "preview": "astro preview",
     "test:unit": "vitest run",
     "test:e2e": "node scripts/test-e2e-demolar.mjs",
+    "test:mobile:badges": "node tests/e2e/mobile-text-badges.test.mjs",
     "test": "vitest run",
     "check:claims": "node scripts/check-content-claims.mjs src dist",
     "check:pii": "node scripts/check-no-pii.mjs --src && node scripts/check-no-pii.mjs --dist",
     "check:data": "node scripts/validate-demo-data.mjs",
     "check:encoding": "node scripts/check-encoding.mjs",
     "check:css": "node scripts/check-css-classes.mjs",
+    "typecheck": "astro check",
     "astro": "astro"
   },
   "dependencies": {

@@ -13,6 +13,7 @@ import {
   PACKAGE_COMPARISON_MATRIX,
   type MatrixRow
 } from '../config/solutions';
+import { nbspAmp } from '../lib/text';
 
 const guideItems = [
   {
@@ -98,14 +99,15 @@ const guideItems = [
             return (
               <div
                 id={`paket-${pkg.id}`}
-                class={`spotlight-card card-gradient-border relative flex flex-col justify-between rounded-[22px] border p-6 sm:p-7 transition-all duration-300 min-w-0 overflow-visible ${
+                class:list={[
+                  'spotlight-card card-gradient-border relative flex flex-col justify-between rounded-[22px] border p-5 sm:p-7 pt-7 sm:pt-8 transition-all duration-300 min-w-0 overflow-visible',
                   isRecommended
-                    ? 'border-[#E9B949]/50 bg-gradient-to-b from-[#18233D] to-[#0D1424] shadow-2xl shadow-[#E9B949]/10 ring-1 ring-[#E9B949]/30'
+                    ? 'border-rotate-recommended bg-gradient-to-b from-[#18233D] to-[#0D1424] shadow-2xl shadow-[#E9B949]/15'
                     : 'border-white/10 bg-[#0D1424] hover:border-white/25 hover:bg-[#121B30]'
-                }`}
+                ]}
               >
                 {isRecommended && (
-                  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E9B949] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#070B14] shadow-md shadow-[#E9B949]/30 whitespace-nowrap z-10">
+                  <div class="badge absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#E9B949] px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#070B14] shadow-md shadow-[#E9B949]/40 whitespace-nowrap z-20">
                     Önerilen
                   </div>
                 )}
@@ -113,24 +115,27 @@ const guideItems = [
                 <div class="flex flex-col flex-1">
                   <!-- Kart Başlık & Rozet -->
                   <div class="h-5 flex items-center">
-                    <span class={`text-xs font-semibold whitespace-nowrap ${isRecommended ? 'text-[#E9B949]' : 'text-blue-400'}`}>
-                      {pkg.badge}
+                    <span class:list={[
+                      'badge text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap',
+                      isRecommended ? 'text-[#E9B949]' : 'text-blue-400'
+                    ]}>
+                      {nbspAmp(pkg.badge)}
                     </span>
                   </div>
 
-                  <h3 class="mt-2 text-xl font-display font-bold text-white tracking-tight flex items-center">
-                    {pkg.name}
+                  <h3 class="mt-2.5 text-xl font-display font-bold text-white tracking-tight flex items-center text-balance h-7">
+                    {nbspAmp(pkg.name)}
                   </h3>
 
                   <!-- Kimler İçin -->
-                  <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3rem] line-clamp-3">
+                  <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3.25rem] line-clamp-3 text-pretty">
                     {pkg.idealFor}
                   </p>
 
                   <!-- Fiyatsız Şeffaf Durum Çubuğu -->
                   <div class="mt-4 pb-4 border-b border-white/8">
                     <div class="rounded-xl border border-white/8 bg-[#070B14]/80 px-3.5 py-2 flex items-center justify-between text-xs">
-                      <span class="text-slate-400 text-[11px]">Kapsam & Maliyet</span>
+                      <span class="text-slate-400 text-[11px]">{nbspAmp('Kapsam & Maliyet')}</span>
                       <span class="font-semibold text-blue-400 text-[11px]">Ön Analizde Netleşir</span>
                     </div>
                   </div>
@@ -248,7 +253,7 @@ const guideItems = [
                 <tr class="text-slate-300">
                   <th class="py-3.5 px-4 font-semibold sticky left-0 z-20 bg-[#0D1424] border-r border-white/8 min-w-[200px]">Özellik</th>
                   <th class="py-3.5 px-3 text-center font-semibold">Dijital Vitrin</th>
-                  <th class="py-3.5 px-3 text-center font-semibold text-[#E9B949]">Katalog &amp; Yönetim</th>
+                  <th class="py-3.5 px-3 text-center font-semibold text-[#E9B949]">{nbspAmp('Katalog & Yönetim')}</th>
                   <th class="py-3.5 px-3 text-center font-semibold">İşletme Araçları</th>
                   <th class="py-3.5 px-3 text-center font-semibold">Özel Sistem</th>
                 </tr>
@@ -313,7 +318,7 @@ const guideItems = [
                   href={`/teklif?package=${guide.packageId}`}
                   class="font-semibold text-blue-400 hover:text-blue-300 shrink-0 inline-flex items-center gap-1 group"
                 >
-                  <span>{guide.packageName}</span>
+                  <span>{nbspAmp(guide.packageName)}</span>
                   <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>

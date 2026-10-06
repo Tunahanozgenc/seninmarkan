@@ -380,6 +380,17 @@ body {
   color: var(--text-primary);
 }
 
+.eyebrow-text,
+.eyebrow,
+.badge,
+.chip,
+[data-label]:not(.wz-option-btn) {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
 .eyebrow-text {
   font-size: 12px;
   line-height: 1;

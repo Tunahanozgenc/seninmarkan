@@ -59,6 +59,8 @@ const dotClasses = {
   default: 'bg-slate-400',
 }[resolvedVariant];
 
+import { nbspAmp } from '../../lib/text';
+
 const sizeClasses = {
   sm: 'px-2 py-0.5 text-[11px] gap-1.5',
   md: 'px-2.5 py-1 text-xs gap-2',
@@ -66,10 +68,10 @@ const sizeClasses = {
 ---
 
 <span
-  class={`inline-flex items-center rounded-full font-medium border whitespace-nowrap select-none transition-colors ${sizeClasses} ${variantClasses} ${className}`}
+  class={`badge inline-flex items-center rounded-full font-medium border whitespace-nowrap select-none transition-colors ${sizeClasses} ${variantClasses} ${className}`}
 >
   {showDot && (
     <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClasses}`} aria-hidden="true" />
   )}
-  <span>{displayLabel}</span>
+  <span>{nbspAmp(displayLabel)}</span>
 </span>
