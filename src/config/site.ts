@@ -97,8 +97,13 @@ export const CITY: string = ''; // Boşsa UI gizlenir
 export const SERVICE_AREA_TEXT: string = 'Türkiye genelinde uzaktan hizmet';
 export const BUSINESS_HOURS: string = ''; // Boşsa UI gizlenir
 
-export const SITE_URL = 'https://seninmarkan.vercel.app';
-export const DOMAIN_DISPLAY = 'seninmarkan.vercel.app';
+const configuredSiteUrl = (typeof process !== 'undefined' && process.env?.SITE_URL) ? process.env.SITE_URL.trim() : '';
+export const SITE_URL = configuredSiteUrl && !configuredSiteUrl.includes('vercel.app') 
+  ? configuredSiteUrl 
+  : 'https://seninmarkan.com';
+export const DOMAIN_DISPLAY = configuredSiteUrl && !configuredSiteUrl.includes('vercel.app') 
+  ? new URL(configuredSiteUrl).hostname 
+  : '';
 export const CURRENT_YEAR = new Date().getFullYear();
 
 // Stüdyo Durumu ve Opsiyonel Üst Duyuru Barı

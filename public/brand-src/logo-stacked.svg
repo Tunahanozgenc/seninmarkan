@@ -1,0 +1,20 @@
+<svg viewBox="0 0 256 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="stk-aurora" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <!-- İkon Merkezli -->
+  <g transform="translate(96, 8) scale(0.125)">
+    <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#stk-aurora)" stroke-width="26" stroke-linejoin="round" />
+    <path d="M256 64V256L396 340" stroke="url(#stk-aurora)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M256 256L116 340" stroke="url(#stk-aurora)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="256" cy="256" r="34" fill="url(#stk-aurora)" />
+  </g>
+  <!-- Başlık -->
+  <text x="128" y="112" text-anchor="middle" fill="#FFFFFF" font-family="'Manrope', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">Senin Markan</text>
+  <!-- Alt Başlık -->
+  <text x="128" y="132" text-anchor="middle" fill="#94A3B8" font-family="'Manrope', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.1em">DİJİTAL ÜRÜN STÜDYOSU</text>
+</svg>

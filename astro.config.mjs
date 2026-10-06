@@ -5,7 +5,10 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://seninmarkan.vercel.app',
+  site: process.env.SITE_URL || 'https://seninmarkan.com',
+  build: {
+    assets: 'assets'
+  },
   integrations: [
     sitemap({
       filter: (page) => !/\/demolar\/.+/.test(page),

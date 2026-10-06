@@ -145,7 +145,7 @@ import { nbspAmp } from '../../lib/text';
                       <span class="h-2 w-2 rounded-full bg-amber-500/80"></span>
                       <span class="h-2 w-2 rounded-full bg-emerald-500/80"></span>
                     </div>
-                    <span class="font-mono text-[10px] text-slate-400">{SITE_CONFIG.domain}{demo.route}</span>
+                    <span class="font-mono text-[10px] text-slate-400">{SITE_CONFIG.domain ? `${SITE_CONFIG.domain}${demo.route}` : demo.route}</span>
                     <span class="text-[9px] text-blue-400 font-bold uppercase tracking-wider">ÖRNEK DEMO</span>
                   </div>
 

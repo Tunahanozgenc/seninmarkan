@@ -1,22 +1,65 @@
 ---
+/**
+ * SENİN MARKAN — MERKEZİ MARKA LOGO BİLEŞENİ (BrandLogo.astro)
+ *
+ * Tek Kaynak:
+ * Sitedeki tüm logo kullanımları (Header, Mobil Çekmece, Komut Paleti, Footer, 404, Demo Kromu, Sihirbaz)
+ * bu bileşenden beslenir.
+ *
+ * Varyantlar:
+ * - 'horizontal' (varsayılan): İkon + Manrope wordmark + stüdyo etiketi
+ * - 'icon': Yalnızca geometrik stüdyo markı
+ * - 'stacked': Dikey hiyerarşi (ikon üstte ortalı, metin altta)
+ * - 'mono': Tek renk (monokrom beyaz)
+ *
+ * Erişilebilirlik:
+ * - İkon SVGs: aria-hidden="true"
+ * - Link: aria-label="Senin Markan - Ana sayfa"
+ */
+
 interface Props {
-  variant?: 'full' | 'icon' | 'wordmark';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: 'horizontal' | 'icon' | 'stacked' | 'mono' | 'full' | 'wordmark';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   class?: string;
   isLink?: boolean;
 }
 
 const {
-  variant = 'full',
+  variant = 'horizontal',
   size = 'md',
   class: className = '',
   isLink = true
 } = Astro.props;
 
+// Normalize legacy variant names
+const activeVariant: 'horizontal' | 'icon' | 'stacked' | 'mono' = 
+  variant === 'full' || variant === 'wordmark' ? 'horizontal' : variant;
+
 const sizeMap = {
-  sm: { icon: 'h-6 w-6', text: 'text-sm', badge: 'text-[9px]' },
-  md: { icon: 'h-8 w-8', text: 'text-base', badge: 'text-[10px]' },
-  lg: { icon: 'h-10 w-10', text: 'text-lg', badge: 'text-xs' }
+  sm: {
+    iconSize: 'h-6 w-6',
+    titleSize: 'text-sm',
+    badgeSize: 'text-[9px]',
+    dotSize: 'h-1.5 w-1.5'
+  },
+  md: {
+    iconSize: 'h-8 w-8',
+    titleSize: 'text-base',
+    badgeSize: 'text-[10px]',
+    dotSize: 'h-1.5 w-1.5'
+  },
+  lg: {
+    iconSize: 'h-10 w-10',
+    titleSize: 'text-lg',
+    badgeSize: 'text-xs',
+    dotSize: 'h-2 w-2'
+  },
+  xl: {
+    iconSize: 'h-14 w-14',
+    titleSize: 'text-2xl',
+    badgeSize: 'text-xs',
+    dotSize: 'h-2.5 w-2.5'
+  }
 };
 
 const cur = sizeMap[size];
@@ -26,99 +69,113 @@ const cur = sizeMap[size];
   <a
     href="/"
     class:list={[
-      'group inline-flex items-center gap-2.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-lg',
+      'group inline-flex items-center gap-2.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-lg select-none',
+      activeVariant === 'stacked' ? 'flex-col text-center' : 'flex-row',
       className
     ]}
-    aria-label={variant === 'icon' ? 'Senin Markan Ana Sayfa' : undefined}
+    aria-label="Senin Markan - Ana sayfa"
   >
-    {variant !== 'wordmark' && (
-      <span class:list={['relative inline-flex items-center justify-center shrink-0 rounded-xl bg-slate-900 border border-white/12 p-1.5 shadow-sm group-hover:border-blue-500/50 transition-colors', cur.icon]}>
-        <svg
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-full w-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="sm-mark-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3b82f6" />
-              <stop offset="100%" stop-color="#1d4ed8" />
-            </linearGradient>
-            <linearGradient id="sm-mark-grad-2" x1="100%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#60a5fa" />
-              <stop offset="100%" stop-color="#2563eb" />
-            </linearGradient>
-          </defs>
-          <!-- Üst Sol Dinamik Kıvrım (S & Mimari İlhamı) -->
-          <path
-            d="M6 9a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H12a3 3 0 0 0-3 3v4a3 3 0 0 1-6 0V15a6 6 0 0 1 3-6Z"
-            fill="url(#sm-mark-grad-1)"
-          />
-          <!-- Alt Sağ Kesişen Kıvrım (M & Dijital Blok İlhamı) -->
-          <path
-            d="M26 23a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h4a3 3 0 0 0 3-3v-4a3 3 0 0 1 6 0v7a6 6 0 0 1-3 6Z"
-            fill="url(#sm-mark-grad-2)"
-          />
-          <!-- Merkez Hassas Birleşim Noktası -->
-          <circle cx="16" cy="16" r="1.75" fill="#ffffff" opacity="0.9" />
-        </svg>
-      </span>
-    )}
+    {/* 1. GEOMETRİK MARKA İKONU */}
+    <span
+      class:list={[
+        'relative inline-flex items-center justify-center shrink-0 rounded-xl bg-[#0D1424] border border-white/12 p-1.5 shadow-sm group-hover:border-blue-500/50 transition-colors',
+        cur.iconSize
+      ]}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 512 512"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="sm-logo-aurora-1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#3B82F6'} />
+            <stop offset="50%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#6366F1'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#8B5CF6'} />
+          </linearGradient>
+          <linearGradient id="sm-logo-aurora-2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#E2E8F0' : '#60A5FA'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#3B82F6'} />
+          </linearGradient>
+          <linearGradient id="sm-logo-aurora-3" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#8B5CF6'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#94A3B8' : '#C084FC'} />
+          </linearGradient>
+        </defs>
+        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#sm-logo-aurora-1)" stroke-width="28" stroke-linejoin="round" />
+        <path d="M256 64V256L396 340" stroke="url(#sm-logo-aurora-2)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M256 256L116 340" stroke="url(#sm-logo-aurora-3)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="256" cy="256" r="34" fill="url(#sm-logo-aurora-1)" />
+      </svg>
+    </span>
 
-    {variant !== 'icon' && (
-      <span class="flex flex-col">
-        <span class:list={['font-bold tracking-tight text-white flex items-center gap-1.5', cur.text]}>
+    {/* 2. TİPOGRAFİ (Wordmark + Stüdyo Etiketi) */}
+    {activeVariant !== 'icon' && (
+      <span class:list={['flex flex-col', activeVariant === 'stacked' ? 'items-center text-center mt-1' : '']}>
+        <span class:list={['font-bold tracking-tight text-white flex items-center gap-1.5 font-display', cur.titleSize]}>
           <span>Senin Markan</span>
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+          <span class:list={['inline-block rounded-full bg-blue-500', cur.dotSize]} aria-hidden="true"></span>
         </span>
-        <span class:list={['text-slate-400 font-medium tracking-wide uppercase', cur.badge]}>
+        <span class:list={['text-slate-400 font-semibold tracking-wider uppercase whitespace-nowrap', cur.badgeSize]}>
           Dijital Ürün Stüdyosu
         </span>
       </span>
     )}
   </a>
 ) : (
-  <div class:list={['inline-flex items-center gap-2.5', className]}>
-    {variant !== 'wordmark' && (
-      <span class:list={['relative inline-flex items-center justify-center shrink-0 rounded-xl bg-slate-900 border border-white/12 p-1.5 shadow-sm', cur.icon]}>
-        <svg
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-full w-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="sm-mark-grad-static-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3b82f6" />
-              <stop offset="100%" stop-color="#1d4ed8" />
-            </linearGradient>
-            <linearGradient id="sm-mark-grad-static-2" x1="100%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#60a5fa" />
-              <stop offset="100%" stop-color="#2563eb" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M6 9a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H12a3 3 0 0 0-3 3v4a3 3 0 0 1-6 0V15a6 6 0 0 1 3-6Z"
-            fill="url(#sm-mark-grad-static-1)"
-          />
-          <path
-            d="M26 23a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h4a3 3 0 0 0 3-3v-4a3 3 0 0 1 6 0v7a6 6 0 0 1-3 6Z"
-            fill="url(#sm-mark-grad-static-2)"
-          />
-          <circle cx="16" cy="16" r="1.75" fill="#ffffff" opacity="0.9" />
-        </svg>
-      </span>
-    )}
+  <div
+    class:list={[
+      'inline-flex items-center gap-2.5 select-none',
+      activeVariant === 'stacked' ? 'flex-col text-center' : 'flex-row',
+      className
+    ]}
+  >
+    <span
+      class:list={[
+        'relative inline-flex items-center justify-center shrink-0 rounded-xl bg-[#0D1424] border border-white/12 p-1.5 shadow-sm',
+        cur.iconSize
+      ]}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 512 512"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="sm-logo-static-1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#3B82F6'} />
+            <stop offset="50%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#6366F1'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#8B5CF6'} />
+          </linearGradient>
+          <linearGradient id="sm-logo-static-2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#E2E8F0' : '#60A5FA'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#3B82F6'} />
+          </linearGradient>
+          <linearGradient id="sm-logo-static-3" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#8B5CF6'} />
+            <stop offset="100%" stop-color={activeVariant === 'mono' ? '#94A3B8' : '#C084FC'} />
+          </linearGradient>
+        </defs>
+        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#sm-logo-static-1)" stroke-width="28" stroke-linejoin="round" />
+        <path d="M256 64V256L396 340" stroke="url(#sm-logo-static-2)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M256 256L116 340" stroke="url(#sm-logo-static-3)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="256" cy="256" r="34" fill="url(#sm-logo-static-1)" />
+      </svg>
+    </span>
 
-    {variant !== 'icon' && (
-      <span class="flex flex-col">
-        <span class:list={['font-bold tracking-tight text-white flex items-center gap-1.5', cur.text]}>
+    {activeVariant !== 'icon' && (
+      <span class:list={['flex flex-col', activeVariant === 'stacked' ? 'items-center text-center mt-1' : '']}>
+        <span class:list={['font-bold tracking-tight text-white flex items-center gap-1.5 font-display', cur.titleSize]}>
           <span>Senin Markan</span>
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+          <span class:list={['inline-block rounded-full bg-blue-500', cur.dotSize]} aria-hidden="true"></span>
         </span>
-        <span class:list={['text-slate-400 font-medium tracking-wide uppercase', cur.badge]}>
+        <span class:list={['text-slate-400 font-semibold tracking-wider uppercase whitespace-nowrap', cur.badgeSize]}>
           Dijital Ürün Stüdyosu
         </span>
       </span>

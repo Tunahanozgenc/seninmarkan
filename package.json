@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-encoding.mjs && node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src && node scripts/check-content-claims.mjs src && node scripts/check-css-classes.mjs --src-only",
+    "brand": "node scripts/build-brand.mjs",
+    "check:brand": "node scripts/check-brand-fresh.mjs",
+    "prebuild": "node scripts/check-encoding.mjs && node scripts/check-brand-fresh.mjs && node scripts/build-palette.mjs && node scripts/check-no-pii.mjs --src && node scripts/check-content-claims.mjs src && node scripts/check-css-classes.mjs --src-only",
     "build": "astro build",
     "postbuild": "node scripts/check-encoding.mjs --dist && node scripts/check-no-pii.mjs --dist && node scripts/check-content-claims.mjs dist && node scripts/check-css-classes.mjs",
     "preview": "astro preview",

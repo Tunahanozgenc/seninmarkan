@@ -1,21 +1,63 @@
 {
+  "id": "com.seninmarkan.pwa",
   "name": "Senin Markan",
   "short_name": "Senin Markan",
-  "description": "İşletmeler İçin Modern Web Deneyimleri ve Dijital Çözümler",
-  "start_url": "/",
+  "description": "İşletmenize özel web sitesi, sipariş ve randevu sistemi.",
+  "lang": "tr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0b0f19",
+  "orientation": "portrait-primary",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "categories": ["business", "productivity", "shopping"],
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "/favicon.ico",
-      "sizes": "48x48",
-      "type": "image/x-icon"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Teklif Al",
+      "short_name": "Teklif",
+      "description": "İhtiyacınıza uygun paket için ön analiz teklifi alın",
+      "url": "/teklif?source=shortcut",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Örnek Demolar",
+      "short_name": "Demolar",
+      "description": "Farklı sektörler için interaktif arayüz demolarını inceleyin",
+      "url": "/demolar?source=shortcut",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "İletişim",
+      "short_name": "İletişim",
+      "description": "Sorularınız ve özel projeler için iletişime geçin",
+      "url": "/iletisim?source=shortcut",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

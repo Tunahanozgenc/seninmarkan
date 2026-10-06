@@ -1,0 +1,22 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="aurora-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="aurora-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="aurora-grad-3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+  </defs>
+  <!-- Modern Geometrik Studio Mark: Dinamik Prizma & Apex Mimarisi (Monogram Değil, Özgün Form) -->
+  <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#aurora-grad-1)" stroke-width="24" stroke-linejoin="round" />
+  <path d="M256 64V256L396 340" stroke="url(#aurora-grad-2)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M256 256L116 340" stroke="url(#aurora-grad-3)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="256" cy="256" r="32" fill="url(#aurora-grad-1)" />
+</svg>

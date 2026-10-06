@@ -1,0 +1,20 @@
+<svg viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hz-aurora" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <!-- İkon Parçası (48x48) -->
+  <g transform="translate(4, 8) scale(0.09375)">
+    <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#hz-aurora)" stroke-width="28" stroke-linejoin="round" />
+    <path d="M256 64V256L396 340" stroke="url(#hz-aurora)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M256 256L116 340" stroke="url(#hz-aurora)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="256" cy="256" r="36" fill="url(#hz-aurora)" />
+  </g>
+  <!-- Tipografi: Manrope Font Hiyerarşisi -->
+  <text x="64" y="36" fill="#FFFFFF" font-family="'Manrope', system-ui, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.03em">Senin Markan</text>
+  <circle cx="204" cy="32" r="3.5" fill="#3B82F6" />
+  <text x="64" y="50" fill="#94A3B8" font-family="'Manrope', system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="0.08em">DİJİTAL ÜRÜN STÜDYOSU</text>
+</svg>

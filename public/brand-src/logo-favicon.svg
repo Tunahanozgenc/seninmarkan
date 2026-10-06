@@ -1,0 +1,16 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-aurora" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <!-- 64x64 Bold Favicon Vector -->
+  <rect width="64" height="64" rx="16" fill="#070B14" />
+  <g transform="translate(8, 8) scale(0.09375)">
+    <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#fav-aurora)" stroke-width="36" stroke-linejoin="round" />
+    <path d="M256 64V256L396 340" stroke="url(#fav-aurora)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M256 256L116 340" stroke="url(#fav-aurora)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="256" cy="256" r="44" fill="url(#fav-aurora)" />
+  </g>
+</svg>
