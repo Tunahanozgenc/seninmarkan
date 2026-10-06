@@ -28,7 +28,7 @@ const PROHIBITED_RULES = [
   { id: 'sifir-veri', pattern: /sıfır\s*veri\s*sızıntısı/i, desc: 'Absolute security claim ("sıfır veri sızıntısı")' },
   { id: 'marka-adlari', pattern: /\b(Hydrafacial|Iyzico|PayTR|Shopier|Stripe|Visa|Mastercard)\b/i, desc: 'Third-party brand name in demo interface' },
   { id: 'unvan-uzm-dr', pattern: /\b(Uzm\.|Dr\.)\b/i, desc: 'Unverified professional title (Uzm., Dr.)' },
-  { id: 'cografi-gida', pattern: /\b(Eski Kars Kaşarı|Kemah (Deri )?Tulum|Trabzon (Yayla )?Tereyağı)\b/i, desc: 'Protected geographic indication name' },
+  { id: 'cografi-gida', pattern: /(Eski\s+Kars\s+Kaşarı|Kemah\s+(Deri\s+)?Tulum|Trabzon\s+(Yayla\s+)?Tereyağı)/iu, desc: 'Protected geographic indication name' },
   { id: 'hardcoded-tarih', pattern: /\b\d{1,2}\s+(Eki|Kas|Ara|Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl)(?![a-zçğıöşüA-ZÇĞİÖŞÜ])/i, desc: 'Hard-coded calendar date in demo' },
   { id: 'cift-kacis', pattern: /&amp;amp;/i, desc: 'Double encoded ampersand' }
 ];
