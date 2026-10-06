@@ -50,6 +50,19 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,follow">
+  <script is:inline>
+    (function() {
+      try {
+        var d = navigator.deviceMemory;
+        var c = navigator.hardwareConcurrency;
+        var conn = navigator.connection;
+        var sd = conn && conn.saveData;
+        if ((d && d <= 4) || (c && c <= 4) || sd) {
+          document.documentElement.classList.add('lite-mode');
+        }
+      } catch(e) {}
+    })();
+  </script>
   <title>{demoTitle}</title>
   <meta name="description" content={demoDesc}>
   

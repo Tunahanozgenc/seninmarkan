@@ -94,14 +94,29 @@ const jsonLdString = JSON.stringify({
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#070B14" />
 
+    <!-- Lite Mod Tespiti (Memory <= 4GB, CPU <= 4 core veya SaveData) -->
+    <script is:inline>
+      (function() {
+        try {
+          var d = navigator.deviceMemory;
+          var c = navigator.hardwareConcurrency;
+          var conn = navigator.connection;
+          var sd = conn && conn.saveData;
+          if ((d && d <= 4) || (c && c <= 4) || sd) {
+            document.documentElement.classList.add('lite-mode');
+          }
+        } catch(e) {}
+      })();
+    </script>
+
     <!-- İkonlar -->
     <link rel="icon" type="image/svg+xml" href={SITE_CONFIG.favicon} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Preload Primary Variable Font -->
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <!-- Preload Primary Heading Variable Font (yalnız Manrope preload) -->
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 
 
 

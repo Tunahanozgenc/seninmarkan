@@ -6,12 +6,22 @@ import Container from '../components/Container.astro';
 import HeroMock from '../components/HeroMock.astro';
 import SectorMarquee from '../components/SectorMarquee.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
+import RequestJourney from '../components/RequestJourney.astro';
 import DemoShowcase from '../components/DemoShowcase.astro';
 import PackagesSummary from '../components/PackagesSummary.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import AboutStudio from '../components/AboutStudio.astro';
 import FinalCta from '../components/FinalCta.astro';
 import SectionRail from '../components/SectionRail.astro';
+
+const SECTOR_CHIPS = [
+  { id: 'berber', name: 'Berber & Kuaför', color: '#E58A4E' },
+  { id: 'guzellik-merkezi', name: 'Güzellik & Estetik', color: '#F472B6' },
+  { id: 'restoran', name: 'Restoran & Kafe', color: '#9DBF4A' },
+  { id: 'kuyumcu', name: 'Kuyumcu & Mücevher', color: '#E9B949' },
+  { id: 'emlak', name: 'Emlak & Portföy', color: '#2DD4BF' },
+  { id: 'yoresel-urunler', name: 'Yöresel & Şarküteri', color: '#E2704A' }
+];
 ---
 
 <Layout
@@ -22,15 +32,15 @@ import SectionRail from '../components/SectionRail.astro';
   <SectionRail />
 
   <main id="main-content" class="flex-1">
-    <!-- SECTION 1: HERO (Açılış Koreografisi & Mesh Gradyan) -->
+    <!-- SECTION 1: HERO (Açılış Koreografisi & Sektör Seçicili Yüzen Arayüz) -->
     <section
       id="hero"
       aria-labelledby="hero-title"
-      class="mesh-drift-container bg-grid-faint relative overflow-hidden border-b border-white/[0.08] py-12 sm:py-16 lg:py-24"
+      class="mesh-drift-container bg-grid-faint relative overflow-hidden border-b border-white/[0.08] py-6 sm:py-16 lg:py-24"
     >
       <Container>
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 relative z-10">
-          <!-- Sol Kolon: Metin Hiyerarşisi ve Aksiyon Butonları -->
+        <div class="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-12 relative z-10">
+          <!-- Sol Kolon: Metin Hiyerarşisi, Aksiyon Butonları ve 6 Sektör Çipi -->
           <div class="flex flex-col items-start lg:col-span-7">
             <!-- Üst Küçük Eyebrow -->
             <div class="hero-anim-eyebrow inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400">
@@ -38,43 +48,88 @@ import SectionRail from '../components/SectionRail.astro';
               ESNAF VE YEREL İŞLETMELER İÇİN
             </div>
 
-            <!-- Ana Başlık (H1 - İlk boyada tam görünür, vurgulu kelimede gradyan kayması) -->
+            <!-- Ana Başlık (H1 - İlk boyada tam görünür, vurgulu kelimede tek italik serif) -->
             <h1
               id="hero-title"
-              class="hero-anim-title mt-4 font-display font-extrabold tracking-tight text-white text-balance"
-              style="font-size: clamp(2.4rem, 5.5vw, 4.25rem); line-height: 1.08; max-width: 19ch;"
+              class="hero-anim-title mt-3 sm:mt-4 font-display font-extrabold tracking-tight text-white text-balance"
+              style="font-size: clamp(2.1rem, 5.5vw, 4.25rem); line-height: 1.06; max-width: 19ch;"
             >
-              İşletmenize özel <span class="text-gradient-accent">web sitesi, sipariş ve randevu</span> sistemi.
+              İşletmenize özel web sitesi, sipariş ve randevu <span class="italic-accent text-gradient-aurora">sistemi</span>.
             </h1>
 
             <!-- Alt Açıklama -->
             <p
-              class="hero-anim-desc mt-5 text-base sm:text-lg leading-relaxed text-slate-300 max-w-[54ch]"
+              class="hero-anim-desc mt-3 sm:mt-5 text-sm sm:text-lg leading-relaxed text-slate-300 max-w-[54ch]"
             >
               Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar işletmenizin ihtiyacına göre tasarlıyor ve kuruyoruz. Sistem sizin olur, aracı platforma bağımlı kalmazsınız.
             </p>
 
-            <!-- Aksiyon Butonları (Primary & Secondary CTA) -->
-            <div class="hero-anim-cta mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <!-- Aksiyon Butonları (Primary Aurora & Secondary) -->
+            <div class="hero-anim-cta mt-4 sm:mt-7 grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:flex-row sm:items-center sm:gap-4">
               <a
                 href="/teklif"
                 data-cta="hero-free-analysis"
-                class="btn-primary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-all cursor-pointer"
+                class="btn-primary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl bg-gradient-to-r from-[#3B63F0] via-[#5B50EB] to-[#8B5CF6] px-3 sm:px-7 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-all cursor-pointer text-center truncate"
               >
-                Ücretsiz Ön Analiz Al
+                Ücretsiz Ön Analiz
               </a>
 
               <a
                 href="/hizmetler"
                 data-cta="hero-view-services"
-                class="btn-secondary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 transition-all cursor-pointer"
+                class="btn-secondary-interaction inline-flex h-11 sm:h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 sm:px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 transition-all cursor-pointer text-center truncate"
               >
                 Neler Yapıyoruz
               </a>
             </div>
 
-            <!-- Tek Satır Bilgilendirme Metni -->
-            <p class="hero-anim-micro mt-5 text-xs sm:text-sm font-medium text-slate-400">
+            <!-- 6 SEKTÖR ÇİPİ (role="tablist"; her çipte sektör rengi noktası; seçili çip sektör renginde halka) -->
+            <div class="hero-anim-chips mt-5 sm:mt-8 w-full">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Örnek Sektörler
+                </span>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">
+                  Önizleme için seçin
+                </span>
+              </div>
+              <div
+                id="hero-sector-tabs"
+                role="tablist"
+                aria-label="Sektör Önizleme Seçici"
+                class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none select-none max-w-full"
+              >
+                {SECTOR_CHIPS.map((sec, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`hero-chip-${sec.id}`}
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    aria-controls="hero-mockup-root"
+                    tabindex={idx === 0 ? "0" : "-1"}
+                    data-sector-index={idx}
+                    data-sector-color={sec.color}
+                    class:list={[
+                      "hero-sector-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer border",
+                      idx === 0
+                        ? "bg-white/10 text-white border-white/20 shadow-sm"
+                        : "bg-white/5 text-slate-400 border-white/8 hover:text-slate-200 hover:bg-white/10"
+                    ]}
+                    style={idx === 0 ? `box-shadow: 0 0 0 1px ${sec.color}, 0 0 12px ${sec.color}33; border-color: ${sec.color};` : ''}
+                  >
+                    <span
+                      class="h-2 w-2 rounded-full shrink-0"
+                      style={`background-color: ${sec.color};`}
+                      aria-hidden="true"
+                    ></span>
+                    <span>{sec.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Tek Satır Bilgilendirme Metni (Masaüstünde görünür) -->
+            <p class="hero-anim-micro mt-3.5 sm:mt-5 text-xs sm:text-sm font-medium text-slate-400 hidden sm:block">
               Vitrin • Katalog • Sipariş • Randevu • Ödeme • Özel Sistem
             </p>
           </div>
@@ -87,29 +142,107 @@ import SectionRail from '../components/SectionRail.astro';
       </Container>
     </section>
 
-    <!-- SEKTÖR İSİM ŞERİDİ (Marquee) -->
+    <!-- SEKTÖR İSİM ŞERİDİ (5.2 Marquee) -->
     <SectorMarquee />
 
-    <!-- SECTION 2: NELER YAPIYORUZ (Bento Izgara Düzeni) -->
+    <!-- SECTION 2: NELER YAPIYORUZ (5.3 Bento Izgara Düzeni) -->
     <ServicesStorytelling />
 
-    <!-- SECTION 3: DEMOLAR (6 Büyük Önizleme Kartı) -->
+    <!-- SECTION 2.5: BİR TALEBİN YOLCULUĞU (5.4 Scrollytelling) -->
+    <RequestJourney />
+
+    <!-- SECTION 3: DEMOLAR (5.5 6 Büyük Önizleme Kartı) -->
     <DemoShowcase />
 
-    <!-- SECTION 4: PAKETLER ÖZETİ (4 Eşit Kart, Önerilen Altın Rozet) -->
+    <!-- SECTION 4: PAKETLER ÖZETİ (5.6 4 Eşit Kart, Önerilen Altın Rozet) -->
     <PackagesSummary />
 
-    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (4 Adım, Scroll İlerleme Çizgisi) -->
+    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (5.7 Dikey Zaman Çizelgesi & İki Kart) -->
     <HowItWorks />
 
-    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (Stüdyo Yaklaşımı) -->
+    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (5.8 Stüdyo Yaklaşımı & Manifesto) -->
     <AboutStudio />
 
-    <!-- SECTION 7: FINAL CTA (Mesh Gradyanlı Bant) -->
+    <!-- SECTION 7: FINAL CTA (5.10 Aurora Mesh Panel) -->
     <FinalCta />
   </main>
 
   <Footer />
+
+  <!-- Hero Sektör Çipleri ve Arayüz Senkronizasyon Scripti -->
+  <script>
+    function setupHeroSectorChips() {
+      const chipContainer = document.getElementById('hero-sector-tabs');
+      if (!chipContainer) return;
+      const chips = chipContainer.querySelectorAll<HTMLButtonElement>('.hero-sector-chip');
+      if (!chips.length) return;
+
+      function activateChip(idx: number, scrollIntoView = true) {
+        chips.forEach((chip, i) => {
+          const isSelected = i === idx;
+          const color = chip.getAttribute('data-sector-color') || '#4F7CFF';
+          chip.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          chip.tabIndex = isSelected ? 0 : -1;
+
+          if (isSelected) {
+            chip.classList.remove('bg-white/5', 'text-slate-400', 'border-white/8');
+            chip.classList.add('bg-white/10', 'text-white');
+            chip.style.borderColor = color;
+            chip.style.boxShadow = `0 0 0 1px ${color}, 0 0 14px ${color}40`;
+            if (scrollIntoView && chipContainer) {
+              const left = chip.offsetLeft - chipContainer.offsetLeft - 16;
+              chipContainer.scrollTo({ left, behavior: 'smooth' });
+            }
+          } else {
+            chip.classList.remove('bg-white/10', 'text-white');
+            chip.classList.add('bg-white/5', 'text-slate-400', 'border-white/8');
+            chip.style.borderColor = '';
+            chip.style.boxShadow = '';
+          }
+        });
+      }
+
+      chips.forEach((chip, idx) => {
+        chip.addEventListener('click', () => {
+          activateChip(idx, false);
+          window.dispatchEvent(new CustomEvent('select-hero-sector', {
+            detail: { index: idx }
+          }));
+        });
+
+        chip.addEventListener('keydown', (e) => {
+          let targetIdx = -1;
+          if (e.key === 'ArrowRight') {
+            targetIdx = (idx + 1) % chips.length;
+          } else if (e.key === 'ArrowLeft') {
+            targetIdx = (idx - 1 + chips.length) % chips.length;
+          } else if (e.key === 'Home') {
+            targetIdx = 0;
+          } else if (e.key === 'End') {
+            targetIdx = chips.length - 1;
+          }
+
+          if (targetIdx !== -1) {
+            e.preventDefault();
+            chips[targetIdx]?.focus();
+            activateChip(targetIdx, true);
+            window.dispatchEvent(new CustomEvent('select-hero-sector', {
+              detail: { index: targetIdx }
+            }));
+          }
+        });
+      });
+
+      window.addEventListener('hero-sector-changed', ((e: CustomEvent) => {
+        if (typeof e.detail?.index === 'number') {
+          activateChip(e.detail.index, true);
+        }
+      }) as EventListener);
+    }
+
+    setupHeroSectorChips();
+    document.addEventListener('astro:page-load', setupHeroSectorChips);
+  </script>
 
   <!-- Eski hash linkleri için /teklif yönlendirmesi -->
   <script is:inline>

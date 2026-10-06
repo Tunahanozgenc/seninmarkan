@@ -1,57 +1,107 @@
 ---
 import Icon from './Icon.astro';
 
-const SLIDES = [
+const SECTORS = [
   {
     id: 'berber',
+    name: 'Berber & Kuaför',
+    color: '#E58A4E',
+    glow: 'rgba(229, 138, 78, 0.28)',
     title: 'Zirve Erkek Kuaförü',
     tag: 'Berber & Kuaför',
     image: '/demos/berber-desktop.webp',
     route: '/demolar/berber',
-  },
-  {
-    id: 'restoran',
-    title: 'Kıyı Bistro & Mutfak',
-    tag: 'Restoran & Kafe',
-    image: '/demos/restoran-desktop.webp',
-    route: '/demolar/restoran',
-  },
-  {
-    id: 'kuyumcu',
-    title: 'Karat Kuyumculuk & Atölye',
-    tag: 'Kuyumcu & Mücevher',
-    image: '/demos/kuyumcu-desktop.webp',
-    route: '/demolar/kuyumcu',
+    requestTitle: 'Müşteri talebi',
+    requestDesc: 'Saç & Sakal Kesimi • Salı 14:30',
+    panelTitle: 'Panel senkronu',
+    panelDesc: '3 Bekleyen Randevu'
   },
   {
     id: 'guzellik-merkezi',
+    name: 'Güzellik & Estetik',
+    color: '#F472B6',
+    glow: 'rgba(244, 114, 182, 0.28)',
     title: 'İnci Güzellik & Spa',
     tag: 'Güzellik & Estetik',
     image: '/demos/guzellik-merkezi-desktop.webp',
     route: '/demolar/guzellik-merkezi',
+    requestTitle: 'Müşteri talebi',
+    requestDesc: 'Cilt Bakımı Seansı • Çarşamba 11:00',
+    panelTitle: 'Panel senkronu',
+    panelDesc: '4 Randevu Onaylandı'
+  },
+  {
+    id: 'restoran',
+    name: 'Restoran & Kafe',
+    color: '#9DBF4A',
+    glow: 'rgba(157, 191, 74, 0.28)',
+    title: 'Kıyı Bistro & Mutfak',
+    tag: 'Restoran & Kafe',
+    image: '/demos/restoran-desktop.webp',
+    route: '/demolar/restoran',
+    requestTitle: 'Müşteri talebi',
+    requestDesc: 'Bahçe Masası (4 Kişi) • Cuma 19:30',
+    panelTitle: 'Panel senkronu',
+    panelDesc: '2 Rezervasyon Hazırlandı'
+  },
+  {
+    id: 'kuyumcu',
+    name: 'Kuyumcu & Mücevher',
+    color: '#E9B949',
+    glow: 'rgba(233, 185, 73, 0.28)',
+    title: 'Karat Kuyumculuk & Atölye',
+    tag: 'Kuyumcu & Mücevher',
+    image: '/demos/kuyumcu-desktop.webp',
+    route: '/demolar/kuyumcu',
+    requestTitle: 'Müşteri talebi',
+    requestDesc: '14 Ayar Baget Yüzük • Bilgi & Fiyat',
+    panelTitle: 'Panel senkronu',
+    panelDesc: '1 Atölye Talebi'
   },
   {
     id: 'emlak',
+    name: 'Emlak & Portföy',
+    color: '#2DD4BF',
+    glow: 'rgba(45, 212, 191, 0.28)',
     title: 'Çınar Gayrimenkul',
     tag: 'Emlak & Portföy',
     image: '/demos/emlak-desktop.webp',
     route: '/demolar/emlak',
+    requestTitle: 'Müşteri talebi',
+    requestDesc: '3+1 Daire Ziyareti • Cumartesi 15:00',
+    panelTitle: 'Panel senkronu',
+    panelDesc: 'Portföy Ziyareti Alındı'
   },
   {
     id: 'yoresel-urunler',
+    name: 'Yöresel & Şarküteri',
+    color: '#E2704A',
+    glow: 'rgba(226, 112, 74, 0.28)',
     title: 'Yöre Sofrası Doğal Ürünler',
     tag: 'Yöresel & Şarküteri',
     image: '/demos/yoresel-urunler-desktop.webp',
     route: '/demolar/yoresel-urunler',
-  },
+    requestTitle: 'Müşteri talebi',
+    requestDesc: '2 kg Karakovan Balı • Sipariş',
+    panelTitle: 'Panel senkronu',
+    panelDesc: 'Yeni Sipariş Hazırlanıyor'
+  }
 ];
 ---
 
-<div id="hero-mockup-root" class="relative mx-auto w-full max-w-[540px] lg:max-w-none hero-anim-mockup">
-  <!-- Tarayıcı Pencere Çerçevesi -->
-  <div class="overflow-hidden rounded-2xl border border-white/12 bg-[#0D1424] shadow-2xl shadow-black/60 ring-1 ring-white/10 card-gradient-border">
-    <!-- Tarayıcı Üst Başlık Çubuğu -->
-    <div class="flex items-center justify-between border-b border-white/10 bg-[#070B14]/90 px-4 py-2.5 gap-2 select-none">
+<div id="hero-mockup-root" class="relative mx-auto w-full max-w-[560px] lg:max-w-none hero-anim-mockup">
+  <!-- (d) Arkadaki Sektör Renginde Radial-Gradient Parıltı (600ms @property geçişi) -->
+  <div
+    id="hero-mock-glow"
+    class="pointer-events-none absolute -inset-8 -z-10 rounded-full opacity-60 blur-3xl transition-all duration-700 ease-out"
+    style="background: radial-gradient(circle at 50% 50%, rgba(229, 138, 78, 0.25) 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- (a) Tarayıcı Pencere Çerçevesi -->
+  <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-[#0D1424] shadow-2xl shadow-black/80 ring-1 ring-white/10 card-gradient-border">
+    <!-- Tarayıcı Üst Başlık Çubuğu (≤92px krom standardı) -->
+    <div class="flex items-center justify-between border-b border-white/10 bg-[#070B14]/95 px-3 py-1.5 sm:px-4 sm:py-2.5 gap-2 select-none">
       <!-- Pencere Butonları -->
       <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
         <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
@@ -64,7 +114,7 @@ const SLIDES = [
         <svg class="h-3 w-3 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
         </svg>
-        <span class="font-mono text-slate-300 text-[11px] truncate">seninmarkan.vercel.app/demolar</span>
+        <span class="font-mono text-slate-300 text-[11px] truncate" id="mock-address-bar">seninmarkan.vercel.app/demolar/berber</span>
       </div>
 
       <!-- Sağ Kontroller: Duraklat/Oynat (WCAG 2.2.2) + Rozet -->
@@ -93,23 +143,27 @@ const SLIDES = [
       </div>
     </div>
 
-    <!-- Dönen Demo Ekran Görüntüsü Vitrini (5sn cross-fade) -->
+    <!-- Dönen Demo Ekran Görüntüsü Vitrini (6sn döngü) -->
     <div
       id="mock-slides-container"
       class="relative aspect-[16/10] w-full bg-[#070B14] overflow-hidden"
       aria-live="off"
     >
-      {SLIDES.map((slide, idx) => (
+      {SECTORS.map((sec, idx) => (
         <div
           class:list={[
             'mock-slide absolute inset-0 transition-opacity duration-700 ease-in-out',
             idx === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
           ]}
           data-slide-index={idx}
+          data-sector-id={sec.id}
+          data-sector-color={sec.color}
+          data-sector-glow={sec.glow}
+          data-sector-route={sec.route}
         >
           <img
-            src={slide.image}
-            alt={`${slide.title} örnek arayüz önizlemesi`}
+            src={sec.image}
+            alt={`${sec.title} örnek arayüz önizlemesi`}
             class="w-full h-full object-cover object-top"
             loading={idx === 0 ? 'eager' : 'lazy'}
             decoding="async"
@@ -118,13 +172,13 @@ const SLIDES = [
           />
 
           <!-- Slide Bilgi Katmanı (Alt Bant) -->
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/80 to-transparent p-4 pt-10 flex items-center justify-between">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/85 to-transparent p-4 pt-10 flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block">{slide.tag}</span>
-              <h3 class="text-xs sm:text-sm font-bold text-white drop-shadow-sm">{slide.title}</h3>
+              <span class="text-[10px] font-bold uppercase tracking-wider block" style={`color: ${sec.color};`}>{sec.tag}</span>
+              <h3 class="text-xs sm:text-sm font-bold text-white drop-shadow-sm">{sec.title}</h3>
             </div>
             <a
-              href={slide.route}
+              href={sec.route}
               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white text-[11px] font-semibold transition-colors shadow-md shrink-0"
             >
               <span>Demoyu Aç</span>
@@ -136,29 +190,115 @@ const SLIDES = [
     </div>
 
     <!-- Alt İlerleme Noktaları & Bilgi Çubuğu -->
-    <div class="flex items-center justify-between border-t border-white/8 bg-[#070B14]/90 px-4 py-2 text-[11px] text-slate-400">
+    <div class="flex items-center justify-between border-t border-white/8 bg-[#070B14]/95 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] text-slate-400">
       <div class="flex items-center gap-1.5" role="tablist" aria-label="Demo Seçimi">
-        {SLIDES.map((slide, idx) => (
+        {SECTORS.map((sec, idx) => (
           <button
             type="button"
             class:list={[
               'mock-dot-btn h-1.5 rounded-full transition-all cursor-pointer',
-              idx === 0 ? 'w-5 bg-blue-400' : 'w-1.5 bg-white/20 hover:bg-white/40'
+              idx === 0 ? 'w-5' : 'w-1.5 bg-white/20 hover:bg-white/40'
             ]}
+            style={idx === 0 ? `background-color: ${sec.color};` : ''}
             data-target-index={idx}
-            aria-label={`${slide.title} slaytına geç`}
+            aria-label={`${sec.title} slaytına geç`}
             aria-selected={idx === 0 ? 'true' : 'false'}
             role="tab"
           ></button>
         ))}
       </div>
 
-      <span class="text-[10px] text-slate-400 font-mono">
+      <span class="text-[10px] text-slate-400 font-sans">
         Gerçek Arayüz Önizlemesi
       </span>
     </div>
   </div>
+
+  <!-- (b) İKİ YÜZEN CAM ARAYÜZ KARTI (HTML/CSS, "ÖRNEK" etiketli) -->
+  <!-- 1. Yüzen Kart: Müşteri Talebi (Sol Üst / Orta Sol) -->
+  <div
+    id="hero-floating-card-1"
+    class="hero-float-card-1 absolute -top-5 -left-4 sm:-left-6 z-20 max-w-[270px] sm:max-w-[290px] rounded-xl border border-white/15 bg-[#0D1528]/95 p-3 backdrop-blur-xl shadow-xl transition-all duration-500 pointer-events-none"
+  >
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <div class="flex items-center gap-1.5">
+        <span id="float-req-dot" class="h-2 w-2 rounded-full" style="background-color: #E58A4E;"></span>
+        <span id="float-req-title" class="text-[10px] font-bold tracking-wider uppercase text-slate-300">Müşteri talebi</span>
+      </div>
+      <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 uppercase">ÖRNEK</span>
+    </div>
+    <p id="float-req-desc" class="text-xs font-semibold text-white truncate">
+      Saç & Sakal Kesimi • Salı 14:30
+    </p>
+  </div>
+
+  <!-- 2. Yüzen Kart: Panel Bekleyen Talepler (Sağ Alt) -->
+  <div
+    id="hero-floating-card-2"
+    class="hero-float-card-2 absolute -bottom-5 -right-3 sm:-right-5 z-20 max-w-[260px] sm:max-w-[280px] rounded-xl border border-white/15 bg-[#0D1528]/95 p-3 backdrop-blur-xl shadow-xl transition-all duration-500 pointer-events-none hidden sm:block"
+  >
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <div class="flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span id="float-panel-title" class="text-[10px] font-bold tracking-wider uppercase text-emerald-400">Panel senkronu</span>
+      </div>
+      <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 uppercase">ÖRNEK</span>
+    </div>
+    <p id="float-panel-desc" class="text-xs font-semibold text-white truncate">
+      3 Bekleyen Randevu
+    </p>
+  </div>
+
+  <!-- (c) İKİ KARTI BAĞLAYAN ANİMASYONLU SVG YOLU ("Bir Talebin Yolu") -->
+  <svg
+    class="pointer-events-none absolute inset-0 z-15 h-full w-full overflow-visible hidden sm:block opacity-60"
+    aria-hidden="true"
+  >
+    <path
+      id="hero-request-path"
+      d="M 60 20 Q 200 120 480 340"
+      fill="none"
+      stroke="rgba(255,255,255,0.25)"
+      stroke-width="1.5"
+      stroke-dasharray="4 4"
+    ></path>
+    <!-- Yol üzerinde hareket eden talep parçacığı -->
+    <circle r="3" fill="#22D3EE">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M 60 20 Q 200 120 480 340" />
+    </circle>
+  </svg>
 </div>
+
+<style>
+  /* Yüzen kartlarda ±6px hafif salınım (lite modda ve reduced-motion'da kapalı) */
+  @keyframes floatGentle1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes floatGentle2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(6px); }
+  }
+
+  .hero-float-card-1 {
+    animation: floatGentle1 6s ease-in-out infinite;
+  }
+  .hero-float-card-2 {
+    animation: floatGentle2 7s ease-in-out infinite 0.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-float-card-1,
+    .hero-float-card-2 {
+      animation: none !important;
+    }
+  }
+
+  :global(.lite-mode) .hero-float-card-1,
+  :global(.lite-mode) .hero-float-card-2 {
+    animation: none !important;
+  }
+</style>
 
 <script>
 (function() {
@@ -170,38 +310,69 @@ const SLIDES = [
   const playPauseBtn = document.getElementById('mock-play-pause-btn');
   const pauseIcon = document.getElementById('mock-pause-icon');
   const playIcon = document.getElementById('mock-play-icon');
+  const addressBar = document.getElementById('mock-address-bar');
+  const glowEl = document.getElementById('hero-mock-glow');
+
+  const reqDot = document.getElementById('float-req-dot');
+  const reqDesc = document.getElementById('float-req-desc');
+  const panelDesc = document.getElementById('float-panel-desc');
 
   if (slides.length <= 1) return;
+
+  const sectorsMeta = [
+    { id: 'berber', color: '#E58A4E', glow: 'rgba(229, 138, 78, 0.28)', route: 'seninmarkan.vercel.app/demolar/berber', req: 'Saç & Sakal Kesimi • Salı 14:30', panel: '3 Bekleyen Randevu' },
+    { id: 'guzellik-merkezi', color: '#F472B6', glow: 'rgba(244, 114, 182, 0.28)', route: 'seninmarkan.vercel.app/demolar/guzellik-merkezi', req: 'Cilt Bakımı Seansı • Çarşamba 11:00', panel: '4 Randevu Onaylandı' },
+    { id: 'restoran', color: '#9DBF4A', glow: 'rgba(157, 191, 74, 0.28)', route: 'seninmarkan.vercel.app/demolar/restoran', req: 'Bahçe Masası (4 Kişi) • Cuma 19:30', panel: '2 Rezervasyon Hazırlandı' },
+    { id: 'kuyumcu', color: '#E9B949', glow: 'rgba(233, 185, 73, 0.28)', route: 'seninmarkan.vercel.app/demolar/kuyumcu', req: '14 Ayar Baget Yüzük • Bilgi & Fiyat', panel: '1 Atölye Talebi' },
+    { id: 'emlak', color: '#2DD4BF', glow: 'rgba(45, 212, 191, 0.28)', route: 'seninmarkan.vercel.app/demolar/emlak', req: '3+1 Daire Ziyareti • Cumartesi 15:00', panel: 'Portföy Ziyareti Alındı' },
+    { id: 'yoresel-urunler', color: '#E2704A', glow: 'rgba(226, 112, 74, 0.28)', route: 'seninmarkan.vercel.app/demolar/yoresel-urunler', req: '2 kg Karakovan Balı • Sipariş', panel: 'Yeni Sipariş Hazırlanıyor' }
+  ];
 
   let currentIndex = 0;
   let isPaused = false;
   let timer: any = null;
-  const INTERVAL_MS = 5000;
+  const INTERVAL_MS = 6000;
 
-  // Reduced motion check
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function goToSlide(idx: number) {
-    slides[currentIndex]?.classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
-    slides[currentIndex]?.classList.add('opacity-0', 'z-0', 'pointer-events-none');
-    dots[currentIndex]?.classList.remove('w-5', 'bg-blue-400');
-    dots[currentIndex]?.classList.add('w-1.5', 'bg-white/20');
-    dots[currentIndex]?.setAttribute('aria-selected', 'false');
-
+  function applySlide(idx: number) {
+    const prev = currentIndex;
     currentIndex = (idx + slides.length) % slides.length;
 
+    slides[prev]?.classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
+    slides[prev]?.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+    dots[prev]?.classList.remove('w-5');
+    dots[prev]?.classList.add('w-1.5', 'bg-white/20');
+    if (dots[prev]) dots[prev].style.backgroundColor = '';
+    dots[prev]?.setAttribute('aria-selected', 'false');
+
+    const meta = sectorsMeta[currentIndex];
     slides[currentIndex]?.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
     slides[currentIndex]?.classList.add('opacity-100', 'z-10', 'pointer-events-auto');
     dots[currentIndex]?.classList.remove('w-1.5', 'bg-white/20');
-    dots[currentIndex]?.classList.add('w-5', 'bg-blue-400');
+    dots[currentIndex]?.classList.add('w-5');
+    if (dots[currentIndex] && meta) dots[currentIndex].style.backgroundColor = meta.color;
     dots[currentIndex]?.setAttribute('aria-selected', 'true');
+
+    if (meta) {
+      if (addressBar) addressBar.textContent = meta.route;
+      if (glowEl) glowEl.style.background = `radial-gradient(circle at 50% 50%, ${meta.glow} 0%, transparent 70%)`;
+      if (reqDot) reqDot.style.backgroundColor = meta.color;
+      if (reqDesc) reqDesc.textContent = meta.req;
+      if (panelDesc) panelDesc.textContent = meta.panel;
+    }
+
+    // Dışarıya aktif sektör indeksini bildir (hero çiplerini senkronize etmek için)
+    window.dispatchEvent(new CustomEvent('hero-sector-changed', {
+      detail: { index: currentIndex, sectorId: meta?.id }
+    }));
   }
 
   function startRotation() {
-    if (prefersReduced || isPaused) return;
+    if (prefersReduced || isPaused || document.documentElement.classList.contains('lite-mode')) return;
     stopRotation();
     timer = setInterval(() => {
-      goToSlide(currentIndex + 1);
+      applySlide(currentIndex + 1);
     }, INTERVAL_MS);
   }
 
@@ -233,12 +404,40 @@ const SLIDES = [
   // Dots click
   dots.forEach((dot, idx) => {
     dot.addEventListener('click', () => {
-      goToSlide(idx);
+      applySlide(idx);
       if (!isPaused) startRotation();
     });
   });
 
-  // Pause when off-screen using IntersectionObserver
+  // Kullanıcı etkileşiminde duraklat (Hover & Focus)
+  root.addEventListener('mouseenter', stopRotation);
+  root.addEventListener('mouseleave', () => {
+    if (!isPaused) startRotation();
+  });
+  root.addEventListener('focusin', stopRotation);
+  root.addEventListener('focusout', () => {
+    if (!isPaused) startRotation();
+  });
+
+  // Dışarıdan sektör çipi seçildiğinde dinle
+  window.addEventListener('select-hero-sector', ((e: CustomEvent) => {
+    if (typeof e.detail?.index === 'number') {
+      applySlide(e.detail.index);
+      // Kullanıcı doğrudan tıkladığında otomatik akışı durdur / resetle
+      if (!isPaused) startRotation();
+    }
+  }) as EventListener);
+
+  // Sayfa görünür olmadığında durdur
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopRotation();
+    } else if (!isPaused) {
+      startRotation();
+    }
+  });
+
+  // IntersectionObserver ile ekran dışındayken durdur
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

@@ -1,46 +1,96 @@
 ---
-import Icon from './Icon.astro';
-
 const SECTORS = [
-  { name: 'Kuyumcu & Mücevher', icon: 'gem' as const },
-  { name: 'Restoran & Kafe', icon: 'utensils' as const },
-  { name: 'Berber & Kuaför', icon: 'scissors' as const },
-  { name: 'Güzellik & Estetik', icon: 'sparkles' as const },
-  { name: 'Emlak & Yatırım', icon: 'building' as const },
-  { name: 'Yöresel & Doğal Ürünler', icon: 'shopping-bag' as const },
-  { name: 'Butik & Perakende', icon: 'package' as const },
-  { name: 'Atölye & Hizmet', icon: 'settings' as const },
+  { name: 'Berber & Kuaför', color: 'var(--c-berber)' },
+  { name: 'Güzellik & Estetik', color: 'var(--c-guzellik)' },
+  { name: 'Restoran & Kafe', color: 'var(--c-restoran)' },
+  { name: 'Kuyumcu & Mücevher', color: 'var(--c-kuyumcu)' },
+  { name: 'Emlak & Portföy', color: 'var(--c-emlak)' },
+  { name: 'Yöresel & Şarküteri', color: 'var(--c-yoresel)' },
+  { name: 'Butik & Mağaza', color: 'var(--cyan)' },
+  { name: 'Hizmet & Atölye', color: 'var(--blue)' },
 ];
 ---
 
-<div class="relative w-full border-y border-white/[0.07] bg-[#070B14]/80 py-4 overflow-hidden backdrop-blur-sm" aria-label="Hizmet Verilen Sektörler">
-  <div class="marquee-container w-full">
+<div
+  class="relative w-full border-y border-white/[0.07] bg-[#070B14]/85 py-3.5 overflow-hidden backdrop-blur-sm select-none"
+  aria-label="Hizmet Verilen Sektörler"
+>
+  <div class="marquee-wrapper w-full">
     <div class="marquee-track flex items-center">
-      <!-- Orijinal Satır -->
-      <div class="flex items-center gap-8 shrink-0">
+      <!-- 1. Tur -->
+      <div class="marquee-content flex items-center gap-8 shrink-0 pr-8">
         {SECTORS.map((s) => (
           <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-              <Icon name={s.icon} class="w-3.5 h-3.5" />
-            </span>
+            <span
+              class="h-2 w-2 rounded-full shrink-0 shadow-sm"
+              style={`background-color: ${s.color}; box-shadow: 0 0 6px ${s.color};`}
+              aria-hidden="true"
+            ></span>
             <span>{s.name}</span>
-            <span class="text-slate-600 ml-5" aria-hidden="true">•</span>
           </div>
         ))}
       </div>
 
-      <!-- Kesintisiz Döngü İçin Kopya -->
-      <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+      <!-- 2. Tur (Kesintisiz döngü) -->
+      <div class="marquee-content flex items-center gap-8 shrink-0 pr-8" aria-hidden="true">
         {SECTORS.map((s) => (
           <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-              <Icon name={s.icon} class="w-3.5 h-3.5" />
-            </span>
+            <span
+              class="h-2 w-2 rounded-full shrink-0 shadow-sm"
+              style={`background-color: ${s.color}; box-shadow: 0 0 6px ${s.color};`}
+              aria-hidden="true"
+            ></span>
             <span>{s.name}</span>
-            <span class="text-slate-600 ml-5">•</span>
           </div>
         ))}
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  .marquee-track {
+    width: max-content;
+    animation: marqueeScroll 36s linear infinite;
+  }
+
+  .marquee-wrapper:hover .marquee-track,
+  .marquee-wrapper:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+    }
+    .marquee-content:last-child {
+      display: none !important;
+    }
+  }
+
+  :global(.lite-mode) .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  :global(.lite-mode) .marquee-content:last-child {
+    display: none !important;
+  }
+</style>

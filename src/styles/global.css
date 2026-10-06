@@ -39,6 +39,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-ext-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Modern CSS @property */
 @property --gradient-angle {
   syntax: '<angle>';
@@ -46,71 +64,119 @@
   inherits: false;
 }
 
+@property --sector-glow {
+  syntax: '<color>';
+  initial-value: rgba(79, 124, 255, 0.25);
+  inherits: true;
+}
+
 /* ==========================================================================
-   SENİN MARKAN - TASARIM SİSTEMİ v2 & MERKEZİ TOKEN ALTYAPISI
+   SENİN MARKAN - TASARIM SİSTEMİ v3 (RENKLİ AMA DİSİPLİNLİ)
    ========================================================================== */
 
 :root {
-  /* FONT SİSTEMİ: Başlık Manrope variable (700/800), Gövde Inter variable */
+  /* FONT SİSTEMİ: Başlık Manrope (700/800), Gövde Inter, VURGU: Instrument Serif Italic */
   --font-display: 'Manrope Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  /* HAFİF ANİMASYON SİSTEMİ (0.22, 1, 0.36, 1) */
+  /* HAREKET SİSTEMİ v3 TOKENLARI */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-150: 150ms;
+  --dur-250: 250ms;
+  --dur-400: 400ms;
+  --dur-700: 700ms;
+  --dur-1200: 1200ms;
   --dur-fast: 200ms;
   --dur-normal: 400ms;
   --dur-slow: 600ms;
 
-  /* RENK TOKENS v2 */
+  /* RENK TOKENS v3 (Ana Yüzeyler) */
   --bg: #070B14;
-  --s1: #0D1424;
-  --s2: #121B30;
-  --s3: #18233D;
+  --bg-2: #0A1020;
+  --s1: #0E1526;
+  --s2: #131C33;
+  --s3: #1A2542;
 
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --border-focus: #4F7CFF;
 
-  --text-primary: #EAF0FA;
-  --text-secondary: #9AA7BD;
-  --text-muted: #64748B;
+  --text: #EEF2FB;
+  --muted: #A3B0C7;
+  --dim: #7C8AA5;
+  --text-primary: #EEF2FB;
+  --text-secondary: #A3B0C7;
+  --text-muted: #7C8AA5;
   --text-inverse: #070B14;
 
-  /* VURGU GRADYANI: Mavi #4F7CFF → Mor #7C5CFF */
+  /* MARKA RENKLERİ v3 */
+  --blue: #4F7CFF;
+  --violet: #8B5CF6;
+  --fuchsia: #D946EF;
+  --cyan: #22D3EE;
+  --aurora: linear-gradient(120deg, #22D3EE 0%, #4F7CFF 35%, #8B5CF6 70%, #D946EF 100%);
+  --btn-primary-bg: linear-gradient(135deg, #3B63F0 0%, #6D4AE8 100%);
+  --btn-primary-hover: linear-gradient(135deg, #4A70FF 0%, #7B57F5 100%);
   --accent-blue: #4F7CFF;
-  --accent-purple: #7C5CFF;
-  --accent-gradient: linear-gradient(135deg, #4F7CFF 0%, #7C5CFF 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #638DFF 0%, #8D70FF 100%);
-  --accent-glow: rgba(79, 124, 255, 0.22);
+  --accent-purple: #8B5CF6;
+  --accent-gradient: linear-gradient(135deg, #4F7CFF 0%, #8B5CF6 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #638DFF 0%, #9D75FF 100%);
+  --accent-glow: rgba(79, 124, 255, 0.25);
 
-  /* ÖNERİLEN VE WHATSAPP ÖZEL RENKLERİ */
-  --badge-gold: #E9B949;
-  --badge-gold-bg: rgba(233, 185, 73, 0.12);
-  --badge-gold-border: rgba(233, 185, 73, 0.3);
+  /* ANLAMSAL RENKLER */
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --err: #F87171;
+  --info: #60A5FA;
 
-  --wa-green: #25D366;
-  --wa-green-bg: rgba(37, 211, 102, 0.12);
-  --wa-green-border: rgba(37, 211, 102, 0.3);
+  /* SEKTÖR RENKLERİ (Renk Dili) */
+  --c-berber: #E58A4E;
+  --c-guzellik: #F472B6;
+  --c-restoran: #9DBF4A;
+  --c-kuyumcu: #E9B949;
+  --c-emlak: #2DD4BF;
+  --c-yoresel: #E2704A;
 
-  /* KÂĞIT BANTI (RİTİM İÇİN) */
-  --paper-bg: #F4F1EA;
+  /* HİZMET KARTI TONLARI */
+  --c-hizmet-web: #4F7CFF;
+  --c-hizmet-katalog: #8B5CF6;
+  --c-hizmet-randevu: #22D3EE;
+  --c-hizmet-kanallar: #D946EF;
+  --c-hizmet-panel: #34D399;
+  --c-hizmet-ozel: #E9B949;
+
+  /* KÂĞIT BANTI (Açık Zemin Ritmi) */
+  --paper: #F6F3EC;
+  --ink: #0B1020;
+  --paper-bg: #F6F3EC;
   --paper-text: #0B1020;
   --paper-border: rgba(11, 16, 32, 0.12);
 
-  /* RADIUS TOKENS (12/20/28) */
+  /* ÖNERİLEN ALTIN ROZET */
+  --badge-gold: #E9B949;
+  --badge-gold-bg: rgba(233, 185, 73, 0.12);
+  --badge-gold-border: rgba(233, 185, 73, 0.35);
+
+  /* RADIUS TOKENS (12/20/28/36) */
   --r-sm: 12px;
   --r-md: 20px;
   --r-lg: 28px;
+  --r-xl: 36px;
   --r-full: 9999px;
 
-  /* 3 GÖLGE SEVİYESİ & KART AYDINLIĞI */
+  /* GÖLGE VE PARILTI TOKENS */
   --shadow-1: 0 4px 20px rgba(0, 0, 0, 0.35);
   --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
   --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.7);
-  --card-lighting: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-glow-blue: 0 0 40px rgba(79, 124, 255, 0.2);
+  --shadow-glow-aurora: 0 0 50px rgba(139, 92, 246, 0.22);
+  --card-lighting: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   /* DÜZEN TOKENS */
   --container-max-width: 78rem;
@@ -139,30 +205,57 @@
 @theme {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 
   --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
   --color-s1: var(--s1);
   --color-s2: var(--s2);
   --color-s3: var(--s3);
 
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
   --color-border-subtle: var(--border-subtle);
   --color-border-default: var(--border-default);
   --color-border-strong: var(--border-strong);
 
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
 
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-fuchsia: var(--fuchsia);
+  --color-cyan: var(--cyan);
+
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-info: var(--info);
+
+  --color-c-berber: var(--c-berber);
+  --color-c-guzellik: var(--c-guzellik);
+  --color-c-restoran: var(--c-restoran);
+  --color-c-kuyumcu: var(--c-kuyumcu);
+  --color-c-emlak: var(--c-emlak);
+  --color-c-yoresel: var(--c-yoresel);
+
   --color-accent-blue: var(--accent-blue);
   --color-accent-purple: var(--accent-purple);
   --color-badge-gold: var(--badge-gold);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-paper-bg: var(--paper-bg);
   --color-paper-text: var(--paper-text);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
   --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
 
   --shadow-1: var(--shadow-1);
   --shadow-2: var(--shadow-2);
@@ -215,7 +308,7 @@ body {
    ========================================================================== */
 h1, .h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 6.2vw, 5rem);
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -225,8 +318,8 @@ h1, .h1 {
 
 h2, .h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
   letter-spacing: -0.025em;
   font-weight: 700;
   text-wrap: balance;
@@ -235,7 +328,7 @@ h2, .h2 {
 
 h3, .h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
   line-height: 1.25;
   letter-spacing: -0.015em;
   font-weight: 700;
@@ -265,9 +358,25 @@ p, .body-text {
   }
 }
 
-/* Vurgulu kelime gradyan kayması */
+/* VURGU: İtalik Serif Accent (Instrument Serif Italic) */
+.italic-accent, .serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  display: inline-block;
+}
+
+/* Vurgulu kelime gradyan kayması (Aurora & Accent) */
 .text-gradient-accent {
   background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-aurora {
+  background: var(--aurora);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -455,6 +564,46 @@ button, input, textarea, select {
   .btn-secondary-interaction:active {
     transform: translateY(0);
   }
+}
+
+/* Dönen Gradyan Kenarlık (@property --gradient-angle, Yalnız Önerilen Kartı ve lite modda statik) */
+@keyframes rotateBorderAngle {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+.border-rotate-recommended {
+  position: relative;
+}
+
+.border-rotate-recommended::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--gradient-angle), #E9B949 0%, #4F7CFF 30%, #8B5CF6 60%, #D946EF 85%, #E9B949 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorderAngle 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-rotate-recommended::before {
+    animation: none !important;
+  }
+}
+
+.lite-mode .border-rotate-recommended::before {
+  animation: none !important;
 }
 
 /* ==========================================================================
@@ -1312,4 +1461,61 @@ html {
   ::view-transition-new(root) {
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   PAGE HERO AURORA TINTS (SAYFA KİMLİKLERİ)
+   ========================================================================== */
+.page-hero-aurora-home {
+  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.16), rgba(79, 124, 255, 0.14) 35%, rgba(139, 92, 246, 0.12) 70%, transparent 85%);
+}
+.page-hero-aurora-services {
+  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.20), rgba(139, 92, 246, 0.14) 60%, transparent 85%);
+}
+.page-hero-aurora-packages {
+  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.20), rgba(217, 70, 239, 0.14) 60%, transparent 85%);
+}
+.page-hero-aurora-demos {
+  background: radial-gradient(circle at 50% -20%, rgba(229, 138, 78, 0.15), rgba(45, 212, 191, 0.15) 40%, rgba(157, 191, 74, 0.12) 70%, transparent 85%);
+}
+.page-hero-aurora-process {
+  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.20), rgba(79, 124, 255, 0.14) 60%, transparent 85%);
+}
+.page-hero-aurora-about {
+  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.20), rgba(217, 70, 239, 0.14) 60%, transparent 85%);
+}
+.page-hero-aurora-contact {
+  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.20), rgba(34, 211, 238, 0.14) 60%, transparent 85%);
+}
+.page-hero-aurora-quote {
+  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.16) 50%, rgba(217, 70, 239, 0.12) 80%, transparent 90%);
+}
+.page-hero-aurora-faq {
+  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.14), rgba(14, 21, 38, 0.4) 70%, transparent 85%);
+}
+
+/* ==========================================================================
+   LİTE MOD & PREFERS-REDUCED-DATA (HAREKET SİSTEMİ v3)
+   ========================================================================== */
+@media (prefers-reduced-data: reduce) {
+  .mesh-drift-container::before,
+  .mesh-drift-container::after,
+  .aurora-mesh,
+  .hero-anim-mockup {
+    animation: none !important;
+  }
+  .spotlight-card::before {
+    display: none !important;
+  }
+}
+
+html.lite-mode .mesh-drift-container::before,
+html.lite-mode .mesh-drift-container::after,
+html.lite-mode .aurora-mesh,
+html.lite-mode .hero-anim-mockup {
+  animation: none !important;
+}
+
+html.lite-mode .spotlight-card::before {
+  display: none !important;
 }
