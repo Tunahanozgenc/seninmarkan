@@ -1,107 +1,278 @@
 ---
+/**
+ * SENİN MARKAN — 3 ADIMLI HERO HİKAYE MAKTI (HeroMock)
+ * 
+ * Sorumluluk:
+ * 1. Müşteri talebinin siteden panele ve onaya giden 3 adımlı net hikayesini anlatır:
+ *    Adım 1: Müşteri sitede hizmet ve saat seçer (~2.4sn)
+ *    Adım 2: Talep işletme yönetim panelinize düşer (~2.4sn)
+ *    Adım 3: Siz tek tıkla onaylar ve takvimi kilitlersiniz (~2.4sn)
+ * 2. 6 sektörle tam senkronize çalışır (sektör değişince metinler ve arka plan güncellenir).
+ * 3. WCAG 2.2.2 uyumlu: Duraklat/Oynat butonu, hover/focus duraklatma, reduced-motion desteği.
+ * 4. Zero Vercel/Astro footprint: Alan adı SITE_CONFIG'den gelir.
+ */
 import Icon from './Icon.astro';
+import { SITE_CONFIG } from '../config/site';
+import { nbspAmp } from '../lib/text';
 
-const SECTORS = [
+export interface SectorStory {
+  id: string;
+  name: string;
+  color: string;
+  glow: string;
+  image: string;
+  route: string;
+  steps: [
+    {
+      stepBadge: string;
+      title: string;
+      item: string;
+      meta: string;
+      extra: string;
+      actionText: string;
+    },
+    {
+      stepBadge: string;
+      title: string;
+      item: string;
+      meta: string;
+      status: string;
+      note: string;
+    },
+    {
+      stepBadge: string;
+      title: string;
+      item: string;
+      meta: string;
+      status: string;
+      note: string;
+    }
+  ];
+}
+
+const SECTOR_STORIES: SectorStory[] = [
   {
     id: 'berber',
     name: 'Berber & Kuaför',
     color: '#E58A4E',
-    glow: 'rgba(229, 138, 78, 0.28)',
-    title: 'Zirve Erkek Kuaförü',
-    tag: 'Berber & Kuaför',
+    glow: 'rgba(229, 138, 78, 0.25)',
     image: '/demos/berber-desktop.webp',
     route: '/demolar/berber',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: 'Saç & Sakal Kesimi • Salı 14:30',
-    panelTitle: 'Panel senkronu',
-    panelDesc: '3 Bekleyen Randevu'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Müşteri sitede hizmet ve saat seçer',
+        item: 'Saç & Sakal Kesimi',
+        meta: 'Salı 14:30',
+        extra: 'Ahmet Usta · 45 dk',
+        actionText: 'Randevu Talebi Gönder'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Talep yönetim panelinize doğrudan düşer',
+        item: 'Yeni Randevu Talebi',
+        meta: 'Salı 14:30 · Saç & Sakal',
+        status: 'Yeni Bildirim',
+        note: 'Panelde sıra no #104 olarak listelendi'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Tek tıkla onaylar, takvimi kilitlersiniz',
+        item: 'Randevu Onaylandı',
+        meta: 'Salı 14:30 kilitlendi',
+        status: 'Onaylandı',
+        note: 'Müşteriye SMS ve onay bilgisi iletildi'
+      }
+    ]
   },
   {
     id: 'guzellik-merkezi',
     name: 'Güzellik & Estetik',
     color: '#F472B6',
-    glow: 'rgba(244, 114, 182, 0.28)',
-    title: 'İnci Güzellik & Spa',
-    tag: 'Güzellik & Estetik',
+    glow: 'rgba(244, 114, 182, 0.25)',
     image: '/demos/guzellik-merkezi-desktop.webp',
     route: '/demolar/guzellik-merkezi',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: 'Cilt Bakımı Seansı • Çarşamba 11:00',
-    panelTitle: 'Panel senkronu',
-    panelDesc: '4 Randevu Onaylandı'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Danışan seans paketini ve saatini seçer',
+        item: 'Cilt Bakımı & Yenileme',
+        meta: 'Çarşamba 11:00',
+        extra: 'Uzman Estetisyen · 60 dk',
+        actionText: 'Seans Talebi Gönder'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Seans kaydı panelinizde listelenir',
+        item: 'Yeni Seans Kaydı',
+        meta: 'Çarşamba 11:00 · Kabin 2',
+        status: 'Yeni Bildirim',
+        note: 'Danışan talep formu panele işlendi'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Kabin ve uzman takvimi onaylanır',
+        item: 'Seans Rezerve Edildi',
+        meta: 'Çarşamba 11:00 onaylandı',
+        status: 'Onaylandı',
+        note: 'Takvim güncellendi, randevu kesinleşti'
+      }
+    ]
   },
   {
     id: 'restoran',
     name: 'Restoran & Kafe',
     color: '#9DBF4A',
-    glow: 'rgba(157, 191, 74, 0.28)',
-    title: 'Kıyı Bistro & Mutfak',
-    tag: 'Restoran & Kafe',
+    glow: 'rgba(157, 191, 74, 0.25)',
     image: '/demos/restoran-desktop.webp',
     route: '/demolar/restoran',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: 'Bahçe Masası (4 Kişi) • Cuma 19:30',
-    panelTitle: 'Panel senkronu',
-    panelDesc: '2 Rezervasyon Hazırlandı'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Misafir salon planından masa ve saat seçer',
+        item: 'Bahçe Masası (Masa 4)',
+        meta: 'Cuma 19:30 · 4 Kişi',
+        extra: 'Akşam Yemeği Rezervasyonu',
+        actionText: 'Masa Rezervasyonu İlet'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Rezervasyon salon panelinize düşer',
+        item: 'Yeni Masa Talebi',
+        meta: 'Cuma 19:30 · Bahçe 4 Kişi',
+        status: 'Yeni Bildirim',
+        note: 'Masa müsaitlik kontrolü yapılıyor'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Masayı rezerve eder, onay verirsiniz',
+        item: 'Masa Rezerve Edildi',
+        meta: 'Masa 4 Cuma 19:30 kilitlendi',
+        status: 'Onaylandı',
+        note: 'Salon planında rezerve olarak işaretlendi'
+      }
+    ]
   },
   {
     id: 'kuyumcu',
     name: 'Kuyumcu & Mücevher',
     color: '#E9B949',
-    glow: 'rgba(233, 185, 73, 0.28)',
-    title: 'Karat Kuyumculuk & Atölye',
-    tag: 'Kuyumcu & Mücevher',
+    glow: 'rgba(233, 185, 73, 0.25)',
     image: '/demos/kuyumcu-desktop.webp',
     route: '/demolar/kuyumcu',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: '14 Ayar Baget Yüzük • Bilgi & Fiyat',
-    panelTitle: 'Panel senkronu',
-    panelDesc: '1 Atölye Talebi'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Müşteri vitrinden ürünü seçer, teklif ister',
+        item: '14 Ayar Baget Yüzük',
+        meta: 'Özel Ölçü: 14 Numara',
+        extra: 'Pırlanta & Altın Atölyesi',
+        actionText: 'VIP Fiyat Teklifi İste'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Ürün bilgisiyle teklif panele düşer',
+        item: 'Yeni Teklif Talebi',
+        meta: 'Ürün Kodu: #KY-402',
+        status: 'Yeni Bildirim',
+        note: 'Gramaj ve ölçü bilgileri listelendi'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Güncel kurla özel teklifi yanıtlarsınız',
+        item: 'Teklif Hazırlandı',
+        meta: 'Müşteriye teklif iletildi',
+        status: 'Onaylandı',
+        note: 'Doğrudan güvenli görüşme hattı açıldı'
+      }
+    ]
   },
   {
     id: 'emlak',
     name: 'Emlak & Portföy',
     color: '#2DD4BF',
-    glow: 'rgba(45, 212, 191, 0.28)',
-    title: 'Çınar Gayrimenkul',
-    tag: 'Emlak & Portföy',
+    glow: 'rgba(45, 212, 191, 0.25)',
     image: '/demos/emlak-desktop.webp',
     route: '/demolar/emlak',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: '3+1 Daire Ziyareti • Cumartesi 15:00',
-    panelTitle: 'Panel senkronu',
-    panelDesc: 'Portföy Ziyareti Alındı'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Alıcı portföyden mülkü seçip randevu ister',
+        item: '3+1 Balkonlu Daire',
+        meta: 'Cumartesi 15:00',
+        extra: 'Merkezi Konum · İlan #EM-108',
+        actionText: 'Yer Gösterme Randevusu Al'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Ziyaret talebi danışman paneline düşer',
+        item: 'Yeni Yer Gösterme Talebi',
+        meta: 'Cumartesi 15:00 · Portföy #108',
+        status: 'Yeni Bildirim',
+        note: 'Danışman takvimine işlendi'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Teyit eder, mülk sahibine bilgi verirsiniz',
+        item: 'Ziyaret Onaylandı',
+        meta: 'Cumartesi 15:00 kilitlendi',
+        status: 'Onaylandı',
+        note: 'Konum ve danışman bilgisi iletildi'
+      }
+    ]
   },
   {
     id: 'yoresel-urunler',
     name: 'Yöresel & Şarküteri',
     color: '#E2704A',
-    glow: 'rgba(226, 112, 74, 0.28)',
-    title: 'Yöre Sofrası Doğal Ürünler',
-    tag: 'Yöresel & Şarküteri',
+    glow: 'rgba(226, 112, 74, 0.25)',
     image: '/demos/yoresel-urunler-desktop.webp',
     route: '/demolar/yoresel-urunler',
-    requestTitle: 'Müşteri talebi',
-    requestDesc: '2 kg Karakovan Balı • Sipariş',
-    panelTitle: 'Panel senkronu',
-    panelDesc: 'Yeni Sipariş Hazırlanıyor'
+    steps: [
+      {
+        stepBadge: '1 · Müşteri Seçimi',
+        title: 'Müşteri doğal ürünleri seçip sipariş iletir',
+        item: 'Doğal Karakovan Balı',
+        meta: '2 Kavanoz (1.7 kg)',
+        extra: 'Soğuk Zincir / Hızlı Teslimat',
+        actionText: 'Sipariş Talebi Gönder'
+      },
+      {
+        stepBadge: '2 · Panele Düşer',
+        title: 'Sipariş detayları doğrudan sipariş listenize düşer',
+        item: 'Yeni Sipariş Kaydı',
+        meta: '2 Kalem Ürün · Sipariş #615',
+        status: 'Yeni Bildirim',
+        note: 'Stok ve teslimat adresi panele geldi'
+      },
+      {
+        stepBadge: '3 · Siz Onaylarsınız',
+        title: 'Paketi hazırlar, teslimata yönlendirirsiniz',
+        item: 'Sipariş Onaylandı',
+        meta: 'Paket hazırlanıyor',
+        status: 'Onaylandı',
+        note: 'Kargo/kurye fişi hazırlandı, sevk edildi'
+      }
+    ]
   }
 ];
+
+const initialSector = SECTOR_STORIES[0];
 ---
 
 <div id="hero-mockup-root" class="relative mx-auto w-full max-w-[560px] lg:max-w-none hero-anim-mockup">
-  <!-- (d) Arkadaki Sektör Renginde Radial-Gradient Parıltı (600ms @property geçişi) -->
+  <!-- Arkadaki Sektör Rengi Aurora Parıltısı -->
   <div
     id="hero-mock-glow"
     class="pointer-events-none absolute -inset-8 -z-10 rounded-full opacity-60 blur-3xl transition-all duration-700 ease-out"
-    style="background: radial-gradient(circle at 50% 50%, rgba(229, 138, 78, 0.25) 0%, transparent 70%);"
+    style={`background: radial-gradient(circle at 50% 50%, ${initialSector.glow} 0%, transparent 70%);`}
     aria-hidden="true"
   ></div>
 
-  <!-- (a) Tarayıcı Pencere Çerçevesi -->
+  <!-- Tarayıcı & Arayüz Çerçevesi -->
   <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-[#0D1424] shadow-2xl shadow-black/80 ring-1 ring-white/10 card-gradient-border">
-    <!-- Tarayıcı Üst Başlık Çubuğu (≤92px krom standardı) -->
-    <div class="flex items-center justify-between border-b border-white/10 bg-[#070B14]/95 px-3 py-1.5 sm:px-4 sm:py-2.5 gap-2 select-none">
+    <!-- Tarayıcı Üst Krom Başlık Çubuğu -->
+    <div class="flex items-center justify-between border-b border-white/10 bg-[#070B14]/95 px-3 py-2 sm:px-4 sm:py-2.5 gap-2 select-none">
       <!-- Pencere Butonları -->
       <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
         <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
@@ -109,12 +280,14 @@ const SECTORS = [
         <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
       </div>
 
-      <!-- Adres Çubuğu -->
+      <!-- Adres Çubuğu (Zero vendor footprint: domain SITE_CONFIG'den) -->
       <div class="flex items-center gap-1.5 rounded-lg border border-white/8 bg-[#0D1424]/90 px-3 py-1 text-[11px] text-slate-400 max-w-[210px] sm:max-w-none truncate">
         <svg class="h-3 w-3 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
         </svg>
-        <span class="font-mono text-slate-300 text-[11px] truncate" id="mock-address-bar">seninmarkan.vercel.app/demolar/berber</span>
+        <span class="font-mono text-slate-300 text-[11px] truncate" id="mock-address-bar">
+          {SITE_CONFIG.domain}{initialSector.route}
+        </span>
       </div>
 
       <!-- Sağ Kontroller: Duraklat/Oynat (WCAG 2.2.2) + Rozet -->
@@ -137,320 +310,403 @@ const SECTORS = [
           </svg>
         </button>
 
-        <span class="inline-flex items-center rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-blue-400">
+        <span class="badge inline-flex items-center rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-blue-400 whitespace-nowrap">
           ÖRNEK ARAYÜZ
         </span>
       </div>
     </div>
 
-    <!-- Dönen Demo Ekran Görüntüsü Vitrini (6sn döngü) -->
-    <div
-      id="mock-slides-container"
-      class="relative aspect-[16/10] w-full bg-[#070B14] overflow-hidden"
-      aria-live="off"
-    >
-      {SECTORS.map((sec, idx) => (
-        <div
-          class:list={[
-            'mock-slide absolute inset-0 transition-opacity duration-700 ease-in-out',
-            idx === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
-          ]}
-          data-slide-index={idx}
-          data-sector-id={sec.id}
-          data-sector-color={sec.color}
-          data-sector-glow={sec.glow}
-          data-sector-route={sec.route}
-        >
-          <img
-            src={sec.image}
-            alt={`${sec.title} örnek arayüz önizlemesi`}
-            class="w-full h-full object-cover object-top"
-            loading={idx === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            width="1440"
-            height="900"
-          />
-
-          <!-- Slide Bilgi Katmanı (Alt Bant) -->
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/85 to-transparent p-4 pt-10 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider block" style={`color: ${sec.color};`}>{sec.tag}</span>
-              <h3 class="text-xs sm:text-sm font-bold text-white drop-shadow-sm">{sec.title}</h3>
-            </div>
-            <a
-              href={sec.route}
-              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white text-[11px] font-semibold transition-colors shadow-md shrink-0"
-            >
-              <span>Demoyu Aç</span>
-              <Icon name="arrow-right" class="w-3 h-3" />
-            </a>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <!-- Alt İlerleme Noktaları & Bilgi Çubuğu -->
-    <div class="flex items-center justify-between border-t border-white/8 bg-[#070B14]/95 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] text-slate-400">
-      <div class="flex items-center gap-1.5" role="tablist" aria-label="Demo Seçimi">
-        {SECTORS.map((sec, idx) => (
+    <!-- 3 ADIMLI HİKAYE GÖSTERGESİ (Tıklanabilir İlerleme Şeridi) -->
+    <div class="border-b border-white/8 bg-[#070B14] px-3 py-2 flex items-center justify-between gap-1 select-none" role="tablist" aria-label="Hikaye Adımları">
+      {[0, 1, 2].map((stepIdx) => {
+        const labels = ['1 · Müşteri Seçer', '2 · Panele Düşer', '3 · Siz Onaylarsınız'];
+        const isFirst = stepIdx === 0;
+        return (
           <button
             type="button"
-            class:list={[
-              'mock-dot-btn h-1.5 rounded-full transition-all cursor-pointer',
-              idx === 0 ? 'w-5' : 'w-1.5 bg-white/20 hover:bg-white/40'
-            ]}
-            style={idx === 0 ? `background-color: ${sec.color};` : ''}
-            data-target-index={idx}
-            aria-label={`${sec.title} slaytına geç`}
-            aria-selected={idx === 0 ? 'true' : 'false'}
             role="tab"
-          ></button>
-        ))}
+            id={`hero-step-tab-${stepIdx}`}
+            data-step-index={stepIdx}
+            aria-selected={isFirst ? "true" : "false"}
+            tabindex={isFirst ? "0" : "-1"}
+            class:list={[
+              "hero-story-tab flex-1 flex flex-col gap-1 p-1.5 rounded-lg text-left transition-all cursor-pointer border",
+              isFirst ? "bg-white/10 border-white/15" : "bg-transparent border-transparent opacity-60 hover:opacity-100"
+            ]}
+          >
+            <div class="flex items-center gap-1.5">
+              <span class="hero-step-dot h-2 w-2 rounded-full shrink-0" style={isFirst ? `background-color: ${initialSector.color};` : 'background-color: #64748B;'} aria-hidden="true"></span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-white truncate whitespace-nowrap">{nbspAmp(labels[stepIdx])}</span>
+            </div>
+            <!-- İlerleme Çubuğu -->
+            <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+              <div
+                class:list={[
+                  "hero-step-bar h-full rounded-full transition-all duration-300",
+                  isFirst ? "w-full" : "w-0"
+                ]}
+                style={isFirst ? `background-color: ${initialSector.color};` : ''}
+              ></div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- HİKAYE AŞAMASI (Story Stage: Arka Plan Önizlemesi + Canlı 3 Adım Kartı) -->
+    <div class="relative aspect-[16/11] sm:aspect-[16/10] w-full bg-[#070B14] overflow-hidden flex items-center justify-center p-3 sm:p-5">
+      <!-- Arka Planda Sakin Demo Vitrin Ekran Görüntüsü -->
+      <img
+        id="hero-mock-bg-img"
+        src={initialSector.image}
+        alt={`${initialSector.name} örnek arayüz görseli`}
+        class="absolute inset-0 w-full h-full object-cover object-top opacity-20 filter blur-[1px] transition-opacity duration-500 pointer-events-none select-none"
+        loading="eager"
+        decoding="async"
+        width="1440"
+        height="900"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/80 to-transparent pointer-events-none"></div>
+
+      <!-- ÖN PLANDAKİ CANLI 3 ADIM ARAYÜZ KARTI -->
+      <div
+        id="hero-story-card"
+        class="relative z-10 w-full max-w-sm rounded-2xl border border-white/15 bg-[#0D1424]/95 backdrop-blur-xl p-4 sm:p-5 shadow-2xl shadow-black transition-all duration-300"
+      >
+        <!-- Adım Başlığı & Rozet -->
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span
+              id="story-badge-dot"
+              class="h-2 w-2 rounded-full"
+              style={`background-color: ${initialSector.color};`}
+            ></span>
+            <span id="story-badge-text" class="badge text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">
+              {nbspAmp(initialSector.steps[0].stepBadge)}
+            </span>
+          </div>
+          <span id="story-status-tag" class="badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-400 whitespace-nowrap">
+            CANLI TALEP
+          </span>
+        </div>
+
+        <!-- Hikaye Açıklaması -->
+        <h3 id="story-headline" class="mt-2.5 text-xs sm:text-sm font-semibold text-white text-balance leading-snug min-h-[2.5rem] flex items-center">
+          {nbspAmp(initialSector.steps[0].title)}
+        </h3>
+
+        <!-- Simüle Edilmiş Arayüz Kart Gövdesi -->
+        <div id="story-body" class="mt-3 rounded-xl border border-white/10 bg-[#070B14]/80 p-3 sm:p-3.5 space-y-2">
+          <!-- 1. Satır: Seçilen Hizmet / Kalem -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="story-icon-wrapper" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white">
+                <Icon name="check" class="w-3.5 h-3.5" />
+              </span>
+              <span id="story-item-text" class="text-xs sm:text-sm font-bold text-white truncate">
+                {nbspAmp(initialSector.steps[0].item)}
+              </span>
+            </div>
+            <span id="story-meta-text" class="text-[11px] font-semibold text-slate-300 shrink-0 tabular-nums">
+              {initialSector.steps[0].meta}
+            </span>
+          </div>
+
+          <!-- 2. Satır: Ek Bilgi / Durum -->
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1.5 border-t border-white/5">
+            <span id="story-extra-text" class="truncate">{initialSector.steps[0].extra}</span>
+            <span id="story-action-pill" class="badge text-[10px] font-medium text-emerald-400 shrink-0">
+              Aktif
+            </span>
+          </div>
+        </div>
+
+        <!-- Alt Durum Butonu / Bilgisi -->
+        <div class="mt-3.5 pt-2 flex items-center justify-between text-xs">
+          <span id="story-footer-note" class="text-[11px] text-slate-400 truncate">
+            Müşterinin cep telefonundan anlık seçim
+          </span>
+          <span id="story-step-counter" class="text-[10px] font-mono text-slate-500 shrink-0">
+            Adım 1/3
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alt Bilgi Çubuğu (Aktif Sektör & Demoya Git) -->
+    <div class="flex items-center justify-between border-t border-white/8 bg-[#070B14]/95 px-3 py-2 sm:px-4 sm:py-2.5 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full" id="mock-footer-dot" style={`background-color: ${initialSector.color};`} aria-hidden="true"></span>
+        <span id="mock-footer-sector" class="font-semibold text-white text-xs">{initialSector.name}</span>
       </div>
 
-      <span class="text-[10px] text-slate-400 font-sans">
-        Gerçek Arayüz Önizlemesi
-      </span>
+      <a
+        id="mock-footer-link"
+        href={initialSector.route}
+        class="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+      >
+        <span>Demoyu Dene</span>
+        <Icon name="arrow-right" class="w-3 h-3" />
+      </a>
     </div>
   </div>
-
-  <!-- (b) İKİ YÜZEN CAM ARAYÜZ KARTI (HTML/CSS, "ÖRNEK" etiketli) -->
-  <!-- 1. Yüzen Kart: Müşteri Talebi (Sol Üst / Orta Sol) -->
-  <div
-    id="hero-floating-card-1"
-    class="hero-float-card-1 absolute -top-5 -left-4 sm:-left-6 z-20 max-w-[270px] sm:max-w-[290px] rounded-xl border border-white/15 bg-[#0D1528]/95 p-3 backdrop-blur-xl shadow-xl transition-all duration-500 pointer-events-none"
-  >
-    <div class="flex items-center justify-between gap-2 mb-1">
-      <div class="flex items-center gap-1.5">
-        <span id="float-req-dot" class="h-2 w-2 rounded-full" style="background-color: #E58A4E;"></span>
-        <span id="float-req-title" class="text-[10px] font-bold tracking-wider uppercase text-slate-300">Müşteri talebi</span>
-      </div>
-      <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 uppercase">ÖRNEK</span>
-    </div>
-    <p id="float-req-desc" class="text-xs font-semibold text-white truncate">
-      Saç & Sakal Kesimi • Salı 14:30
-    </p>
-  </div>
-
-  <!-- 2. Yüzen Kart: Panel Bekleyen Talepler (Sağ Alt) -->
-  <div
-    id="hero-floating-card-2"
-    class="hero-float-card-2 absolute -bottom-5 -right-3 sm:-right-5 z-20 max-w-[260px] sm:max-w-[280px] rounded-xl border border-white/15 bg-[#0D1528]/95 p-3 backdrop-blur-xl shadow-xl transition-all duration-500 pointer-events-none hidden sm:block"
-  >
-    <div class="flex items-center justify-between gap-2 mb-1">
-      <div class="flex items-center gap-1.5">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-        <span id="float-panel-title" class="text-[10px] font-bold tracking-wider uppercase text-emerald-400">Panel senkronu</span>
-      </div>
-      <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 uppercase">ÖRNEK</span>
-    </div>
-    <p id="float-panel-desc" class="text-xs font-semibold text-white truncate">
-      3 Bekleyen Randevu
-    </p>
-  </div>
-
-  <!-- (c) İKİ KARTI BAĞLAYAN ANİMASYONLU SVG YOLU ("Bir Talebin Yolu") -->
-  <svg
-    class="pointer-events-none absolute inset-0 z-15 h-full w-full overflow-visible hidden sm:block opacity-60"
-    aria-hidden="true"
-  >
-    <path
-      id="hero-request-path"
-      d="M 60 20 Q 200 120 480 340"
-      fill="none"
-      stroke="rgba(255,255,255,0.25)"
-      stroke-width="1.5"
-      stroke-dasharray="4 4"
-    ></path>
-    <!-- Yol üzerinde hareket eden talep parçacığı -->
-    <circle r="3" fill="#22D3EE">
-      <animateMotion dur="4s" repeatCount="indefinite" path="M 60 20 Q 200 120 480 340" />
-    </circle>
-  </svg>
 </div>
 
-<style>
-  /* Yüzen kartlarda ±6px hafif salınım (lite modda ve reduced-motion'da kapalı) */
-  @keyframes floatGentle1 {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-  @keyframes floatGentle2 {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(6px); }
-  }
+<script is:inline define:vars={{ stories: SECTOR_STORIES, domain: SITE_CONFIG.domain }}>
+(function () {
+  let currentSectorIndex = 0;
+  let currentStepIndex = 0;
+  let isPlaying = true;
+  let stepTimer = null;
+  const STEP_DURATION = 2400; // Her adım ~2.4 saniye
 
-  .hero-float-card-1 {
-    animation: floatGentle1 6s ease-in-out infinite;
-  }
-  .hero-float-card-2 {
-    animation: floatGentle2 7s ease-in-out infinite 0.5s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-float-card-1,
-    .hero-float-card-2 {
-      animation: none !important;
-    }
-  }
-
-  :global(.lite-mode) .hero-float-card-1,
-  :global(.lite-mode) .hero-float-card-2 {
-    animation: none !important;
-  }
-</style>
-
-<script>
-(function() {
+  // DOM Elemanları
   const root = document.getElementById('hero-mockup-root');
-  if (!root) return;
-
-  const slides = root.querySelectorAll<HTMLElement>('.mock-slide');
-  const dots = root.querySelectorAll<HTMLElement>('.mock-dot-btn');
+  const glow = document.getElementById('hero-mock-glow');
+  const addressBar = document.getElementById('mock-address-bar');
   const playPauseBtn = document.getElementById('mock-play-pause-btn');
   const pauseIcon = document.getElementById('mock-pause-icon');
   const playIcon = document.getElementById('mock-play-icon');
-  const addressBar = document.getElementById('mock-address-bar');
-  const glowEl = document.getElementById('hero-mock-glow');
+  const bgImg = document.getElementById('hero-mock-bg-img');
 
-  const reqDot = document.getElementById('float-req-dot');
-  const reqDesc = document.getElementById('float-req-desc');
-  const panelDesc = document.getElementById('float-panel-desc');
+  const badgeDot = document.getElementById('story-badge-dot');
+  const badgeText = document.getElementById('story-badge-text');
+  const statusTag = document.getElementById('story-status-tag');
+  const headline = document.getElementById('story-headline');
+  const itemText = document.getElementById('story-item-text');
+  const metaText = document.getElementById('story-meta-text');
+  const extraText = document.getElementById('story-extra-text');
+  const actionPill = document.getElementById('story-action-pill');
+  const footerNote = document.getElementById('story-footer-note');
+  const stepCounter = document.getElementById('story-step-counter');
 
-  if (slides.length <= 1) return;
+  const footerDot = document.getElementById('mock-footer-dot');
+  const footerSector = document.getElementById('mock-footer-sector');
+  const footerLink = document.getElementById('mock-footer-link');
 
-  const sectorsMeta = [
-    { id: 'berber', color: '#E58A4E', glow: 'rgba(229, 138, 78, 0.28)', route: 'seninmarkan.vercel.app/demolar/berber', req: 'Saç & Sakal Kesimi • Salı 14:30', panel: '3 Bekleyen Randevu' },
-    { id: 'guzellik-merkezi', color: '#F472B6', glow: 'rgba(244, 114, 182, 0.28)', route: 'seninmarkan.vercel.app/demolar/guzellik-merkezi', req: 'Cilt Bakımı Seansı • Çarşamba 11:00', panel: '4 Randevu Onaylandı' },
-    { id: 'restoran', color: '#9DBF4A', glow: 'rgba(157, 191, 74, 0.28)', route: 'seninmarkan.vercel.app/demolar/restoran', req: 'Bahçe Masası (4 Kişi) • Cuma 19:30', panel: '2 Rezervasyon Hazırlandı' },
-    { id: 'kuyumcu', color: '#E9B949', glow: 'rgba(233, 185, 73, 0.28)', route: 'seninmarkan.vercel.app/demolar/kuyumcu', req: '14 Ayar Baget Yüzük • Bilgi & Fiyat', panel: '1 Atölye Talebi' },
-    { id: 'emlak', color: '#2DD4BF', glow: 'rgba(45, 212, 191, 0.28)', route: 'seninmarkan.vercel.app/demolar/emlak', req: '3+1 Daire Ziyareti • Cumartesi 15:00', panel: 'Portföy Ziyareti Alındı' },
-    { id: 'yoresel-urunler', color: '#E2704A', glow: 'rgba(226, 112, 74, 0.28)', route: 'seninmarkan.vercel.app/demolar/yoresel-urunler', req: '2 kg Karakovan Balı • Sipariş', panel: 'Yeni Sipariş Hazırlanıyor' }
-  ];
+  // Adım Sekmeleri
+  const stepTabs = [0, 1, 2].map(i => document.getElementById('hero-step-tab-' + i));
 
-  let currentIndex = 0;
-  let isPaused = false;
-  let timer: any = null;
-  const INTERVAL_MS = 6000;
-
+  // Reduced motion veya lite mod kontrolü
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isLite = document.documentElement.classList.contains('lite-mode');
 
-  function applySlide(idx: number) {
-    const prev = currentIndex;
-    currentIndex = (idx + slides.length) % slides.length;
+  function renderState() {
+    const sector = stories[currentSectorIndex];
+    if (!sector) return;
+    const step = sector.steps[currentStepIndex];
+    if (!step) return;
 
-    slides[prev]?.classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
-    slides[prev]?.classList.add('opacity-0', 'z-0', 'pointer-events-none');
-    dots[prev]?.classList.remove('w-5');
-    dots[prev]?.classList.add('w-1.5', 'bg-white/20');
-    if (dots[prev]) dots[prev].style.backgroundColor = '';
-    dots[prev]?.setAttribute('aria-selected', 'false');
-
-    const meta = sectorsMeta[currentIndex];
-    slides[currentIndex]?.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
-    slides[currentIndex]?.classList.add('opacity-100', 'z-10', 'pointer-events-auto');
-    dots[currentIndex]?.classList.remove('w-1.5', 'bg-white/20');
-    dots[currentIndex]?.classList.add('w-5');
-    if (dots[currentIndex] && meta) dots[currentIndex].style.backgroundColor = meta.color;
-    dots[currentIndex]?.setAttribute('aria-selected', 'true');
-
-    if (meta) {
-      if (addressBar) addressBar.textContent = meta.route;
-      if (glowEl) glowEl.style.background = `radial-gradient(circle at 50% 50%, ${meta.glow} 0%, transparent 70%)`;
-      if (reqDot) reqDot.style.backgroundColor = meta.color;
-      if (reqDesc) reqDesc.textContent = meta.req;
-      if (panelDesc) panelDesc.textContent = meta.panel;
+    // 1. Arka plan & adres çubuğu
+    if (glow) glow.style.background = 'radial-gradient(circle at 50% 50%, ' + sector.glow + ' 0%, transparent 70%)';
+    if (addressBar) addressBar.textContent = domain + sector.route;
+    if (bgImg && bgImg.getAttribute('src') !== sector.image) {
+      bgImg.setAttribute('src', sector.image);
+      bgImg.setAttribute('alt', sector.name + ' örnek arayüz görseli');
     }
 
-    // Dışarıya aktif sektör indeksini bildir (hero çiplerini senkronize etmek için)
-    window.dispatchEvent(new CustomEvent('hero-sector-changed', {
-      detail: { index: currentIndex, sectorId: meta?.id }
-    }));
-  }
+    // 2. Alt bilgi
+    if (footerDot) footerDot.style.backgroundColor = sector.color;
+    if (footerSector) footerSector.textContent = sector.name;
+    if (footerLink) footerLink.setAttribute('href', sector.route);
 
-  function startRotation() {
-    if (prefersReduced || isPaused || document.documentElement.classList.contains('lite-mode')) return;
-    stopRotation();
-    timer = setInterval(() => {
-      applySlide(currentIndex + 1);
-    }, INTERVAL_MS);
-  }
+    // 3. Adım göstergeleri
+    stepTabs.forEach((tab, idx) => {
+      if (!tab) return;
+      const isSelected = idx === currentStepIndex;
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.tabIndex = isSelected ? 0 : -1;
 
-  function stopRotation() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
+      const dot = tab.querySelector('.hero-step-dot');
+      const bar = tab.querySelector('.hero-step-bar');
 
-  // Play / Pause toggle
-  playPauseBtn?.addEventListener('click', () => {
-    isPaused = !isPaused;
-    if (isPaused) {
-      stopRotation();
-      pauseIcon?.classList.add('hidden');
-      playIcon?.classList.remove('hidden');
-      playPauseBtn.setAttribute('aria-label', 'Otomatik Geçişi Başlat');
-      playPauseBtn.setAttribute('aria-pressed', 'true');
+      if (isSelected) {
+        tab.className = 'hero-story-tab flex-1 flex flex-col gap-1 p-1.5 rounded-lg text-left transition-all cursor-pointer border bg-white/10 border-white/15';
+        if (dot) dot.style.backgroundColor = sector.color;
+        if (bar) {
+          bar.className = 'hero-step-bar h-full rounded-full transition-all duration-300 w-full';
+          bar.style.backgroundColor = sector.color;
+        }
+      } else {
+        tab.className = 'hero-story-tab flex-1 flex flex-col gap-1 p-1.5 rounded-lg text-left transition-all cursor-pointer border bg-transparent border-transparent opacity-60 hover:opacity-100';
+        if (dot) dot.style.backgroundColor = '#64748B';
+        if (bar) {
+          bar.className = 'hero-step-bar h-full rounded-full transition-all duration-300 w-0';
+          bar.style.backgroundColor = '';
+        }
+      }
+    });
+
+    // 4. Kart metinleri
+    if (badgeDot) badgeDot.style.backgroundColor = sector.color;
+    if (badgeText) badgeText.textContent = step.stepBadge;
+    if (headline) headline.textContent = step.title;
+    if (itemText) itemText.textContent = step.item;
+    if (metaText) metaText.textContent = step.meta;
+    if (stepCounter) stepCounter.textContent = 'Adım ' + (currentStepIndex + 1) + '/3';
+
+    // Adıma göre durum etiketi & alt not
+    if (currentStepIndex === 0) {
+      if (statusTag) {
+        statusTag.className = 'badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-400 whitespace-nowrap';
+        statusTag.textContent = 'SEÇİM';
+      }
+      if (extraText) extraText.textContent = step.extra || '';
+      if (actionPill) {
+        actionPill.className = 'badge text-[10px] font-medium text-blue-400 shrink-0';
+        actionPill.textContent = step.actionText || 'Talep İlet';
+      }
+      if (footerNote) footerNote.textContent = 'Müşteri siteden gün ve saatini belirler';
+    } else if (currentStepIndex === 1) {
+      if (statusTag) {
+        statusTag.className = 'badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 whitespace-nowrap';
+        statusTag.textContent = 'YENİ TALEP';
+      }
+      if (extraText) extraText.textContent = step.note || '';
+      if (actionPill) {
+        actionPill.className = 'badge text-[10px] font-medium text-amber-400 shrink-0';
+        actionPill.textContent = step.status || 'Bekliyor';
+      }
+      if (footerNote) footerNote.textContent = 'Yönetim panelinizde düzenli kayıt oluşur';
     } else {
-      startRotation();
-      playIcon?.classList.add('hidden');
-      pauseIcon?.classList.remove('hidden');
-      playPauseBtn.setAttribute('aria-label', 'Otomatik Geçişi Duraklat');
-      playPauseBtn.setAttribute('aria-pressed', 'false');
+      if (statusTag) {
+        statusTag.className = 'badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 whitespace-nowrap';
+        statusTag.textContent = 'ONAYLANDI';
+      }
+      if (extraText) extraText.textContent = step.note || '';
+      if (actionPill) {
+        actionPill.className = 'badge text-[10px] font-medium text-emerald-400 shrink-0';
+        actionPill.textContent = 'Kilitlendi';
+      }
+      if (footerNote) footerNote.textContent = 'Siz onaylayınca takvim otomatik kilitlenir';
     }
-  });
+  }
 
-  // Dots click
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => {
-      applySlide(idx);
-      if (!isPaused) startRotation();
+  function nextStep() {
+    currentStepIndex = (currentStepIndex + 1) % 3;
+    // 3 adım tamamlanınca bir sonraki sektöre geç
+    if (currentStepIndex === 0) {
+      currentSectorIndex = (currentSectorIndex + 1) % stories.length;
+      syncSectorChips();
+      window.dispatchEvent(new CustomEvent('hero-sector-changed', { detail: { index: currentSectorIndex } }));
+    }
+    renderState();
+  }
+
+  function startLoop() {
+    if (prefersReduced || isLite) return;
+    stopLoop();
+    stepTimer = setInterval(nextStep, STEP_DURATION);
+  }
+
+  function stopLoop() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+  }
+
+  function setPlayPause(play) {
+    isPlaying = play;
+    if (playPauseBtn) {
+      playPauseBtn.setAttribute('aria-pressed', isPlaying ? 'false' : 'true');
+      playPauseBtn.setAttribute('aria-label', isPlaying ? 'Otomatik Geçişi Duraklat' : 'Otomatik Geçişi Oynat');
+    }
+    if (pauseIcon && playIcon) {
+      pauseIcon.classList.toggle('hidden', !isPlaying);
+      playIcon.classList.toggle('hidden', isPlaying);
+    }
+    if (isPlaying) {
+      startLoop();
+    } else {
+      stopLoop();
+    }
+  }
+
+  // Sektör çipleriyle senkronizasyon (index.astro'daki #hero-sector-tabs)
+  function syncSectorChips() {
+    const chips = document.querySelectorAll('.hero-sector-chip');
+    chips.forEach((c, idx) => {
+      const active = idx === currentSectorIndex;
+      c.setAttribute('aria-selected', active ? 'true' : 'false');
+      c.tabIndex = active ? 0 : -1;
+      const color = c.dataset.sectorColor || '#3B82F6';
+      if (active) {
+        c.className = 'hero-sector-chip inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer border shrink-0 bg-white/10 text-white border-white/20 shadow-sm';
+        c.style.cssText = 'box-shadow: 0 0 0 1px ' + color + ', 0 0 12px ' + color + '33; border-color: ' + color + '; scroll-snap-align: center;';
+        // Mobilde aktif çipi ortala
+        c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      } else {
+        c.className = 'hero-sector-chip inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer border shrink-0 bg-white/5 text-slate-400 border-white/8 hover:text-slate-200 hover:bg-white/10';
+        c.style.cssText = 'scroll-snap-align: center;';
+      }
+    });
+  }
+
+  // Tıklama olayları
+  if (playPauseBtn) {
+    playPauseBtn.addEventListener('click', function () {
+      setPlayPause(!isPlaying);
+    });
+  }
+
+  stepTabs.forEach((tab, idx) => {
+    if (!tab) return;
+    tab.addEventListener('click', function () {
+      currentStepIndex = idx;
+      renderState();
     });
   });
 
-  // Kullanıcı etkileşiminde duraklat (Hover & Focus)
-  root.addEventListener('mouseenter', stopRotation);
-  root.addEventListener('mouseleave', () => {
-    if (!isPaused) startRotation();
-  });
-  root.addEventListener('focusin', stopRotation);
-  root.addEventListener('focusout', () => {
-    if (!isPaused) startRotation();
-  });
+  // Hover & Focus sırasında duraklat
+  if (root) {
+    root.addEventListener('mouseenter', function () { if (isPlaying) stopLoop(); });
+    root.addEventListener('mouseleave', function () { if (isPlaying) startLoop(); });
+    root.addEventListener('focusin', function () { if (isPlaying) stopLoop(); });
+    root.addEventListener('focusout', function () { if (isPlaying) startLoop(); });
+  }
 
-  // Dışarıdan sektör çipi seçildiğinde dinle
-  window.addEventListener('select-hero-sector', ((e: CustomEvent) => {
-    if (typeof e.detail?.index === 'number') {
-      applySlide(e.detail.index);
-      // Kullanıcı doğrudan tıkladığında otomatik akışı durdur / resetle
-      if (!isPaused) startRotation();
-    }
-  }) as EventListener);
-
-  // Sayfa görünür olmadığında durdur
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopRotation();
-    } else if (!isPaused) {
-      startRotation();
+  // Sekme gizlendiğinde durdur
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      stopLoop();
+    } else if (isPlaying) {
+      startLoop();
     }
   });
 
-  // IntersectionObserver ile ekran dışındayken durdur
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          if (!isPaused) startRotation();
-        } else {
-          stopRotation();
+  // Ekran dışına çıktığında durdur
+  if ('IntersectionObserver' in window && root) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) {
+          stopLoop();
+        } else if (isPlaying) {
+          startLoop();
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.2 });
     observer.observe(root);
+  }
+
+  // Global Sektör Değiştirme Dinleyicisi
+  function onSectorSelect(e) {
+    const idx = e.detail?.index;
+    if (typeof idx === 'number' && idx >= 0 && idx < stories.length) {
+      currentSectorIndex = idx;
+      currentStepIndex = 0;
+      renderState();
+    }
+  }
+  window.addEventListener('hero-set-sector', onSectorSelect);
+  window.addEventListener('select-hero-sector', onSectorSelect);
+
+  // İlk durum
+  renderState();
+  if (!prefersReduced && !isLite) {
+    startLoop();
   } else {
-    startRotation();
+    setPlayPause(false);
   }
 })();
 </script>
