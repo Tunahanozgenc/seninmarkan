@@ -1,0 +1,191 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  defaultChannels?: string[];
+  defaultPayment?: string;
+  teklifUrl: string;
+}
+
+const {
+  defaultChannels = ['form-email'],
+  defaultPayment = 'none',
+  teklifUrl
+} = Astro.props;
+
+const CHANNELS = [
+  { id: 'form-email', title: 'E-posta Bildirimi', desc: 'Talepler doğrudan yetkili e-postanıza düşer' },
+  { id: 'whatsapp',   title: 'WhatsApp Yönlendirmesi', desc: 'Müşteri tek tıkla WhatsApp sohbetinize aktarılır' },
+  { id: 'phone',      title: 'Telefonla İletişim', desc: 'Doğrudan arama veya geri arama talebi oluşturur' },
+  { id: 'panel',      title: 'Yönetim Paneli', desc: 'Tüm sipariş ve randevuları web panelinden yönetin' },
+];
+
+const PAYMENTS = [
+  { id: 'none',      title: 'Ödeme Almayacağım', desc: 'Yalnızca talep/rezervasyon toplanır, ödeme yerinde yapılır' },
+  { id: 'doorstep',  title: 'Kapıda Ödeme', desc: 'Teslimat anında nakit veya kart ile tahsilat' },
+  { id: 'transfer',  title: 'Havale / EFT', desc: 'Banka IBAN bilgileri ile manuel teyitli ödeme' },
+  { id: 'deposit',   title: 'Ön Kapora Tahsilatı', desc: 'Randevu kesinleştirmek için küçük güvence bedeli' },
+  { id: 'online',    title: 'Online Ödeme Entegrasyonu', desc: 'Ödeme sağlayıcının güvenli sayfasına yönlendirme (örnek ekran)' },
+];
+---
+
+<div
+  id="customize-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cust-title"
+  class="hidden fixed inset-0 z-[90] flex items-end sm:items-center sm:justify-end bg-black/60 backdrop-blur-sm"
+>
+  <div
+    id="customize-drawer-content"
+    class="w-full sm:max-w-md h-[90dvh] sm:h-full bg-slate-900 border-t sm:border-t-0 sm:border-l border-white/12 rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl transition-transform duration-300"
+  >
+    <!-- Grab Handle: Mobilde 36x4px yuvarlatılmış tutma çubuğu -->
+    <div class="w-full pt-3 pb-1 flex justify-center sm:hidden shrink-0 cursor-grab">
+      <div class="w-9 h-1 rounded-full bg-white/20"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-white/8 shrink-0">
+      <div>
+        <h2 id="cust-title" class="text-base font-bold text-white flex items-center gap-2">
+          <Icon name="settings" size={18} class="text-amber-400" />
+          Demoyu Şekillendir
+        </h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Seçenekleri değiştirerek işletmenize uyarlayın</p>
+      </div>
+      <button
+        id="cust-close"
+        type="button"
+        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        aria-label="Kapat"
+      >
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+
+    <div class="overflow-y-auto flex-1 p-6 space-y-6 custom-scroll">
+      <!-- 1. Talep Kanalı -->
+      <div class="space-y-3">
+        <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+          İletişim & Talep Kanalı
+        </label>
+        <div class="space-y-2">
+          {CHANNELS.map(ch => (
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
+              <input
+                type="radio"
+                name="demo-channel"
+                value={ch.id}
+                checked={defaultChannels.includes(ch.id)}
+                class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
+              />
+              <div>
+                <span class="block text-xs font-semibold text-white">{ch.title}</span>
+                <span class="block text-[11px] text-slate-400 mt-0.5">{ch.desc}</span>
+              </div>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- 2. Ödeme Yöntemi -->
+      <div class="space-y-3">
+        <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+          Ödeme Modeli
+        </label>
+        <div class="space-y-2">
+          {PAYMENTS.map(pm => (
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
+              <input
+                type="radio"
+                name="demo-payment"
+                value={pm.id}
+                checked={pm.id === defaultPayment}
+                class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
+              />
+              <div>
+                <span class="block text-xs font-semibold text-white">{pm.title}</span>
+                <span class="block text-[11px] text-slate-400 mt-0.5">{pm.desc}</span>
+              </div>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- 3. Tasarım Paleti & Vurgu Rengi -->
+      <div class="space-y-3">
+        <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+          Tasarım Paleti (Vurgu Rengi)
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            data-theme-choice="amber"
+            class="demo-theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-amber-400/50 text-xs text-white cursor-pointer transition-all"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span>Amber Altın</span>
+          </button>
+          <button
+            type="button"
+            data-theme-choice="emerald"
+            class="demo-theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-emerald-400/50 text-xs text-white cursor-pointer transition-all"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span>Zümrüt Yeşil</span>
+          </button>
+          <button
+            type="button"
+            data-theme-choice="sky"
+            class="demo-theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-sky-400/50 text-xs text-white cursor-pointer transition-all"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-sky-400 shrink-0"></span>
+            <span>Safir Mavi</span>
+          </button>
+          <button
+            type="button"
+            data-theme-choice="rose"
+            class="demo-theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-rose-400/50 text-xs text-white cursor-pointer transition-all"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-rose-400 shrink-0"></span>
+            <span>Yakut Gül</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Panel Görünürlüğü -->
+      <div class="p-4 rounded-2xl border border-white/8 bg-white/[0.02] flex items-center justify-between">
+        <div>
+          <span class="block text-xs font-semibold text-white">Yönetim Paneli Sekmesi</span>
+          <span class="block text-[11px] text-slate-400 mt-0.5">Alt araç çubuğundaki panel görünümünü aç/kapat</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="cust-panel-visible" checked class="sr-only peer">
+          <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+        </label>
+      </div>
+
+      <!-- 5. Mobil / PWA Bilgilendirmesi -->
+      <div class="rounded-2xl border border-white/8 bg-black/40 p-4 text-[11px] text-slate-400 leading-relaxed space-y-2">
+        <p class="font-semibold text-slate-300">Mobil Deneyim</p>
+        <p>
+          Bu demo tam uyumlu <strong>Responsive Web</strong> deneyimidir. İsteğe bağlı olarak ana ekrana eklenebilir <strong>PWA</strong> olarak da yapılandırılabilir.
+        </p>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 border-t border-white/8 shrink-0 bg-slate-950/60">
+      <a
+        id="cust-teklif-link"
+        href={teklifUrl}
+        class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-lg"
+      >
+        <span>Bu Seçimlerle Teklif İste</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+
+  </div>
+</div>

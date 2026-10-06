@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import BrandLogo from '../components/BrandLogo.astro';
+import DemoBottomToolbar from '../components/demo/DemoBottomToolbar.astro';
+import DemoSectorsSheet from '../components/demo/DemoSectorsSheet.astro';
+import DemoCustomizeDrawer from '../components/demo/DemoCustomizeDrawer.astro';
 import { SITE_URL } from '../config/site';
 
 interface Props {
@@ -9,7 +12,7 @@ interface Props {
   demoTitle: string;
   demoDesc: string;
   sectorName: string;
-  themeColor?: string; // primary accent color class base (e.g. 'amber', 'rose', 'emerald', 'sky', 'yellow', 'lime')
+  themeColor?: string; // primary accent color class base
   features?: {
     standard: string[];
     optional: string[];
@@ -43,7 +46,7 @@ const optionalFeatures = Array.isArray(features)
   : (features?.optional || ['WhatsApp bildirim yönlendirmesi', 'Ön ödeme / kapora entegrasyonu', 'Gelişmiş yönetim paneli']);
 
 const ogImg = `/og/demo-${demoId}.png`;
-const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&payment=${defaultPayment}`;
+const teklifUrl = `/teklif?sektor=${demoId}&demo=${demoId}&channels=${defaultChannels.join(',')}&payment=${defaultPayment}`;
 ---
 
 <!doctype html>
@@ -89,6 +92,18 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     }
     .hidden { display: none !important; }
     
+    /* Mobil form alanları: iOS otomatik yakınlaştırma (zoom) engelleme */
+    @media (max-width: 639.98px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+      body {
+        padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -137,7 +152,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!-- 1. KROM DİYETİ: TEK İNCE ÜST ŞERİT (36px)                       -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div class="h-9 w-full bg-black/60 border-b border-white/8 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between text-[11px] select-none shrink-0 z-40 sticky top-0">
+  <div id="demo-top-strip" class="h-9 w-full bg-black/60 border-b border-white/8 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between text-[11px] select-none shrink-0 z-40 sticky top-0">
     <div class="flex items-center gap-2 text-slate-400 font-medium truncate">
       <span class="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold tracking-wider text-[10px] uppercase shrink-0">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
@@ -145,19 +160,46 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       </span>
       <span class="hidden md:inline text-slate-500">·</span>
       <span class="hidden md:inline text-slate-400">kurgusal işletme</span>
-      <span class="hidden md:inline text-slate-500">·</span>
-      <span class="hidden sm:inline text-slate-400 truncate">veriler örnektir</span>
+    </div>
+
+    <!-- Segment Control: Müşteri vs Panel (Mobilde ve Masaüstünde her an erişilebilir) -->
+    <div role="tablist" class="flex items-center bg-black/50 rounded-full p-0.5 border border-white/10 shrink-0 mx-2">
+      <button
+        type="button"
+        role="tab"
+        id="tab-customer"
+        aria-selected="true"
+        class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white bg-white/20 border border-white/10 transition-all cursor-pointer whitespace-nowrap"
+      >
+        <Icon name="user" size={11} />
+        <span>Müşteri</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        id="tab-panel"
+        aria-selected="false"
+        class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap"
+      >
+        <Icon name="layout" size={11} />
+        <span>Panel</span>
+        <span id="panel-new-badge" class="hidden absolute -top-0.5 -right-0.5 flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+      </button>
     </div>
     
-    <div class="flex items-center gap-3 sm:gap-4 text-xs font-semibold shrink-0">
+    <div class="flex items-center gap-2 sm:gap-4 text-xs font-semibold shrink-0">
       <a href="/demolar" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap">
         <Icon name="arrow-left" size={13} />
-        <span>Tüm demolar</span>
+        <span class="hidden sm:inline">Tüm demolar</span>
       </a>
-      <span class="text-white/20">|</span>
+      <span class="text-white/20 hidden sm:inline">|</span>
       <a href="/" class="text-slate-400 hover:text-white transition-colors whitespace-nowrap flex items-center gap-1.5" aria-label="Senin Markan - Ana sayfa">
         <BrandLogo variant="icon" size="sm" isLink={false} />
-        <span>Ana site</span>
+        <span class="hidden sm:inline">Ana site</span>
       </a>
     </div>
   </div>
@@ -228,89 +270,31 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   </main>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 3. YÜZEN KOMPAKT DEMO ARAÇ ÇUBUĞU (FLOATING TOOLBAR PILL)        -->
+  <!-- 3. DEMO ARAÇ ÇUBUKLARI (56px Mobil Toolbar & Masaüstü Pill)     -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <aside
-    id="demo-floating-toolbar"
-    aria-label="Demo Kontrol Araç Çubuğu"
-    class={`fixed z-50 transition-all duration-300 ${
-      hasStickyBar
-        ? 'bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-6'
-        : 'bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-6'
-    }`}
-  >
-    <div class="flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-900/95 border border-white/15 backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-      
-      <!-- Segment Control: Müşteri vs Panel -->
-      <div role="tablist" class="flex items-center bg-black/40 rounded-full p-0.5 border border-white/8">
-        <button
-          type="button"
-          role="tab"
-          id="tab-customer"
-          aria-selected="true"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
-        >
-          <Icon name="user" size={13} />
-          <span>Müşteri</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="tab-panel"
-          aria-selected="false"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0"
-        >
-          <Icon name="layout" size={13} />
-          <span>Panel</span>
-          <span id="panel-new-badge" class="hidden absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-        </button>
-      </div>
-
-      <div class="w-px h-5 bg-white/12 mx-0.5"></div>
-
-      <!-- Şekillendir Butonu -->
-      <button
-        type="button"
-        id="btn-customize"
-        aria-label="Demoyu Şekillendir"
-        aria-expanded="false"
-        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-        title="Seçenekleri Değiştir"
-      >
-        <Icon name="settings" size={15} />
-      </button>
-
-      <!-- Sıfırla Butonu -->
-      <button
-        type="button"
-        id="btn-reset"
-        aria-label="Demoyu Sıfırla"
-        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-        title="Verileri Sıfırla"
-      >
-        <Icon name="refresh-cw" size={14} />
-      </button>
-
-      <!-- Rehber Butonu (?) -->
-      <button
-        type="button"
-        id="btn-coachmark"
-        aria-label="Demo Rehberi"
-        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors cursor-pointer font-bold text-xs"
-        title="Nasıl Kullanılır?"
-      >
-        <Icon name="help-circle" size={15} />
-      </button>
-
-    </div>
-  </aside>
+  <DemoBottomToolbar
+    demoId={demoId}
+    sectorName={sectorName}
+    teklifUrl={teklifUrl}
+    hasStickyBar={hasStickyBar}
+  />
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 4. COACHMARKS (HAFİF 3 ADIMLI İPUCU BALONLARI)                 -->
+  <!-- 4. MOBİL SEKTÖR DEĞİŞTİRİCİ ALT SAYFASI (BOTTOM SHEET)          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <DemoSectorsSheet currentDemoId={demoId} />
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 5. "DEMOYU ŞEKİLLENDİR" ÇEKMECESİ                              -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <DemoCustomizeDrawer
+    defaultChannels={defaultChannels}
+    defaultPayment={defaultPayment}
+    teklifUrl={teklifUrl}
+  />
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 6. COACHMARKS (HAFİF 3 ADIMLI İPUCU BALONLARI)                 -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <div
     id="demo-coachmarks"
@@ -324,7 +308,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold text-[10px] uppercase tracking-wider">
           İpuçları (<span id="cm-step-num">1</span>/3)
         </span>
-        <button id="cm-close" class="text-slate-400 hover:text-white transition-colors cursor-pointer p-1">
+        <button id="cm-close" type="button" class="text-slate-400 hover:text-white transition-colors cursor-pointer p-1" aria-label="Kapat">
           <Icon name="x" size={16} />
         </button>
       </div>
@@ -336,7 +320,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
           1. Müşteri Gözüyle Deneyin
         </h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Randevu, masa veya sepet adımlarını canlı bir müşteri gibi tamamlayın. Tüm veriler yalnızca tarayıcı sekmenizde anlık olarak işlenir; gerçek bilgi girmenize gerek yoktur.
+          Randevu, masa veya sepet adımlarını canlı bir müşteri gibi tamamlayın. Tüm veriler yalnızca sekmenizde anlık olarak işlenir; gerçek bilgi girmenize gerek yoktur.
         </p>
       </div>
 
@@ -346,7 +330,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
           2. İşletme Paneline Geçin
         </h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Alt araç çubuğundaki <strong>"Panel"</strong> sekmesine tıklayarak müşteri aksiyonlarının arka planda sipariş/randevu tablosuna nasıl yansıdığını ve sayaçları güncellediğini izleyin.
+          Alt araç çubuğundaki <strong>"Panel"</strong> sekmesine tıklayarak müşteri aksiyonlarının arka planda sipariş/randevu tablosuna nasıl yansıdığını izleyin.
         </p>
       </div>
 
@@ -356,7 +340,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
           3. Seçenekleri Özelleştirin
         </h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Dişli ikonuna tıklayarak iletişim kanallarını ve ödeme modellerini kolayca değiştirin. Beğendiğiniz konfigürasyonla tek tıkla işletmeniz için teklif isteyin.
+          "Şekillendir" butonu ile iletişim kanallarını ve renk paletini değiştirin. Beğendiğiniz konfigürasyonla tek tıkla işletmeniz için teklif isteyin.
         </p>
       </div>
 
@@ -373,132 +357,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 5. "DEMOYU ŞEKİLLENDİR" ÇEKMECESİ                              -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div
-    id="customize-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cust-title"
-    class="hidden fixed inset-0 z-[90] flex items-end sm:items-center sm:justify-end bg-black/60 backdrop-blur-sm"
-  >
-    <div class="w-full sm:max-w-md h-[85vh] sm:h-full bg-slate-900 border-t sm:border-t-0 sm:border-l border-white/12 rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl animate-in slide-in-from-bottom sm:slide-in-from-right duration-300">
-      
-      <div class="flex items-center justify-between px-6 py-5 border-b border-white/8 shrink-0">
-        <div>
-          <h2 id="cust-title" class="text-base font-bold text-white flex items-center gap-2">
-            <Icon name="settings" size={18} class="text-amber-400" />
-            Demoyu Şekillendir
-          </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Seçenekleri değiştirerek işletmenize uyarlayın</p>
-        </div>
-        <button id="cust-close" class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Kapat">
-          <Icon name="x" size={18} />
-        </button>
-      </div>
-
-      <div class="overflow-y-auto flex-1 p-6 space-y-6 custom-scroll">
-        <!-- Talep Kanalı -->
-        <div class="space-y-3">
-          <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
-            İletişim & Talep Kanalı
-          </label>
-          <div class="space-y-2">
-            {[
-              { id: 'form-email', title: 'E-posta Bildirimi', desc: 'Talepler doğrudan yetkili e-postanıza düşer' },
-              { id: 'whatsapp',   title: 'WhatsApp Yönlendirmesi', desc: 'Müşteri tek tıkla WhatsApp sohbetinize aktarılır' },
-              { id: 'phone',      title: 'Telefonla İletişim', desc: 'Doğrudan arama veya geri arama talebi oluşturur' },
-              { id: 'panel',      title: 'Yönetim Paneli', desc: 'Tüm sipariş ve randevuları web panelinden yönetin' },
-            ].map(ch => (
-              <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
-                <input
-                  type="radio"
-                  name="demo-channel"
-                  value={ch.id}
-                  checked={defaultChannels.includes(ch.id)}
-                  class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
-                />
-                <div>
-                  <span class="block text-xs font-semibold text-white">{ch.title}</span>
-                  <span class="block text-[11px] text-slate-400 mt-0.5">{ch.desc}</span>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <!-- Ödeme Yöntemi -->
-        <div class="space-y-3">
-          <label class="text-xs font-bold text-slate-200 uppercase tracking-wider block">
-            Ödeme Modeli
-          </label>
-          <div class="space-y-2">
-            {[
-              { id: 'none',      title: 'Ödeme Almayacağım', desc: 'Yalnızca talep/rezervasyon toplanır, ödeme yerinde yapılır' },
-              { id: 'doorstep',  title: 'Kapıda Ödeme', desc: 'Teslimat anında nakit veya kart ile tahsilat' },
-              { id: 'transfer',  title: 'Havale / EFT', desc: 'Banka IBAN bilgileri ile manuel teyitli ödeme' },
-              { id: 'deposit',   title: 'Ön Kapora Tahsilatı', desc: 'Randevu kesinleştirmek için küçük güvence bedeli' },
-              { id: 'online',    title: 'Online Ödeme Entegrasyonu', desc: 'Ödeme sağlayıcının güvenli sayfasına yönlendirme (örnek ekran)' },
-            ].map(pm => (
-              <label class="flex items-start gap-3 p-3 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15 transition-all cursor-pointer">
-                <input
-                  type="radio"
-                  name="demo-payment"
-                  value={pm.id}
-                  checked={pm.id === defaultPayment}
-                  class="mt-0.5 h-4 w-4 accent-amber-500 cursor-pointer"
-                />
-                <div>
-                  <span class="block text-xs font-semibold text-white">{pm.title}</span>
-                  <span class="block text-[11px] text-slate-400 mt-0.5">{pm.desc}</span>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <!-- Panel Görünürlüğü -->
-        <div class="p-4 rounded-2xl border border-white/8 bg-white/[0.02] flex items-center justify-between">
-          <div>
-            <span class="block text-xs font-semibold text-white">Yönetim Paneli Sekmesi</span>
-            <span class="block text-[11px] text-slate-400 mt-0.5">Alt araç çubuğundaki panel görünümünü aç/kapat</span>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="cust-panel-visible" checked class="sr-only peer">
-            <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
-          </label>
-        </div>
-
-        <!-- Mobil / PWA Bilgilendirmesi -->
-        <div class="rounded-2xl border border-white/8 bg-black/40 p-4 text-[11px] text-slate-400 leading-relaxed space-y-2">
-          <p class="font-semibold text-slate-300">Mobil Uygulama Seçenekleri</p>
-          <p>
-            Bu demo tam uyumlu <strong>Responsive Web</strong> deneyimidir. İsteğe bağlı olarak <strong>PWA (Progressive Web App)</strong> veya mağaza onaylı <strong>Flutter Native</strong> mobil uygulama olarak da geliştirilebilir.
-          </p>
-          <a href="/hizmetler#mobil" class="inline-flex items-center gap-1 text-amber-400 hover:underline font-semibold mt-1">
-            <span>Mobil seçeneklerini inceleyin</span>
-            <Icon name="arrow-right" size={12} />
-          </a>
-        </div>
-      </div>
-
-      <!-- Drawer Footer -->
-      <div class="p-6 border-t border-white/8 shrink-0 bg-slate-950/60">
-        <a
-          id="cust-teklif-link"
-          href={teklifUrl}
-          class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-lg"
-        >
-          <span>Bu Seçimlerle Teklif İste</span>
-          <Icon name="arrow-right" size={14} />
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 6. İLETİŞİM / DEMO AKSİYON MODALI                               -->
+  <!-- 7. İLETİŞİM / DEMO AKSİYON MODALI                               -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <div
     id="demo-modal-backdrop"
@@ -520,7 +379,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       </h2>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Gerçek projenizde bu buton doğrudan işletmenizin belirleyeceği iletişim kanalına (kurumsal form, e-posta, WhatsApp veya telefon arayüzü) bağlanacaktır.
+        Gerçek projenizde bu buton doğrudan işletmenizin belirleyeceği iletişim kanalına (kurumsal form, e-posta veya WhatsApp) bağlanacaktır.
       </p>
 
       <div class="flex flex-col gap-2 pt-2">
@@ -542,7 +401,7 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- 7. DEMO JS MOTORU (Bellek İçi Durum, 0 Ağ İsteği, 0 Storage)     -->
+  <!-- 8. DEMO JS MOTORU (Bellek İçi Durum, 0 Ağ İsteği, 0 Storage)     -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <script define:vars={{ demoId, defaultChannels, defaultPayment, teklifUrl }}>
   (function() {
@@ -569,25 +428,50 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     store.set('panelVisible', true);
 
     // ── DOM REFERANSLARI ──
-    var tabCustomer  = document.getElementById('tab-customer');
-    var tabPanel     = document.getElementById('tab-panel');
-    var customerView = document.getElementById('customer-view');
-    var panelView    = document.getElementById('panel-view');
-    var btnCustomize = document.getElementById('btn-customize');
-    var btnReset     = document.getElementById('btn-reset');
-    var btnCoachmark = document.getElementById('btn-coachmark');
-    var coachmarks   = document.getElementById('demo-coachmarks');
-    var cmClose      = document.getElementById('cm-close');
-    var cmSkip       = document.getElementById('cm-skip');
-    var cmNext       = document.getElementById('cm-next');
-    var cmStepNum    = document.getElementById('cm-step-num');
-    var drawer       = document.getElementById('customize-drawer');
-    var custClose    = document.getElementById('cust-close');
-    var teklifLink   = document.getElementById('cust-teklif-link');
-    var modal        = document.getElementById('demo-modal-backdrop');
-    var modalClose   = document.getElementById('demo-modal-close');
-    var panelToggle  = document.getElementById('cust-panel-visible');
-    var panelBadge   = document.getElementById('panel-new-badge');
+    var tabCustomer       = document.getElementById('tab-customer');
+    var tabPanel          = document.getElementById('tab-panel');
+    var sheetTabCustomer  = document.getElementById('sheet-tab-customer');
+    var sheetTabPanel     = document.getElementById('sheet-tab-panel');
+    var customerView      = document.getElementById('customer-view');
+    var panelView         = document.getElementById('panel-view');
+
+    var btnCustomize      = document.getElementById('btn-customize');
+    var btnMobileCustomize= document.getElementById('btn-mobile-customize');
+    var btnReset          = document.getElementById('btn-reset');
+    var btnSheetReset     = document.getElementById('btn-sheet-reset');
+    var btnCoachmark      = document.getElementById('btn-coachmark');
+
+    var coachmarks        = document.getElementById('demo-coachmarks');
+    var cmClose           = document.getElementById('cm-close');
+    var cmSkip            = document.getElementById('cm-skip');
+    var cmNext            = document.getElementById('cm-next');
+    var cmStepNum         = document.getElementById('cm-step-num');
+
+    var drawer            = document.getElementById('customize-drawer');
+    var drawerContent     = document.getElementById('customize-drawer-content');
+    var custClose         = document.getElementById('cust-close');
+    var teklifLink        = document.getElementById('cust-teklif-link');
+
+    var sectorsSheet      = document.getElementById('mobile-sectors-sheet');
+    var sectorsContent    = document.getElementById('sectors-sheet-content');
+    var btnMobileSectors  = document.getElementById('btn-mobile-sectors');
+    var sectorsClose      = document.getElementById('sectors-sheet-close');
+
+    var modal             = document.getElementById('demo-modal-backdrop');
+    var modalClose        = document.getElementById('demo-modal-close');
+    var panelToggle       = document.getElementById('cust-panel-visible');
+    var panelBadge        = document.getElementById('panel-new-badge');
+    var sheetPanelBadge   = document.getElementById('sheet-panel-badge');
+
+    // ── BODY SCROLL LOCK ──
+    function lockScroll() {
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+    }
+    function unlockScroll() {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    }
 
     // ── SEKMELER: MÜŞTERİ / PANEL ──
     function showTab(which) {
@@ -595,8 +479,9 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       customerView.classList.toggle('hidden', !isCustomer);
       panelView.classList.toggle('hidden',    isCustomer);
 
-      if (!isCustomer && panelBadge) {
-        panelBadge.classList.add('hidden');
+      if (!isCustomer) {
+        if (panelBadge) panelBadge.classList.add('hidden');
+        if (sheetPanelBadge) sheetPanelBadge.classList.add('hidden');
       }
 
       // Lazy render panel
@@ -605,20 +490,34 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
         panelView.dispatchEvent(new CustomEvent('demo:panel-render'));
       }
 
-      tabCustomer.setAttribute('aria-selected', isCustomer ? 'true' : 'false');
-      tabPanel.setAttribute('aria-selected', isCustomer ? 'false' : 'true');
+      if (tabCustomer) tabCustomer.setAttribute('aria-selected', isCustomer ? 'true' : 'false');
+      if (tabPanel) tabPanel.setAttribute('aria-selected', isCustomer ? 'false' : 'true');
 
-      if (isCustomer) {
-        tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0';
-        tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0';
-      } else {
-        tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0';
-        tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+      if (tabCustomer && tabPanel) {
+        if (isCustomer) {
+          tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0';
+          tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+        } else {
+          tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0';
+          tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+        }
+      }
+
+      if (sheetTabCustomer && sheetTabPanel) {
+        if (isCustomer) {
+          sheetTabCustomer.className = 'flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/15 border border-white/10 transition-all cursor-pointer';
+          sheetTabPanel.className    = 'flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative';
+        } else {
+          sheetTabCustomer.className = 'flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+          sheetTabPanel.className    = 'flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/15 border border-white/10 transition-all cursor-pointer relative';
+        }
       }
     }
 
-    tabCustomer && tabCustomer.addEventListener('click', function() { showTab('customer'); });
-    tabPanel    && tabPanel.addEventListener('click',    function() { showTab('panel'); });
+    tabCustomer      && tabCustomer.addEventListener('click',      function() { showTab('customer'); });
+    tabPanel         && tabPanel.addEventListener('click',         function() { showTab('panel'); });
+    sheetTabCustomer && sheetTabCustomer.addEventListener('click', function() { showTab('customer'); closeSectors(); });
+    sheetTabPanel    && sheetTabPanel.addEventListener('click',    function() { showTab('panel'); closeSectors(); });
 
     // ── COACHMARKS REHBERİ (3 Adımlı) ──
     var currentCmStep = 1;
@@ -640,17 +539,19 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       showCmStep(1);
       coachmarks && coachmarks.classList.remove('hidden');
       coachmarks && coachmarks.classList.add('flex');
+      lockScroll();
     }
 
     function closeCoachmarks() {
       coachmarks && coachmarks.classList.add('hidden');
       coachmarks && coachmarks.classList.remove('flex');
+      unlockScroll();
     }
 
     btnCoachmark && btnCoachmark.addEventListener('click', openCoachmarks);
-    cmClose && cmClose.addEventListener('click', closeCoachmarks);
-    cmSkip  && cmSkip.addEventListener('click', closeCoachmarks);
-    cmNext  && cmNext.addEventListener('click', function() {
+    cmClose      && cmClose.addEventListener('click', closeCoachmarks);
+    cmSkip       && cmSkip.addEventListener('click', closeCoachmarks);
+    cmNext       && cmNext.addEventListener('click', function() {
       if (currentCmStep < 3) {
         showCmStep(currentCmStep + 1);
       } else {
@@ -662,26 +563,110 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
     function openDrawer() {
       drawer && drawer.classList.remove('hidden');
       drawer && drawer.classList.add('flex');
-      btnCustomize && btnCustomize.setAttribute('aria-expanded', 'true');
+      if (btnCustomize) btnCustomize.setAttribute('aria-expanded', 'true');
+      if (btnMobileCustomize) btnMobileCustomize.setAttribute('aria-expanded', 'true');
+      lockScroll();
       custClose && custClose.focus();
     }
     function closeDrawer() {
       drawer && drawer.classList.add('hidden');
       drawer && drawer.classList.remove('flex');
-      btnCustomize && btnCustomize.setAttribute('aria-expanded', 'false');
+      if (btnCustomize) btnCustomize.setAttribute('aria-expanded', 'false');
+      if (btnMobileCustomize) btnMobileCustomize.setAttribute('aria-expanded', 'false');
+      unlockScroll();
     }
 
-    btnCustomize && btnCustomize.addEventListener('click', openDrawer);
-    custClose    && custClose.addEventListener('click', closeDrawer);
-    drawer       && drawer.addEventListener('click', function(e) {
+    btnCustomize        && btnCustomize.addEventListener('click', openDrawer);
+    var btnCustDesktop = document.getElementById('btn-customize-desktop');
+    btnCustDesktop      && btnCustDesktop.addEventListener('click', openDrawer);
+    custClose           && custClose.addEventListener('click', closeDrawer);
+    drawer             && drawer.addEventListener('click', function(e) {
       if (e.target === drawer) closeDrawer();
     });
+
+    // ── MOBİL SEKTÖR DEĞİŞTİRİCİ ALT SAYFASI ──
+    function openSectors() {
+      sectorsSheet && sectorsSheet.classList.remove('hidden');
+      sectorsSheet && sectorsSheet.classList.add('flex');
+      if (btnMobileSectors) btnMobileSectors.setAttribute('aria-expanded', 'true');
+      lockScroll();
+      sectorsClose && sectorsClose.focus();
+    }
+    function closeSectors() {
+      sectorsSheet && sectorsSheet.classList.add('hidden');
+      sectorsSheet && sectorsSheet.classList.remove('flex');
+      if (btnMobileSectors) btnMobileSectors.setAttribute('aria-expanded', 'false');
+      unlockScroll();
+    }
+
+    btnMobileSectors && btnMobileSectors.addEventListener('click', openSectors);
+    sectorsClose     && sectorsClose.addEventListener('click', closeSectors);
+    sectorsSheet     && sectorsSheet.addEventListener('click', function(e) {
+      if (e.target === sectorsSheet) closeSectors();
+    });
+
+    // ── SWIPE-TO-CLOSE DOKUNMATİK DİNLEYİCİSİ ──
+    function setupSwipe(contentEl, closeFn) {
+      if (!contentEl) return;
+      var startY = 0, curY = 0, dragging = false;
+      contentEl.addEventListener('touchstart', function(e) {
+        if (contentEl.scrollTop <= 0) {
+          startY = e.touches[0].clientY;
+          dragging = true;
+        } else {
+          dragging = false;
+        }
+      }, { passive: true });
+
+      contentEl.addEventListener('touchmove', function(e) {
+        if (!dragging) return;
+        curY = e.touches[0].clientY;
+        var diff = curY - startY;
+        if (diff > 0) {
+          contentEl.style.transform = 'translateY(' + diff + 'px)';
+        }
+      }, { passive: true });
+
+      contentEl.addEventListener('touchend', function() {
+        if (!dragging) return;
+        dragging = false;
+        var diff = curY - startY;
+        if (diff > 100) {
+          contentEl.style.transform = '';
+          closeFn();
+        } else {
+          contentEl.style.transform = '';
+        }
+        startY = 0; curY = 0;
+      }, { passive: true });
+    }
+
+    setupSwipe(drawerContent, closeDrawer);
+    setupSwipe(sectorsContent, closeSectors);
+
+    // ── SANAL KLAVYE AÇILDIĞINDA MOBİL TOOLBAR'I GİZLE ──
+    if (window.visualViewport) {
+      var initialH = window.innerHeight;
+      window.visualViewport.addEventListener('resize', function() {
+        var mobBar = document.getElementById('mobile-bottom-toolbar');
+        if (!mobBar) return;
+        var isKeyboard = (initialH - window.visualViewport.height) > 140;
+        if (isKeyboard) {
+          mobBar.style.transform = 'translateY(100%)';
+          mobBar.style.pointerEvents = 'none';
+        } else {
+          mobBar.style.transform = '';
+          mobBar.style.pointerEvents = '';
+        }
+      });
+    }
 
     // ── KLAVYE ERİŞEBİLİRLİĞİ (ESC) ──
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         if (drawer && !drawer.classList.contains('hidden')) closeDrawer();
-        if (modal  && !modal.classList.contains('hidden'))  closeModal();
+        if (sectorsSheet && !sectorsSheet.classList.contains('hidden')) closeSectors();
+        if (modal && !modal.classList.contains('hidden')) closeModal();
         if (coachmarks && !coachmarks.classList.contains('hidden')) closeCoachmarks();
       }
     });
@@ -698,29 +683,46 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
       radio.addEventListener('change', function() {
         store.set('payment', this.value);
         updateTeklifLink();
-        // Child demo payment step visibility toggle
         document.querySelectorAll('.demo-payment-step').forEach(function(el) {
           el.classList.toggle('hidden', this.value === 'none');
         }, this);
       });
     });
 
+    // ── TASARIM PALETİ DEĞİŞTİRİCİSİ ──
+    document.querySelectorAll('[data-theme-choice]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var theme = this.getAttribute('data-theme-choice');
+        if (theme) {
+          document.documentElement.setAttribute('data-theme', theme);
+          document.querySelectorAll('[data-theme-choice]').forEach(function(b) {
+            b.classList.remove('border-amber-400', 'bg-white/10');
+          });
+          this.classList.add('border-amber-400', 'bg-white/10');
+        }
+      });
+    });
+
     if (panelToggle) {
       panelToggle.addEventListener('change', function() {
         store.set('panelVisible', this.checked);
-        tabPanel && tabPanel.classList.toggle('hidden', !this.checked);
+        if (tabPanel) tabPanel.classList.toggle('hidden', !this.checked);
       });
     }
 
     function updateTeklifLink() {
       var ch = store.get('channel') || 'form-email';
       var pm = store.get('payment') || 'none';
-      var url = '/teklif?demo=' + demoId + '&channels=' + ch + '&payment=' + pm;
+      var url = '/teklif?sektor=' + demoId + '&demo=' + demoId + '&channels=' + ch + '&payment=' + pm;
       if (teklifLink) teklifLink.href = url;
+      var mobCta = document.getElementById('mobile-toolbar-cta');
+      if (mobCta) mobCta.href = url;
+      var dskCta = document.getElementById('desktop-toolbar-cta');
+      if (dskCta) dskCta.href = url;
     }
 
     // ── SIFIRLA ──
-    btnReset && btnReset.addEventListener('click', function() {
+    function doReset() {
       store.set('channel', defaultChannels[0] || 'form-email');
       store.set('payment', defaultPayment || 'none');
       showTab('customer');
@@ -732,17 +734,25 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
         r.checked = (r.value === (defaultPayment || 'none'));
       });
       updateTeklifLink();
+    }
+
+    btnReset      && btnReset.addEventListener('click', doReset);
+    btnSheetReset && btnSheetReset.addEventListener('click', function() {
+      doReset();
+      closeSectors();
     });
 
     // ── ÖRNEK İLETİŞİM BUTONU MODALI ──
     function openModal() {
       modal && modal.classList.remove('hidden');
       modal && modal.classList.add('flex');
+      lockScroll();
       modalClose && modalClose.focus();
     }
     function closeModal() {
       modal && modal.classList.add('hidden');
       modal && modal.classList.remove('flex');
+      unlockScroll();
     }
 
     document.addEventListener('click', function(e) {
@@ -760,8 +770,9 @@ const teklifUrl = `/teklif?demo=${demoId}&channels=${defaultChannels.join(',')}&
 
     // Panel yeni kayıt dinleyicisi: Rozeti yak
     document.addEventListener('demo:new-record', function() {
-      if (panelBadge && panelView.classList.contains('hidden')) {
-        panelBadge.classList.remove('hidden');
+      if (panelView.classList.contains('hidden')) {
+        if (panelBadge) panelBadge.classList.remove('hidden');
+        if (sheetPanelBadge) sheetPanelBadge.classList.remove('hidden');
       }
     });
 

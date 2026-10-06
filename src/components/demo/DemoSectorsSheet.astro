@@ -1,0 +1,147 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  currentDemoId: string;
+}
+
+const { currentDemoId } = Astro.props;
+
+const SECTORS = [
+  { id: 'berber', name: 'Berber & Erkek Kuaförü', desc: 'Saç, Sakal & Randevu Çizelgesi', icon: 'scissors', href: '/demolar/berber' },
+  { id: 'restoran', name: 'Restoran & Kafe', desc: 'Masa, Menü & Rezervasyon Akışı', icon: 'coffee', href: '/demolar/restoran' },
+  { id: 'kuyumcu', name: 'Kuyumcu & Mücevher', desc: 'Altın, Koleksiyon & Ön Sipariş', icon: 'gem', href: '/demolar/kuyumcu' },
+  { id: 'guzellik-merkezi', name: 'Güzellik Merkezi', desc: 'Seans, Bakım & Uzman Randevusu', icon: 'sparkles', href: '/demolar/guzellik-merkezi' },
+  { id: 'emlak', name: 'Emlak & Gayrimenkul', desc: 'İlan, Filtre & Portföy Gezisi', icon: 'home', href: '/demolar/emlak' },
+  { id: 'yoresel-urunler', name: 'Yöresel Ürünler & Gurme', desc: 'Doğal Lezzetler & Sipariş Sepeti', icon: 'shopping-bag', href: '/demolar/yoresel-urunler' },
+];
+---
+
+<div
+  id="mobile-sectors-sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="sectors-sheet-title"
+  class="hidden fixed inset-0 z-[95] flex items-end justify-center bg-black/75 backdrop-blur-sm"
+>
+  <div
+    id="sectors-sheet-content"
+    class="w-full max-h-[92dvh] bg-slate-900 border-t border-white/12 rounded-t-3xl flex flex-col shadow-2xl overflow-hidden transition-transform duration-300"
+  >
+    <!-- Grab Handle: 36x4px yuvarlatılmış tutma çubuğu -->
+    <div class="w-full pt-3 pb-1 flex justify-center shrink-0 cursor-grab">
+      <div class="w-9 h-1 rounded-full bg-white/20"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-3 border-b border-white/8 shrink-0">
+      <div>
+        <h2 id="sectors-sheet-title" class="text-sm font-bold text-white flex items-center gap-2">
+          <Icon name="layout" size={16} class="text-amber-400" />
+          Demolar ve Sektörler
+        </h2>
+        <p class="text-[11px] text-slate-400">Canlı deneyimlemek istediğiniz sektörü seçin</p>
+      </div>
+      <button
+        id="sectors-sheet-close"
+        type="button"
+        class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        aria-label="Kapat"
+      >
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+
+    <div class="overflow-y-auto flex-1 p-5 space-y-4 custom-scroll">
+      <!-- Hızlı Görünüm Değiştirici: Müşteri vs Panel -->
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          Aktif Demo Görünümü
+        </label>
+        <div class="grid grid-cols-2 gap-2 bg-black/40 p-1 rounded-2xl border border-white/8">
+          <button
+            type="button"
+            id="sheet-tab-customer"
+            class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/15 border border-white/10 transition-all cursor-pointer"
+          >
+            <Icon name="user" size={14} />
+            <span>Müşteri Gözü</span>
+          </button>
+          <button
+            type="button"
+            id="sheet-tab-panel"
+            class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative"
+          >
+            <Icon name="layout" size={14} />
+            <span>İşletme Paneli</span>
+            <span id="sheet-panel-badge" class="hidden absolute top-1.5 right-2 flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Sektör Listesi -->
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          Tüm Sektör Demoları
+        </label>
+        <div class="grid grid-cols-1 gap-2">
+          {SECTORS.map(sec => {
+            const isActive = sec.id === currentDemoId;
+            return (
+              <a
+                href={sec.href}
+                class={
+                  isActive
+                    ? 'flex items-center justify-between p-3 rounded-2xl border transition-all border-amber-500/50 bg-amber-500/10 text-white'
+                    : 'flex items-center justify-between p-3 rounded-2xl border transition-all border-white/8 bg-white/[0.02] hover:bg-white/[0.06] text-slate-300'
+                }
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class={
+                      isActive
+                        ? 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-500/20 text-amber-300'
+                        : 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-white/5 text-slate-400'
+                    }
+                  >
+                    <Icon name={sec.icon as any} size={16} />
+                  </div>
+                  <div>
+                    <span class="block text-xs font-bold text-white">{sec.name}</span>
+                    <span class="block text-[10px] text-slate-400">{sec.desc}</span>
+                  </div>
+                </div>
+                {isActive ? (
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                    Aktif
+                  </span>
+                ) : (
+                  <Icon name="arrow-right" size={14} class="text-slate-500" />
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-4 border-t border-white/8 bg-slate-950/60 flex items-center justify-between gap-3 shrink-0">
+      <a href="/demolar" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-medium">
+        <Icon name="arrow-left" size={13} />
+        <span>Tüm Demolar Sayfası</span>
+      </a>
+      <button
+        type="button"
+        id="btn-sheet-reset"
+        class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1.5 cursor-pointer"
+      >
+        <Icon name="refresh-cw" size={13} />
+        <span>Verileri Sıfırla</span>
+      </button>
+    </div>
+  </div>
+</div>
