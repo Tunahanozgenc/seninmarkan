@@ -190,6 +190,7 @@ function verifyCompiledCss(extractedClasses) {
 }
 
 function main() {
+  const isSrcOnly = process.argv.includes('--src-only');
   const srcFiles = getSourceFiles(path.resolve('src'));
   const isInterpolationClean = checkDynamicInterpolation(srcFiles);
   if (!isInterpolationClean) {
@@ -198,6 +199,12 @@ function main() {
 
   const extractedClasses = extractLiteralClasses(srcFiles);
   console.log(`📦 src/ genelinde ${extractedClasses.length} benzersiz sınıf literali çıkarıldı.`);
+
+  if (isSrcOnly) {
+    console.log('ℹ️ --src-only modu: derlenmiş CSS doğrulaması build sonrasına (postbuild) bırakıldı.');
+    console.log('🎉 [CSS GUARD] Kaynak kod statik sınıf bütünlüğü kontrolleri başarıyla GEÇTİ.');
+    return;
+  }
 
   const isCssVerified = verifyCompiledCss(extractedClasses);
   if (!isCssVerified) {

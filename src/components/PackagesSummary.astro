@@ -4,12 +4,6 @@ import Icon from './Icon.astro';
 import { PACKAGES } from '../config/solutions';
 import { nbspAmp } from '../lib/text';
 
-const SECTOR_SAMPLES: Record<string, string[]> = {
-  vitrin: ['Kuaför', 'Atölye'],
-  katalog: ['Yöresel', 'Butik', 'Şarküteri'],
-  randevu: ['Berber', 'Güzellik', 'Klinik'],
-  ozel: ['Kuyumcu', 'Emlak']
-};
 ---
 
 <section
@@ -41,7 +35,6 @@ const SECTOR_SAMPLES: Record<string, string[]> = {
     <div class="mt-4 sm:mt-12 pt-2 sm:pt-4 flex overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none gap-4 pb-2 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 items-stretch">
       {PACKAGES.map((pkg) => {
         const isRecommended = pkg.id === 'katalog';
-        const samples = SECTOR_SAMPLES[pkg.id] || [];
 
         return (
           <div
@@ -54,44 +47,38 @@ const SECTOR_SAMPLES: Record<string, string[]> = {
           >
             {isRecommended && (
               <div
-                class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#E9B949] px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#070B14] shadow-md shadow-[#E9B949]/40 whitespace-nowrap z-20"
+                class="badge absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#E9B949] px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#070B14] shadow-md shadow-[#E9B949]/40 whitespace-nowrap z-20"
               >
                 Önerilen
               </div>
             )}
 
             <div class="flex flex-col flex-1">
-              <!-- Etiket Satırı -->
+              <!-- 1. Etiket Satırı (Tek Satır, Rozetle Çakışmaz) -->
               <div class="h-5 flex items-center">
                 <span class:list={[
-                  'text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap',
+                  'badge text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap',
                   isRecommended ? 'text-[#E9B949]' : 'text-blue-400'
                 ]}>
                   {nbspAmp(pkg.badge)}
                 </span>
               </div>
 
-              <!-- Kart Başlığı -->
-              <h3 class="mt-2.5 text-xl font-display font-bold text-white tracking-tight h-7 flex items-center text-balance">
+              <!-- 2. Kart Başlığı (İki Satıra Sığar, Eşit Yükseklik) -->
+              <h3 class="mt-2.5 text-xl font-display font-bold text-white tracking-tight min-h-[3rem] sm:min-h-[3.25rem] flex items-center text-balance leading-tight">
                 {nbspAmp(pkg.name)}
               </h3>
 
-              <!-- Açıklama -->
-              <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3.25rem] line-clamp-3 text-pretty">
+              <!-- 3. Açıklama -->
+              <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3.5rem] line-clamp-3 text-pretty">
                 {pkg.idealFor}
               </p>
 
-              <!-- Sektör Örnek Çipleri -->
-              <div class="mt-4 pt-3 border-t border-white/8 flex flex-wrap gap-1.5">
-                {samples.map((sName) => (
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/5 border border-white/8 text-[10px] font-medium text-slate-400">
-                    {sName}
-                  </span>
-                ))}
-              </div>
+              <!-- 4. Boşluk (Kart içi rozet yığını yok) -->
+              <div class="flex-1 min-h-[1.5rem]"></div>
             </div>
 
-            <!-- CTA Butonu: Tüm kartlarda aynı alt hizada -->
+            <!-- 5. Ayırıcı & 6. CTA Butonu: Tüm kartlarda aynı alt hizada -->
             <div class="mt-6 pt-5 border-t border-white/8">
               <a
                 href={`/paketler#paket-${pkg.id}`}
