@@ -3,8 +3,8 @@ import type { KuyumcuConfig } from './types';
 export const kuyumcuConfig: KuyumcuConfig = {
   id: 'kuyumcu',
   businessName: 'Karat Kuyumculuk & Atölye',
-  demoTitle: 'Karat Kuyumculuk & Atölye | Kuyumcu & Mücevherat Demosu — Senin Markan',
-  demoDesc: 'Kuyumcu ve mücevher mağazaları için dijital vitrin, altın gramaj hesaplayıcı, özel sipariş teklif motoru ve atölye yönetim paneli. Kurgusal işletme — veriler örnektir.',
+  demoTitle: 'Karat Kuyumculuk | Mücevher Demosu — Senin Markan',
+  demoDesc: 'Kuyumcu ve mücevher işletmeleri için dijital vitrin, gramaj hesabı ve özel teklif akışı interaktif demosu. Kurgusal işletme, veriler örnektir.',
   sectorName: 'Kuyumcu & Mücevher',
   themeColor: 'amber',
   inThisDemo: 'gramaj hesaplayıcı • teklif akışı • atölye paneli',

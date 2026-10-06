@@ -47,6 +47,7 @@ const optionalFeatures = Array.isArray(features)
 
 const ogImg = `/og/demo-${demoId}.png`;
 const teklifUrl = `/teklif?sektor=${demoId}&demo=${demoId}&channels=${defaultChannels.join(',')}&payment=${defaultPayment}`;
+const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}`;
 ---
 
 <!doctype html>
@@ -54,6 +55,7 @@ const teklifUrl = `/teklif?sektor=${demoId}&demo=${demoId}&channels=${defaultCha
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={canonicalURL} />
   <meta name="robots" content="noindex,follow">
   <script is:inline>
     (function() {

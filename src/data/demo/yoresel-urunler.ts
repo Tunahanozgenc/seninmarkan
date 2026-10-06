@@ -3,7 +3,7 @@ import type { YoreselConfig } from './types';
 export const yoreselConfig: YoreselConfig = {
   id: 'yoresel-urunler',
   businessName: 'Yöre Sofrası Doğal Ürünler',
-  demoTitle: 'Yöre Sofrası Doğal Ürünler | Yöresel & Doğal Gıda Demosu — Senin Markan',
+  demoTitle: 'Yöre Sofrası | Doğal Gıda Demosu — Senin Markan',
   demoDesc: 'Yöresel ürünler ve şarküteri üreticileri için gramaj seçimi, düzenli sipariş ve sepet akışı demo örneği. Kurgusal işletme — veriler örnektir.',
   sectorName: 'Yöresel Ürünler & Gıda',
   themeColor: 'emerald',

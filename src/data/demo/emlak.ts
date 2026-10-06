@@ -3,8 +3,8 @@ import type { EmlakConfig } from './types';
 export const emlakConfig: EmlakConfig = {
   id: 'emlak',
   businessName: 'Çınar Gayrimenkul & Danışmanlık',
-  demoTitle: 'Çınar Gayrimenkul & Danışmanlık | Emlak & Portföy Demosu — Senin Markan',
-  demoDesc: 'Emlak ve gayrimenkul ofisleri için portföy vitrini, PMT konut kredisi simülasyonu, yer gösterme randevu akışı ve danışman yönetim paneli. Kurgusal işletme — veriler örnektir.',
+  demoTitle: 'Çınar Gayrimenkul | Emlak Demosu — Senin Markan',
+  demoDesc: 'Emlak ofisleri için portföy vitrini, kredi hesaplayıcı ve yer gösterme randevu akışı interaktif demosu. Kurgusal işletme, veriler örnektir.',
   sectorName: 'Emlak & Gayrimenkul',
   themeColor: 'slate',
   inThisDemo: 'portföy filtresi • kredi hesaplayıcı • yer gösterme talebi',

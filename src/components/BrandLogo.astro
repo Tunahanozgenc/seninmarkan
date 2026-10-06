@@ -63,6 +63,10 @@ const sizeMap = {
 };
 
 const cur = sizeMap[size];
+const uid = Math.random().toString(36).slice(2, 7);
+const g1 = `sm-logo-g1-${uid}`;
+const g2 = `sm-logo-g2-${uid}`;
+const g3 = `sm-logo-g3-${uid}`;
 ---
 
 {isLink ? (
@@ -91,24 +95,24 @@ const cur = sizeMap[size];
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="sm-logo-aurora-1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={g1} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#3B82F6'} />
             <stop offset="50%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#6366F1'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#8B5CF6'} />
           </linearGradient>
-          <linearGradient id="sm-logo-aurora-2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id={g2} x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#E2E8F0' : '#60A5FA'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#3B82F6'} />
           </linearGradient>
-          <linearGradient id="sm-logo-aurora-3" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id={g3} x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#8B5CF6'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#94A3B8' : '#C084FC'} />
           </linearGradient>
         </defs>
-        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#sm-logo-aurora-1)" stroke-width="28" stroke-linejoin="round" />
-        <path d="M256 64V256L396 340" stroke="url(#sm-logo-aurora-2)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M256 256L116 340" stroke="url(#sm-logo-aurora-3)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="256" cy="256" r="34" fill="url(#sm-logo-aurora-1)" />
+        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke={`url(#${g1})`} stroke-width="28" stroke-linejoin="round" />
+        <path d="M256 64V256L396 340" stroke={`url(#${g2})`} stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M256 256L116 340" stroke={`url(#${g3})`} stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="256" cy="256" r="34" fill={`url(#${g1})`} />
       </svg>
     </span>
 
@@ -148,24 +152,24 @@ const cur = sizeMap[size];
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="sm-logo-static-1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={g1} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#3B82F6'} />
             <stop offset="50%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#6366F1'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#FFFFFF' : '#8B5CF6'} />
           </linearGradient>
-          <linearGradient id="sm-logo-static-2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id={g2} x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#E2E8F0' : '#60A5FA'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#3B82F6'} />
           </linearGradient>
-          <linearGradient id="sm-logo-static-3" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id={g3} x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stop-color={activeVariant === 'mono' ? '#CBD5E1' : '#8B5CF6'} />
             <stop offset="100%" stop-color={activeVariant === 'mono' ? '#94A3B8' : '#C084FC'} />
           </linearGradient>
         </defs>
-        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#sm-logo-static-1)" stroke-width="28" stroke-linejoin="round" />
-        <path d="M256 64V256L396 340" stroke="url(#sm-logo-static-2)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M256 256L116 340" stroke="url(#sm-logo-static-3)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="256" cy="256" r="34" fill="url(#sm-logo-static-1)" />
+        <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke={`url(#${g1})`} stroke-width="28" stroke-linejoin="round" />
+        <path d="M256 64V256L396 340" stroke={`url(#${g2})`} stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M256 256L116 340" stroke={`url(#${g3})`} stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="256" cy="256" r="34" fill={`url(#${g1})`} />
       </svg>
     </span>
 
