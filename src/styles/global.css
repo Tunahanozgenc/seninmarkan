@@ -380,6 +380,15 @@ body {
   color: var(--text-primary);
 }
 
+.eyebrow-text {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
 .body-text {
   font-family: var(--font-sans);
   font-size: 1.0625rem; /* 17px */
