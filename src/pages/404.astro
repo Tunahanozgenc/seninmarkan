@@ -19,43 +19,74 @@ import { SITE_CONFIG } from '../config/site';
 
     <Container>
       <div class="mx-auto max-w-lg text-center">
-        <!-- Monospace badge -->
-        <div class="inline-block rounded-2xl border border-white/10 bg-white/5 px-5 py-3 mb-8">
-          <span class="font-sans text-6xl sm:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-slate-300 to-slate-600 select-none">404</span>
+        <!-- SVG İllüstrasyon (Rotasız / Pusula Ağı) -->
+        <div class="relative mx-auto mb-8 h-40 w-40 sm:h-48 sm:w-48 flex items-center justify-center">
+          <div
+            class="pointer-events-none absolute inset-0 rounded-full bg-blue-500/10 blur-2xl"
+            aria-hidden="true"
+          ></div>
+          <svg
+            viewBox="0 0 200 200"
+            fill="none"
+            class="relative z-10 h-full w-full"
+            aria-hidden="true"
+          >
+            <!-- Konsantrik yörünge halkaları -->
+            <circle cx="100" cy="100" r="85" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="4 6" />
+            <circle cx="100" cy="100" r="60" stroke="rgba(59,130,246,0.2)" stroke-width="1.5" />
+            <circle cx="100" cy="100" r="35" stroke="rgba(168,85,247,0.3)" stroke-width="1.5" stroke-dasharray="2 4" />
+            
+            <!-- Çapraz eksen çizgileri -->
+            <line x1="100" y1="15" x2="100" y2="185" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <line x1="15" y1="100" x2="185" y2="100" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            
+            <!-- Merkez ve sinyal noktaları -->
+            <circle cx="100" cy="100" r="6" fill="#3B82F6" />
+            <circle cx="100" cy="100" r="14" stroke="#3B82F6" stroke-width="1" opacity="0.4" />
+            <circle cx="145" cy="70" r="3.5" fill="#A855F7" />
+            <circle cx="65" cy="135" r="3" fill="#06B6D4" />
+
+            <!-- 404 tipografik etiketi -->
+            <rect x="72" y="86" width="56" height="28" rx="8" fill="#070B14" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text x="100" y="105" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="sans-serif" letter-spacing="1">404</text>
+          </svg>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          Bu sayfa burada değil.
+        <h1 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white text-balance">
+          Bu sayfa burada <span class="italic-accent text-gradient-aurora">değil</span>.
         </h1>
 
-        <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
-          Girdiğiniz adres değişmiş, silinmiş ya da geçici olarak taşınmış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.
+        <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm mx-auto text-pretty">
+          Girdiğiniz adres değişmiş, silinmiş ya da geçici olarak taşınmış olabilir. Aşağıdaki bağlantılardan veya arama paletinden devam edebilirsiniz.
         </p>
 
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/"
             id="cta-404-home"
-            class="rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 hover:bg-blue-500 active:scale-95 transition-all"
+            class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-xl shadow-blue-600/30 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
           >
             Ana Sayfaya Dön
           </a>
+
+          <button
+            type="button"
+            data-open-palette
+            id="cta-404-palette"
+            class="btn-secondary-interaction inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-5 text-xs sm:text-sm font-semibold text-blue-300 hover:bg-blue-500/20 hover:text-white active:scale-[0.98] transition-all cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span>Arama Paleti (⌘K)</span>
+          </button>
+
           <a
             href="/demolar"
             id="cta-404-demos"
-            class="rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white active:scale-95 transition-all"
+            class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white active:scale-[0.98] transition-all cursor-pointer"
           >
             Demoları Gör
-          </a>
-          <a
-            href="/iletisim"
-            id="cta-404-contact"
-            class="rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white active:scale-95 transition-all inline-flex items-center gap-1.5"
-          >
-            İletişim
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
           </a>
         </div>
 

@@ -126,10 +126,12 @@ const faqSchema = JSON.stringify({
 
   <main id="main-content" class="flex-1">
     <PageHero
-      title="Sıkça Sorulan Sorular"
-      description="İşletmenizin dijital süreçleri hakkında aklınıza takılan tüm sorular ve şeffaf yanıtlarımız."
-      badge="MERAK EDİLENLER"
-      currentPage="Sıkça Sorulan Sorular"
+      title="Aklınıza Takılan Her Şey,"
+      accentWord="Şeffaf Yanıtlar."
+      description="İşletmenizin web sitesi, sipariş akışı ve yönetim altyapıları hakkında aklınıza takılan tüm sorular ve net yanıtlarımız."
+      badge="SIKÇA SORULAN SORULAR"
+      currentPage="SSS"
+      tint="cyan"
     />
 
     <section class="py-14 sm:py-20" style="background:var(--bg)">
@@ -242,17 +244,23 @@ const faqSchema = JSON.stringify({
   let searchVal = '';
 
   function normalize(s: string) {
-    return s.toLocaleLowerCase('tr-TR');
+    return s.toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c');
   }
 
   function filterItems() {
     let visible = 0;
+    const term = normalize(searchVal.trim());
     items.forEach(item => {
-      const cat   = item.dataset.cat || '';
-      const q     = item.dataset.q || '';
-      const a     = item.dataset.a || '';
-      const term  = normalize(searchVal);
-      const matchCat    = activeCat === 'hepsi' || cat === activeCat;
+      const cat = item.dataset.cat || '';
+      const q = normalize(item.dataset.q || '');
+      const a = normalize(item.dataset.a || '');
+      const matchCat = activeCat === 'hepsi' || cat === activeCat;
       const matchSearch = !term || q.includes(term) || a.includes(term);
       const show = matchCat && matchSearch;
       item.classList.toggle('hidden', !show);

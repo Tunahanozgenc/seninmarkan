@@ -306,7 +306,52 @@ body {
 /* ==========================================================================
    TİPOGRAFİ HİYERARŞİSİ v2
    ========================================================================== */
-h1, .h1 {
+@layer base {
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    text-wrap: balance;
+    color: var(--text-primary);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--text-primary);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  p {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+    text-wrap: pretty;
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 640px) {
+    p {
+      font-size: 1.125rem; /* 18px */
+    }
+  }
+}
+
+.h1 {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 6.5vw, 5.25rem);
   line-height: 1.02;
@@ -316,7 +361,7 @@ h1, .h1 {
   color: var(--text-primary);
 }
 
-h2, .h2 {
+.h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.1;
@@ -326,7 +371,7 @@ h2, .h2 {
   color: var(--text-primary);
 }
 
-h3, .h3 {
+.h3 {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.6rem);
   line-height: 1.25;
@@ -335,16 +380,7 @@ h3, .h3 {
   color: var(--text-primary);
 }
 
-.eyebrow-text {
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--accent-blue);
-}
-
-p, .body-text {
+.body-text {
   font-family: var(--font-sans);
   font-size: 1.0625rem; /* 17px */
   line-height: 1.65;
@@ -353,7 +389,7 @@ p, .body-text {
 }
 
 @media (min-width: 640px) {
-  p, .body-text {
+  .body-text {
     font-size: 1.125rem; /* 18px */
   }
 }
