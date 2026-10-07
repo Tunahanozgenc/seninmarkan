@@ -67,7 +67,7 @@ const STEPS = [
       >
         <div
           id="vertical-timeline-fill"
-          class="w-full bg-gradient-to-b from-blue-500 via-purple-500 to-emerald-400 h-0 transition-all duration-300"
+          class="w-full bg-gradient-to-b from-blue-500 via-purple-500 to-emerald-400 h-full origin-top scale-y-0 transition-transform duration-150 will-change-transform"
         ></div>
       </div>
 
@@ -159,16 +159,22 @@ const STEPS = [
 
     const secEl = section;
     const fillEl = fill;
+    let ticking = false;
 
     function onScroll() {
-      const rect = secEl.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      if (rect.top < windowH && rect.bottom > 0) {
-        const total = rect.height;
-        const current = windowH - rect.top;
-        const pct = Math.min(Math.max((current / (total * 0.8)) * 100, 0), 100);
-        fillEl.style.height = `${pct}%`;
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const rect = secEl.getBoundingClientRect();
+        const windowH = window.innerHeight;
+        if (rect.top < windowH && rect.bottom > 0) {
+          const total = rect.height;
+          const current = windowH - rect.top;
+          const ratio = Math.min(Math.max(current / (total * 0.8), 0), 1);
+          fillEl.style.transform = `scaleY(${ratio})`;
+        }
+        ticking = false;
+      });
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });

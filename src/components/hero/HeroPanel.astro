@@ -65,12 +65,12 @@ const { sector } = Astro.props;
       </div>
     </div>
 
-    <!-- Canlı Satırlar Listesi -->
-    <div class="space-y-1.5" id="hero-panel-rows">
+    <!-- Canlı Satırlar Listesi (Sıfır CLS & Sabit Yükseklik) -->
+    <div class="space-y-1.5 h-[156px] sm:h-[174px] overflow-hidden" id="hero-panel-rows">
       <!-- Yeni Gelen Satır (Dinamik olarak görünür) -->
       <div
         id="hero-panel-new-row"
-        class="hidden p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-purple-900/30 border border-blue-400/50 shadow-md transition-all duration-500"
+        class="hidden p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-purple-900/30 border border-blue-400/50 shadow-md transition-all duration-500 shrink-0"
       >
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2 min-w-0">

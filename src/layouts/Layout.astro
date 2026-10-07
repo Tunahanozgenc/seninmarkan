@@ -172,6 +172,9 @@ const jsonLdString = JSON.stringify({
     <!-- PWA Kurulum Bildirimi & iOS Rehberi -->
     <PwaInstallPrompt />
 
+    <!-- Adaptif Performans Koruması (PerfGuard - İlk 2s analiz & Düşük Donanım Tespiti) -->
+    <script src="../lib/perf-guard.ts"></script>
+
     <!-- Hafif IntersectionObserver & Reveal Sistemi + Bento Spotlight + Mesh Drift Observer -->
     <script is:inline>
       function setupLightweightReveal() {
@@ -200,6 +203,10 @@ const jsonLdString = JSON.stringify({
       }
 
       function setupSpotlights() {
+        var isLite = document.documentElement.getAttribute('data-lite') === 'true' ||
+          document.documentElement.classList.contains('lite-mode');
+        if (isLite) return;
+
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         var cards = document.querySelectorAll('.spotlight-card');
         if (!cards.length) return;
@@ -225,6 +232,10 @@ const jsonLdString = JSON.stringify({
       }
 
       function setupMeshDriftObserver() {
+        var isLite = document.documentElement.getAttribute('data-lite') === 'true' ||
+          document.documentElement.classList.contains('lite-mode');
+        if (isLite) return;
+
         var containers = document.querySelectorAll('.mesh-drift-container');
         if (!containers.length || !('IntersectionObserver' in window)) return;
 

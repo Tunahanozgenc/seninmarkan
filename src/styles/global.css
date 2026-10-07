@@ -1419,24 +1419,22 @@ html {
 .mesh-drift-container {
   position: relative;
   overflow: hidden;
+  contain: paint;
 }
 
 .mesh-drift-container::before {
   content: '';
   position: absolute;
-  inset: -20%;
-  width: 140%;
-  height: 140%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: 
-    radial-gradient(circle 500px at 25% 30%, rgba(79, 124, 255, 0.14), transparent 70%),
-    radial-gradient(circle 450px at 75% 40%, rgba(124, 92, 255, 0.12), transparent 70%),
-    radial-gradient(circle 600px at 50% 80%, rgba(56, 189, 248, 0.08), transparent 70%);
-  filter: blur(40px);
+    radial-gradient(circle 500px at 25% 30%, rgba(79, 124, 255, 0.12), transparent 70%),
+    radial-gradient(circle 450px at 75% 40%, rgba(124, 92, 255, 0.10), transparent 70%),
+    radial-gradient(circle 600px at 50% 80%, rgba(56, 189, 248, 0.06), transparent 70%);
   pointer-events: none;
   z-index: 0;
-  animation: meshDrift 30s ease-in-out infinite alternate;
-  animation-play-state: var(--mesh-drift-play-state, running);
-  will-change: transform;
+  contain: strict;
 }
 
 @keyframes meshDrift {
@@ -1551,13 +1549,14 @@ html {
 }
 
 /* ==========================================================================
-   LİTE MOD & PREFERS-REDUCED-DATA (HAREKET SİSTEMİ v3)
+   LİTE MOD & PREFERS-REDUCED-DATA & ADAPTİF PERFORMANS (PerfGuard)
    ========================================================================== */
 @media (prefers-reduced-data: reduce) {
   .mesh-drift-container::before,
   .mesh-drift-container::after,
   .aurora-mesh,
-  .hero-anim-mockup {
+  .hero-anim-mockup,
+  .marquee-track {
     animation: none !important;
   }
   .spotlight-card::before {
@@ -1565,13 +1564,49 @@ html {
   }
 }
 
-html.lite-mode .mesh-drift-container::before,
-html.lite-mode .mesh-drift-container::after,
-html.lite-mode .aurora-mesh,
-html.lite-mode .hero-anim-mockup {
-  animation: none !important;
+html.lite-mode,
+html[data-lite="true"] {
+  --shadow-heavy: none;
+  --shadow-glow: none;
 }
 
-html.lite-mode .spotlight-card::before {
+html.lite-mode .mesh-drift-container::before,
+html.lite-mode .mesh-drift-container::after,
+html[data-lite="true"] .mesh-drift-container::before,
+html[data-lite="true"] .mesh-drift-container::after,
+html.lite-mode .aurora-mesh,
+html[data-lite="true"] .aurora-mesh,
+html.lite-mode .hero-anim-mockup,
+html[data-lite="true"] .hero-anim-mockup,
+html.lite-mode .marquee-track,
+html[data-lite="true"] .marquee-track {
+  animation: none !important;
+  transform: none !important;
+}
+
+html.lite-mode .spotlight-card::before,
+html[data-lite="true"] .spotlight-card::before {
   display: none !important;
+}
+
+html.lite-mode [data-parallax],
+html[data-lite="true"] [data-parallax] {
+  transform: none !important;
+}
+
+html.lite-mode .blur-3xl,
+html[data-lite="true"] .blur-3xl,
+html.lite-mode .blur-2xl,
+html[data-lite="true"] .blur-2xl {
+  filter: none !important;
+}
+
+/* Performans & GPU optimizasyonu için yardımcı sınıflar */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
+.contain-paint {
+  contain: paint;
 }

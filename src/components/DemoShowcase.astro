@@ -83,10 +83,8 @@ const SECTOR_COLORS: Record<string, { color: string; glow: string }> = {
           >
             <div>
               <!-- Görsel Mockup (Hover Kaydırma & Zoom Önizlemeli) -->
-              <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-[#070B14] border border-white/10">
-                <picture>
-                  <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.avif`} type="image/avif" />
-                  <source media="(max-width: 640px)" srcset={`/demos/${item.id}-mobile.webp`} type="image/webp" />
+              <div class="relative overflow-hidden rounded-xl w-full aspect-[16/10] bg-[#070B14] border border-white/10 shrink-0">
+                <picture class="block w-full h-full">
                   <source srcset={`/demos/${item.id}-desktop.avif`} type="image/avif" />
                   <source srcset={`/demos/${item.id}-desktop.webp`} type="image/webp" />
                   <img
@@ -94,7 +92,7 @@ const SECTOR_COLORS: Record<string, { color: string; glow: string }> = {
                     alt={`${item.title} Örnek Demo Önizleme`}
                     width="640"
                     height="400"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     class="demo-card-scroll-preview h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1.5"
                     style={`view-transition-name: demo-${item.id};`}

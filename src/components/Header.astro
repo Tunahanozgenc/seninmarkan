@@ -631,11 +631,9 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     const onScroll = () => {
       const y = window.scrollY;
       if (y > 24) {
-        pill.classList.remove('h-16', 'min-h-[64px]');
-        pill.classList.add('h-14', 'min-h-[56px]', 'bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
+        pill.classList.add('bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
       } else {
-        pill.classList.remove('h-14', 'min-h-[56px]', 'bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
-        pill.classList.add('h-16', 'min-h-[64px]');
+        pill.classList.remove('bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
       }
 
       if (scrollProgress) {
