@@ -31,6 +31,9 @@ export function initHeroClient() {
 
   // DOM Referansları
   const root = document.getElementById('hero-stage-root');
+  if (!root || root.dataset.heroInitialized === 'true') return;
+  root.dataset.heroInitialized = 'true';
+
   const phoneName = document.getElementById('hero-phone-name');
   const phoneCat = document.getElementById('hero-phone-cat');
   const phoneServices = document.getElementById('hero-phone-services');
@@ -75,7 +78,15 @@ export function initHeroClient() {
     });
   }
 
+  function clearAutoPlayTimer() {
+    if (autoPlayTimer) {
+      clearTimeout(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
   function renderSector(sectorId: string) {
+    clearAutoPlayTimer();
     currentSectorId = sectorId;
     const sec = sectorsMap[sectorId] || sectorsMap['berber'];
     if (!sec) return;
@@ -162,6 +173,7 @@ export function initHeroClient() {
   }
 
   function executeAutoPlayStep() {
+    clearAutoPlayTimer();
     if (!isPlaying || userInteracted || prefersReduced || isLite) return;
 
     const sec = sectorsMap[currentSectorId] || sectorsMap['berber'];
@@ -218,14 +230,14 @@ export function initHeroClient() {
 
   function pauseAutoPlay() {
     isPlaying = false;
-    if (autoPlayTimer) clearTimeout(autoPlayTimer);
+    clearAutoPlayTimer();
     if (iconPause) iconPause.classList.add('hidden');
     if (iconPlay) iconPlay.classList.remove('hidden');
   }
 
   function resumeAutoPlay() {
+    if (userInteracted || prefersReduced || isLite) return;
     isPlaying = true;
-    userInteracted = false;
     if (iconPause) iconPause.classList.remove('hidden');
     if (iconPlay) iconPlay.classList.add('hidden');
     executeAutoPlayStep();
@@ -233,14 +245,19 @@ export function initHeroClient() {
 
   if (playPauseBtn) {
     playPauseBtn.addEventListener('click', () => {
-      if (isPlaying) pauseAutoPlay();
-      else resumeAutoPlay();
+      if (isPlaying) {
+        pauseAutoPlay();
+      } else {
+        userInteracted = false;
+        resumeAutoPlay();
+      }
     }, { passive: true });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       pauseAutoPlay();
+      userInteracted = false;
       renderSector(currentSectorId);
     }, { passive: true });
   }

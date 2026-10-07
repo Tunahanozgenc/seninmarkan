@@ -1610,3 +1610,34 @@ html[data-lite="true"] .blur-2xl {
 .contain-paint {
   contain: paint;
 }
+
+/* ==========================================================================
+   PWA STANDALONE UYGULAMA MODU (Uygulama Kalitesi & Yerel His)
+   ========================================================================== */
+html.pwa-standalone #site-header {
+  top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+}
+
+html.pwa-standalone body {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (max-width: 1023px) {
+  html.pwa-standalone footer.mt-auto {
+    display: none !important;
+  }
+}
+
+@media all and (display-mode: standalone) {
+  #site-header {
+    top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  }
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  @media (max-width: 1023px) {
+    footer.mt-auto {
+      display: none !important;
+    }
+  }
+}

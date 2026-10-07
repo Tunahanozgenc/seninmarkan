@@ -55,7 +55,7 @@ function startServer(port = 4330) {
       });
     });
 
-    server.listen(port, () => resolve(server));
+    server.listen(port, '127.0.0.1', () => resolve(server));
   });
 }
 
@@ -95,7 +95,7 @@ async function run() {
       });
 
       for (const route of TEST_ROUTES) {
-        await page.goto(`http://localhost:4330${route}`, { waitUntil: 'domcontentloaded' });
+        await page.goto(`http://127.0.0.1:4330${route}`, { waitUntil: 'domcontentloaded' });
 
         if (fontScale > 1.0) {
           await page.evaluate((scale) => {

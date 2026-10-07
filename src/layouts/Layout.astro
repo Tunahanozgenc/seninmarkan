@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG, ANNOUNCEMENT } from '../config/site';
 import CommandPalette from '../components/CommandPalette.astro';
 import PwaInstallPrompt from '../components/PwaInstallPrompt.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 
 interface BreadcrumbItem {
   name: string;
@@ -106,6 +107,11 @@ const jsonLdString = JSON.stringify({
           if ((d && d <= 4) || (c && c <= 4) || sd) {
             document.documentElement.classList.add('lite-mode');
           }
+          var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+            (window.navigator && window.navigator.standalone === true);
+          if (isStandalone) {
+            document.documentElement.classList.add('pwa-standalone');
+          }
         } catch(e) {}
       })();
     </script>
@@ -155,7 +161,7 @@ const jsonLdString = JSON.stringify({
       }
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[#070B14] text-[#EAF0FA] antialiased overflow-x-clip w-full m-0 font-sans">
+  <body class="min-h-screen flex flex-col bg-[#070B14] text-[#EAF0FA] antialiased overflow-x-clip w-full m-0 font-sans pb-[calc(56px+env(safe-area-inset-bottom,0px))] lg:pb-0">
     <!-- Erişilebilirlik İçin İçeriğe Atla Bağlantısı -->
     <a
       href="#main-content"
@@ -171,6 +177,9 @@ const jsonLdString = JSON.stringify({
 
     <!-- PWA Kurulum Bildirimi & iOS Rehberi -->
     <PwaInstallPrompt />
+
+    <!-- Mobil Sabit Eylem Çubuğu & Standalone Sekmeler -->
+    <MobileActionBar />
 
     <!-- Adaptif Performans Koruması (PerfGuard - İlk 2s analiz & Düşük Donanım Tespiti) -->
     <script src="../lib/perf-guard.ts"></script>

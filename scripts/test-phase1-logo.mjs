@@ -50,49 +50,71 @@ async function testPhase1Logo() {
   scanDist(distDir);
   console.log('  [OK] Zero astro/vercel traces in dist/ HTML files (build.assets: assets, zero generator, zero vercel.app).');
 
-  // 3. Playwright Visual & Interactive Verification
-  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 2
-  });
-  const page = await context.newPage();
-
-  // Test local preview server or dist HTML directly
-  // Start simple static http server for dist
   const http = await import('node:http');
   const server = http.createServer((req, res) => {
-    let reqPath = req.url.split('?')[0];
+    let reqPath = decodeURI(req.url.split('?')[0]);
     if (reqPath.endsWith('/')) reqPath += 'index.html';
-    let filePath = path.join(distDir, reqPath);
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    }
+    else if (!path.extname(reqPath)) reqPath += '/index.html';
+    let cleanPath = reqPath.replace(/^\/+/, '');
+    let filePath = path.join(distDir, cleanPath);
     if (!fs.existsSync(filePath)) {
       res.writeHead(404);
       res.end('Not Found');
       return;
     }
-    const ext = path.extname(filePath);
-    const mimeMap = {
+    const ext = path.extname(filePath).toLowerCase();
+    const mimes = {
       '.html': 'text/html; charset=utf-8',
-      '.css': 'text/css',
-      '.js': 'application/javascript',
+      '.css': 'text/css; charset=utf-8',
+      '.js': 'application/javascript; charset=utf-8',
       '.svg': 'image/svg+xml',
       '.png': 'image/png',
+      '.webp': 'image/webp',
+      '.avif': 'image/avif',
       '.ico': 'image/x-icon',
+      '.woff2': 'font/woff2',
+      '.woff': 'font/woff',
+      '.ttf': 'font/ttf',
+      '.json': 'application/json',
       '.webmanifest': 'application/manifest+json'
     };
-    res.writeHead(200, { 'Content-Type': mimeMap[ext] || 'application/octet-stream' });
+    res.writeHead(200, { 'Content-Type': mimes[ext] || 'application/octet-stream' });
     res.end(fs.readFileSync(filePath));
   });
 
-  await new Promise(r => server.listen(4325, r));
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const port = server.address().port;
+  console.log(`  [OK] Preview server started on port ${port}`);
+
+  console.log('  -> Launching Chrome browser...');
+  let browser;
+  try {
+    browser = await chromium.launch({
+      headless: true,
+      channel: 'chrome',
+      args: ['--headless=new', '--disable-gpu', '--no-sandbox']
+    });
+  } catch {
+    browser = await chromium.launch({
+      headless: true,
+      channel: 'msedge',
+      args: ['--headless=new', '--disable-gpu', '--no-sandbox']
+    });
+  }
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  console.log('  -> Navigating to page...');
 
   try {
-    await page.goto('http://localhost:4325/', { waitUntil: 'networkidle' });
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(400);
 
-    // Verify Header Logo element
+    console.log('Page Title:', await page.title());
+    console.log('.sm-logo-group count:', await page.locator('.sm-logo-group').count());
+    console.log('#site-header count:', await page.locator('#site-header').count());
+    if (await page.locator('.sm-logo-group').count() > 0) {
+      console.log('.sm-logo-group isVisible:', await page.locator('.sm-logo-group').first().isVisible());
+      console.log('.sm-logo-group boundingBox:', await page.locator('.sm-logo-group').first().boundingBox());
+    }
     const headerLogo = page.locator('#site-header .sm-logo-group').first();
     await headerLogo.waitFor({ state: 'visible', timeout: 5000 });
     const logoBox = await headerLogo.boundingBox();
@@ -112,20 +134,22 @@ async function testPhase1Logo() {
     const shotsDir = path.resolve('scratch/phase1-shots');
     fs.mkdirSync(shotsDir, { recursive: true });
 
-    await page.screenshot({ path: path.join(shotsDir, 'header-mobile-390.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'header-mobile-390.png'), animations: 'disabled' });
 
     // Desktop screenshot
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.waitForTimeout(200);
-    await page.screenshot({ path: path.join(shotsDir, 'header-desktop-1440.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'header-desktop-1440.png'), animations: 'disabled' });
 
     console.log('  [OK] Screenshots saved to scratch/phase1-shots/');
   } finally {
     await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
 
   console.log('[PHASE 1 VERIFICATION COMPLETE] All brand checks passed with 0 errors.\n');
+  process.exit(0);
 }
 
 testPhase1Logo().catch(err => {

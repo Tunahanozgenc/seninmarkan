@@ -260,13 +260,29 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
      ========================================================================= -->
 <div
   id="mobile-nav-drawer"
-  class="fixed inset-0 z-40 hidden h-[100dvh] w-full bg-[#080c16]/97 backdrop-blur-[24px] overflow-y-auto px-6 pt-24 pb-[max(2rem,env(safe-area-inset-bottom))] flex-col justify-between transition-all duration-300 ease-out opacity-0 translate-y-4"
+  class="fixed inset-0 z-40 hidden h-[100dvh] w-full bg-[#080c16]/97 backdrop-blur-[24px] overflow-y-auto px-6 pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] flex-col justify-between transition-all duration-300 ease-out opacity-0 translate-y-4"
   role="dialog"
   aria-modal="true"
   aria-label="Mobil Gezinme Menüsü"
   tabindex="-1"
 >
-  <div class="flex flex-col space-y-4">
+  <div class="flex flex-col space-y-3">
+    <!-- Kapatma & Kaydırma İpucu Çubuğu (Swipe-to-close & Net Kapatma Butonu) -->
+    <div class="w-full flex items-center justify-between pb-2 border-b border-white/8">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-1 rounded-full bg-white/25"></div>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Gezinme Menüsü</span>
+      </div>
+      <button
+        type="button"
+        id="mobile-drawer-close-btn"
+        class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white active:scale-95 transition-colors cursor-pointer"
+        aria-label="Menüyü Kapat"
+      >
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+
     <!-- Mobil Arama Butonu -->
     <button
       type="button"
@@ -609,6 +625,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       mobileDrawer.classList.remove('opacity-100', 'translate-y-0');
       mobileDrawer.classList.add('opacity-0', 'translate-y-4');
       (window as any).__smScrollLock.unlock('mobile-nav');
+      window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: false } }));
       setTimeout(() => { if (!drawerOpen) mobileDrawer.classList.add('hidden'); }, 300);
     };
 
@@ -619,6 +636,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       mobileToggle.setAttribute('aria-label', 'Menüyü Kapat');
       mobileDrawer.classList.remove('hidden');
       (window as any).__smScrollLock.lock('mobile-nav');
+      window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: true } }));
       requestAnimationFrame(() => {
         mobileDrawer.classList.remove('opacity-0', 'translate-y-4');
         mobileDrawer.classList.add('opacity-100', 'translate-y-0');
@@ -741,6 +759,35 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       mobileToggle.addEventListener('click', () => {
         drawerOpen ? closeDrawer() : openDrawer();
       });
+    }
+
+    const drawerCloseBtn = document.getElementById('mobile-drawer-close-btn');
+    if (drawerCloseBtn) {
+      drawerCloseBtn.addEventListener('click', () => closeDrawer());
+    }
+
+    // Mobil Çekmece Aşağı Kaydırarak Kapatma Hareketi (Swipe-down to close)
+    if (mobileDrawer) {
+      let touchStartY = 0;
+      let touchMoveY = 0;
+      mobileDrawer.addEventListener('touchstart', (e: TouchEvent) => {
+        if (e.touches && e.touches[0]) {
+          touchStartY = e.touches[0].clientY;
+          touchMoveY = touchStartY;
+        }
+      }, { passive: true });
+
+      mobileDrawer.addEventListener('touchmove', (e: TouchEvent) => {
+        if (e.touches && e.touches[0]) {
+          touchMoveY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      mobileDrawer.addEventListener('touchend', () => {
+        if (touchMoveY - touchStartY > 70 && mobileDrawer.scrollTop <= 10) {
+          closeDrawer();
+        }
+      }, { passive: true });
     }
 
     drawerLinks.forEach((a) => {

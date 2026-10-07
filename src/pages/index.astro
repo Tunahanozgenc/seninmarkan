@@ -177,7 +177,8 @@ const SECTOR_CHIPS = [
   <script>
     function setupHeroSectorChips() {
       const chipContainer = document.getElementById('hero-sector-tabs');
-      if (!chipContainer) return;
+      if (!chipContainer || chipContainer.dataset.chipsInit === 'true') return;
+      chipContainer.dataset.chipsInit = 'true';
       const chips = chipContainer.querySelectorAll<HTMLButtonElement>('.hero-sector-chip');
       if (!chips.length) return;
 

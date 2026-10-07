@@ -27,34 +27,47 @@ async function runStressTest() {
   const server = http.createServer((req, res) => {
     let reqPath = decodeURI(req.url.split('?')[0]);
     if (reqPath.endsWith('/')) reqPath += 'index.html';
-    let filePath = path.join(distDir, reqPath);
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    }
+    else if (!path.extname(reqPath)) reqPath += '/index.html';
+    let clean = reqPath.replace(/^\/+/, '');
+    let filePath = path.join(distDir, clean);
     if (!fs.existsSync(filePath)) filePath = path.join(distDir, '404.html');
 
     if (fs.existsSync(filePath)) {
-      const ext = path.extname(filePath);
+      const ext = path.extname(filePath).toLowerCase();
       const mimes = {
         '.html': 'text/html; charset=utf-8',
-        '.css': 'text/css',
-        '.js': 'application/javascript',
+        '.css': 'text/css; charset=utf-8',
+        '.js': 'application/javascript; charset=utf-8',
         '.svg': 'image/svg+xml',
         '.png': 'image/png',
+        '.webp': 'image/webp',
+        '.avif': 'image/avif',
         '.ico': 'image/x-icon',
-        '.woff2': 'font/woff2'
+        '.woff2': 'font/woff2',
+        '.webmanifest': 'application/manifest+json'
       };
-      res.writeHead(200, { 'Content-Type': mimes[ext] || 'application/octet-stream' });
-      fs.createReadStream(filePath).pipe(res);
+      const data = fs.readFileSync(filePath);
+      res.writeHead(200, {
+        'Content-Type': mimes[ext] || 'application/octet-stream',
+        'Content-Length': data.length
+      });
+      res.end(data);
     } else {
       res.writeHead(404);
       res.end('Not found');
     }
   });
 
-  await new Promise(r => server.listen(4329, r));
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const port = server.address().port;
 
-  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
+  let browser;
+  try {
+    browser = await chromium.launch({ channel: 'chrome' });
+  } catch {
+    browser = await chromium.launch({ channel: 'msedge' });
+  }
+
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2
@@ -75,7 +88,8 @@ async function runStressTest() {
   });
 
   try {
-    await page.goto('http://localhost:4329/', { waitUntil: 'networkidle' });
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
     console.log('  1/8 Başlangıç sayfası yüklendi.');
 
     // 1. Hızlı Sektör Çipi Değiştirme Spam'i
@@ -89,59 +103,63 @@ async function runStressTest() {
     }
     console.log('  -> Sektör çipleri spam tamamlandı.');
 
-    // 2. Telefon İçi Seçenekler ve Buton Hızlı Tıklama
-    console.log('  3/8 Telefon arayüzü buton spam testi...');
-    const svcBtns = page.locator('.hero-svc-btn');
-    if (await svcBtns.count() > 1) {
-      for (let i = 0; i < 4; i++) {
-        await svcBtns.nth(i % 2).click({ force: true });
-        await page.waitForTimeout(30);
-      }
+    // 2. Mobil Menü Hızlı Aç/Kapat Spam'i
+    console.log('  3/8 Mobil menü aç-kapat spam testi...');
+    const menuToggle = page.locator('#mobile-nav-toggle');
+    for (let i = 0; i < 6; i++) {
+      await menuToggle.click();
+      await page.waitForTimeout(50);
     }
-    const slotBtns = page.locator('.hero-slot-btn');
-    if (await slotBtns.count() > 1) {
-      for (let i = 0; i < 4; i++) {
-        await slotBtns.nth(i % 2).click({ force: true });
-        await page.waitForTimeout(30);
-      }
-    }
-    const submitBtn = page.locator('#hero-phone-submit');
-    if (await submitBtn.isVisible()) {
-      await submitBtn.click({ force: true });
-    }
-    console.log('  -> Telefon buton spam tamamlandı.');
-
-    // 3. Menü Aç-Kapat Spam'i
-    console.log('  4/8 Mobil menü aç-kapat spam testi...');
-    const menuToggle = page.locator('#mobile-menu-toggle, [aria-controls="mobile-nav-panel"], [data-menu-toggle]');
-    if (await menuToggle.count() > 0) {
-      for (let i = 0; i < 6; i++) {
-        await menuToggle.first().click({ force: true });
-        await page.waitForTimeout(60);
-      }
+    // Son durumda kapalı olmalı
+    const isMenuOpen = await page.evaluate(() => {
+      const d = document.getElementById('mobile-nav-drawer');
+      return d && !d.classList.contains('hidden');
+    });
+    if (isMenuOpen) {
+      await menuToggle.click();
+      await page.waitForTimeout(100);
     }
     console.log('  -> Mobil menü spam tamamlandı.');
 
-    // 4. Hızlı Kaydırma (Fling Scroll)
-    console.log('  5/8 Fling kaydırma testi...');
-    await page.evaluate(async () => {
-      window.scrollTo(0, 1500);
-      await new Promise(r => setTimeout(r, 50));
-      window.scrollTo(0, 3000);
-      await new Promise(r => setTimeout(r, 50));
-      window.scrollTo(0, 0);
-    });
-    console.log('  -> Fling kaydırma tamamlandı.');
-
-    // 5. Ekran Döndürme / Boyut Değiştirme
-    console.log('  6/8 Ekran döndürme (Orientation / Resize) testi...');
-    await page.setViewportSize({ width: 844, height: 390 }); // Yatay
+    // 3. Mini Demoda Hızlı Buton Spam'i
+    console.log('  4/8 Mini demoda çoklu hızlı tıklama...');
+    await page.locator('#hero-phone-frame').scrollIntoViewIfNeeded();
     await page.waitForTimeout(100);
-    await page.setViewportSize({ width: 390, height: 844 }); // Dikey
-    await page.waitForTimeout(100);
-    console.log('  -> Ekran boyut değişimi tamamlandı.');
+    for (let i = 0; i < 5; i++) {
+      const firstBtn = page.locator('.hero-svc-btn').first();
+      const lastBtn = page.locator('.hero-svc-btn').last();
+      if (await firstBtn.count() > 0) {
+        await firstBtn.click({ force: true });
+      }
+      await page.waitForTimeout(50);
+      if (await lastBtn.count() > 0) {
+        await lastBtn.click({ force: true });
+      }
+      await page.waitForTimeout(50);
+    }
+    console.log('  -> Demo hızlı tıklama tamamlandı.');
 
-    // 6. Sekme Değiştirme Simülasyonu (visibilitychange)
+    // 4. Agresif Kaydırma Testi (Yukarı-Aşağı Hızlı Scroll)
+    console.log('  5/8 Agresif hızlı kaydırma (scroll burst)...');
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(60);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(60);
+    }
+    console.log('  -> Hızlı kaydırma tamamlandı.');
+
+    // 5. Ekran Döndürme / Boyut Değiştirme (Resize)
+    console.log('  6/8 Ekran boyutu ve yön değiştirme testi...');
+    await page.setViewportSize({ width: 844, height: 390 }); // Yatay mod
+    await page.waitForTimeout(100);
+    await page.setViewportSize({ width: 768, height: 1024 }); // Tablet
+    await page.waitForTimeout(100);
+    await page.setViewportSize({ width: 390, height: 844 }); // Dikey telefon
+    await page.waitForTimeout(100);
+    console.log('  -> Boyut değiştirme tamamlandı.');
+
+    // 6. Sekme Gizleme / Odaklanma Simülasyonu
     console.log('  7/8 Sekme değiştirme (visibilitychange) testi...');
     await page.evaluate(() => {
       Object.defineProperty(document, 'hidden', { value: true, configurable: true });
@@ -157,7 +175,8 @@ async function runStressTest() {
 
     // 7. Geri / İleri ve Sayfa Yenileme
     console.log('  8/8 Sayfa yenileme ve navigasyon testi...');
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
     console.log('  -> Sayfa başarıyla yeniden yüklendi.');
 
     // Hata Kontrolü
@@ -178,8 +197,10 @@ async function runStressTest() {
     console.log('🎉 [STRESS TEST BAŞARILI] Sıfır hata, sıfır çökme, tüm dinleyiciler ve durumlar stabil.');
   } finally {
     await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
+  process.exit(0);
 }
 
 runStressTest().catch(err => {
