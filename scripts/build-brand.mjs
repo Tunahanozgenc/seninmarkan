@@ -135,11 +135,9 @@ export async function buildBrandAssets() {
     <rect x="40" y="40" width="1120" height="550" rx="32" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
 
     <!-- Mark İkonu (Merkez Üst) -->
-    <g transform="translate(540, 100) scale(0.234375)">
-      <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#og-aurora)" stroke-width="24" stroke-linejoin="round" />
-      <path d="M256 64V256L396 340" stroke="url(#og-aurora)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M256 256L116 340" stroke="url(#og-aurora)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="256" cy="256" r="32" fill="url(#og-aurora)" />
+    <g transform="translate(540, 95) scale(0.234375)">
+      <path d="M116 372 L116 244 A140 140 0 0 1 396 244 L396 372 Q396 416 352 416 L160 416 Q116 416 116 372 Z" fill="none" stroke="url(#og-aurora)" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="256" cy="318" r="36" fill="#D946EF" />
     </g>
 
     <!-- Wordmark & Rozet -->

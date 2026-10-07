@@ -1,23 +1,7 @@
-<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mask-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14" />
-      <stop offset="100%" stop-color="#0F172A" />
-    </linearGradient>
-    <linearGradient id="mask-aurora" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6" />
-      <stop offset="50%" stop-color="#6366F1" />
-      <stop offset="100%" stop-color="#8B5CF6" />
-    </linearGradient>
-  </defs>
-  <!-- Maskable Icon: Tam Kenar-Kenara Opak Zemin (Köşesiz) -->
-  <rect width="512" height="512" fill="url(#mask-bg)" />
-  
-  <!-- %80 Güvenli Bölge İçinde Ortalanmış Mark (scale 0.55) -->
-  <g transform="translate(115, 115) scale(0.55)">
-    <path d="M256 64L396 148V364L256 448L116 364V148L256 64Z" stroke="url(#mask-aurora)" stroke-width="32" stroke-linejoin="round" />
-    <path d="M256 64V256L396 340" stroke="url(#mask-aurora)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M256 256L116 340" stroke="url(#mask-aurora)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="256" cy="256" r="40" fill="url(#mask-aurora)" />
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1630"/><stop offset="1" stop-color="#070B14"/></linearGradient>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="96" y1="96" x2="416" y2="416">
+    <stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#4F7CFF"/><stop offset="1" stop-color="#8B5CF6"/>
+  </linearGradient>
+  <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="216" y1="270" x2="296" y2="350">
+    <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#D946EF"/>
+  </linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><g transform="translate( ) scale(0.66)"><path d="M116 372 L116 244 A140 140 0 0 1 396 244 L396 372 Q396 416 352 416 L160 416 Q116 416 116 372 Z" fill="none" stroke="url(#g)" stroke-width="46" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="318" r="36" fill="url(#gd)"/></g></svg>
