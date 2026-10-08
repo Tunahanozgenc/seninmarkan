@@ -24,6 +24,7 @@
     "check:encoding": "node scripts/check-encoding.mjs",
     "check:css": "node scripts/check-css-classes.mjs",
     "typecheck": "astro check",
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e && node tests/e2e/demo-toolbar-overflow.spec.mjs && node scripts/verify-phase6-consistency.mjs",
     "astro": "astro"
   },
   "dependencies": {

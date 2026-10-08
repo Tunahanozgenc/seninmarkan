@@ -82,6 +82,9 @@ npm run typecheck
 
 # Üretim derlemesi (Prebuild + Build + Postbuild kontrolleri)
 npm run build
+
+# Tek komutla tam doğrulama (Typecheck + Unit + Build + E2E + Guards)
+npm run verify
 ```
 
 ---

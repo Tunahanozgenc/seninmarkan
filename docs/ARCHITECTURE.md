@@ -13,8 +13,19 @@ seninmarkan/
 │   │   ├── demo/                      # Paylaşılan Demo UI Bileşenleri
 │   │   │   ├── Avatar.astro           # 2 harfli avatar, durum göstergesi ve erişilebilirlik
 │   │   │   ├── StatusBadge.astro      # No-wrap semantik durum rozetleri (müsait, dolu, onaylandı)
-│   │   │   └── ShapeDrawer.astro      # Erişilebilir native <dialog> çekmece/modal bileşeni
-│   │   ├── BrandLogo.astro            # SVG marka logosu
+│   │   │   ├── ShapeDrawer.astro      # Erişilebilir native <dialog> çekmece/modal bileşeni
+│   │   │   ├── Sparkline.astro        # Küçük SVG mini trend çizgisi / bar (KPI kartları)
+│   │   │   ├── Donut.astro            # SVG doluluk / tamamlanma ilerleme halkası
+│   │   │   ├── Timeline.astro         # Randevu slotları ve usta zaman çizelgesi ızgarası
+│   │   │   ├── KanbanLite.astro       # Hafif aşama iş akışı panosu (talep, teyit, gösterim)
+│   │   │   ├── DetailSheet.astro      # Aşağı kaydırarak kapatılan erişilebilir alt detay çekmecesi
+│   │   │   └── DemoBottomToolbar.astro# Mobil taşma korumalı (flex/grid) 56px alt araç çubuğu
+│   │   ├── hero/                      # İnteraktif Hero Sahnesi ve Mini Demo
+│   │   │   ├── HeroStage.astro        # Telefon + panel sahnesi ve sektör çipleri
+│   │   │   ├── HeroPhone.astro        # CSS telefon çerçevesi ve mini randevu arayüzü
+│   │   │   └── HeroPanel.astro        # Masaüstü tarayıcı çerçevesi ve senkron KPI paneli
+│   │   ├── BrandLogo.astro            # Tekil SVG vitrin kemeri ve logo bileşeni
+│   │   ├── MobileActionBar.astro      # 56px yapışkan marketing çubuğu & PWA standalone 4 sekmeli bar
 │   │   ├── Icon.astro                 # Sıfır harici istekli inline SVG ikon seti
 │   │   └── ...                        # Kurumsal site bileşenleri
 │   ├── data/
@@ -31,6 +42,9 @@ seninmarkan/
 │   │   ├── Layout.astro               # Ana kurumsal site yerleşimi
 │   │   └── DemoShell.astro            # Demo kapsayıcı (çift görünüm: müşteri vs. yönetim paneli)
 │   ├── lib/
+│   │   ├── perf-guard.ts              # 60fps adaptif kare örnekleyici ve lite mod motoru
+│   │   ├── hero/
+│   │   │   └── engine.ts              # Hero interaktif mini demo durum makinesi
 │   │   └── demo/                      # Saf TypeScript motorları (0 harici bağımlılık)
 │   │       ├── a11y.ts                # Focus trap, ARIA announcer, klavye yönetimi
 │   │       ├── dates.ts               # Dinamik tarih üretim ve biçimlendirme
