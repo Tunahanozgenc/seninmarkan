@@ -7,7 +7,11 @@ import Icon from '../Icon.astro';
 ---
 
 <!-- ── MOBİL ALT ÇEKMECE TETİKLEYİCİSİ ── -->
-<div class="lg:hidden fixed bottom-4 right-4 z-40">
+<div
+  id="wz-mobile-drawer-btn-container"
+  class="lg:hidden fixed right-4 z-40 transition-all duration-200"
+  style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px));"
+>
   <button
     type="button"
     id="wz-mobile-drawer-btn"
@@ -19,6 +23,17 @@ import Icon from '../Icon.astro';
     <span id="wz-mobile-drawer-count" class="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white tabular-nums">1</span>
   </button>
 </div>
+
+<style>
+  :global(html.pwa-standalone) #wz-mobile-drawer-btn-container {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  @media all and (display-mode: standalone) {
+    #wz-mobile-drawer-btn-container {
+      bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
 
 <!-- ── MOBİL BOTTOM SHEET MODAL ── -->
 <div
