@@ -1,0 +1,81 @@
+---
+/**
+ * SENİN MARKAN — PANEL SPARKLINE & MINI BAR BİLEŞENİ (Sparkline.astro)
+ *
+ * Sorumluluk:
+ * Yönetim paneli KPI kartlarında trend ve yoğunluk gösteren hafif SVG mini grafik.
+ * - Sıfır JS bağımlılığı, saf SVG rendering
+ * - 'line' veya 'bar' modları
+ * - Erişilebilir (aria-hidden veya başlık açıklamalı)
+ */
+
+interface Props {
+  data: number[];
+  type?: 'line' | 'bar';
+  color?: string;
+  width?: number;
+  height?: number;
+  label?: string;
+}
+
+const {
+  data = [12, 19, 14, 22, 18, 28, 25],
+  type = 'line',
+  color = '#38bdf8',
+  width = 64,
+  height = 24,
+  label = 'Trend grafiği'
+} = Astro.props;
+
+const min = Math.min(...data);
+const max = Math.max(...data);
+const range = max - min || 1;
+const pad = 2;
+
+// Çizgi noktaları hesabı
+const points = data.map((val, idx) => {
+  const x = pad + (idx / (data.length - 1)) * (width - pad * 2);
+  const y = height - pad - ((val - min) / range) * (height - pad * 2);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}).join(' ');
+
+// Bar genişliği ve konumları
+const barWidth = Math.max(2, (width - pad * 2) / data.length - 2);
+---
+
+<svg
+  width={width}
+  height={height}
+  viewBox={`0 0 ${width} ${height}`}
+  class="overflow-visible select-none shrink-0"
+  aria-label={label}
+  role="img"
+>
+  {type === 'line' ? (
+    <polyline
+      fill="none"
+      stroke={color}
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      points={points}
+    />
+  ) : (
+    data.map((val, idx) => {
+      const h = Math.max(2, ((val - min) / range) * (height - pad * 2));
+      const x = pad + idx * ((width - pad * 2) / data.length);
+      const y = height - pad - h;
+      return (
+        <rect
+          x={x}
+          y={y}
+          width={barWidth}
+          height={h}
+          rx="1"
+          fill={color}
+          opacity={idx === data.length - 1 ? '1' : '0.65'}
+        />
+      );
+    })
+  )}
+</svg>

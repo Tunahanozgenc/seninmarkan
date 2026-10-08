@@ -1,4 +1,20 @@
 ---
+/**
+ * SENİN MARKAN — DEMO ALT ARAÇ ÇUBUĞU (DemoBottomToolbar.astro)
+ *
+ * Sorumluluk:
+ * 1. Mobilde Segment Kontrollü Yüzen Alt Araç Çubuğu (Safe Area, Cam Efekti)
+ *    - "Müşteri", "Panel", "Şekillendir" ve "Sıfırla" 4'lü esnek segment mimarisi
+ *    - Esnek grid: display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-width: 0;
+ *    - Kapsayıcı genişliği: min(calc(100% - 16px), 420px), merkezlenmiş floating pill
+ *    - <=360px veya yazı ölçeği >=%130'da otomatik ikon + kısa etiket ("Ayar", "Panel")
+ *    - Etiketler daima tek satır (white-space: nowrap; overflow: hidden; text-overflow: ellipsis)
+ *    - Aktif segmentte belirgin kayan / vurgulu arka plan
+ *    - Sanal klavye açılınca otomatik gizlenme (visualViewport)
+ * 2. Masaüstünde Yüzen Kontrol Hapı (Pill)
+ *    - Şekillendir, Sıfırla, Rehber ve Teklif İste aksiyonları
+ */
+
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -11,51 +27,88 @@ interface Props {
 const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
 ---
 
-<!-- 1. MOBİL YÜZEN ALT ARAÇ ÇUBUĞU (56px, Safe Area, Cam Efekti) -->
+<!-- 1. MOBİL YÜZEN SEGMENT KONTROL ÇUBUĞU -->
 <aside
   id="mobile-bottom-toolbar"
   data-demo-id={demoId}
+  data-sector-name={sectorName}
   data-sticky-bar={hasStickyBar ? '1' : undefined}
   aria-label="Mobil Demo Kontrol Çubuğu"
-  class="sm:hidden fixed bottom-0 left-0 right-0 z-50 h-14 bg-slate-950/90 border-t border-white/12 backdrop-blur-xl px-2.5 flex items-center justify-between text-xs select-none transition-transform duration-200"
-  style="padding-bottom: env(safe-area-inset-bottom, 0px);"
+  class="sm:hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-16px)] max-w-[420px] rounded-2xl bg-slate-950/94 border border-white/12 backdrop-blur-xl shadow-[0_12px_36px_-6px_rgba(0,0,0,0.85)] p-1 select-none transition-[transform,opacity] duration-200"
+  style="margin-bottom: env(safe-area-inset-bottom, 0px);"
 >
-  <!-- Sol: Demo Menüsü / Sektör Değiştirici -->
-  <button
-    type="button"
-    id="btn-mobile-sectors"
-    aria-haspopup="dialog"
-    aria-expanded="false"
-    class="flex items-center gap-1.5 h-10 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 text-slate-200 text-xs font-semibold cursor-pointer transition-all active:scale-95 shrink-0"
-    aria-label="Demo menüsü ve sektör değiştirici"
+  <nav
+    role="tablist"
+    aria-label="Demo Görünüm ve Ayar Segmentleri"
+    class="demo-segment-grid grid grid-flow-col auto-cols-fr gap-1 w-full min-w-0"
   >
-    <Icon name="layout" size={15} class="text-amber-400 shrink-0" />
-    <span class="truncate max-w-[85px]">{sectorName || 'Sektörler'}</span>
-    <Icon name="chevron-down" size={12} class="text-slate-400 shrink-0 rotate-180" />
-  </button>
+    <!-- Segment 1: Müşteri Görünümü -->
+    <button
+      type="button"
+      role="tab"
+      id="bottom-tab-customer"
+      aria-selected="true"
+      aria-controls="customer-view"
+      class="demo-segment-btn segment-active flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-slate-300 hover:text-white transition-all cursor-pointer min-w-0 w-full overflow-hidden relative"
+      aria-label="Müşteri Görünümü"
+    >
+      <Icon name="user" size={15} class="shrink-0" />
+      <span class="segment-label block w-full truncate text-center text-[10px] leading-tight font-semibold">
+        Müşteri
+      </span>
+    </button>
 
-  <!-- Orta: "Şekillendir" (Palet / Font / Seçenekler) Tetikleyicisi -->
-  <button
-    type="button"
-    id="btn-customize"
-    aria-haspopup="dialog"
-    aria-expanded="false"
-    class="flex items-center gap-1.5 h-10 px-3 rounded-xl bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 text-slate-200 text-xs font-semibold cursor-pointer transition-all active:scale-95 shrink-0"
-    aria-label="Demoyu şekillendir ve seçenekleri değiştir"
-  >
-    <Icon name="settings" size={15} class="text-amber-400 shrink-0" />
-    <span>Şekillendir</span>
-  </button>
+    <!-- Segment 2: İşletme Paneli (Bildirim Rozetli) -->
+    <button
+      type="button"
+      role="tab"
+      id="bottom-tab-panel"
+      aria-selected="false"
+      aria-controls="panel-view"
+      class="demo-segment-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-slate-300 hover:text-white transition-all cursor-pointer min-w-0 w-full overflow-hidden relative"
+      aria-label="İşletme Yönetim Paneli"
+    >
+      <Icon name="layout" size={15} class="shrink-0" />
+      <span class="segment-label block w-full truncate text-center text-[10px] leading-tight font-medium">
+        Panel
+      </span>
+      <span id="bottom-panel-badge" class="hidden absolute top-1 right-2 flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+    </button>
 
-  <!-- Sağ: "Bu Sistemi İstiyorum" CTA -->
-  <a
-    id="mobile-toolbar-cta"
-    href={teklifUrl}
-    class="flex items-center gap-1 h-10 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 active:from-amber-400 active:to-amber-500 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/20 transition-all active:scale-95 shrink-0 whitespace-nowrap"
-  >
-    <span>Bu Sistemi İstiyorum</span>
-    <Icon name="arrow-right" size={13} class="shrink-0" />
-  </a>
+    <!-- Segment 3: Şekillendir Çekmecesi -->
+    <button
+      type="button"
+      id="btn-customize"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      class="demo-segment-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-slate-300 hover:text-white transition-all cursor-pointer min-w-0 w-full overflow-hidden"
+      aria-label="Demoyu şekillendir ve seçenekleri özelleştir"
+    >
+      <Icon name="settings" size={15} class="text-amber-400 shrink-0" />
+      <span class="segment-label label-full block w-full truncate text-center text-[10px] leading-tight font-medium">
+        Şekillendir
+      </span>
+      <span class="segment-label label-short block w-full truncate text-center text-[10px] leading-tight font-medium">
+        Ayar
+      </span>
+    </button>
+
+    <!-- Segment 4: Sıfırla Butonu -->
+    <button
+      type="button"
+      id="btn-reset-mobile"
+      class="demo-segment-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-slate-300 hover:text-white transition-all cursor-pointer min-w-0 w-full overflow-hidden"
+      aria-label="Örnek verileri sıfırla"
+    >
+      <Icon name="refresh-cw" size={15} class="shrink-0" />
+      <span class="segment-label block w-full truncate text-center text-[10px] leading-tight font-medium">
+        Sıfırla
+      </span>
+    </button>
+  </nav>
 </aside>
 
 <!-- 2. MASAÜSTÜ YÜZEN ARAÇ ÇUBUĞU (Kompakt Pill) -->
@@ -113,3 +166,108 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
     </a>
   </div>
 </aside>
+
+<style>
+  /* Aktif Segment Vurgusu */
+  .segment-active {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    font-weight: 700 !important;
+  }
+
+  /* Etiket Tek Satır & Kesin Taşma Koruması */
+  .segment-label {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: center !important;
+    min-width: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .label-short {
+    display: none !important;
+  }
+  .label-full {
+    display: block !important;
+  }
+
+  /* <=360px veya Yazı Ölçeği >= %130 Koruması (Kısa Etiket "Ayar" Göster) */
+  @media (max-width: 360px) {
+    .label-full {
+      display: none !important;
+    }
+    .label-short {
+      display: block !important;
+    }
+    .demo-segment-btn {
+      padding: 3px 1px !important;
+    }
+    .segment-label {
+      font-size: 9px !important;
+    }
+  }
+
+  :global(html.font-scaled) .label-full,
+  :global(html[style*="font-size: 130%"]) .label-full,
+  :global(html[style*="font-size: 150%"]) .label-full {
+    display: none !important;
+  }
+
+  :global(html.font-scaled) .label-short,
+  :global(html[style*="font-size: 130%"]) .label-short,
+  :global(html[style*="font-size: 150%"]) .label-short {
+    display: block !important;
+  }
+
+  :global(html.font-scaled) .segment-label,
+  :global(html[style*="font-size: 130%"]) .segment-label,
+  :global(html[style*="font-size: 150%"]) .segment-label {
+    font-size: 9px !important;
+  }
+
+  /* Klavye Açıkken Gizlenme */
+  .bar-hidden {
+    transform: translate(-50%, 120%) !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+  }
+</style>
+
+<script>
+  // Sanal Klavye Tespiti (visualViewport API) ile Toolbar Gizleme
+  (function() {
+    const bar = document.getElementById('mobile-bottom-toolbar');
+    if (!bar) return;
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        const vv = window.visualViewport;
+        if (!vv) return;
+        const isKeyboard = vv.height < window.innerHeight * 0.75;
+        if (isKeyboard) {
+          bar.classList.add('bar-hidden');
+        } else {
+          bar.classList.remove('bar-hidden');
+        }
+      });
+    }
+
+    // Font ölçeği %130 veya üzeri tespit edilirse font-scaled sınıfını ekle
+    function checkFontScale() {
+      const fontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize);
+      if (fontSize >= 19.5) { // 16 * 1.25 = 20px
+        document.documentElement.classList.add('font-scaled');
+      } else {
+        document.documentElement.classList.remove('font-scaled');
+      }
+    }
+    checkFontScale();
+    window.addEventListener('resize', checkFontScale);
+  })();
+</script>

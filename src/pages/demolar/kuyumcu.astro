@@ -8,6 +8,8 @@ import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
 import StatusBadge from '../../components/demo/StatusBadge.astro';
+import Sparkline from '../../components/demo/Sparkline.astro';
+import DetailSheet from '../../components/demo/DetailSheet.astro';
 import { kuyumcuConfig } from '../../data/demo/kuyumcu';
 
 const {
@@ -174,6 +176,8 @@ const {
                 <line x1="185" y1="90" x2="100" y2="180" stroke="#d4af37" stroke-width="1.5" />
                 <!-- Girdle Line -->
                 <line x1="15" y1="90" x2="185" y2="90" stroke="#d4af37" stroke-width="1.75" />
+                <!-- Diamond Sparkle Sweep -->
+                <circle cx="100" cy="70" r="3" fill="#ffffff" class="animate-sparkle-sweep" />
               </svg>
             </div>
 
@@ -629,7 +633,10 @@ const {
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Teklifler</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bugünkü Teklifler</span>
+            <Sparkline data={[2, 3, 4, 3, 5, 4]} color="#f59e0b" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="kym-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
             <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
@@ -637,7 +644,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bekleyen İnceleme</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bekleyen İnceleme</span>
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="kym-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
             <span class="text-[10px] text-slate-400">talep</span>
@@ -645,7 +655,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Ortalama Gramaj</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Ortalama Gramaj</span>
+            <Sparkline data={[14, 16, 18, 17, 18.2]} color="#fbbf24" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span class="text-2xl font-bold text-white font-mono">18.2 gr</span>
           </div>
@@ -662,14 +675,64 @@ const {
         </div>
       </div>
 
+      <!-- Atölye Fiyat Ayarları (Vitrin ile Senkronize Örnek Kurlar) -->
+      <div class="rounded-3xl border border-amber-500/20 bg-slate-900/70 p-5 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-white/8">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Atölye Fiyat Ayarları (Vitrin ile Senkron)</h3>
+            <span class="text-[11px] text-slate-400">Panelden güncellenen gramaj kurları vitrine ve hesaplayıcıya yansır</span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 font-mono">Örnek Kur</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-1">
+            <span class="text-[10px] text-slate-400 block">24 Ayar Has Altın</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-white font-mono font-bold">₺</span>
+              <input type="number" id="kym-rate-24" value="2950" class="w-24 bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-amber-300 font-mono font-bold focus:outline-none" />
+              <span class="text-[10px] text-slate-500">/gr</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-1">
+            <span class="text-[10px] text-slate-400 block">22 Ayar Bilezik Altını</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-white font-mono font-bold">₺</span>
+              <input type="number" id="kym-rate-22" value="2710" class="w-24 bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-amber-300 font-mono font-bold focus:outline-none" />
+              <span class="text-[10px] text-slate-500">/gr</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-1">
+            <span class="text-[10px] text-slate-400 block">14 Ayar Takı Altını</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-white font-mono font-bold">₺</span>
+              <input type="number" id="kym-rate-14" value="1725" class="w-24 bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-amber-300 font-mono font-bold focus:outline-none" />
+              <span class="text-[10px] text-slate-500">/gr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Teklif Talepleri Listesi -->
       <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-white/8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/8">
           <div>
             <h3 class="text-sm font-bold text-white font-serif">Gelen Özel Sipariş & Teklif Talepleri</h3>
-            <span class="text-[11px] text-slate-400">Müşteri arayüzünden gönderilen talepler burada listelenir</span>
+            <span class="text-[11px] text-slate-400">Satıra tıklayarak model ve atölye detayını görüntüleyin</span>
           </div>
-          <span class="text-xs text-amber-400 font-semibold font-mono" id="kym-total-badge">4 Kayıt</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="kym-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="confirmed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Onaylı</button>
+              <button type="button" data-filter="completed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Tamamlanan</button>
+            </div>
+            <input
+              type="search"
+              id="kym-panel-search-input"
+              placeholder="İsim veya model ara..."
+              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 w-full sm:w-44"
+            />
+          </div>
         </div>
 
         <!-- Kayıt Listesi Container -->
@@ -779,6 +842,13 @@ const {
         </div>
 
       </div>
+
+      <!-- Detay Alt Çekmecesi (DetailSheet) -->
+      <DetailSheet sheetId="kuyumcu-detail-sheet" title="Özel Sipariş & Teklif Detayı">
+        <div id="kuyumcu-detail-content" class="space-y-3">
+          <!-- Dinamik doldurulur -->
+        </div>
+      </DetailSheet>
 
     </div>
   </div>
@@ -983,10 +1053,124 @@ const {
         });
       }
 
+      function openRecordDetail(row) {
+        var detailBody = document.getElementById('kuyumcu-detail-content');
+        if (!detailBody) return;
+        var name = row.querySelector('strong')?.textContent || 'Müşteri';
+        var code = row.querySelector('.font-mono')?.textContent || '(KRT)';
+        var status = row.querySelector('.kym-status-tag')?.textContent || 'Yeni';
+        var model = row.querySelector('.text-amber-300')?.textContent || 'Mücevher';
+        var meta = row.querySelector('.text-slate-400')?.textContent || '';
+
+        detailBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+              <div>
+                <span class="block font-bold text-white text-base">${name}</span>
+                <span class="text-xs text-slate-400">Teklif Kodu: ${code}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-amber-500/30 text-amber-300 bg-amber-500/10">${status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">İstenen Tasarım / Model</span>
+                <span class="font-semibold text-amber-300 block mt-0.5">${model}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Detay ve Notlar</span>
+                <span class="text-slate-300 block mt-0.5">${meta}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        window.dispatchEvent(new CustomEvent('detail-sheet:open:kuyumcu-detail-sheet'));
+      }
+
+      function filterRows() {
+        const rows = document.querySelectorAll('.kym-panel-row');
+        const q = (searchInput?.value || '').toLowerCase().trim();
+        rows.forEach(row => {
+          const statusTag = row.querySelector('.kym-status-tag')?.textContent?.toLowerCase() || '';
+          let matchesFilter = true;
+          if (activeFilter === 'pending') matchesFilter = statusTag.includes('inceleniyor') || statusTag.includes('yeni');
+          else if (activeFilter === 'confirmed') matchesFilter = statusTag.includes('teklif hazır');
+          else if (activeFilter === 'completed') matchesFilter = statusTag.includes('tamamlandı');
+
+          const text = row.textContent?.toLowerCase() || '';
+          const matchesSearch = !q || text.includes(q);
+
+          if (matchesFilter && matchesSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      let activeFilter = 'all';
+      const filterBtns = document.querySelectorAll('#kym-filter-chips [data-filter]');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(b => {
+            if (b === btn) {
+              b.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer';
+            } else {
+              b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+            }
+          });
+          filterRows();
+        });
+      });
+
+      const searchInput = document.getElementById('kym-panel-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => filterRows());
+      }
+
+      // Canlı Fiyat Düzenleme Senkronizasyonu
+      const rate24Input = document.getElementById('kym-rate-24');
+      const rate22Input = document.getElementById('kym-rate-22');
+      const rate14Input = document.getElementById('kym-rate-14');
+      function syncRates() {
+        if (karatSelect) {
+          const opt24 = karatSelect.querySelector('option[value="2950"]');
+          const opt22 = karatSelect.querySelector('option[value="2720"]');
+          const opt14 = karatSelect.querySelector('option[value="1720"]');
+          if (opt24 && rate24Input) opt24.value = rate24Input.value;
+          if (opt22 && rate22Input) opt22.value = rate22Input.value;
+          if (opt14 && rate14Input) opt14.value = rate14Input.value;
+          calculateJewelry();
+        }
+      }
+      if (rate24Input) rate24Input.addEventListener('input', syncRates);
+      if (rate22Input) rate22Input.addEventListener('input', syncRates);
+      if (rate14Input) rate14Input.addEventListener('input', syncRates);
+
       // Panel Durum Butonları (Teklif Hazırla, Tamamla, Sil)
       function attachActionListeners(container) {
+        container.querySelectorAll('.kym-panel-row').forEach(row => {
+          row.classList.add('cursor-pointer', 'hover:bg-white/[0.02]', 'transition-colors');
+          row.setAttribute('tabindex', '0');
+          row.setAttribute('role', 'button');
+          row.setAttribute('aria-label', 'Teklif detayını aç');
+
+          row.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.kym-action-btn')) return;
+            openRecordDetail(row);
+          });
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target && e.target.closest('.kym-action-btn')) return;
+              e.preventDefault();
+              openRecordDetail(row);
+            }
+          });
+        });
+
         container.querySelectorAll('.kym-action-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const action = btn.getAttribute('data-action');
             const row = btn.closest('.kym-panel-row');
             const statusTag = row ? row.querySelector('.kym-status-tag') : null;
@@ -1033,6 +1217,7 @@ const {
                 actionsDiv.appendChild(span);
               }
             }
+            filterRows();
           });
         });
       }
@@ -1040,5 +1225,16 @@ const {
       attachActionListeners(document);
     })();
   </script>
+
+  <style>
+    @keyframes sparkleSweep {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+    .animate-sparkle-sweep {
+      animation: sparkleSweep 2.8s ease-in-out infinite;
+      transform-origin: 100px 70px;
+    }
+  </style>
 
 </DemoShell>

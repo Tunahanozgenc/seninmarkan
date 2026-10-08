@@ -3,6 +3,8 @@ import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
 import StatusBadge from '../../components/demo/StatusBadge.astro';
+import Sparkline from '../../components/demo/Sparkline.astro';
+import DetailSheet from '../../components/demo/DetailSheet.astro';
 import { restoranConfig } from '../../data/demo/restoran';
 
 const {
@@ -149,6 +151,12 @@ const {
               <!-- Masa & Tabak Geometrisi -->
               <ellipse cx="160" cy="200" rx="90" ry="35" stroke="url(#emeraldStroke)" stroke-width="2" fill="#0B120E" />
               <ellipse cx="160" cy="200" rx="60" ry="22" stroke="#10B981" stroke-opacity="0.3" fill="none" />
+
+              <!-- Buhar Çizgileri -->
+              <g class="animate-steam-lines" stroke="#A7F3D0" stroke-width="1.75" stroke-linecap="round" fill="none" opacity="0.65">
+                <path d="M152 70 Q147 55 152 42 T156 28" />
+                <path d="M168 72 Q173 57 168 44 T164 30" />
+              </g>
 
               <!-- Şarap Kadehi Silueti -->
               <g transform="translate(140, 80)">
@@ -779,7 +787,10 @@ const {
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-2xl border border-emerald-950/60 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Rezervasyon</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bugünkü Rezervasyon</span>
+            <Sparkline data={[2, 3, 4, 3, 5, 4]} color="#10b981" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="rest-kpi-count" class="text-2xl font-bold text-white font-serif">4</span>
             <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
@@ -787,7 +798,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-emerald-950/60 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Beklenen Konuk</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Beklenen Konuk</span>
+            <Sparkline data={[6, 9, 12, 11, 14]} color="#34d399" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="rest-kpi-guests" class="text-2xl font-bold text-emerald-300 font-serif">14 Kişi</span>
           </div>
@@ -804,7 +818,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-emerald-950/60 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Teyit</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bekleyen Teyit</span>
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="rest-kpi-pending" class="text-2xl font-bold text-amber-400 font-serif">1</span>
             <span class="text-[10px] text-slate-400">masa</span>
@@ -812,17 +829,85 @@ const {
         </div>
       </div>
 
+      <!-- Gece Doluluk & Anlık Salon Durumu -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 rounded-2xl border border-emerald-950/60 bg-slate-900/40 p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white uppercase tracking-wider">Akşam Servisi Doluluk Eğrisi</span>
+            <span class="text-[10px] text-slate-400">18:00 - 23:30</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">18:00 - 19:30 Erken Akşam (4 Masa Dolu)</span>
+              <span class="font-mono text-emerald-400 font-bold">%44</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: 44%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-1">
+              <span class="text-slate-400">19:30 - 21:30 Ana Servis Zirvesi (8 Masa Dolu)</span>
+              <span class="font-mono text-emerald-400 font-bold">%88</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 88%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-1">
+              <span class="text-slate-400">21:30 - 23:00 Geç Servis (5 Masa Dolu)</span>
+              <span class="font-mono text-emerald-400 font-bold">%55</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-500 rounded-full" style="width: 55%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 rounded-2xl border border-emerald-950/60 bg-slate-900/40 p-4 space-y-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white uppercase tracking-wider">Anlık Salon Durumu</span>
+            <span class="text-[10px] text-emerald-400">Salon Masa Panosu</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+            <div class="p-2 rounded-xl bg-white/[0.03] border border-white/6"><span class="text-slate-400 block">Müsait</span><span class="text-lg font-bold text-white font-serif mt-0.5">5</span></div>
+            <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20"><span class="text-amber-300 block">Rezerve</span><span class="text-lg font-bold text-amber-300 font-serif mt-0.5">3</span></div>
+            <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20"><span class="text-emerald-300 block">Oturuyor</span><span class="text-lg font-bold text-emerald-300 font-serif mt-0.5">1</span></div>
+          </div>
+          <div class="text-[10px] text-slate-500 text-center">Teras & Bahçe masaları öncelikli rezerve edilir</div>
+        </div>
+      </div>
+
       <!-- Masa Listesi -->
       <div class="rounded-2xl border border-emerald-950/60 bg-slate-900/40 overflow-hidden">
-        <div class="px-5 py-4 border-b border-white/8 flex items-center justify-between">
-          <h3 class="text-xs font-bold text-white uppercase tracking-wider">Bugünkü Masa Çizelgesi</h3>
-          <span class="text-[11px] text-slate-500">Müşteri arayüzünden rezerve edilen masalar burada listelenir</span>
+        <div class="px-5 py-4 border-b border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Bugünkü Masa Çizelgesi</h3>
+            <span class="text-[11px] text-slate-500">Satıra tıklayarak detay ve konuk notunu görüntüleyin</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="rest-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="confirmed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Onaylı</button>
+              <button type="button" data-filter="seated" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Oturuyor</button>
+            </div>
+            <input
+              type="search"
+              id="rest-panel-search-input"
+              placeholder="İsim veya masa ara..."
+              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/50 w-full sm:w-44"
+            />
+          </div>
         </div>
 
         <div id="rest-panel-records" class="divide-y divide-white/6">
           <!-- Dinamik Render -->
         </div>
       </div>
+
+      <!-- Detay Alt Çekmecesi (DetailSheet) -->
+      <DetailSheet sheetId="restoran-detail-sheet" title="Masa & Rezervasyon Detayı">
+        <div id="restoran-detail-content" class="space-y-3">
+          <!-- Dinamik doldurulur -->
+        </div>
+      </DetailSheet>
 
     </div>
   </div>
@@ -843,6 +928,8 @@ const {
 
     var state = {
       records: JSON.parse(JSON.stringify(INITIAL_RECORDS)),
+      filter: 'all',
+      search: '',
       currentBooking: {
         tableId: null,
         tableName: null,
@@ -1246,19 +1333,93 @@ const {
       if (kpiRateText) kpiRateText.textContent = '%' + rate;
       if (kpiRateBar) kpiRateBar.style.width = rate + '%';
 
+      function openRecordDetail(r) {
+        var detailBody = document.getElementById('restoran-detail-content');
+        if (!detailBody) return;
+        var statusMap = {
+          pending: { text: 'Bekliyor', color: 'text-amber-300 bg-amber-500/15 border-amber-500/30' },
+          confirmed: { text: 'Onaylandı', color: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30' },
+          seated: { text: 'Masada', color: 'text-sky-300 bg-sky-500/15 border-sky-500/30' },
+          cancelled: { text: 'İptal Edildi', color: 'text-red-300 bg-red-500/15 border-red-500/30' }
+        };
+        var st = statusMap[r.status] || statusMap.pending;
+        detailBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+              <div>
+                <span class="block font-bold text-white text-base font-serif">${r.name}</span>
+                <span class="text-xs text-slate-400">Saat ${r.time} • Kod: ${r.code || 'RZV'}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${st.color}">${st.text}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Rezerve Masa</span>
+                <span class="font-semibold text-emerald-300 block mt-0.5">${r.table}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Bölüm & Konuk</span>
+                <span class="font-semibold text-white block mt-0.5">${r.area} · ${r.guests} Kişi</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Rezervasyon Saati</span>
+                <span class="font-bold text-white block mt-0.5 font-serif text-sm">${r.time}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Kanal</span>
+                <span class="font-semibold text-slate-300 block mt-0.5">Online Masa Ayırtma</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 text-xs">
+              <span class="text-[10px] text-slate-400 block uppercase font-mono">Konuk Notu / Özel İstek</span>
+              <span class="text-slate-300 block mt-0.5">${r.note || 'Özel bir masa veya menü tercihi bildirilmedi.'}</span>
+            </div>
+          </div>
+        `;
+        window.dispatchEvent(new CustomEvent('detail-sheet:open:restoran-detail-sheet'));
+      }
+
+      var filteredRecords = state.records.filter(function(r) {
+        if (state.filter !== 'all' && r.status !== state.filter) return false;
+        if (state.search) {
+          var q = state.search.toLowerCase();
+          var matchName = (r.name || '').toLowerCase().indexOf(q) !== -1;
+          var matchTable = (r.table || '').toLowerCase().indexOf(q) !== -1;
+          var matchArea = (r.area || '').toLowerCase().indexOf(q) !== -1;
+          if (!matchName && !matchTable && !matchArea) return false;
+        }
+        return true;
+      });
+
       container.textContent = '';
 
-      if (state.records.length === 0) {
+      if (filteredRecords.length === 0) {
         var emptyDiv = document.createElement('div');
         emptyDiv.className = 'p-8 text-center text-xs text-slate-500';
-        emptyDiv.textContent = 'Kayıtlı rezervasyon bulunmuyor.';
+        emptyDiv.textContent = 'Arama veya filtre kriterine uygun rezervasyon bulunamadı.';
         container.appendChild(emptyDiv);
         return;
       }
 
-      state.records.forEach(function(r) {
+      filteredRecords.forEach(function(r) {
         var row = document.createElement('div');
-        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-emerald-500/[0.04]' : '');
+        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03] transition-colors ' + (r.isNew ? 'bg-emerald-500/[0.04]' : '');
+        row.setAttribute('tabindex', '0');
+        row.setAttribute('role', 'button');
+        row.setAttribute('aria-label', r.name + ' rezervasyon detayını gör');
+
+        row.addEventListener('click', function(e) {
+          if (e.target && e.target.closest('button')) return;
+          openRecordDetail(r);
+        });
+
+        row.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target && e.target.closest('button')) return;
+            e.preventDefault();
+            openRecordDetail(r);
+          }
+        });
 
         var infoCol = document.createElement('div');
         infoCol.className = 'space-y-1';
@@ -1341,7 +1502,8 @@ const {
           btnConfirm.type = 'button';
           btnConfirm.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition-colors cursor-pointer';
           btnConfirm.textContent = 'Onayla';
-          btnConfirm.addEventListener('click', function() {
+          btnConfirm.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'confirmed';
             r.isNew = false;
             renderPanel();
@@ -1352,7 +1514,8 @@ const {
           btnReject.type = 'button';
           btnReject.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-300 text-slate-400 text-[11px] transition-colors cursor-pointer';
           btnReject.textContent = 'Reddet';
-          btnReject.addEventListener('click', function() {
+          btnReject.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'cancelled';
             r.isNew = false;
             renderPanel();
@@ -1363,7 +1526,8 @@ const {
           btnSeated.type = 'button';
           btnSeated.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer';
           btnSeated.textContent = 'Masada';
-          btnSeated.addEventListener('click', function() {
+          btnSeated.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'seated';
             r.isNew = false;
             renderPanel();
@@ -1374,7 +1538,8 @@ const {
           btnCancel.type = 'button';
           btnCancel.className = 'px-2.5 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-slate-500 text-[11px] transition-colors cursor-pointer';
           btnCancel.textContent = 'İptal';
-          btnCancel.addEventListener('click', function() {
+          btnCancel.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'cancelled';
             r.isNew = false;
             renderPanel();
@@ -1387,16 +1552,66 @@ const {
       });
     }
 
+    // Filtre çipleri
+    var filterBtns = document.querySelectorAll('#rest-filter-chips [data-filter]');
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state.filter = btn.getAttribute('data-filter') || 'all';
+        filterBtns.forEach(function(b) {
+          if (b === btn) {
+            b.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer';
+          } else {
+            b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+          }
+        });
+        renderPanel();
+      });
+    });
+
+    // Arama kutusu
+    var searchInput = document.getElementById('rest-panel-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        state.search = e.target.value.trim();
+        renderPanel();
+      });
+    }
+
     var panelView = document.getElementById('panel-view');
     panelView && panelView.addEventListener('demo:panel-render', renderPanel);
     renderPanel();
 
     document.addEventListener('demo:reset', function() {
       state.records = JSON.parse(JSON.stringify(INITIAL_RECORDS));
+      state.filter = 'all';
+      state.search = '';
+      if (searchInput) searchInput.value = '';
+      filterBtns.forEach(function(b, idx) {
+        b.className = idx === 0
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+      });
       renderPanel();
     });
 
   })();
   </script>
+
+  <style>
+    @keyframes steamRise {
+      0% { transform: translateY(0); opacity: 0.3; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-8px); opacity: 0.2; }
+    }
+    .animate-steam-lines {
+      animation: steamRise 3.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-steam-lines { animation: none !important; }
+    }
+    :global(.lite-mode) .animate-steam-lines {
+      animation: none !important;
+    }
+  </style>
 
 </DemoShell>

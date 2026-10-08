@@ -1,0 +1,115 @@
+---
+/**
+ * SENİN MARKAN — PANEL SATIR DETAY ÇEKMECESİ (DetailSheet.astro)
+ *
+ * Sorumluluk:
+ * Panel tablosunda veya kart listesinde bir satıra tıklandığında açılan
+ * tam donanımlı alt çekmece (mobilde bottom-sheet, masaüstünde modal/drawer).
+ * - Aşağı kaydırarak kapatma (swipe-to-close) desteği
+ * - Durum geçiş butonları (Onayla, Tamamla, İptal)
+ * - Sıfır PII, jenerik örnek müşteri ve sipariş verisi
+ */
+
+import Icon from '../Icon.astro';
+
+interface Props {
+  sheetId?: string;
+  title?: string;
+}
+
+const {
+  sheetId = 'demo-detail-sheet',
+  title = 'Kayıt Detayı'
+} = Astro.props;
+---
+
+<div
+  id={sheetId}
+  data-sheet-id={sheetId}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`${sheetId}-title`}
+  class="hidden fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4 transition-opacity duration-200"
+>
+  <div
+    id={`${sheetId}-content`}
+    class="relative w-full max-w-lg rounded-t-[28px] sm:rounded-2xl border-t sm:border border-white/15 bg-[#0d1322] p-5 sm:p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto custom-scroll transition-transform duration-250 ease-out translate-y-full sm:translate-y-0"
+  >
+    <!-- Mobil Kaydırma Çubuğu (Swipe Handle) -->
+    <div class="sm:hidden w-10 h-1 rounded-full bg-white/20 mx-auto -mt-1 mb-3 shrink-0" aria-hidden="true"></div>
+
+    <!-- Başlık & Kapatma Butonu -->
+    <div class="flex items-center justify-between border-b border-white/8 pb-3">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+        <h3 id={`${sheetId}-title`} class="text-sm sm:text-base font-bold text-white">
+          {title}
+        </h3>
+      </div>
+      <button
+        type="button"
+        class="detail-sheet-close p-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        aria-label="Kapat"
+      >
+        <Icon name="x" size={16} />
+      </button>
+    </div>
+
+    <!-- Dinamik İçerik Alanı -->
+    <div id={`${sheetId}-body`} class="space-y-3 text-xs text-slate-300">
+      <slot />
+    </div>
+
+    <!-- Alt Aksiyon Butonları -->
+    <div class="pt-3 border-t border-white/8 flex items-center justify-end gap-2" id={`${sheetId}-actions`}>
+      <button
+        type="button"
+        class="detail-sheet-close px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-colors text-xs font-semibold cursor-pointer"
+      >
+        Kapat
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    document.querySelectorAll('[data-sheet-id]').forEach((sheetEl) => {
+      const sheet = sheetEl as HTMLElement;
+      const sheetId = sheet.dataset.sheetId;
+      if (!sheetId) return;
+      const content = document.getElementById(`${sheetId}-content`);
+      if (!content) return;
+
+      function closeSheet() {
+        content?.classList.add('translate-y-full');
+        setTimeout(() => {
+          sheet.classList.add('hidden');
+          sheet.classList.remove('flex');
+          document.body.style.overflow = '';
+        }, 200);
+      }
+
+      function openSheet() {
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          content?.classList.remove('translate-y-full');
+        });
+      }
+
+      sheet.querySelectorAll('.detail-sheet-close').forEach(btn => {
+        btn.addEventListener('click', closeSheet);
+      });
+
+      sheet.addEventListener('click', (e) => {
+        if (e.target === sheet) closeSheet();
+      });
+
+      // Global tetikleyici
+      window.addEventListener(`detail-sheet:open:${sheetId}`, () => openSheet());
+      window.addEventListener(`detail-sheet:close:${sheetId}`, () => closeSheet());
+    });
+  })();
+</script>

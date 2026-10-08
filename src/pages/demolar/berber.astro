@@ -4,6 +4,9 @@ import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
 import Avatar from '../../components/demo/Avatar.astro';
 import StatusBadge from '../../components/demo/StatusBadge.astro';
+import Sparkline from '../../components/demo/Sparkline.astro';
+import Timeline from '../../components/demo/Timeline.astro';
+import DetailSheet from '../../components/demo/DetailSheet.astro';
 import { berberConfig } from '../../data/demo/berber';
 
 const {
@@ -142,6 +145,9 @@ const {
                   <stop offset="0.5" stop-color="#FDE68A" />
                   <stop offset="1" stop-color="#B45309" />
                 </linearGradient>
+                <clipPath id="poleBodyClip">
+                  <rect x="5" y="30" width="50" height="140" rx="25" />
+                </clipPath>
                 <pattern id="poleStripes" width="20" height="20" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
                   <line x1="0" y1="0" x2="0" y2="20" stroke="#F59E0B" stroke-width="6" stroke-opacity="0.4" />
                 </pattern>
@@ -154,7 +160,11 @@ const {
               <!-- Berber Direği Silueti (Stylized Barber Pole Cylinder) -->
               <g transform="translate(130, 60)">
                 <rect x="0" y="20" width="60" height="160" rx="30" fill="#0B0E14" stroke="url(#goldStroke)" stroke-width="2" />
-                <rect x="5" y="30" width="50" height="140" rx="25" fill="url(#poleStripes)" />
+                <g clip-path="url(#poleBodyClip)">
+                  <g class="animate-barber-pole">
+                    <rect x="-10" y="0" width="70" height="200" fill="url(#poleStripes)" />
+                  </g>
+                </g>
                 <!-- Üst ve alt metalik kapaklar -->
                 <circle cx="30" cy="20" r="22" fill="#D97706" fill-opacity="0.2" stroke="#F59E0B" stroke-width="2" />
                 <circle cx="30" cy="180" r="22" fill="#D97706" fill-opacity="0.2" stroke="#F59E0B" stroke-width="2" />
@@ -739,7 +749,10 @@ const {
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Günlük Randevu</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Günlük Randevu</span>
+            <Sparkline data={[2, 3, 4, 3, 5, 4]} color="#f59e0b" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="kpi-count" class="text-2xl font-bold text-white font-serif">4</span>
             <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
@@ -747,7 +760,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Tahmini Ciro</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Tahmini Ciro</span>
+            <Sparkline data={[500, 750, 920, 1100, 1230]} color="#10b981" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="kpi-revenue" class="text-2xl font-bold text-amber-300 font-serif">₺ 1.230</span>
           </div>
@@ -764,7 +780,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Onay</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bekleyen Onay</span>
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="kpi-pending" class="text-2xl font-bold text-amber-400 font-serif">1</span>
             <span class="text-[10px] text-slate-400">talep</span>
@@ -772,11 +791,61 @@ const {
         </div>
       </div>
 
+      <!-- Berber Zaman Çizelgesi & Haftalık Doluluk Haritası -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8">
+          <Timeline
+            title="Usta Randevu Zaman Çizelgesi"
+            slots={[
+              { time: '10:00', customer: 'Caner D.', service: 'Saç & Detoks' },
+              { time: '11:00', customer: 'Burak K.', service: 'Klasik Kesim' },
+              { time: '12:30', customer: 'Selim V.', service: 'Komple Bakım' },
+              { time: '14:30', customer: 'Emre T.', service: 'Sakal Tasarımı' },
+              { time: '16:00', customer: '', service: 'Boş Slot' },
+              { time: '17:30', customer: '', service: 'Boş Slot' },
+              { time: '19:00', customer: '', service: 'Boş Slot' },
+              { time: '20:00', customer: '', service: 'Boş Slot' }
+            ]}
+          />
+        </div>
+        <div class="lg:col-span-4 rounded-2xl border border-white/8 bg-slate-900/40 p-4 space-y-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white uppercase tracking-wider">Haftalık Doluluk</span>
+            <span class="text-[10px] text-slate-400">Pzt - Cmt</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+            <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20"><div class="font-bold text-white">Pzt</div><div class="text-amber-400 font-mono mt-0.5">%60</div></div>
+            <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-500/25"><div class="font-bold text-white">Sal</div><div class="text-amber-400 font-mono mt-0.5">%75</div></div>
+            <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-500/30"><div class="font-bold text-white">Çar</div><div class="text-amber-400 font-mono mt-0.5">%80</div></div>
+            <div class="p-2 rounded-xl bg-amber-500/25 border border-amber-500/35"><div class="font-bold text-white">Per</div><div class="text-amber-400 font-mono mt-0.5">%85</div></div>
+            <div class="p-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30"><div class="font-bold text-white">Cum</div><div class="text-emerald-400 font-mono mt-0.5">%95</div></div>
+            <div class="p-2 rounded-xl bg-emerald-500/30 border border-emerald-500/40"><div class="font-bold text-white">Cmt</div><div class="text-emerald-400 font-mono mt-0.5">%98</div></div>
+          </div>
+          <div class="text-[10px] text-slate-500 text-center">En yoğun günler Cuma & Cumartesi</div>
+        </div>
+      </div>
+
       <!-- Randevu Listesi -->
       <div class="rounded-2xl border border-white/8 bg-slate-900/40 overflow-hidden">
-        <div class="px-5 py-4 border-b border-white/8 flex items-center justify-between">
-          <h3 class="text-xs font-bold text-white uppercase tracking-wider">Bugünkü Randevular</h3>
-          <span class="text-[11px] text-slate-500">Müşteri görünümünden eklenenler burada listelenir</span>
+        <div class="px-5 py-4 border-b border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Bugünkü Randevular</h3>
+            <span class="text-[11px] text-slate-500">Satıra tıklayarak detay ve müşteri notunu görüntüleyin</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="panel-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="confirmed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Onaylı</button>
+              <button type="button" data-filter="completed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Tamamlanan</button>
+            </div>
+            <input
+              type="search"
+              id="panel-search-input"
+              placeholder="İsim veya usta ara..."
+              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 w-full sm:w-44"
+            />
+          </div>
         </div>
 
         <!-- Desktop Table / Mobile Card List -->
@@ -784,6 +853,13 @@ const {
           <!-- Dinamik JavaScript Render -->
         </div>
       </div>
+
+      <!-- Detay Alt Çekmecesi (DetailSheet) -->
+      <DetailSheet sheetId="berber-detail-sheet" title="Randevu Detayı">
+        <div id="berber-detail-content" class="space-y-3">
+          <!-- Dinamik doldurulur -->
+        </div>
+      </DetailSheet>
 
     </div>
   </div>
@@ -805,6 +881,8 @@ const {
 
     var state = {
       records: JSON.parse(JSON.stringify(INITIAL_RECORDS)),
+      filter: 'all',
+      search: '',
       currentBooking: {
         serviceId: null,
         serviceName: null,
@@ -1219,19 +1297,93 @@ const {
       if (kpiRateText) kpiRateText.textContent = '%' + rate;
       if (kpiRateBar) kpiRateBar.style.width = rate + '%';
 
+      function openRecordDetail(r) {
+        var detailBody = document.getElementById('berber-detail-content');
+        if (!detailBody) return;
+        var statusMap = {
+          pending: { text: 'Bekliyor', color: 'text-amber-300 bg-amber-500/15 border-amber-500/30' },
+          confirmed: { text: 'Onaylandı', color: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30' },
+          completed: { text: 'Tamamlandı', color: 'text-slate-300 bg-white/10 border-white/15' },
+          cancelled: { text: 'İptal Edildi', color: 'text-red-300 bg-red-500/15 border-red-500/30' }
+        };
+        var st = statusMap[r.status] || statusMap.pending;
+        detailBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+              <div>
+                <span class="block font-bold text-white text-base font-serif">${r.name}</span>
+                <span class="text-xs text-slate-400">Saat ${r.time} • Randevu Kayıt Özeti</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${st.color}">${st.text}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Seçilen Hizmet</span>
+                <span class="font-semibold text-white block mt-0.5">${r.service}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Usta Tercihi</span>
+                <span class="font-semibold text-amber-300 block mt-0.5">${r.staff}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Hizmet Bedeli</span>
+                <span class="font-bold text-white block mt-0.5 font-serif text-sm">₺ ${r.price}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Kayıt Tipi</span>
+                <span class="font-semibold text-slate-300 block mt-0.5">Online Randevu</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 text-xs">
+              <span class="text-[10px] text-slate-400 block uppercase font-mono">Müşteri Notu</span>
+              <span class="text-slate-300 block mt-0.5">${r.note || 'Özel bir randevu notu belirtilmedi.'}</span>
+            </div>
+          </div>
+        `;
+        window.dispatchEvent(new CustomEvent('detail-sheet:open:berber-detail-sheet'));
+      }
+
+      var filteredRecords = state.records.filter(function(r) {
+        if (state.filter !== 'all' && r.status !== state.filter) return false;
+        if (state.search) {
+          var q = state.search.toLowerCase();
+          var matchName = (r.name || '').toLowerCase().indexOf(q) !== -1;
+          var matchStaff = (r.staff || '').toLowerCase().indexOf(q) !== -1;
+          var matchSvc = (r.service || '').toLowerCase().indexOf(q) !== -1;
+          if (!matchName && !matchStaff && !matchSvc) return false;
+        }
+        return true;
+      });
+
       container.textContent = '';
 
-      if (state.records.length === 0) {
+      if (filteredRecords.length === 0) {
         var emptyDiv = document.createElement('div');
         emptyDiv.className = 'p-8 text-center text-xs text-slate-500';
-        emptyDiv.textContent = 'Kayıtlı randevu bulunmuyor.';
+        emptyDiv.textContent = 'Arama veya filtre kriterine uygun randevu bulunamadı.';
         container.appendChild(emptyDiv);
         return;
       }
 
-      state.records.forEach(function(r) {
+      filteredRecords.forEach(function(r) {
         var row = document.createElement('div');
-        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (r.isNew ? 'bg-amber-500/[0.04]' : '');
+        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.03] transition-colors ' + (r.isNew ? 'bg-amber-500/[0.04]' : '');
+        row.setAttribute('tabindex', '0');
+        row.setAttribute('role', 'button');
+        row.setAttribute('aria-label', r.name + ' randevu detayını gör');
+
+        row.addEventListener('click', function(e) {
+          if (e.target && e.target.closest('button')) return;
+          openRecordDetail(r);
+        });
+
+        row.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target && e.target.closest('button')) return;
+            e.preventDefault();
+            openRecordDetail(r);
+          }
+        });
 
         var infoCol = document.createElement('div');
         infoCol.className = 'space-y-1';
@@ -1310,7 +1462,8 @@ const {
           btnConfirm.type = 'button';
           btnConfirm.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition-colors cursor-pointer';
           btnConfirm.textContent = 'Onayla';
-          btnConfirm.addEventListener('click', function() {
+          btnConfirm.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'confirmed';
             r.isNew = false;
             renderPanel();
@@ -1321,7 +1474,8 @@ const {
           btnReject.type = 'button';
           btnReject.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-300 text-slate-400 text-[11px] transition-colors cursor-pointer';
           btnReject.textContent = 'Reddet';
-          btnReject.addEventListener('click', function() {
+          btnReject.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'cancelled';
             r.isNew = false;
             renderPanel();
@@ -1332,7 +1486,8 @@ const {
           btnComplete.type = 'button';
           btnComplete.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer';
           btnComplete.textContent = 'Tamamla';
-          btnComplete.addEventListener('click', function() {
+          btnComplete.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'completed';
             r.isNew = false;
             renderPanel();
@@ -1343,7 +1498,8 @@ const {
           btnCancel.type = 'button';
           btnCancel.className = 'px-2.5 py-1 rounded-lg hover:bg-red-500/20 hover:text-red-300 text-slate-500 text-[11px] transition-colors cursor-pointer';
           btnCancel.textContent = 'İptal';
-          btnCancel.addEventListener('click', function() {
+          btnCancel.addEventListener('click', function(e) {
+            e.stopPropagation();
             r.status = 'cancelled';
             r.isNew = false;
             renderPanel();
@@ -1356,6 +1512,31 @@ const {
       });
     }
 
+    // Filtre çipleri
+    var filterBtns = document.querySelectorAll('#panel-filter-chips [data-filter]');
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state.filter = btn.getAttribute('data-filter') || 'all';
+        filterBtns.forEach(function(b) {
+          if (b === btn) {
+            b.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer';
+          } else {
+            b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+          }
+        });
+        renderPanel();
+      });
+    });
+
+    // Arama kutusu
+    var searchInput = document.getElementById('panel-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        state.search = e.target.value.trim();
+        renderPanel();
+      });
+    }
+
     // Panel sekmesi açıldığında veya ilk yüklemede panel render
     var panelView = document.getElementById('panel-view');
     panelView && panelView.addEventListener('demo:panel-render', renderPanel);
@@ -1364,10 +1545,34 @@ const {
     // Sıfırla event dinleyicisi
     document.addEventListener('demo:reset', function() {
       state.records = JSON.parse(JSON.stringify(INITIAL_RECORDS));
+      state.filter = 'all';
+      state.search = '';
+      if (searchInput) searchInput.value = '';
+      filterBtns.forEach(function(b, idx) {
+        b.className = idx === 0
+          ? 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+      });
       renderPanel();
     });
 
   })();
   </script>
+
+  <style>
+    @keyframes barberPoleSlide {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(20px); }
+    }
+    .animate-barber-pole {
+      animation: barberPoleSlide 3.5s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-barber-pole { animation: none !important; }
+    }
+    :global(.lite-mode) .animate-barber-pole {
+      animation: none !important;
+    }
+  </style>
 
 </DemoShell>

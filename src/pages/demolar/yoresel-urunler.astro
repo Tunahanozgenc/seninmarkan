@@ -8,6 +8,8 @@ import DemoShell from '../../layouts/DemoShell.astro';
 import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
 import StatusBadge from '../../components/demo/StatusBadge.astro';
+import Sparkline from '../../components/demo/Sparkline.astro';
+import DetailSheet from '../../components/demo/DetailSheet.astro';
 import { yoreselConfig } from '../../data/demo/yoresel-urunler';
 
 const {
@@ -170,11 +172,13 @@ const {
                 <path d="M 130 80 Q 152 72 175 80 L 172 85 L 133 85 Z" fill="#b45309" stroke="#78350f" stroke-width="1" />
                 <line x1="133" y1="85" x2="172" y2="85" stroke="#f59e0b" stroke-width="1" />
 
-                <!-- Wheat Spikes -->
-                <path d="M 45 130 Q 55 80 40 40" stroke="#84cc16" stroke-width="1.5" fill="none" />
-                <path d="M 40 45 Q 45 42 42 35 Q 35 40 40 45 Z" fill="#84cc16" />
-                <path d="M 43 55 Q 50 52 48 45 Q 40 50 43 55 Z" fill="#84cc16" />
-                <path d="M 45 68 Q 53 66 52 58 Q 42 62 45 68 Z" fill="#84cc16" />
+                <!-- Wheat Spikes (Gentle Sway) -->
+                <g class="animate-wheat-sway">
+                  <path d="M 45 130 Q 55 80 40 40" stroke="#84cc16" stroke-width="1.5" fill="none" />
+                  <path d="M 40 45 Q 45 42 42 35 Q 35 40 40 45 Z" fill="#84cc16" />
+                  <path d="M 43 55 Q 50 52 48 45 Q 40 50 43 55 Z" fill="#84cc16" />
+                  <path d="M 45 68 Q 53 66 52 58 Q 42 62 45 68 Z" fill="#84cc16" />
+                </g>
               </svg>
             </div>
 
@@ -604,7 +608,10 @@ const {
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Sipariş</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bugünkü Sipariş</span>
+            <Sparkline data={[2, 3, 5, 4, 6, 5]} color="#10b981" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="yor-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
             <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
@@ -612,7 +619,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Hazırlık</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bekleyen Hazırlık</span>
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="yor-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
             <span class="text-[10px] text-slate-400">sipariş</span>
@@ -620,7 +630,10 @@ const {
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Sevk Edilen Ağırlık</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Sevk Edilen Ağırlık</span>
+            <Sparkline data={[12, 14, 16, 17, 18.5]} color="#34d399" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span class="text-2xl font-bold text-white font-mono">18.5 kg</span>
           </div>
@@ -637,14 +650,83 @@ const {
         </div>
       </div>
 
+      <!-- Depo & Ambar Stok Seviyeleri (Türetilmiş Seviyeler) -->
+      <div class="rounded-3xl border border-emerald-500/20 bg-slate-900/70 p-5 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-white/8">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Depo Stok Seviyeleri</h3>
+            <span class="text-[11px] text-slate-400">Güncel ambar ve soğuk oda stok takibi</span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-mono">Örnek Stok</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-white font-medium">Eski Kaşar</span>
+              <span class="text-emerald-400 font-mono font-bold">42 kg</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-400 w-[84%]"></div>
+            </div>
+            <span class="text-[10px] text-slate-500 block">Kritik sınır: 10 kg</span>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-white font-medium">Karakovan Balı</span>
+              <span class="text-amber-400 font-mono font-bold">18 kavanoz</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-amber-400 w-[72%]"></div>
+            </div>
+            <span class="text-[10px] text-slate-500 block">Kritik sınır: 5 kavanoz</span>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-white font-medium">Yayık Tereyağı</span>
+              <span class="text-emerald-400 font-mono font-bold">12 kg</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-400 w-[60%]"></div>
+            </div>
+            <span class="text-[10px] text-slate-500 block">Kritik sınır: 5 kg</span>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-white font-medium">Tulum Peyniri</span>
+              <span class="text-emerald-400 font-mono font-bold">16 kg</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-400 w-[80%]"></div>
+            </div>
+            <span class="text-[10px] text-slate-500 block">Kritik sınır: 6 kg</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Sipariş Çizelgesi & Talep Listesi -->
       <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-white/8 gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/8">
           <div>
             <h3 class="text-sm font-bold text-white font-serif">Gelen Şarküteri Siparişleri</h3>
-            <span class="text-[11px] text-slate-400">Müşteri arayüzünden oluşturulan siparişler canlı olarak listelenir</span>
+            <span class="text-[11px] text-slate-400">Satıra tıklayarak sipariş ve teslimat detayını görüntüleyin</span>
           </div>
-          <span class="text-xs text-emerald-400 font-semibold font-mono whitespace-nowrap shrink-0" id="yor-total-badge">4 Sipariş</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="yor-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="prepared" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Hazırlandı</button>
+              <button type="button" data-filter="shipped" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Kargoda</button>
+            </div>
+            <input
+              type="search"
+              id="yor-panel-search-input"
+              placeholder="İsim veya ürün ara..."
+              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/50 w-full sm:w-44"
+            />
+          </div>
         </div>
 
         <!-- Kayıt Listesi Container -->
@@ -759,6 +841,13 @@ const {
         </div>
 
       </div>
+
+      <!-- Detay Alt Çekmecesi (DetailSheet) -->
+      <DetailSheet sheetId="yoresel-detail-sheet" title="Sipariş & Gönderim Detayı">
+        <div id="yoresel-detail-content" class="space-y-3">
+          <!-- Dinamik doldurulur -->
+        </div>
+      </DetailSheet>
 
     </div>
   </div>
@@ -1031,10 +1120,105 @@ const {
         });
       }
 
+      function openRecordDetail(row) {
+        var detailBody = document.getElementById('yoresel-detail-content');
+        if (!detailBody) return;
+        var name = row.querySelector('strong')?.textContent || 'Müşteri';
+        var code = row.querySelector('.font-mono')?.textContent || '(YR)';
+        var status = row.querySelector('.yor-status-tag')?.textContent || 'Yeni';
+        var items = row.querySelector('.text-emerald-300')?.textContent || 'Ürünler';
+        var meta = row.querySelector('.text-slate-400')?.textContent || '';
+
+        detailBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+              <div>
+                <span class="block font-bold text-white text-base">${name}</span>
+                <span class="text-xs text-slate-400">Sipariş Takip Kodu: ${code}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-emerald-500/30 text-emerald-300 bg-emerald-500/10">${status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Sipariş İçeriği</span>
+                <span class="font-semibold text-emerald-300 block mt-0.5">${items}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Teslimat & Tutar Notu</span>
+                <span class="text-slate-300 block mt-0.5">${meta}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        window.dispatchEvent(new CustomEvent('detail-sheet:open:yoresel-detail-sheet'));
+      }
+
+      function filterRows() {
+        const rows = document.querySelectorAll('.yor-panel-row');
+        const q = (searchInput?.value || '').toLowerCase().trim();
+        rows.forEach(row => {
+          const statusTag = row.querySelector('.yor-status-tag')?.textContent?.toLowerCase() || '';
+          let matchesFilter = true;
+          if (activeFilter === 'pending') matchesFilter = statusTag.includes('bekliyor') || statusTag.includes('yeni');
+          else if (activeFilter === 'prepared') matchesFilter = statusTag.includes('hazırlandı');
+          else if (activeFilter === 'shipped') matchesFilter = statusTag.includes('kargoda');
+
+          const text = row.textContent?.toLowerCase() || '';
+          const matchesSearch = !q || text.includes(q);
+
+          if (matchesFilter && matchesSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      let activeFilter = 'all';
+      const filterBtns = document.querySelectorAll('#yor-filter-chips [data-filter]');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(b => {
+            if (b === btn) {
+              b.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer';
+            } else {
+              b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+            }
+          });
+          filterRows();
+        });
+      });
+
+      const searchInput = document.getElementById('yor-panel-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => filterRows());
+      }
+
       // Panel Durum Butonları (Kargoya Ver, Tamamla, Sil)
       function attachActionListeners(container) {
+        container.querySelectorAll('.yor-panel-row').forEach(row => {
+          row.classList.add('cursor-pointer', 'hover:bg-white/[0.02]', 'transition-colors');
+          row.setAttribute('tabindex', '0');
+          row.setAttribute('role', 'button');
+          row.setAttribute('aria-label', 'Sipariş detayını aç');
+
+          row.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.yor-action-btn')) return;
+            openRecordDetail(row);
+          });
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target && e.target.closest('.yor-action-btn')) return;
+              e.preventDefault();
+              openRecordDetail(row);
+            }
+          });
+        });
+
         container.querySelectorAll('.yor-action-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const action = btn.getAttribute('data-action');
             const row = btn.closest('.yor-panel-row');
             const statusTag = row ? row.querySelector('.yor-status-tag') : null;
@@ -1081,6 +1265,7 @@ const {
                 actionsDiv.appendChild(span);
               }
             }
+            filterRows();
           });
         });
       }
@@ -1088,5 +1273,16 @@ const {
       attachActionListeners(document);
     })();
   </script>
+
+  <style>
+    @keyframes wheatSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .animate-wheat-sway {
+      animation: wheatSway 4s ease-in-out infinite;
+      transform-origin: 45px 130px;
+    }
+  </style>
 
 </DemoShell>

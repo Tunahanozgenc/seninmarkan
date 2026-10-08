@@ -9,6 +9,9 @@ import Icon from '../../components/Icon.astro';
 import ExampleTag from '../../components/ExampleTag.astro';
 import Avatar from '../../components/demo/Avatar.astro';
 import StatusBadge from '../../components/demo/StatusBadge.astro';
+import Sparkline from '../../components/demo/Sparkline.astro';
+import KanbanLite from '../../components/demo/KanbanLite.astro';
+import DetailSheet from '../../components/demo/DetailSheet.astro';
 import { calculatePMT } from '../../lib/demo/pmt';
 import { formatTRY } from '../../lib/demo/money';
 import { emlakConfig } from '../../data/demo/emlak';
@@ -168,12 +171,12 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
                 <!-- Main Building Mass -->
                 <rect x="50" y="50" width="110" height="130" rx="3" stroke="#d4b996" stroke-width="1.75" fill="rgba(15, 23, 42, 0.8)" />
                 <!-- Windows grid -->
-                <rect x="65" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="65" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" class="animate-window-glow" />
                 <rect x="95" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
-                <rect x="125" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="125" y="65" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" class="animate-window-glow" />
                 
                 <rect x="65" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
-                <rect x="95" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
+                <rect x="95" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" class="animate-window-glow" />
                 <rect x="125" y="100" width="22" height="22" rx="2" stroke="rgba(212, 185, 150, 0.6)" stroke-width="1" fill="rgba(217, 119, 6, 0.15)" />
                 
                 <!-- Entrance -->
@@ -798,7 +801,10 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bugünkü Randevular</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bugünkü Randevular</span>
+            <Sparkline data={[2, 3, 4, 3, 5, 4]} color="#d97706" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="eml-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
             <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
@@ -813,7 +819,10 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Bekleyen Teyit</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Bekleyen Teyit</span>
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          </div>
           <div class="flex items-baseline gap-2">
             <span id="eml-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
             <span class="text-[10px] text-slate-400">talep</span>
@@ -821,7 +830,10 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         </div>
 
         <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
-          <span class="text-[11px] text-slate-400 font-medium">Kredi Simülasyonu</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-medium">Kredi Simülasyonu</span>
+            <Sparkline data={[8, 12, 14, 15, 18]} color="#38bdf8" width={44} height={16} />
+          </div>
           <div class="flex items-baseline gap-2">
             <span class="text-2xl font-bold text-slate-200 font-mono">18</span>
             <span class="text-[10px] text-slate-400">bugün</span>
@@ -829,14 +841,66 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         </div>
       </div>
 
+      <!-- Yer Gösterme İş Akışı Panosu (KanbanLite) -->
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-white/8">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Danışman Talep & Gösterim Panosu</h3>
+            <span class="text-[11px] text-slate-400">Aşama geçişleri ve danışman yönlendirmesi</span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 font-medium">Örnek Akış</span>
+        </div>
+        <KanbanLite
+          columns={[
+            {
+              id: 'new',
+              title: 'Yeni Talep',
+              color: '#f59e0b',
+              cards: [
+                { id: 'k1', title: 'Burak Erdem', subtitle: 'Geniş Bahçeli Dubleks', badge: '14:00', time: 'Bugün' }
+              ]
+            },
+            {
+              id: 'contacted',
+              title: 'Görüşülüyor',
+              color: '#38bdf8',
+              cards: [
+                { id: 'k2', title: 'Selin Yılmaz', subtitle: 'Deniz Manzaralı Daire', badge: '16:30', time: 'Bugün' }
+              ]
+            },
+            {
+              id: 'scheduled',
+              title: 'Gösterim Planlandı',
+              color: '#10b981',
+              cards: [
+                { id: 'k3', title: 'Kemal Akın', subtitle: 'Merkezi Ofis Katı', badge: '11:00', time: 'Yarın' }
+              ]
+            }
+          ]}
+        />
+      </div>
+
       <!-- Randevu Çizelgesi & Talep Listesi -->
       <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-white/8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/8">
           <div>
             <h3 class="text-sm font-bold text-white">Gelen Yer Gösterme Talepleri</h3>
-            <span class="text-[11px] text-slate-400">Müşteri arayüzünden yapılan talepler bu listeye eklenir</span>
+            <span class="text-[11px] text-slate-400">Satıra tıklayarak talep ve danışman detayını görüntüleyin</span>
           </div>
-          <span class="text-xs text-amber-400 font-semibold font-mono" id="eml-total-badge">4 Kayıt</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="eml-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="confirmed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Onaylı</button>
+              <button type="button" data-filter="completed" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Tamamlanan</button>
+            </div>
+            <input
+              type="search"
+              id="eml-panel-search-input"
+              placeholder="İsim veya ilan ara..."
+              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 w-full sm:w-44"
+            />
+          </div>
         </div>
 
         <!-- Kayıt Listesi Container -->
@@ -963,6 +1027,13 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         </div>
 
       </div>
+
+      <!-- Detay Alt Çekmecesi (DetailSheet) -->
+      <DetailSheet sheetId="emlak-detail-sheet" title="Yer Gösterme Talep Detayı">
+        <div id="emlak-detail-content" class="space-y-3">
+          <!-- Dinamik doldurulur -->
+        </div>
+      </DetailSheet>
 
     </div>
   </div>
@@ -1321,10 +1392,105 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
         });
       }
 
+      function openRecordDetail(row) {
+        var detailBody = document.getElementById('emlak-detail-content');
+        if (!detailBody) return;
+        var name = row.querySelector('strong')?.textContent || 'Danışan';
+        var code = row.querySelector('.font-mono')?.textContent || '(YG)';
+        var status = row.querySelector('.eml-status-tag')?.textContent || 'Bekliyor';
+        var prop = row.querySelector('.text-amber-300')?.textContent || 'Örnek Portföy';
+        var meta = row.querySelector('.text-slate-400')?.textContent || '';
+
+        detailBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+              <div>
+                <span class="block font-bold text-white text-base">${name}</span>
+                <span class="text-xs text-slate-400">Talep Kodu: ${code}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-amber-500/30 text-amber-300 bg-amber-500/10">${status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">İlgilenilen İlan</span>
+                <span class="font-semibold text-amber-300 block mt-0.5">${prop}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
+                <span class="text-[10px] text-slate-400 block uppercase font-mono">Danışman & Randevu Notu</span>
+                <span class="text-slate-300 block mt-0.5">${meta}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        window.dispatchEvent(new CustomEvent('detail-sheet:open:emlak-detail-sheet'));
+      }
+
+      function filterRows() {
+        const rows = document.querySelectorAll('.eml-panel-row');
+        const q = (searchInput?.value || '').toLowerCase().trim();
+        rows.forEach(row => {
+          const statusTag = row.querySelector('.eml-status-tag')?.textContent?.toLowerCase() || '';
+          let matchesFilter = true;
+          if (activeFilter === 'pending') matchesFilter = statusTag.includes('bekliyor');
+          else if (activeFilter === 'confirmed') matchesFilter = statusTag.includes('onaylandı');
+          else if (activeFilter === 'completed') matchesFilter = statusTag.includes('tamamlandı');
+
+          const text = row.textContent?.toLowerCase() || '';
+          const matchesSearch = !q || text.includes(q);
+
+          if (matchesFilter && matchesSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      let activeFilter = 'all';
+      const panelFilterBtns = document.querySelectorAll('#eml-filter-chips [data-filter]');
+      panelFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          panelFilterBtns.forEach(b => {
+            if (b === btn) {
+              b.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all cursor-pointer';
+            } else {
+              b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+            }
+          });
+          filterRows();
+        });
+      });
+
+      const searchInput = document.getElementById('eml-panel-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => filterRows());
+      }
+
       // Panel Durum Butonları (Onayla, Tamamlandı, İptal)
       function attachActionListeners(container) {
+        container.querySelectorAll('.eml-panel-row').forEach(row => {
+          row.classList.add('cursor-pointer', 'hover:bg-white/[0.02]', 'transition-colors');
+          row.setAttribute('tabindex', '0');
+          row.setAttribute('role', 'button');
+          row.setAttribute('aria-label', 'Yer gösterme detayını aç');
+
+          row.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.eml-action-btn')) return;
+            openRecordDetail(row);
+          });
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target && e.target.closest('.eml-action-btn')) return;
+              e.preventDefault();
+              openRecordDetail(row);
+            }
+          });
+        });
+
         container.querySelectorAll('.eml-action-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const action = btn.getAttribute('data-action');
             const row = btn.closest('.eml-panel-row');
             const statusTag = row ? row.querySelector('.eml-status-tag') : null;
@@ -1345,6 +1511,7 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
               statusTag.textContent = 'Tamamlandı';
               statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold eml-status-tag';
             }
+            filterRows();
           });
         });
       }
@@ -1352,5 +1519,21 @@ const initialPmt = calculatePMT(initialPrincipal, 2.99, INITIAL_TERM);
       attachActionListeners(document);
     })();
   </script>
+
+  <style>
+    @keyframes windowGlow {
+      0%, 100% { fill: rgba(217, 119, 6, 0.15); }
+      50% { fill: rgba(251, 191, 36, 0.45); }
+    }
+    .animate-window-glow {
+      animation: windowGlow 3.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-window-glow { animation: none !important; }
+    }
+    :global(.lite-mode) .animate-window-glow {
+      animation: none !important;
+    }
+  </style>
 
 </DemoShell>

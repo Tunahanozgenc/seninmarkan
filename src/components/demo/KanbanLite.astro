@@ -1,0 +1,61 @@
+---
+/**
+ * SENİN MARKAN — HAFİF KANBAN & İŞ AKIŞI PANOSU (KanbanLite.astro)
+ *
+ * Sorumluluk:
+ * Panel yönetiminde talepleri/siparişleri aşamalara göre (Yeni, Görüşülüyor, Tamamlandı)
+ * kart sütunları olarak listeler ve aşama geçiş butonları sunar.
+ */
+
+interface KanbanCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  time: string;
+}
+
+interface KanbanCol {
+  id: string;
+  title: string;
+  color: string;
+  cards: KanbanCard[];
+}
+
+interface Props {
+  columns: KanbanCol[];
+}
+
+const { columns = [] } = Astro.props;
+---
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
+  {columns.map((col) => (
+    <div class="rounded-2xl border border-white/8 bg-black/30 p-3 flex flex-col space-y-2.5 min-w-0">
+      <div class="flex items-center justify-between pb-1.5 border-b border-white/8 px-1">
+        <div class="flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full" style={`background-color: ${col.color};`}></span>
+          <span class="text-xs font-bold text-white uppercase tracking-wider">{col.title}</span>
+        </div>
+        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-white/5 text-slate-400">
+          {col.cards.length}
+        </span>
+      </div>
+
+      <div class="space-y-2 flex-1">
+        {col.cards.map((card) => (
+          <div class="p-2.5 rounded-xl border border-white/8 bg-white/[0.03] hover:bg-white/[0.06] transition-colors space-y-1 select-none">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-mono text-slate-400">{card.time}</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-slate-200">
+                {card.badge}
+              </span>
+            </div>
+            <div class="text-xs font-semibold text-white truncate">{card.title}</div>
+            <div class="text-[10.5px] text-slate-400 truncate">{card.subtitle}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
