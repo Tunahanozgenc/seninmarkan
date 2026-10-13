@@ -4,4 +4,4 @@
   </linearGradient>
   <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="216" y1="270" x2="296" y2="350">
     <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#D946EF"/>
-  </linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><g transform="translate( ) scale(0.66)"><path d="M116 372 L116 244 A140 140 0 0 1 396 244 L396 372 Q396 416 352 416 L160 416 Q116 416 116 372 Z" fill="none" stroke="url(#g)" stroke-width="46" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="318" r="36" fill="url(#gd)"/></g></svg>
+  </linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><g transform="translate(87, 84.4) scale(0.66)"><path d="M116 372 L116 244 A140 140 0 0 1 396 244 L396 372 Q396 416 352 416 L160 416 Q116 416 116 372 Z" fill="none" stroke="url(#g)" stroke-width="46" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="318" r="36" fill="url(#gd)"/></g></svg>

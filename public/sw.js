@@ -8,7 +8,7 @@
  * - Boyut Bütçesi: <= 3KB Gzip
  */
 
-const CACHE_NAME = 'seninmarkan-v1';
+const CACHE_NAME = 'seninmarkan-v2';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -79,6 +79,7 @@ self.addEventListener('fetch', event => {
 
   // 2. Statik Varlıklar (CSS, JS, Fonts, Images): Cache-First + Ağ Yedeği
   const isStatic =
+    url.pathname.startsWith('/assets/') ||
     url.pathname.startsWith('/_astro/') ||
     url.pathname.startsWith('/fonts/') ||
     url.pathname.startsWith('/demos/') ||

@@ -5,7 +5,7 @@ import BrandLogo from '../components/BrandLogo.astro';
 import DemoBottomToolbar from '../components/demo/DemoBottomToolbar.astro';
 import DemoSectorsSheet from '../components/demo/DemoSectorsSheet.astro';
 import DemoCustomizeDrawer from '../components/demo/DemoCustomizeDrawer.astro';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, FAVICON_HASH } from '../config/site';
 
 interface Props {
   demoId: string;
@@ -81,9 +81,12 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content={`${SITE_URL}${ogImg}`}>
-  <meta name="theme-color" content="#080d1a">
+  <!-- İkonlar (SVG, ICO ve Apple Touch) & PWA Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href={`/favicon.svg?v=${FAVICON_HASH}`} />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#070B14">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }

@@ -105,6 +105,7 @@ export const DOMAIN_DISPLAY = configuredSiteUrl && !configuredSiteUrl.includes('
   ? new URL(configuredSiteUrl).hostname 
   : '';
 export const CURRENT_YEAR = new Date().getFullYear();
+export const FAVICON_HASH = '474e0383';
 
 // Stüdyo Durumu ve Opsiyonel Üst Duyuru Barı
 export const AVAILABLE_FOR_PROJECTS: boolean = false;
@@ -147,7 +148,7 @@ export const SITE_CONFIG: SiteConfig = {
     wordmark: 'Senin Markan',
     alt: 'Senin Markan Logo'
   },
-  favicon: '/favicon.svg',
+  favicon: `/favicon.svg?v=${FAVICON_HASH}`,
   ogImage: '/og-image.png',
 
   // İletişim Bayrakları (Boş bırakıldığında ilgili UI elemanları hiç render edilmez)
