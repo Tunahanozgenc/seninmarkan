@@ -38,7 +38,7 @@ export interface SearchEntry {
   id: string;
   title: string;
   desc: string;
-  category: 'Sayfalar' | 'Hizmetler' | 'Sektörler' | 'Demolar' | 'Hızlı Eylemler';
+  category: 'Sayfalar' | 'Hizmetler' | 'Sektörler' | 'Demolar' | 'Kısayollar';
   href: string;
   icon: string;
   keywords: string[];
@@ -244,17 +244,17 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     id: 'p-iletisim',
-    title: 'İletişim & Randevu',
-    desc: 'Doğrudan mesaj, telefon ve iletişim',
+    title: 'İletişim',
+    desc: 'İletişim formu ve proje talebi',
     category: 'Sayfalar',
     href: '/iletisim',
-    icon: 'phone',
-    keywords: ['telefon', 'whatsapp', 'adres', 'eposta']
+    icon: 'mail',
+    keywords: ['form', 'mesaj', 'talep', 'eposta']
   },
   {
     id: 'p-teklif',
-    title: 'Hızlı Teklif Sihirbazı',
-    desc: '4 adımda net teklif hesaplayın',
+    title: 'Teklif Sihirbazı',
+    desc: 'İhtiyacınıza uygun kapsamı hesaplayın',
     category: 'Sayfalar',
     href: '/teklif',
     icon: 'calculator',
@@ -265,11 +265,11 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     id: 's-web',
     title: 'Modern Web Vitrini',
-    desc: 'Hızlı ve modern arayüzlü kurumsal site',
+    desc: 'Yüksek performanslı kurumsal vitrin',
     category: 'Hizmetler',
     href: '/hizmetler#kurumsal-vitrin',
     icon: 'layout',
-    keywords: ['sablon tasarim', 'kurumsal site', 'seo', 'hizli site']
+    keywords: ['sablon tasarim', 'kurumsal site', 'seo', 'web sitesi']
   },
   {
     id: 's-katalog',
@@ -283,7 +283,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     id: 's-randevu',
     title: 'Online Randevu Sistemi',
-    desc: '7/24 randevu alma ve uzman takvimi',
+    desc: 'Online randevu alma ve uzman takvimi',
     category: 'Hizmetler',
     href: '/hizmetler#online-randevu',
     icon: 'calendar',
@@ -373,12 +373,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: ['sarkuteri', 'gida', 'dogal', 'zeytinyagi']
   },
 
-  // Hızlı Eylemler
+  // Kısayollar
   {
     id: 'act-teklif',
     title: 'Ücretsiz Ön Analiz & Teklif Al',
     desc: 'İşletme ihtiyacını 4 adımda belirleyin',
-    category: 'Hızlı Eylemler',
+    category: 'Kısayollar',
     href: '/teklif',
     icon: 'calculator',
     keywords: ['fiyat al', 'basla', 'proje']
@@ -387,7 +387,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     id: 'act-iletisim',
     title: 'Teklif Formu',
     desc: 'İletişim formu ile talep iletin',
-    category: 'Hızlı Eylemler',
+    category: 'Kısayollar',
     href: '/iletisim',
     icon: 'info',
     keywords: ['iletisim', 'mesaj', 'form']

@@ -20,7 +20,8 @@ if (!searchIndexMatch) {
 }
 
 const searchIndexRaw = (new Function(`return ${searchIndexMatch[1]}`))();
-const CATS = ['Sayfalar', 'Hizmetler', 'Sektörler', 'Demolar', 'Hızlı Eylemler']// 2. Compact data: [title, desc, catIndex, href, icon?, keywords?]
+const CATS = ['Sayfalar', 'Hizmetler', 'Sektörler', 'Demolar', 'Kısayollar'];
+// 2. Compact data: [title, desc, catIndex, href, icon?, keywords?]
 const compactIndex = searchIndexRaw.map(item => {
   const t = item.title;
   const d = (item.desc || '').slice(0, 10);

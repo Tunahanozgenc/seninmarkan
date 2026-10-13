@@ -166,9 +166,9 @@ export const SERVICE_SCENES: ServiceScene[] = [
     id: 'web',
     badge: 'MODERN WEB SİTESİ',
     title: 'İşletmenizi ilk bakışta güçlü gösterin.',
-    lead: 'Ziyaretçiniz sizi Google’da, Instagram’da veya tavsiye üzerine aradığında karşısına hızlı ve güven veren bir deneyim çıkar.',
+    lead: 'Ziyaretçiniz sizi Google’da, Instagram’da veya tavsiye üzerine aradığında karşısına modern ve güven veren bir deneyim çıkar.',
     description: 'İşletmenizin ciddiyetini ve kalitesini doğrudan ekrana yansıtan; telefon, tablet ve bilgisayarda uyumlu ve akıcı çalışan modern dijital vitrin.',
-    whyNeeded: 'İlk izlenim çok hızlı oluşur. Yavaş veya eski siteler işletmenizi olduğundan küçük ve güvensiz gösterir.',
+    whyNeeded: 'İlk izlenim çok kısa sürede oluşur. Güncel olmayan siteler işletmenizi olduğundan yetersiz gösterebilir.',
     targetAudience: 'Dijitalde kurumsal ve profesyonel görünmek isteyen tüm işletmeler.',
     coreFeatures: [
       'Özgün arayüz tasarımı',
@@ -176,7 +176,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
       'Optimize edilmiş hızlı sayfa açılışı',
       'Google yerel SEO temel standartları',
       'Google Haritalar & doğrudan yol tarifi',
-      'WhatsApp hızlı iletişim butonu',
+      'WhatsApp doğrudan iletişim butonu',
       'Kurumsal işletme ve çalışma saatleri'
     ],
     extraOptions: [
@@ -204,7 +204,7 @@ export const SERVICE_SCENES: ServiceScene[] = [
       'Detaylı ürün kartları ve fotoğraf galerisi',
       'Filtreleme, arama ve sıralama mekanizması',
       'Stok ve fiyat durumu bilgilendirmesi',
-      'Ürüne özel hızlı soru sorma bağlantısı',
+      'Ürüne özel soru sorma bağlantısı',
       'Mobil cihazlarda hızlı kaydırma vitrini'
     ],
     extraOptions: [
@@ -226,12 +226,12 @@ export const SERVICE_SCENES: ServiceScene[] = [
     lead: 'Müşteriniz ilgilendiği ürünün detay sayfasındayken tek tıkla tercih ettiğiniz iletişim kanalına yönlendirilir; ürün kodu ve adı hazır taslakta yer alır.',
     description: 'Gereksiz uzun iletişim formlarını ve cevapsız mailleri geride bırakın. Ziyaretçiyi tercih ettiğiniz doğrudan kanalda (form, telefon veya mesaj) karşılayın.',
     whyNeeded: 'Ziyaretçiyi uzun formlarla yormak yerine doğrudan iletişime çekerek dönüşüm ihtimalini artırır.',
-    targetAudience: 'Hızlı iletişim, özel fiyatlandırma veya doğrudan sipariş alan yerel işletmeler.',
+    targetAudience: 'Doğrudan iletişim, özel fiyatlandırma veya sipariş alan yerel işletmeler.',
     coreFeatures: [
       'Ürün bazlı hazır mesaj veya talep taslağı',
-      'Hızlı teklif ve bilgi alma bağlantısı',
+      'Teklif ve bilgi alma bağlantısı',
       'Önceden tanımlı hazır soru kalıpları',
-      'Mobil ekranda sabit hızlı erişim butonu',
+      'Mobil ekranda sabit doğrudan erişim butonu',
       'Masa rezervasyonu ve randevu yönlendirmesi'
     ],
     extraOptions: [
@@ -330,10 +330,10 @@ export const PACKAGES: PackageScope[] = [
   {
     id: 'vitrin',
     name: 'Dijital Vitrin',
-    badge: 'Hızlı başlangıç',
+    badge: 'Temel başlangıç',
     shortDesc: 'İşletmesini dijitalde profesyonelce temsil etmek ve müşteriyi doğrudan WhatsApp hattına bağlamak isteyenler için.',
     idealFor: 'Yerel dükkanlar, butik hizmetler, danışmanlar, atölyeler ve kurumsal ilk adım.',
-    whatProblemSolves: 'İşletmenizin internetteki dağınık veya eksik görüntüsünü düzenli bir yapıya kavuşturur; müşteriye güven veren, hızlı ve modern bir kurumsal varlık kazandırır.',
+    whatProblemSolves: 'İşletmenizin internetteki dağınık veya eksik görüntüsünü düzenli bir yapıya kavuşturur; müşteriye güven veren modern bir kurumsal varlık kazandırır.',
     whatCanIDo: 'İşletmenizin internette profesyonel görünmesini ve harita ya da arama motoru üzerinden arayanların doğrudan iletişim kanallarınıza ulaşmasını sağlar.',
     whenToChoose: 'Öncelikli ihtiyacınız zengin bir ürün kataloğu veya randevu değil, işletmenizi en güçlü şekilde tanıtan prestijli bir web sitesi ise.',
     scopeNote: 'Tüm temel bileşenleri kapsayan anahtar teslim kurulum.',
@@ -345,7 +345,7 @@ export const PACKAGES: PackageScope[] = [
       'Kurumsal işletme tanıtımı & Galeri'
     ],
     modules: [
-      'Hızlı iletişim ve teklif formu',
+      'İletişim ve teklif formu',
       'Doğrudan WhatsApp bağlantısı',
       'Sosyal medya hesap bağlantıları',
       'Hizmet listeleme alanı'
@@ -368,12 +368,12 @@ export const PACKAGES: PackageScope[] = [
       'Çalışma saatleri ve tatil duyuruları girme'
     ],
     deliverables: [
-      'Canlı ve mobil-first kurumsal web sitesi',
+      'Modern ve mobil-first kurumsal web sitesi',
       'Yönetim erişimi (İletişim, metin ve galeri kontrolü)',
       'Responsive modern arayüz (Telefon, tablet, masaüstü uyumlu)',
       'Temel Google SEO ve Harita yerel optimizasyon altyapısı',
       'Yayına alma hazırlığı, SSL güvenlik sertifikası ve alan adı bağlantısı',
-      'Test edilmiş WhatsApp hızlı iletişim ve teklif formu akışları',
+      'Test edilmiş WhatsApp doğrudan iletişim ve teklif formu akışları',
       'Kısa ve sade Türkçe panel kullanım anlatımı'
     ],
     growthStage: '01. Adım: Kurumsal Başlangıç',
@@ -382,7 +382,7 @@ export const PACKAGES: PackageScope[] = [
       'Türkçe sade yönetim paneli (İçerik, görsel ve iletişim)',
       'Google SEO temel altyapısı & Harita kaydı',
       'Doğrudan WhatsApp iletişim köprüsü',
-      'Hızlı iletişim ve teklif formu',
+      'İletişim ve teklif formu',
       'Mobil öncelikli hızlı kodlama mimarisi'
     ],
     optional: [
@@ -445,7 +445,7 @@ export const PACKAGES: PackageScope[] = [
       'Ürünleri tek tıkla vitrinde öne çıkarma veya gizleme'
     ],
     deliverables: [
-      'Canlı ve mobil-first ürün & hizmet kataloğu web sitesi',
+      'Modern ve mobil-first ürün & hizmet kataloğu web sitesi',
       'Yönetim erişimi (Kategori, ürün, fiyat, açıklama ve stok kontrolü)',
       'Responsive zengin filtreleme ve görsel ürün kartları',
       'Temel SEO ve ürün sayfaları Google arama indeksleme hazırlığı',
@@ -498,7 +498,7 @@ export const PACKAGES: PackageScope[] = [
     ],
     modules: [
       'Gelen talepleri yönetim panelinde izleme',
-      'Otomatik WhatsApp onay taslağı',
+      'Hazır WhatsApp onay taslağı',
       'Dinamik çalışma saatleri ve tatil takvimi',
       'Müşteri talep geçmişi listesi'
     ],
@@ -586,7 +586,7 @@ export const PACKAGES: PackageScope[] = [
     optionalUpgrades: [
       'Android & iOS Native Mobil Uygulama',
       'Özel Müşteri Sadakat & Puan Altyapısı',
-      'Otomatik Webhook Bildirimleri'
+      'Webhook Bildirim Entegrasyonu'
     ],
     suggestedAddons: ['mobil-android', 'mobil-ios', 'ozel-api'],
     managementScope: [
@@ -837,7 +837,7 @@ export const DELIVERY_ITEMS = [
   },
   {
     step: '04',
-    title: 'Canlıya Alma & Test',
+    title: 'Yayın & Son Kontroller',
     desc: 'Farklı cihaz ve tarayıcılarda hız, form ve buton kontrolleri tamamlanarak alan adınız altında yayın.'
   },
   {
@@ -971,7 +971,7 @@ export const MODULE_ITEMS: ModuleItem[] = [
   // C — İletişim
   { id: 'whatsapp-entegrasyon', name: 'Sipariş & Teklif Köprüsü', desc: 'Ürünün adı ve kodu hazır mesajla belirlenen kanala aktarılır.', benefit: 'Müşteriyi doğrudan iletişime bağlar.', category: 'contact' },
   { id: 'iletisim-formu', name: 'Özel Alanlı İletişim Formu', desc: 'Ziyaretçinin ihtiyacına göre özelleştirilmiş form alanları.', benefit: 'Doğru talep toplar.', category: 'contact' },
-  { id: 'eposta-bildirim', name: 'E-posta Bildirimi', desc: 'Her yeni teklifte veya formda e-posta bildirimi.', benefit: 'Hızlı geri dönüş sağlar.', category: 'contact' },
+  { id: 'eposta-bildirim', name: 'E-posta Bildirimi', desc: 'Her yeni teklifte veya formda e-posta bildirimi.', benefit: 'Zamanında geri dönüş sağlar.', category: 'contact' },
   { id: 'sms-bildirim', name: 'SMS Bilgilendirme Altyapısı', desc: 'Onay ve hatırlatma mesajlarının doğrudan SMS ile gitmesi.', benefit: 'Okunma oranını yükseltir.', category: 'contact' },
 
   // D — Randevu & Operasyon
@@ -1097,7 +1097,7 @@ export interface GrowthStep {
 }
 
 export const GROWTH_LADDER_STEPS: GrowthStep[] = [
-  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Arama motorlarında ve sosyal medyada güven veren, hızlı ve mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: 'layout' },
+  { step: '01', name: 'Web', badge: 'Kurumsal Vitrin', desc: 'Arama motorlarında ve sosyal medyada güven veren, mobil öncelikli prestijli web sitesi.', capability: 'Kurumsal Görünüm & Harita', icon: 'layout' },
   { step: '02', name: 'Catalog', badge: 'Ürün & Portföy', desc: 'Ürünlerinizi kategorilerle sergileyin; fiyat ve stokları telefonunuzdan kendiniz güncelleyin.', capability: 'Dinamik Ürün Yönetimi', icon: 'package' },
   { step: '03', name: 'Randevu', badge: 'Online Rezervasyon', desc: 'Telefon trafiğini azaltın; müşteriniz uygun saati ve uzmanı seçerek kolayca randevu alsın.', capability: 'Online Takvim Motoru', icon: 'calendar' },
   { step: '04', name: 'Sipariş', badge: 'Sepet & Talep Toplama', desc: 'Çoklu ürün seçimi ve doğrudan belirlediğiniz kanala veya panele iletilen organize sipariş akışı.', capability: 'Sepet & Sipariş Akışı', icon: 'shopping-bag' },
@@ -1140,7 +1140,7 @@ export const PROJECT_WORKFLOW_7_STEPS: WorkflowStep7[] = [
   { num: '03', title: 'Deneyimi Tasarlıyoruz', subtitle: 'Özgün UI/UX', desc: 'Markanıza yakışan, mobil öncelikli, modern ve akıcı arayüz dilini kurguluyoruz. Tasarım şablon değil, işletmenize özeldir.', highlight: 'Mobil Öncelikli Tasarım' },
   { num: '04', title: 'Geliştiriyoruz', subtitle: 'Temiz & Hızlı Kod', desc: 'Web sitenizi, dinamik kataloğunuzu, randevu motorunuzu ve Türkçe sade yönetim panelinizi eksiksiz kodluyoruz.', highlight: 'Yüksek Performans' },
   { num: '05', title: 'Test Ediyoruz', subtitle: 'Kalite Kontrol', desc: 'Farklı telefon, tablet ve masaüstü tarayıcılarda hız, form, buton ve kullanıcı akışlarını titizlikle test ediyoruz.', highlight: 'Test Edilmiş Akış' },
-  { num: '06', title: 'Yayına Hazırlıyoruz', subtitle: 'Canlıya Geçiş', desc: 'Alan adı yönlendirmeleri, SSL güvenlik sertifikası ve temel Google indeksleme hazırlıklarını tamamlıyoruz.', highlight: 'Anahtar Teslim Yayın' },
+  { num: '06', title: 'Yayına Hazırlıyoruz', subtitle: 'Yayına Geçiş', desc: 'Alan adı yönlendirmeleri, SSL güvenlik sertifikası ve temel Google indeksleme hazırlıklarını tamamlıyoruz.', highlight: 'Anahtar Teslim Yayın' },
   { num: '07', title: 'Teslim Ediyoruz', subtitle: 'Kullanım & Güvence', desc: 'Sistemi size çalışır vaziyette teslim ediyoruz; panelin kullanımını sade şekilde anlatıyor, teknik destekle yanınızda kalıyoruz.', highlight: 'Güvenilir Ortaklık' }
 ];
 
@@ -1269,7 +1269,7 @@ export const WIZARD_NEEDS_QUESTIONS = {
   contactPreference: {
     question: 'Size nasıl ulaşmamızı tercih edersiniz?',
     options: [
-      { id: 'whatsapp', label: 'WhatsApp', desc: 'Hızlı mesajlaşma ve dosya paylaşımı' },
+      { id: 'whatsapp', label: 'WhatsApp', desc: 'Doğrudan mesajlaşma ve dosya paylaşımı' },
       { id: 'telefon', label: 'Telefon Görüşmesi', desc: 'Doğrudan sesli görüşme ile planlama' },
       { id: 'eposta', label: 'E-posta', desc: 'Yazılı kapsam ve detaylı doküman gönderimi' }
     ]

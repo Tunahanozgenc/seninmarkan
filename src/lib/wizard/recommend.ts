@@ -125,7 +125,7 @@ export function recommendPackage(selections: WizardSelections): PackageRecommend
   if (needsCatalog) {
     const highlights = [
       'Kategori ve ürün/menü sergileme vitrini',
-      'Hızlı sipariş veya WhatsApp / telefon sepet yönlendirmesi',
+      'Doğrudan sipariş veya WhatsApp / telefon sepet yönlendirmesi',
       'Fiyat ve stok düzenleme kontrolü'
     ];
     if (selections.payment.includes('doorstep') || selections.payment.includes('online')) {

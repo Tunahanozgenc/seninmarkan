@@ -10,7 +10,7 @@ export const kuyumcuHeroData: HeroSectorData = {
   phoneCategory: 'Özel Teklif & Randevu',
   services: [
     { id: 'k1', name: 'Özel Tasarım Tektaş Teklifi', detail: '14 Ayar / Pırlanta', price: 'Teklif' },
-    { id: 'k2', name: 'Klasik Alyans Çifti', detail: '22 Ayar / 12 gr', price: 'Canlı Kur' },
+    { id: 'k2', name: 'Klasik Alyans Çifti', detail: '22 Ayar / 12 gr', price: 'Güncel Kur' },
     { id: 'k3', name: 'Atölye Bakım & Parlatma', detail: 'Usta İncelemesi', price: '150 ₺' }
   ],
   timeSlots: ['11:30', '14:00', '16:30'],

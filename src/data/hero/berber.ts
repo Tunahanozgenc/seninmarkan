@@ -7,7 +7,7 @@ export const berberHeroData: HeroSectorData = {
   glow: 'rgba(229, 138, 78, 0.22)',
   demoUrl: '/demolar/berber',
   phoneHeader: 'Zirve Erkek Kuaförü',
-  phoneCategory: 'Hızlı Randevu',
+  phoneCategory: 'Randevu Takvimi',
   services: [
     { id: 'b1', name: 'Saç & Sakal Bakımı', detail: '45 dk', price: '450 ₺' },
     { id: 'b2', name: 'Klasik Saç Kesimi', detail: '30 dk', price: '300 ₺' },

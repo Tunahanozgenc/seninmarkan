@@ -29,7 +29,7 @@ export const SECTOR_OPTIONS: WizardOption[] = [
   {
     value: 'kuyumcu',
     label: 'Kuyumcu & Mücevher',
-    desc: 'Katalog + Canlı Kur & Fiyat Teklifi',
+    desc: 'Katalog + Güncel Kur & Fiyat Teklifi',
     icon: 'gem',
     color: '#F59E0B',
     glow: 'rgba(245, 158, 11, 0.25)',
@@ -47,7 +47,7 @@ export const SECTOR_OPTIONS: WizardOption[] = [
   {
     value: 'restoran',
     label: 'Restoran & Kafe',
-    desc: 'Masa QR Menü + Hızlı Sipariş Akışı',
+    desc: 'Masa QR Menü + Sipariş Akışı',
     icon: 'coffee',
     color: '#F97316',
     glow: 'rgba(249, 115, 22, 0.25)',
