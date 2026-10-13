@@ -1,133 +1,105 @@
 ---
 /**
- * PwaInstallPrompt.astro — PWA Kurulum Bildirimi & iOS Ana Ekrana Ekleme Rehberi
- * Android/Chromium: beforeinstallprompt ile standart yükleme.
- * iOS Safari: Paylaş > Ana Ekrana Ekle adımlarını gösteren şık rehber çekmecesi.
- * Sıfır çerez / sıfır localStorage.
+ * PwaInstallPrompt.astro — Kullanıcı Başlatımlı PWA Kurulum & iOS Rehberi
+ *
+ * Kurallar:
+ * 1. Sıfır otomatik popup / banner / sheet açılışı.
+ * 2. Sıfır localStorage / sessionStorage / çerez.
+ * 3. Yalnızca footer ve mobil menü altındaki "Uygulamayı yükle" bağlantısına tıklandığında çalışır.
+ * 4. Android/Chromium: beforeinstallprompt yakalanır (preventDefault), prompt() çağrılır.
+ * 5. iOS Safari: <template> tabanlı erişilebilir <dialog> 3 adımlı sheet açılır; kapatınca geri gelmez.
+ * 6. Zaten kuruluysa veya masaüstündeyse bağlantı gizlidir.
  */
 import Icon from './Icon.astro';
 import BrandLogo from './BrandLogo.astro';
 ---
 
-<!-- ── PWA KURULUM BİLDİRİM KARTI (Android & Masaüstü) ── -->
-<aside
-  id="pwa-install-banner"
-  class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-40 hidden rounded-2xl border border-blue-500/30 bg-[#0D1424]/95 p-4 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-4 duration-300"
-  aria-label="Uygulama yükleme bildirimi"
->
-  <div class="flex items-start gap-3.5">
-    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400">
-      <Icon name="smartphone" class="w-5 h-5" />
-    </div>
+<!-- iOS Safari İçin On-Demand Erişilebilir Diyalog Şablonu (HTML'de hazır render edilmez) -->
+<template id="pwa-ios-sheet-template">
+  <dialog
+    id="pwa-ios-dialog"
+    class="fixed inset-0 z-50 m-0 p-0 w-full h-full max-w-none max-h-none bg-black/80 backdrop-blur-sm border-0 flex flex-col justify-end [&:not([open])]:hidden"
+    aria-labelledby="pwa-ios-dialog-title"
+  >
+    <div
+      class="w-full max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#0D1424] p-6 shadow-2xl space-y-5 text-slate-200"
+      role="document"
+    >
+      <div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-2" aria-hidden="true"></div>
 
-    <div class="min-w-0 flex-1">
-      <h3 class="text-xs sm:text-sm font-bold text-white">
-        Web Uygulaması Olarak Ekleyin
-      </h3>
-      <p class="mt-0.5 text-[11px] sm:text-xs text-slate-300 leading-snug">
-        Tek tıkla ana ekranınıza ekleyin; mağaza hesabı veya indirme gerekmez.
-      </p>
-
-      <div class="mt-3 flex items-center gap-2">
-        <button
-          type="button"
-          id="pwa-install-btn"
-          class="h-8 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[11px] font-bold text-white shadow-md shadow-blue-600/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-        >
-          Ana Ekrana Ekle
-        </button>
-        <button
-          type="button"
-          id="pwa-dismiss-btn"
-          class="h-8 px-3 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
-        >
-          Daha Sonra
-        </button>
-      </div>
-    </div>
-  </div>
-</aside>
-
-<!-- ── iOS SAFARI REHBER BOTTOM SHEET MODAL ── -->
-<div
-  id="pwa-ios-modal"
-  class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm transition-opacity"
-  aria-hidden="true"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="pwa-ios-title"
->
-  <div class="fixed inset-x-0 bottom-0 max-h-[90vh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#0D1424] p-6 shadow-2xl space-y-5">
-    <div class="w-9 h-1 rounded-full bg-white/25 mx-auto mb-2" aria-hidden="true"></div>
-
-    <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-      <div class="flex items-center gap-2.5">
-        <BrandLogo size="sm" />
-        <div>
-          <h2 id="pwa-ios-title" class="text-sm font-bold text-white">
-            iPhone / iPad Ana Ekrana Ekleme
-          </h2>
-          <p class="text-[11px] text-slate-400">Safari tarayıcısı üzerinden 3 kolay adım</p>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div class="flex items-center gap-2.5">
+          <BrandLogo size="sm" />
+          <div>
+            <h2 id="pwa-ios-dialog-title" class="text-sm font-bold text-white">
+              Ana Ekrana Ekleme Rehberi
+            </h2>
+            <p class="text-[11px] text-slate-400">Safari tarayıcısı üzerinden 3 kolay adım</p>
+          </div>
         </div>
+        <button
+          type="button"
+          class="pwa-sheet-close-btn rounded-lg p-2 text-slate-400 hover:text-white bg-white/5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
+          aria-label="Kapat"
+        >
+          <Icon name="x" size={18} />
+        </button>
       </div>
+
+      <!-- 3 Adımlı Talimat -->
+      <ol class="space-y-3 text-xs list-none p-0 m-0">
+        <li class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs" aria-hidden="true">
+            1
+          </span>
+          <div class="min-w-0">
+            <span class="font-bold text-white block">Paylaş Simgesine Dokunun</span>
+            <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
+              Safari alt araç çubuğundaki kare içindeki yukarı ok (Paylaş) simgesine dokunun.
+            </span>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs" aria-hidden="true">
+            2
+          </span>
+          <div class="min-w-0">
+            <span class="font-bold text-white block">"Ana Ekrana Ekle"yi Seçin</span>
+            <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
+              Açılan menüyü yukarı kaydırarak "Ana Ekrana Ekle" seçeneğine dokunun.
+            </span>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs" aria-hidden="true">
+            3
+          </span>
+          <div class="min-w-0">
+            <span class="font-bold text-white block">Sağ Üstteki "Ekle"ye Basın</span>
+            <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
+              Sağ üst köşedeki "Ekle" butonuna basarak kısayolu ana ekranınıza kaydedin.
+            </span>
+          </div>
+        </li>
+      </ol>
+
       <button
         type="button"
-        id="pwa-ios-close"
-        class="rounded-lg p-2 text-slate-400 hover:text-white bg-white/5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
-        aria-label="Kapat"
+        class="pwa-sheet-close-btn w-full h-11 rounded-xl bg-blue-600 text-xs font-bold text-white hover:bg-blue-500 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
       >
-        <Icon name="x" class="w-5 h-5" />
+        Kapat
       </button>
     </div>
+  </dialog>
+</template>
 
-    <!-- Adımlar -->
-    <div class="space-y-3 text-xs">
-      <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs">
-          1
-        </span>
-        <div class="min-w-0">
-          <span class="font-bold text-white block">Paylaş Butonuna Dokunun</span>
-          <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
-            Safari alt çubuğunda yer alan kare içindeki yukarı ok (Paylaş) simgesine dokunun.
-          </span>
-        </div>
-      </div>
-
-      <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs">
-          2
-        </span>
-        <div class="min-w-0">
-          <span class="font-bold text-white block">"Ana Ekrana Ekle"yi Seçin</span>
-          <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
-            Açılan paylaşım menüsünü yukarı kaydırarak "Ana Ekrana Ekle" seçeneğine dokunun.
-          </span>
-        </div>
-      </div>
-
-      <div class="flex items-start gap-3.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs">
-          3
-        </span>
-        <div class="min-w-0">
-          <span class="font-bold text-white block">"Ekle" Butonuna Basın</span>
-          <span class="text-slate-300 text-[11px] leading-relaxed mt-0.5 block">
-            Sağ üst köşedeki "Ekle" düğmesine basarak kurulumu tamamlayın. Uygulama ana ekranınızda hazır olacaktır.
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <button
-      type="button"
-      id="pwa-ios-done"
-      class="w-full h-11 rounded-xl bg-blue-600 text-xs font-bold text-white hover:bg-blue-500 transition-colors cursor-pointer"
-    >
-      Anladım
-    </button>
-  </div>
-</div>
+<style>
+  #pwa-ios-dialog:not([open]) {
+    display: none !important;
+  }
+</style>
 
 <script>
   (function() {
@@ -140,66 +112,97 @@ import BrandLogo from './BrandLogo.astro';
       });
     }
 
-    let deferredPrompt: any = null;
-    const banner = document.getElementById('pwa-install-banner');
-    const installBtn = document.getElementById('pwa-install-btn');
-    const dismissBtn = document.getElementById('pwa-dismiss-btn');
-    const iosModal = document.getElementById('pwa-ios-modal');
-    const iosClose = document.getElementById('pwa-ios-close');
-    const iosDone = document.getElementById('pwa-ios-done');
-
-    // Standalone Mod Tespiti
+    // 1. Durum Kontrolleri
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true;
+      Boolean((window.navigator as any).standalone);
 
-    if (isStandalone) return; // Zaten yüklü ise gösterme
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
 
-    // Android & Masaüstü Chromium beforeinstallprompt
+    // Kurulu ise veya masaüstündeyse hiçbir kurulum UI'ı gösterilmez
+    if (isStandalone || isDesktop) {
+      return;
+    }
+
+    const ua = window.navigator.userAgent.toLowerCase();
+    const isIos = /iphone|ipad|ipod/.test(ua) && !(window as any).MSStream;
+    const isSafari = /safari/.test(ua) && !/chrome|crios|crmo|fxios|edgios|opt|brave/.test(ua);
+
+    let deferredPrompt: any = null;
+
+    function activateTriggers() {
+      if (isStandalone || window.matchMedia('(min-width: 1024px)').matches) return;
+      const triggers = document.querySelectorAll<HTMLElement>('[data-pwa-install]');
+      triggers.forEach(btn => {
+        btn.classList.remove('hidden');
+      });
+    }
+
+    // Android/Chromium: beforeinstallprompt yakalanır, buton görünür hale gelir
     window.addEventListener('beforeinstallprompt', (e: Event) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (banner) banner.classList.remove('hidden');
+      activateTriggers();
     });
 
-    installBtn?.addEventListener('click', async () => {
+    // iOS Safari (standalone değilken): buton görünür hale gelir
+    if (isIos && isSafari && !isStandalone) {
+      activateTriggers();
+    }
+
+    // Kullanıcı başlatımlı tıklama eylemi
+    document.addEventListener('click', async (e) => {
+      const trigger = (e.target as HTMLElement)?.closest('[data-pwa-install]');
+      if (!trigger) return;
+
+      e.preventDefault();
+
       if (deferredPrompt) {
         deferredPrompt.prompt();
         try {
-          await deferredPrompt.userChoice;
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            document.querySelectorAll<HTMLElement>('[data-pwa-install]').forEach(b => b.classList.add('hidden'));
+          }
         } catch (_) {}
         deferredPrompt = null;
-        banner?.classList.add('hidden');
+        return;
+      }
+
+      // iOS Safari için on-demand sheet aç
+      if (isIos || isSafari) {
+        openIosSheet();
       }
     });
 
-    dismissBtn?.addEventListener('click', () => {
-      banner?.classList.add('hidden');
-    });
+    function openIosSheet() {
+      let dialog = document.getElementById('pwa-ios-dialog') as HTMLDialogElement | null;
+      if (!dialog) {
+        const tmpl = document.getElementById('pwa-ios-sheet-template') as HTMLTemplateElement | null;
+        if (!tmpl) return;
+        const clone = tmpl.content.cloneNode(true) as DocumentFragment;
+        document.body.appendChild(clone);
+        dialog = document.getElementById('pwa-ios-dialog') as HTMLDialogElement | null;
+        if (!dialog) return;
 
-    // iOS Safari Tespiti
-    const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase()) &&
-      !(window as any).MSStream;
-    const isSafari = /safari/.test(window.navigator.userAgent.toLowerCase()) &&
-      !/chrome|crios|fxios/.test(window.navigator.userAgent.toLowerCase());
+        // Kapatma butonları
+        const closeBtns = dialog.querySelectorAll('.pwa-sheet-close-btn');
+        closeBtns.forEach(btn => {
+          btn.addEventListener('click', () => dialog?.close());
+        });
 
-    // Sayfada data-pwa-install öznitelikli tetikleyici buton varsa iOS modalı veya prompt aç
-    document.addEventListener('click', (e) => {
-      const target = (e.target as HTMLElement)?.closest('[data-pwa-install]');
-      if (!target) return;
-      e.preventDefault();
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-      } else if (isIos && isSafari && !isStandalone) {
-        iosModal?.classList.remove('hidden');
-      } else if (banner) {
-        banner.classList.remove('hidden');
+        // Arka plana tıklayınca kapatma
+        dialog.addEventListener('click', (ev) => {
+          if (ev.target === dialog) dialog?.close();
+        });
       }
-    });
 
-    iosClose?.addEventListener('click', () => iosModal?.classList.add('hidden'));
-    iosDone?.addEventListener('click', () => iosModal?.classList.add('hidden'));
-    iosModal?.addEventListener('click', (e) => {
-      if (e.target === iosModal) iosModal.classList.add('hidden');
-    });
+      try {
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+      } catch (_) {
+        dialog.setAttribute('open', '');
+      }
+    }
   })();
 </script>
