@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seninmarkan.com/sitemap-index.xml
+Sitemap: https://seninmarkan.vercel.app/sitemap-index.xml

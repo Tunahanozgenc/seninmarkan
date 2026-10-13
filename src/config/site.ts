@@ -98,12 +98,8 @@ export const SERVICE_AREA_TEXT: string = 'Türkiye genelinde uzaktan hizmet';
 export const BUSINESS_HOURS: string = ''; // Boşsa UI gizlenir
 
 const configuredSiteUrl = (typeof process !== 'undefined' && process.env?.SITE_URL) ? process.env.SITE_URL.trim() : '';
-export const SITE_URL = configuredSiteUrl && !configuredSiteUrl.includes('vercel.app') 
-  ? configuredSiteUrl 
-  : 'https://seninmarkan.com';
-export const DOMAIN_DISPLAY = configuredSiteUrl && !configuredSiteUrl.includes('vercel.app') 
-  ? new URL(configuredSiteUrl).hostname 
-  : '';
+export const SITE_URL = configuredSiteUrl || 'https://seninmarkan.vercel.app';
+export const DOMAIN_DISPLAY = new URL(SITE_URL).hostname;
 export const CURRENT_YEAR = new Date().getFullYear();
 export const FAVICON_HASH = '474e0383';
 

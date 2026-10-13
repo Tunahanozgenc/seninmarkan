@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://seninmarkan.com',
+  site: process.env.SITE_URL || 'https://seninmarkan.vercel.app',
   build: {
     assets: 'assets'
   },
