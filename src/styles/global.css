@@ -81,17 +81,25 @@
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  /* HAREKET SİSTEMİ v3 TOKENLARI */
+  /* HAREKET SİSTEMİ v4 TOKENLARI (TEK YER) */
+  --dur-micro: 150ms;
+  --dur-small: 250ms;
+  --dur-medium: 450ms;
+  --dur-large: 700ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-150: 150ms;
-  --dur-250: 250ms;
-  --dur-400: 400ms;
-  --dur-700: 700ms;
+
+  /* Geriye dönük uyumluluk aliasları */
+  --dur-150: var(--dur-micro);
+  --dur-250: var(--dur-small);
+  --dur-400: var(--dur-medium);
+  --dur-450: var(--dur-medium);
+  --dur-700: var(--dur-large);
   --dur-1200: 1200ms;
-  --dur-fast: 200ms;
-  --dur-normal: 400ms;
-  --dur-slow: 600ms;
+  --dur-fast: var(--dur-small);
+  --dur-normal: var(--dur-medium);
+  --dur-slow: var(--dur-large);
+  --ease-premium: var(--ease-out);
 
   /* RENK TOKENS v3 (Ana Yüzeyler) */
   --bg: #070B14;
@@ -485,13 +493,35 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   HERO ANİMASYON & MİKRO ETKİLEŞİM SİSTEMİ
+   HAREKET SİSTEMİ v4: AÇILIŞ VE HERO GEÇİŞ SİSTEMİ (LCP DOSTU <=900ms)
    ========================================================================== */
 
-@keyframes headerEntrance {
+/* Header: Sabit (Düşme veya translate animasyonu YOKTUR) */
+header {
+  transform: none !important;
+}
+
+/* İçerik Önce: H1, açıklama, CTA ve seçiciler ilk boyada TAM GÖRÜNÜR (opacity: 1), metinler KAYMAZ */
+.hero-content-ready {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Aurora Arka Plan: 800ms yumuşak opacity fade-in */
+@keyframes auroraFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-aurora-bg {
+  animation: auroraFadeIn var(--dur-large) var(--ease-out) both;
+}
+
+/* Hero Çerçevesi Açılış: 120ms gecikmeyle 600ms opacity + 8px yükselme */
+@keyframes heroFrameEntrance {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -499,70 +529,114 @@ button, input, textarea, select {
   }
 }
 
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+.hero-frame-opening {
+  animation: heroFrameEntrance 600ms var(--ease-out) 120ms both;
+}
+
+/* Sektör Seçicileri (SectorPicker): 40ms aralıklı opacity fade-in (metin kayması yok) */
+@keyframes sectorPickerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sector-chip-anim {
+  animation: sectorPickerFadeIn var(--dur-small) var(--ease-out) both;
+}
+.sector-chip-anim:nth-child(1) { animation-delay: 0ms; }
+.sector-chip-anim:nth-child(2) { animation-delay: 40ms; }
+.sector-chip-anim:nth-child(3) { animation-delay: 80ms; }
+.sector-chip-anim:nth-child(4) { animation-delay: 120ms; }
+.sector-chip-anim:nth-child(5) { animation-delay: 160ms; }
+.sector-chip-anim:nth-child(6) { animation-delay: 200ms; }
+
+/* Çapraz Solma (Crossfade) Geçiş Sistemi:
+   İki katman CSS Grid ile aynı hücrede üst üste yerleşir.
+   Çıkan 450ms'de opacity 1->0, giren 0->1 (giren <=8px yukarıdan gelebilir, metin kaymaz).
+   will-change: opacity yalnız geçiş anında uygulanır. */
+.showcase-crossfade-stage {
+  display: grid;
+  grid-template-areas: "showcase-cell";
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-layer {
+  grid-area: showcase-cell;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--dur-medium) var(--ease-out),
+              transform var(--dur-medium) var(--ease-out);
+}
+
+.showcase-layer.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.showcase-layer.is-exiting {
+  opacity: 0;
+  transform: translateY(0);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.showcase-layer.is-entering {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.showcase-layer.is-transitioning {
+  will-change: opacity, transform;
+}
+
+/* Sektör Seçici Etkileşim Sözleşmesi */
+.sector-btn-interaction {
+  transition: transform var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sector-btn-interaction:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.4), 0 0 16px -2px var(--sector-glow, rgba(79, 124, 255, 0.3));
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
-@keyframes heroMockupIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.sector-btn-interaction:active {
+  transform: scale(0.98);
 }
 
-@keyframes ambientFloating {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+/* Aktif Seçici İlerleme Çizgisi */
+.sector-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
 }
 
-/* Giriş Animasyon Sınıfları (Staggered Entrance) */
-.hero-anim-header {
-  animation: headerEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+.sector-progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-color: var(--chip-color, #4F7CFF);
 }
 
-.hero-anim-label {
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 100ms;
-}
-
-.hero-anim-title {
-  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 180ms;
-}
-
-.hero-anim-desc {
-  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 260ms;
-}
-
-.hero-anim-cta {
-  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 340ms;
-}
-
-.hero-anim-features {
-  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 420ms;
-}
-
-.hero-anim-mockup {
-  animation: heroMockupIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 480ms;
+.sector-progress-bar.is-animating {
+  transition: transform 5s linear;
+  transform: scaleX(1);
 }
 
 /* Desktop Ortamında Ambient Floating (Mobilde kapalıdır) */
@@ -675,7 +749,8 @@ html:not(.js-ready) .story-slide,
 html:not(.js-ready) .story-preview,
 html:not(.js-ready) .package-display-card,
 html:not(.js-ready) [class*="-reveal"],
-html:not(.js-ready) [class*="hero-anim-"] {
+html:not(.js-ready) [class*="hero-anim-"],
+html:not(.js-ready) .hero-frame-opening {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
@@ -1330,90 +1405,7 @@ html {
   scrollbar-color: rgba(255, 255, 255, 0.16) var(--bg);
 }
 
-/* ==========================================================================
-   AÇILIŞ KOREOGRAFİSİ (Non-blocking, LCP friendly, total <= 900ms)
-   ========================================================================== */
 
-/* 1. Header: 400ms yukarıdan fade+slide */
-.header-entry-anim {
-  animation: headerDrop 400ms var(--ease-out) both;
-}
-
-@keyframes headerDrop {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 2. Hero Choreography */
-/* H1 ilk boyada TAM GÖRÜNÜR (opacity: 1, no hidden start, LCP korunur).
-   Vurgulu kelimede hafif gradyan shimmer kayması */
-.hero-anim-title {
-  opacity: 1;
-}
-
-.hero-anim-title .text-gradient-accent {
-  background-size: 200% auto;
-  animation: gradientShimmer 4s ease infinite;
-}
-
-@keyframes gradientShimmer {
-  0% { background-position: 0% center; }
-  50% { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
-
-/* Eyebrow: 350ms fade + slide up */
-.hero-anim-eyebrow {
-  animation: heroItemIn 350ms var(--ease-out) both;
-}
-
-/* Alt metin: starts at 120ms */
-.hero-anim-desc {
-  animation: heroItemIn 400ms var(--ease-out) 120ms both;
-}
-
-/* CTA'lar: 80ms stagger (starts at 200ms) */
-.hero-anim-cta {
-  animation: heroItemIn 400ms var(--ease-out) 200ms both;
-}
-
-/* Mikro metin: starts at 280ms */
-.hero-anim-micro {
-  animation: heroItemIn 400ms var(--ease-out) 280ms both;
-}
-
-/* Tarayıcı Maketi: çerçeve çizilerek belirir, starts at 250ms */
-.hero-anim-mockup {
-  animation: mockupFrameIn 650ms var(--ease-premium) 250ms both;
-}
-
-@keyframes heroItemIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mockupFrameIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97) translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
 
 /* Mesh gradyan yavaş sürüklenme (3 radial-gradient, statik; ::before katmanında transform ile 30sn) */
 .mesh-drift-container {
@@ -1498,15 +1490,14 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header-entry-anim,
-  .hero-anim-eyebrow,
-  .hero-anim-title .text-gradient-accent,
-  .hero-anim-desc,
-  .hero-anim-cta,
-  .hero-anim-micro,
-  .hero-anim-mockup,
+  .hero-frame-opening,
+  .hero-aurora-bg,
+  .sector-chip-anim,
+  .showcase-layer,
+  .sector-progress-bar,
   .mesh-drift-container::before {
     animation: none !important;
+    transition: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
@@ -1555,7 +1546,7 @@ html {
   .mesh-drift-container::before,
   .mesh-drift-container::after,
   .aurora-mesh,
-  .hero-anim-mockup,
+  .hero-frame-opening,
   .marquee-track {
     animation: none !important;
   }
@@ -1576,8 +1567,8 @@ html[data-lite="true"] .mesh-drift-container::before,
 html[data-lite="true"] .mesh-drift-container::after,
 html.lite-mode .aurora-mesh,
 html[data-lite="true"] .aurora-mesh,
-html.lite-mode .hero-anim-mockup,
-html[data-lite="true"] .hero-anim-mockup,
+html.lite-mode .hero-frame-opening,
+html[data-lite="true"] .hero-frame-opening,
 html.lite-mode .marquee-track,
 html[data-lite="true"] .marquee-track {
   animation: none !important;
