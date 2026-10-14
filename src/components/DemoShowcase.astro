@@ -66,6 +66,7 @@ const SECTOR_COLORS: Record<string, { color: string; glow: string }> = {
     <div
       class="mt-6 sm:mt-12 flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 sm:gap-5 pb-3 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6"
       id="demo-showcase-grid"
+      data-reveal-stagger
     >
       {DEMO_ITEMS.map((item) => {
         const filterGroup = (item.category === 'ticaret' || item.category === 'vitrin' || item.category === 'kurumsal')
@@ -77,8 +78,9 @@ const SECTOR_COLORS: Record<string, { color: string; glow: string }> = {
 
         return (
           <article
-            class="demo-card-container spotlight-card card-gradient-border demo-showcase-card group rounded-2xl border border-white/10 bg-[#0D1424] p-4 sm:p-5 flex flex-col justify-between transition-all duration-500 hover:border-white/25 hover:bg-[#121B30] shadow-xl shadow-black/40 min-w-0 w-[82vw] max-w-xs shrink-0 snap-center md:w-auto md:max-w-none md:shrink overflow-hidden"
+            class="demo-card-container apple-glass-card apple-spotlight-card spotlight-card card-gradient-border demo-showcase-card group p-4 sm:p-5 flex flex-col justify-between transition-all duration-500 shadow-xl shadow-black/40 min-w-0 w-[82vw] max-w-xs shrink-0 snap-center md:w-auto md:max-w-none md:shrink overflow-hidden"
             data-category={filterGroup}
+            data-reveal
             style={`--sector-glow: ${sectorMeta.glow};`}
           >
             <div>
@@ -94,7 +96,7 @@ const SECTOR_COLORS: Record<string, { color: string; glow: string }> = {
                     height="400"
                     loading="eager"
                     decoding="async"
-                    class="demo-card-scroll-preview h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1.5"
+                    class="demo-card-scroll-preview h-full w-full object-cover object-top transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
                     style={`view-transition-name: demo-${item.id};`}
                   />
                 </picture>
