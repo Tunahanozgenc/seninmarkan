@@ -162,20 +162,20 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
         <Icon name="arrow-right" size={16} class="relative z-10 transition-transform group-hover:translate-x-0.5 shrink-0" />
       </a>
 
-      <!-- Mobil Hamburger Toggle Butonu: 40x40, radius 12px -->
+      <!-- Mobil Hamburger Toggle Butonu: 44x44 dokunma alanı (Apple standardı) -->
       <button
         type="button"
         id="mobile-nav-toggle"
-        class="relative items-center justify-center h-10 w-10 min-w-[40px] rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0"
+        class="relative flex items-center justify-center h-11 w-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-white hover:bg-white/[0.08] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 cursor-pointer"
         aria-label="Menüyü Aç"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
         <span class="sr-only">Menü</span>
         <div class="w-5 h-4 flex flex-col justify-between items-center pointer-events-none" id="hamburger-bars">
-          <span class="bar-top block w-5 h-0.5 bg-current rounded-full transition-transform duration-250 ease-out origin-center"></span>
-          <span class="bar-mid block w-5 h-0.5 bg-current rounded-full transition-opacity duration-150"></span>
-          <span class="bar-bot block w-5 h-0.5 bg-current rounded-full transition-transform duration-250 ease-out origin-center"></span>
+          <span class="hamburger-bar bar-top block w-5 h-0.5 bg-current rounded-full"></span>
+          <span class="hamburger-bar bar-mid block w-5 h-0.5 bg-current rounded-full"></span>
+          <span class="hamburger-bar bar-bot block w-5 h-0.5 bg-current rounded-full"></span>
         </div>
       </button>
     </div>
@@ -260,26 +260,25 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
      ========================================================================= -->
 <div
   id="mobile-nav-drawer"
-  class="fixed inset-0 z-40 hidden h-[100dvh] w-full bg-[#080c16]/97 backdrop-blur-[24px] overflow-y-auto px-6 pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] flex-col justify-between transition-all duration-300 ease-out opacity-0 translate-y-4"
+  transition:persist
+  class="apple-mobile-drawer fixed inset-0 z-[60] hidden h-[100dvh] w-full overflow-y-auto px-5 sm:px-6 pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] flex-col justify-between transition-all duration-250 ease-out opacity-0 -translate-y-2 pointer-events-none"
   role="dialog"
   aria-modal="true"
+  aria-hidden="true"
   aria-label="Mobil Gezinme Menüsü"
   tabindex="-1"
 >
-  <div class="flex flex-col space-y-3">
-    <!-- Kapatma & Kaydırma İpucu Çubuğu (Swipe-to-close & Net Kapatma Butonu) -->
-    <div class="w-full flex items-center justify-between pb-2 border-b border-white/8">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-1 rounded-full bg-white/25"></div>
-        <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Gezinme Menüsü</span>
-      </div>
+  <div class="flex flex-col space-y-4">
+    <!-- Üst Kontrol Çubuğu: Logo + Net Kapatma Butonu -->
+    <div class="w-full flex items-center justify-between pb-3 border-b border-white/10">
+      <BrandLogo variant="horizontal" size="sm" animate={false} />
       <button
         type="button"
         id="mobile-drawer-close-btn"
-        class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white active:scale-95 transition-colors cursor-pointer"
+        class="min-h-[44px] min-w-[44px] h-11 w-11 flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer shadow-sm"
         aria-label="Menüyü Kapat"
       >
-        <Icon name="x" size={18} />
+        <Icon name="x" size={20} />
       </button>
     </div>
 
@@ -287,14 +286,14 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     <button
       type="button"
       data-open-palette
-      class="flex items-center gap-3 w-full h-11 px-4 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white text-sm font-medium transition-colors cursor-pointer"
+      class="flex items-center gap-3 w-full h-12 px-4 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white text-sm font-medium active:scale-[0.99] transition-all cursor-pointer"
       aria-label="Site İçi Ara"
     >
       <Icon name="search" size={17} class="text-slate-400" />
       <span>Sayfa, hizmet veya sektör ara…</span>
     </button>
 
-    <!-- Numaralı Sayfa Bağlantıları -->
+    <!-- Numaralı Sayfa Bağlantıları (Apple Staggered Items) -->
     <nav aria-label="Mobil Sayfa Bağlantıları" class="flex flex-col divide-y divide-white/8">
       {NAV_ORDER.map((item, idx) => {
         const num = String(idx + 1).padStart(2, '0');
@@ -303,11 +302,11 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
         const isDemolar = item.id === 'demolar';
 
         return (
-          <div class="py-3">
-            <div class="flex items-center justify-between">
+          <div class="apple-drawer-nav-item py-1" style={`--stagger-index: ${idx};`}>
+            <div class="flex items-center justify-between w-full min-h-[48px]">
               <a
                 href={item.href}
-                class={`mobile-drawer-link flex items-baseline gap-3 text-xl sm:text-2xl font-bold tracking-tight transition-colors ${
+                class={`mobile-drawer-link flex items-baseline gap-3 text-xl sm:text-2xl font-bold tracking-tight transition-all active:scale-[0.98] py-2.5 ${
                   isActive ? 'text-blue-400 font-extrabold' : 'text-slate-100 hover:text-white'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
@@ -588,9 +587,6 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     const megaPanel = document.getElementById('mega-menu-panel');
     const megaTriggers = document.querySelectorAll('[data-mega-trigger]');
     const mobileToggle = document.getElementById('mobile-nav-toggle');
-    const mobileDrawer = document.getElementById('mobile-nav-drawer');
-    const drawerLinks = document.querySelectorAll('.mobile-drawer-link');
-    const subToggles = document.querySelectorAll('.mobile-sub-toggle');
 
     if (!header || !pill) return;
 
@@ -626,28 +622,46 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     };
 
     const closeDrawer = () => {
-      if (!mobileDrawer || !mobileToggle) return;
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const toggle = document.getElementById('mobile-nav-toggle');
+      if (!drawer) return;
       drawerOpen = false;
-      mobileToggle.setAttribute('aria-expanded', 'false');
-      mobileToggle.setAttribute('aria-label', 'Menüyü Aç');
-      mobileDrawer.classList.remove('opacity-100', 'translate-y-0');
-      mobileDrawer.classList.add('opacity-0', 'translate-y-4');
-      (window as any).__smScrollLock.unlock('mobile-nav');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Menüyü Aç');
+      }
+      if (pill) pill.classList.remove('opacity-0', 'pointer-events-none');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto', 'is-drawer-open');
+      drawer.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      document.body.style.overflow = '';
+      (window as any).__smScrollLock?.unlock('mobile-nav');
       window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: false } }));
-      setTimeout(() => { if (!drawerOpen) mobileDrawer.classList.add('hidden'); }, 300);
+      setTimeout(() => {
+        if (!drawerOpen) {
+          drawer.classList.remove('flex');
+          drawer.classList.add('hidden');
+        }
+      }, 250);
     };
 
     const openDrawer = () => {
-      if (!mobileDrawer || !mobileToggle) return;
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const toggle = document.getElementById('mobile-nav-toggle');
+      if (!drawer || !toggle) return;
       drawerOpen = true;
-      mobileToggle.setAttribute('aria-expanded', 'true');
-      mobileToggle.setAttribute('aria-label', 'Menüyü Kapat');
-      mobileDrawer.classList.remove('hidden');
-      (window as any).__smScrollLock.lock('mobile-nav');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Menüyü Kapat');
+      if (pill) pill.classList.add('opacity-0', 'pointer-events-none');
+      drawer.setAttribute('aria-hidden', 'false');
+      drawer.classList.remove('hidden', 'pointer-events-none');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      (window as any).__smScrollLock?.lock('mobile-nav');
       window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: true } }));
       requestAnimationFrame(() => {
-        mobileDrawer.classList.remove('opacity-0', 'translate-y-4');
-        mobileDrawer.classList.add('opacity-100', 'translate-y-0');
+        drawer.classList.remove('opacity-0', '-translate-y-2');
+        drawer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'is-drawer-open');
       });
     };
 
@@ -706,6 +720,8 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     const syncNavState = () => {
       closeMega();
       closeDrawer();
+      (window as any).__smScrollLock?.unlock('mobile-nav');
+      document.body.style.overflow = '';
       const path = window.location.pathname.replace(/\/$/, '') || '/';
       document.querySelectorAll('.nav-link-item, .mobile-drawer-link').forEach((el) => {
         const href = el.getAttribute('href');
@@ -723,13 +739,10 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       resetPill();
     };
 
-    if (header.dataset.navBound === 'true') {
-      syncNavState();
-      return;
-    }
-    header.dataset.navBound = 'true';
+    syncNavState();
 
-    if (navList && navPill) {
+    if (navList && navPill && !navList.dataset.bound) {
+      navList.dataset.bound = 'true';
       navList.querySelectorAll('.nav-link-item').forEach((el) => {
         el.addEventListener('mouseenter', () => movePill(el));
         el.addEventListener('focus', () => movePill(el));
@@ -739,6 +752,8 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     }
 
     megaTriggers.forEach((btn) => {
+      if ((btn as HTMLElement).dataset.bound) return;
+      (btn as HTMLElement).dataset.bound = 'true';
       btn.addEventListener('mouseenter', () => {
         clearTimeout(megaTimeout);
         megaTimeout = setTimeout(openMega, 120);
@@ -755,7 +770,8 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       });
     });
 
-    if (megaPanel) {
+    if (megaPanel && !megaPanel.dataset.bound) {
+      megaPanel.dataset.bound = 'true';
       megaPanel.addEventListener('mouseenter', () => clearTimeout(megaTimeout));
       megaPanel.addEventListener('mouseleave', () => {
         clearTimeout(megaTimeout);
@@ -763,48 +779,62 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       });
     }
 
-    if (mobileToggle) {
-      mobileToggle.addEventListener('click', () => {
+    if (mobileToggle && !mobileToggle.dataset.bound) {
+      mobileToggle.dataset.bound = 'true';
+      mobileToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         drawerOpen ? closeDrawer() : openDrawer();
       });
     }
 
     const drawerCloseBtn = document.getElementById('mobile-drawer-close-btn');
-    if (drawerCloseBtn) {
-      drawerCloseBtn.addEventListener('click', () => closeDrawer());
+    if (drawerCloseBtn && !drawerCloseBtn.dataset.bound) {
+      drawerCloseBtn.dataset.bound = 'true';
+      drawerCloseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeDrawer();
+      });
     }
 
     // Mobil Çekmece Aşağı Kaydırarak Kapatma Hareketi (Swipe-down to close)
-    if (mobileDrawer) {
+    const activeDrawer = document.getElementById('mobile-nav-drawer');
+    if (activeDrawer && !activeDrawer.dataset.touchBound) {
+      activeDrawer.dataset.touchBound = 'true';
       let touchStartY = 0;
       let touchMoveY = 0;
-      mobileDrawer.addEventListener('touchstart', (e: TouchEvent) => {
+      activeDrawer.addEventListener('touchstart', (e: TouchEvent) => {
         if (e.touches && e.touches[0]) {
           touchStartY = e.touches[0].clientY;
           touchMoveY = touchStartY;
         }
       }, { passive: true });
 
-      mobileDrawer.addEventListener('touchmove', (e: TouchEvent) => {
+      activeDrawer.addEventListener('touchmove', (e: TouchEvent) => {
         if (e.touches && e.touches[0]) {
           touchMoveY = e.touches[0].clientY;
         }
       }, { passive: true });
 
-      mobileDrawer.addEventListener('touchend', () => {
-        if (touchMoveY - touchStartY > 70 && mobileDrawer.scrollTop <= 10) {
+      activeDrawer.addEventListener('touchend', () => {
+        if (touchMoveY - touchStartY > 70 && activeDrawer.scrollTop <= 10) {
           closeDrawer();
         }
       }, { passive: true });
     }
 
-    drawerLinks.forEach((a) => {
+    document.querySelectorAll('.mobile-drawer-link').forEach((a) => {
+      if ((a as HTMLElement).dataset.bound) return;
+      (a as HTMLElement).dataset.bound = 'true';
       a.addEventListener('click', () => {
-        if (drawerOpen) closeDrawer();
+        closeDrawer();
       });
     });
 
-    subToggles.forEach((btn) => {
+    document.querySelectorAll('.mobile-sub-toggle').forEach((btn) => {
+      if ((btn as HTMLElement).dataset.bound) return;
+      (btn as HTMLElement).dataset.bound = 'true';
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();

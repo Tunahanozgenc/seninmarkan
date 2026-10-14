@@ -167,14 +167,14 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
       <span class="hidden md:inline text-slate-400">kurgusal işletme</span>
     </div>
 
-    <!-- Segment Control: Müşteri vs Panel (Mobilde ve Masaüstünde her an erişilebilir) -->
-    <div role="tablist" class="flex items-center bg-black/50 rounded-full p-0.5 border border-white/10 shrink-0 mx-2">
+    <!-- Segment Control: Müşteri vs Panel (Apple iOS Segmented Control) -->
+    <div role="tablist" class="apple-segmented-control shrink-0 mx-2" aria-label="Görünüm Seçici">
       <button
         type="button"
         role="tab"
         id="tab-customer"
         aria-selected="true"
-        class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white bg-white/20 border border-white/10 transition-all cursor-pointer whitespace-nowrap"
+        class="apple-segmented-btn is-active"
       >
         <Icon name="user" size={11} />
         <span>Müşteri</span>
@@ -185,7 +185,7 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
         role="tab"
         id="tab-panel"
         aria-selected="false"
-        class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap"
+        class="apple-segmented-btn relative"
       >
         <Icon name="layout" size={11} />
         <span>Panel</span>
@@ -504,11 +504,11 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
 
       if (tabCustomer && tabPanel) {
         if (isCustomer) {
-          tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0';
-          tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+          tabCustomer.className = 'apple-segmented-btn is-active';
+          tabPanel.className    = 'apple-segmented-btn relative';
         } else {
-          tabCustomer.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0';
-          tabPanel.className    = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/10 shadow-sm transition-all cursor-pointer relative whitespace-nowrap shrink-0';
+          tabCustomer.className = 'apple-segmented-btn';
+          tabPanel.className    = 'apple-segmented-btn is-active relative';
         }
       }
 

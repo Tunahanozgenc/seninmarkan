@@ -186,7 +186,15 @@ const jsonLdString = JSON.stringify({
     <!-- Hafif IntersectionObserver & Reveal Sistemi + Bento Spotlight + Mesh Drift Observer -->
     <script is:inline>
       function setupLightweightReveal() {
-        var elements = document.querySelectorAll('.reveal');
+        var staggerContainers = document.querySelectorAll('[data-reveal-stagger]');
+        staggerContainers.forEach(function(container) {
+          var children = container.children;
+          for (var i = 0; i < children.length; i++) {
+            children[i].style.setProperty('--stagger-i', i.toString());
+          }
+        });
+
+        var elements = document.querySelectorAll('[data-reveal], .reveal');
         if (!elements.length) return;
 
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -202,7 +210,7 @@ const jsonLdString = JSON.stringify({
                 observer.unobserve(entry.target);
               }
             });
-          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+          }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
 
           elements.forEach(function(el) { observer.observe(el); });
         } else {
@@ -216,7 +224,7 @@ const jsonLdString = JSON.stringify({
         if (isLite) return;
 
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        var cards = document.querySelectorAll('.spotlight-card');
+        var cards = document.querySelectorAll('.apple-spotlight-card, .spotlight-card');
         if (!cards.length) return;
 
         cards.forEach(function(card) {
@@ -227,6 +235,8 @@ const jsonLdString = JSON.stringify({
               var rect = card.getBoundingClientRect();
               var x = e.clientX - rect.left;
               var y = e.clientY - rect.top;
+              card.style.setProperty('--spot-x', x + 'px');
+              card.style.setProperty('--spot-y', y + 'px');
               card.style.setProperty('--spotlight-x', x + 'px');
               card.style.setProperty('--spotlight-y', y + 'px');
               card.style.setProperty('--spotlight-opacity', '1');

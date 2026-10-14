@@ -43,7 +43,7 @@ const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().len
           <div class="lg:col-span-5 flex flex-col space-y-6">
 
           <!-- "Ne Olur Sonra?" 3 Adım (Süre vaadi YOK) -->
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-7 space-y-5 shadow-2xl">
+          <div class="apple-glass-card apple-spotlight-card spotlight-card card-gradient-border rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl" data-reveal>
             <div class="flex items-center gap-2 border-b border-white/8 pb-3">
               <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600/15 border border-blue-500/30 text-blue-400">
                 <Icon name="check-circle" class="w-4 h-4" />
@@ -121,7 +121,7 @@ const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().len
 
         <!-- Sağ Kolon: Güvenli İletişim Formu (Tek Ana Kanal) -->
         <div class="lg:col-span-7">
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/12 bg-[#0D1424] p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+          <div class="apple-glass-card apple-spotlight-card spotlight-card card-gradient-border rounded-3xl p-6 sm:p-10 shadow-2xl" data-reveal>
             <h2 class="text-xl font-display font-bold tracking-tight text-white sm:text-2xl">
               İletişim Formu
             </h2>
@@ -178,42 +178,77 @@ const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().len
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <!-- İletişim Kanalı -->
-                <div>
-                  <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">
-                    İletişim Kanalınız (Telefon veya E-posta) <span class="text-rose-400">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-info"
-                    name="contactInfo"
-                    required
-                    maxlength="120"
-                    autocomplete="email"
-                    inputmode="email"
-                    placeholder="İletişim bilginizi giriniz"
-                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  />
-                </div>
+              <!-- İletişim Kanalı -->
+              <div>
+                <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  İletişim Kanalınız (Telefon veya E-posta) <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contact-info"
+                  name="contactInfo"
+                  required
+                  maxlength="120"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="İletişim bilginizi giriniz"
+                  class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
 
-                <!-- İhtiyaç Duyulan Çözüm -->
-                <div>
-                  <label for="contact-solution" class="block text-xs font-medium text-slate-300 mb-1.5">
-                    İhtiyaç Duyulan Çözüm
-                  </label>
-                  <select
-                    id="contact-solution"
-                    name="solution"
-                    class="w-full rounded-xl border border-white/10 bg-[#070B14] px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  >
-                    <option value="Kurumsal Web Vitrini">Kurumsal Web Vitrini</option>
-                    <option value="Ürün / Vitrin Kataloğu">Ürün / Vitrin Kataloğu</option>
-                    <option value="Online Randevu & Takvim">Online Randevu & Takvim</option>
-                    <option value="Restoran QR & Dijital Menü">Restoran QR & Dijital Menü</option>
-                    <option value="Kapsamlı Özel Proje">Kapsamlı Özel Proje</option>
-                  </select>
+              <!-- İhtiyaç Duyulan Çözüm (Apple Store Tarzı Dokunsal Yapılandırıcı) -->
+              <div class="space-y-2">
+                <label id="contact-solution-label" class="block text-xs font-medium text-slate-300">
+                  İhtiyaç Duyulan Çözüm
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-labelledby="contact-solution-label">
+                  {[
+                    { val: 'Kurumsal Web Vitrini', desc: 'Prestijli marka ve hizmet vitrini' },
+                    { val: 'Ürün / Vitrin Kataloğu', desc: 'Filtrelenebilir ürün ve katalog yapısı' },
+                    { val: 'Online Randevu & Takvim', desc: 'Saat ve uzman seçimi akışı' },
+                    { val: 'Restoran QR & Dijital Menü', desc: 'Masa QR ve dijital menü yapısı' },
+                    { val: 'Kapsamlı Özel Proje', desc: 'Özel entegrasyon ve iş akışı' },
+                  ].map((item, idx) => (
+                    <button
+                      type="button"
+                      class={`contact-solution-chip group flex items-center justify-between gap-2.5 rounded-xl border p-3 text-left transition-all duration-200 active:scale-[0.98] cursor-pointer min-h-[48px] ${
+                        idx === 0
+                          ? 'border-blue-500/70 bg-blue-500/10 text-white shadow-sm shadow-blue-500/20 is-selected'
+                          : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.05]'
+                      }`}
+                      data-value={item.val}
+                      role="radio"
+                      aria-checked={idx === 0 ? 'true' : 'false'}
+                    >
+                      <div class="flex flex-col min-w-0">
+                        <span class="text-xs font-semibold leading-tight text-white group-hover:text-blue-300 transition-colors">
+                          {item.val}
+                        </span>
+                        <span class="text-[11px] text-slate-400 truncate mt-0.5">
+                          {item.desc}
+                        </span>
+                      </div>
+                      <span class="chip-check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-blue-500/40 bg-blue-500/20 text-blue-400">
+                        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                      </span>
+                    </button>
+                  ))}
                 </div>
+                <select
+                  id="contact-solution"
+                  name="solution"
+                  class="sr-only"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <option value="Kurumsal Web Vitrini" selected>Kurumsal Web Vitrini</option>
+                  <option value="Ürün / Vitrin Kataloğu">Ürün / Vitrin Kataloğu</option>
+                  <option value="Online Randevu & Takvim">Online Randevu & Takvim</option>
+                  <option value="Restoran QR & Dijital Menü">Restoran QR & Dijital Menü</option>
+                  <option value="Kapsamlı Özel Proje">Kapsamlı Özel Proje</option>
+                </select>
               </div>
 
               <!-- Mesaj / Not -->
@@ -293,6 +328,31 @@ const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().len
 
       if (!form) return;
 
+      // Çözüm Çipleri (Apple Store Yapılandırıcısı) Etkileşimi
+      const solutionChips = document.querySelectorAll('.contact-solution-chip');
+      const solutionSelect = document.getElementById('contact-solution');
+
+      solutionChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.getAttribute('data-value');
+          if (!val) return;
+
+          solutionChips.forEach((c) => {
+            c.classList.remove('is-selected', 'border-blue-500/70', 'bg-blue-500/10', 'text-white', 'shadow-sm', 'shadow-blue-500/20');
+            c.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+            c.setAttribute('aria-checked', 'false');
+          });
+
+          chip.classList.add('is-selected', 'border-blue-500/70', 'bg-blue-500/10', 'text-white', 'shadow-sm', 'shadow-blue-500/20');
+          chip.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+          chip.setAttribute('aria-checked', 'true');
+
+          if (solutionSelect) {
+            solutionSelect.value = val;
+          }
+        });
+      });
+
       function showFeedback(type, message) {
         if (!feedback) return;
         feedback.classList.remove('hidden', 'border-rose-500/30', 'bg-rose-950/20', 'text-rose-300', 'border-emerald-500/30', 'bg-emerald-950/20', 'text-emerald-300', 'border-amber-500/30', 'bg-amber-950/20', 'text-amber-300');
@@ -364,6 +424,19 @@ const hasEmail = Boolean(PUBLIC_CONTACT_EMAIL && PUBLIC_CONTACT_EMAIL.trim().len
           if (result.success) {
             showFeedback('success', 'Talebiniz başarıyla alındı! Projeniz incelenerek tarafınıza dönüş yapılacaktır.');
             form.reset();
+            if (solutionChips.length > 0) {
+              solutionChips.forEach((c, idx) => {
+                if (idx === 0) {
+                  c.classList.add('is-selected', 'border-blue-500/70', 'bg-blue-500/10', 'text-white', 'shadow-sm', 'shadow-blue-500/20');
+                  c.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                  c.setAttribute('aria-checked', 'true');
+                } else {
+                  c.classList.remove('is-selected', 'border-blue-500/70', 'bg-blue-500/10', 'text-white', 'shadow-sm', 'shadow-blue-500/20');
+                  c.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                  c.setAttribute('aria-checked', 'false');
+                }
+              });
+            }
             if (typeof window.va === 'function') {
               window.va('event', { name: 'contact_form_success' });
             }

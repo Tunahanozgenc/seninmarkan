@@ -135,6 +135,76 @@ export async function runAffordanceAudit() {
         violations.push({ route: '/', type: 'tab-click-no-effect', text: 'Güzellik sekmesi tıklandığında aria-selected güncellenmedi' });
       }
     }
+
+    // 4. KONTROL (d): E2E Mobil Menü Testi (320x720 ve 390x844)
+    const mobileViewports = [
+      { width: 390, height: 844, name: '390x844 iPhone 14' },
+      { width: 320, height: 720, name: '320x720 Kompakt Mobil' }
+    ];
+
+    for (const vp of mobileViewports) {
+      const mobContext = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const mobPage = await mobContext.newPage();
+      try {
+        await mobPage.goto(`${url}/`, { waitUntil: 'networkidle' });
+        await mobPage.waitForSelector('#mobile-nav-toggle[data-bound="true"]', { timeout: 4000 }).catch(() => {});
+
+        const toggleBtn = await mobPage.$('#mobile-nav-toggle');
+        if (!toggleBtn) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-toggle-missing', text: 'Hamburger menü butonu bulunamadı' });
+          continue;
+        }
+
+        // Hamburger menüye tıkla
+        await toggleBtn.click();
+        await mobPage.waitForTimeout(300);
+
+        const drawer = await mobPage.$('#mobile-nav-drawer');
+        if (!drawer) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-drawer-missing', text: 'Mobil çekmece bulunamadı' });
+          continue;
+        }
+
+        const drawerBox = await drawer.boundingBox();
+        const drawerOpacity = await mobPage.evaluate(() => {
+          const el = document.getElementById('mobile-nav-drawer');
+          return el ? window.getComputedStyle(el).opacity : '0';
+        });
+        const bodyOverflow = await mobPage.evaluate(() => document.body.style.overflow);
+
+        if (!drawerBox || drawerBox.height < 250) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-drawer-too-short', text: `Çekmece yüksekliği yetersiz (${drawerBox?.height}px)` });
+        }
+        if (parseFloat(drawerOpacity) < 0.9) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-drawer-not-opaque', text: `Çekmece opacity 1 değil (${drawerOpacity})` });
+        }
+        if (bodyOverflow !== 'hidden') {
+          violations.push({ route: `/[${vp.name}]`, type: 'body-scroll-not-locked', text: `Menü açıkken body scroll kilitlenmedi (${bodyOverflow})` });
+        }
+
+        // Menü içi linklerin görünürlüğü
+        const links = await mobPage.$$('.mobile-drawer-link');
+        if (links.length < 3) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-drawer-links-missing', text: `Görünür link sayısı yetersiz (${links.length})` });
+        }
+
+        // Kapatma testi: Escape tuşu ile kapat
+        await mobPage.keyboard.press('Escape');
+        await mobPage.waitForTimeout(300);
+
+        const isClosed = await mobPage.evaluate(() => {
+          const el = document.getElementById('mobile-nav-drawer');
+          const style = el ? window.getComputedStyle(el) : null;
+          return el?.classList.contains('hidden') || style?.display === 'none' || style?.opacity === '0';
+        });
+
+        if (!isClosed) {
+          violations.push({ route: `/[${vp.name}]`, type: 'mobile-drawer-esc-close-failed', text: 'Escape ile menü kapanmadı' });
+        }
+      } finally {
+        await mobContext.close();
+      }
+    }
   } finally {
     await browser.close();
     await close();

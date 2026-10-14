@@ -1235,6 +1235,12 @@ const {
       animation: sparkleSweep 2.8s ease-in-out infinite;
       transform-origin: 100px 70px;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-sparkle-sweep { animation: none !important; }
+    }
+    :global(.lite-mode) .animate-sparkle-sweep {
+      animation: none !important;
+    }
   </style>
 
 </DemoShell>
