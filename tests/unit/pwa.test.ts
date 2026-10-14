@@ -11,7 +11,12 @@ describe('PWA & Service Worker Bütünlük Testleri', () => {
     expect(fs.existsSync(swPath)).toBe(true);
 
     const swContent = fs.readFileSync(swPath, 'utf8');
-    expect(swContent).toContain("const CACHE_NAME = 'seninmarkan-v1';");
+    const cacheMatch = swContent.match(/const\s+CACHE_NAME\s*=\s*['"](seninmarkan-v\d+)['"];/);
+    expect(cacheMatch).not.toBeNull();
+    expect(cacheMatch![1]).toMatch(/^seninmarkan-v\d+$/);
+
+    // activate olayında eski önbelleklerin silinmesi doğrulaması
+    expect(swContent).toContain('keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))');
     expect(swContent).toContain('/cevrimdisi');
     expect(swContent).toContain("req.mode === 'navigate'");
 

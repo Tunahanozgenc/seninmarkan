@@ -278,6 +278,9 @@ const {
                 return (
                   <g
                     id={`svg-table-${t.id}`}
+                    role="button"
+                    tabindex={isBusy ? -1 : 0}
+                    aria-label={`Masa ${t.id} (${t.cap} Kişilik, ${t.areaName})`}
                     class={`cursor-pointer transition-transform duration-200 ${isBusy ? 'opacity-40 cursor-not-allowed' : 'hover:scale-105'}`}
                     data-table-id={t.id}
                     data-table-name={t.name}

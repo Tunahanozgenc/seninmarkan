@@ -1,0 +1,127 @@
+---
+/**
+ * SENİN MARKAN — HERO v2 VİTRİN ÇERÇEVESİ (ShowcaseFrame.astro)
+ *
+ * Sorumluluk:
+ * Seçili sektörün güncel demo önizleme arayüzü.
+ * - Masaüstünde modern tarayıcı çerçevesi (16:10 en-boy oranı).
+ * - Mobilde akıcı telefon/cihaz oranıyla uyumlu.
+ * - Çerçevenin TAMAMI tek bir <a> bağlantısıdır: Tıklanınca ilgili demoya yönlendirir.
+ * - Çapraz solma (Crossfade): Katmanlar CSS Grid hücresinde üst üste biner, boş kare kalmaz.
+ * - İlk sektör görseli LCP koruması için eager + fetchpriority="high".
+ * - Yumuşak arka plan radyal parıltısı (@property --sector-glow, blur filtresiz GPU dostu).
+ * - Çerçeve altında tek satır: Sektör adı + "Bu demoyu dene →" + "Örnek arayüz" etiketi.
+ */
+
+import { HERO_SECTORS } from '../../data/hero/sectors';
+
+interface Props {
+  initialIndex?: number;
+}
+
+const { initialIndex = 0 } = Astro.props;
+const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
+---
+
+<div
+  id="showcase-frame-panel"
+  role="tabpanel"
+  aria-labelledby={`sector-tab-${firstSector.id}`}
+  class="relative w-full max-w-[560px] lg:max-w-[620px] mx-auto hero-frame-opening"
+  style={`--sector-glow: ${firstSector.glow};`}
+>
+  {/* 1. Çerçeve Arkası Radyal Parıltı (Blur filtresi YOK, GPU dostu @property) */}
+  <div
+    id="showcase-glow"
+    class="pointer-events-none absolute -inset-4 sm:-inset-10 -z-10 rounded-[32px] sm:rounded-[48px] opacity-75 sm:opacity-90 transition-[--sector-glow] duration-500 ease-out"
+    style="background: radial-gradient(ellipse 70% 60% at 50% 50%, var(--sector-glow) 0%, transparent 72%);"
+    aria-hidden="true"
+  ></div>
+
+  {/* 2. Tek Birincil Bağlantı Olarak Çerçeve */}
+  <a
+    id="showcase-link"
+    href={firstSector.demoRoute}
+    class="group block relative rounded-2xl sm:rounded-3xl border border-white/15 bg-[#090E1A] p-2 sm:p-2.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] hover:border-white/30 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 overflow-hidden"
+    aria-label={`${firstSector.fullName} örnek demosunu inceleyin`}
+  >
+    {/* Tarayıcı Üst Kontrol Çubuğu */}
+    <div class="flex items-center justify-between px-2.5 py-1.5 sm:py-2 border-b border-white/10 bg-[#070B14] rounded-t-xl sm:rounded-t-2xl">
+      {/* 3 Pencere Düğmesi */}
+      <div class="flex items-center gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+      </div>
+
+      {/* Minimal Adres Çubuğu Göstergesi */}
+      <div class="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-white/5 border border-white/8 text-[10px] text-slate-400 font-mono max-w-[200px] sm:max-w-xs truncate" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-2.5 w-2.5 text-emerald-400 shrink-0">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span id="showcase-address-bar" class="truncate">seninmarkan.vercel.app{firstSector.demoRoute}</span>
+      </div>
+
+      {/* Sağ Mini Demo İkonu */}
+      <div class="flex items-center gap-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider" aria-hidden="true">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+        <span class="hidden sm:inline">Demo</span>
+      </div>
+    </div>
+
+    {/* Ekran Alanı & Çapraz Solma Katmanları (16:10 En-Boy Oranı) */}
+    <div
+      id="showcase-screen"
+      class="showcase-crossfade-stage relative w-full aspect-[16/10] bg-[#050811] rounded-b-xl sm:rounded-b-2xl overflow-hidden"
+    >
+      {HERO_SECTORS.map((sec, idx) => {
+        const isDefault = idx === initialIndex;
+        return (
+          <div
+            id={`showcase-layer-${sec.id}`}
+            data-layer-id={sec.id}
+            data-layer-index={idx}
+            class:list={[
+              'showcase-layer absolute inset-0 w-full h-full select-none',
+              isDefault ? 'is-active opacity-100' : 'opacity-0 pointer-events-none'
+            ]}
+          >
+            <picture class="block w-full h-full">
+              <source srcset={sec.desktopImage.avif} type="image/avif" />
+              <source srcset={sec.desktopImage.webp} type="image/webp" />
+              <img
+                src={sec.desktopImage.webp}
+                alt={sec.desktopImage.alt}
+                width={sec.desktopImage.width}
+                height={sec.desktopImage.height}
+                loading={isDefault ? 'eager' : 'lazy'}
+                fetchpriority={isDefault ? 'high' : 'auto'}
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+              />
+            </picture>
+          </div>
+        );
+      })}
+    </div>
+
+    {/* Çerçeve İçi Alt Durum Şeridi (Tek Satır: Sektör Adı + İncele + Örnek Arayüz) */}
+    <div class="mt-2.5 px-2 py-1.5 flex items-center justify-between text-xs border-t border-white/8">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="showcase-caption-name" class="font-bold text-white tracking-tight truncate">
+          {firstSector.name}
+        </span>
+        <span class="text-slate-500" aria-hidden="true">•</span>
+        <span class="inline-flex items-center gap-1 font-semibold text-blue-400 group-hover:text-blue-300 transition-colors shrink-0">
+          <span>Bu demoyu dene</span>
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </span>
+      </div>
+
+      <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-slate-300 uppercase tracking-wider shrink-0">
+        Örnek arayüz
+      </span>
+    </div>
+  </a>
+</div>

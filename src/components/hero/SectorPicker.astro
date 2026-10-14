@@ -1,0 +1,103 @@
+---
+/**
+ * SENİN MARKAN — HERO v2 SEKTÖR SEÇİCİSİ (SectorPicker.astro)
+ *
+ * Sorumluluk:
+ * 6 sektör için gerçek butonlardan oluşan erişilebilir tablist.
+ * - Roving tabindex ve tam klavye navigasyonu (Ok tuşları, Home, End).
+ * - Yatay kaydırma YOK: ≤360px 2 sütun (3 satır), 361-767px 3 sütun (2 satır), ≥768px 3 sütun.
+ * - Tüm butonlar ≥44px yükseklik (dokunmatik hedef güvencesi).
+ * - Seçili: Sektör rengi zemin vurgusu + SVG onay ikonu + alt ilerleme çizgisi.
+ * - Hover (hover:hover): 2px yükselme + kenarlık parlaması.
+ * - Active: scale 0.98.
+ */
+
+import { HERO_SECTORS } from '../../data/hero/sectors';
+
+interface Props {
+  initialIndex?: number;
+}
+
+const { initialIndex = 0 } = Astro.props;
+---
+
+<div class="w-full mt-4 sm:mt-6 select-none" id="hero-sector-picker-root">
+  <div class="flex items-center justify-between mb-2 sm:mb-2.5">
+    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+      Örnek Sektörler
+    </span>
+    <span class="text-[11px] text-slate-400 hidden sm:inline" id="sector-picker-hint">
+      İncelemek için seçin
+    </span>
+  </div>
+
+  <!-- Responsive 6 Buton Izgarası: Yatay kaydırma YOK, ekran dışına taşma YOK -->
+  <div
+    role="tablist"
+    aria-label="Sektör Demo Önizleme Seçici"
+    id="sector-tablist"
+    class="grid grid-cols-2 min-[361px]:grid-cols-3 gap-2 w-full"
+  >
+    {HERO_SECTORS.map((sec, idx) => {
+      const isSelected = idx === initialIndex;
+      return (
+        <button
+          type="button"
+          role="tab"
+          id={`sector-tab-${sec.id}`}
+          aria-selected={isSelected ? 'true' : 'false'}
+          aria-controls="showcase-frame-panel"
+          aria-label={`${sec.fullName} demosu`}
+          tabindex={isSelected ? 0 : -1}
+          data-sector-id={sec.id}
+          data-sector-index={idx}
+          data-sector-color={sec.color}
+          data-sector-glow={sec.glow}
+          data-demo-route={sec.demoRoute}
+          class:list={[
+            'sector-tab-btn sector-chip-anim sector-btn-interaction relative min-h-[44px] px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-1 sm:gap-1.5 border transition-all cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500',
+            isSelected
+              ? 'is-selected text-white border-white/30 shadow-md'
+              : 'text-slate-300 border-white/10 bg-[#0E1526]/80 hover:border-white/25 hover:text-white hover:bg-[#131C33]'
+          ]}
+          style={`--chip-color: ${sec.color}; ${isSelected ? `background-color: ${sec.color}22; border-color: ${sec.color}88; box-shadow: 0 0 16px -4px ${sec.glow};` : ''}`}
+        >
+          {/* Sol Grup: İkon + Metin */}
+          <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
+            {/* Sektör SVG İkonu */}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform"
+              style={`color: ${sec.color};`}
+              aria-hidden="true"
+            >
+              <path d={sec.svgIconPath} />
+            </svg>
+
+            {/* Sektör Kısa Adı (Tam görünür, metin küçültme yok) */}
+            <span class="whitespace-nowrap tracking-tight font-medium text-xs text-white">
+              {sec.name}
+            </span>
+          </div>
+
+          {/* Durum Göstergesi (Seçiliyse onay noktası, değilse ince nokta) */}
+          <span
+            class="status-indicator h-1.5 w-1.5 rounded-full shrink-0 transition-all ml-0.5"
+            style={`background-color: ${sec.color}; ${isSelected ? 'transform: scale(1.3); box-shadow: 0 0 6px currentColor;' : 'opacity: 0.6;'}`}
+            aria-hidden="true"
+          ></span>
+
+          {/* Otomatik Tur İlerleme Çubuğu */}
+          <span class="sector-progress-track" aria-hidden="true">
+            <span class="sector-progress-bar"></span>
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</div>
