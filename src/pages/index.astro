@@ -3,8 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
-import HeroStage from '../components/hero/HeroStage.astro';
-import SectorMarquee from '../components/SectorMarquee.astro';
+import HeroShowcase from '../components/hero/HeroShowcase.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
 import RequestJourney from '../components/RequestJourney.astro';
 import DemoShowcase from '../components/DemoShowcase.astro';
@@ -13,16 +12,6 @@ import HowItWorks from '../components/HowItWorks.astro';
 import AboutStudio from '../components/AboutStudio.astro';
 import FinalCta from '../components/FinalCta.astro';
 import SectionRail from '../components/SectionRail.astro';
-import { nbspAmp } from '../lib/text';
-
-const SECTOR_CHIPS = [
-  { id: 'berber', name: 'Berber & Kuaför', color: '#E58A4E' },
-  { id: 'guzellik-merkezi', name: 'Güzellik & Estetik', color: '#F472B6' },
-  { id: 'restoran', name: 'Restoran & Kafe', color: '#9DBF4A' },
-  { id: 'kuyumcu', name: 'Kuyumcu & Mücevher', color: '#E9B949' },
-  { id: 'emlak', name: 'Emlak & Portföy', color: '#2DD4BF' },
-  { id: 'yoresel-urunler', name: 'Yöresel & Şarküteri', color: '#E2704A' }
-];
 ---
 
 <Layout
@@ -33,223 +22,40 @@ const SECTOR_CHIPS = [
   <SectionRail />
 
   <main id="main-content" class="flex-1">
-    <!-- SECTION 1: HERO (Açılış Koreografisi & Sektör Seçicili Yüzen Arayüz) -->
+    <!-- SECTION 1: HERO v2 (Sektör Vitrini & Açılış Koreografisi) -->
     <section
       id="hero"
       aria-labelledby="hero-title"
-      class="mesh-drift-container bg-grid-faint relative overflow-hidden border-b border-white/[0.08] py-4 sm:py-16 lg:py-24"
+      class="mesh-drift-container hero-aurora-bg bg-grid-faint relative overflow-hidden border-b border-white/[0.08] py-4 sm:py-8 lg:py-16"
     >
       <Container>
-        <div class="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-12 relative z-10">
-          <!-- Sol Kolon: Metin Hiyerarşisi, Aksiyon Butonları ve 6 Sektör Çipi -->
-          <div class="flex flex-col items-start w-full min-w-0 lg:col-span-5">
-            <!-- Üst Küçük Eyebrow -->
-            <div class="hero-anim-eyebrow inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400 whitespace-nowrap">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
-              {nbspAmp('ESNAF VE YEREL İŞLETMELER İÇİN')}
-            </div>
-
-            <!-- Ana Başlık (H1 - İlk boyada tam görünür, vurgulu kelimede tek italik serif) -->
-            <h1
-              id="hero-title"
-              class="hero-anim-title mt-3 sm:mt-4 font-display font-extrabold tracking-tight text-white text-balance"
-              style="font-size: clamp(1.85rem, 5.2vw, 4.25rem); line-height: 1.08; max-width: 19ch;"
-            >
-              İşletmenize özel web sitesi, sipariş ve randevu <span class="italic-accent text-gradient-aurora">sistemi</span>.
-            </h1>
-
-            <!-- Alt Açıklama -->
-            <p
-              class="hero-anim-desc mt-2.5 sm:mt-5 text-xs sm:text-base leading-relaxed text-slate-300 max-w-[54ch] text-pretty"
-            >
-              Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar işletmenizin ihtiyacına göre tasarlıyor ve kuruyoruz. Sistem sizin olur, aracı platforma bağımlı kalmazsınız.
-            </p>
-
-            <!-- Aksiyon Butonları (Primary Aurora & Secondary) -->
-            <div class="hero-anim-cta mt-4 sm:mt-7 grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:flex sm:flex-row sm:items-center sm:gap-4">
-              <a
-                href="/teklif"
-                data-cta="hero-free-analysis"
-                class="btn-primary-interaction inline-flex min-h-[44px] h-11 sm:h-12 items-center justify-center rounded-xl bg-gradient-to-r from-[#3B63F0] via-[#5B50EB] to-[#8B5CF6] px-3.5 sm:px-7 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-all cursor-pointer text-center truncate"
-              >
-                Ücretsiz Ön Analiz
-              </a>
-
-              <a
-                href="/hizmetler"
-                data-cta="hero-view-services"
-                class="btn-secondary-interaction inline-flex min-h-[44px] h-11 sm:h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3.5 sm:px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 transition-all cursor-pointer text-center truncate"
-              >
-                Neler Yapıyoruz
-              </a>
-            </div>
-
-            <!-- 6 SEKTÖR ÇİPİ ŞERİDİ (Tüm 6 sektör erişilebilir, yatay kaydırma, fade mask, min-h 44px) -->
-            <div class="hero-anim-chips mt-5 sm:mt-8 w-full min-w-0">
-              <div class="flex items-center justify-between mb-2">
-                <span class="badge text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
-                  Örnek Sektörler
-                </span>
-                <span class="text-[11px] text-slate-400 hidden sm:inline">
-                  Önizleme için seçin
-                </span>
-              </div>
-              <div class="relative w-full min-w-0">
-                <div
-                  id="hero-sector-tabs"
-                  role="tablist"
-                  aria-label="Sektör Önizleme Seçici"
-                  class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 scrollbar-none select-none w-full min-w-0"
-                  style="scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;"
-                >
-                  {SECTOR_CHIPS.map((sec, idx) => (
-                    <button
-                      type="button"
-                      role="tab"
-                      id={`hero-chip-${sec.id}`}
-                      aria-selected={idx === 0 ? "true" : "false"}
-                      aria-controls="hero-mockup-root"
-                      tabindex={idx === 0 ? "0" : "-1"}
-                      data-sector-index={idx}
-                      data-sector-color={sec.color}
-                      class:list={[
-                        "hero-sector-chip inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer border shrink-0",
-                        idx === 0
-                          ? "bg-white/10 text-white border-white/20 shadow-sm"
-                          : "bg-white/5 text-slate-400 border-white/8 hover:text-slate-200 hover:bg-white/10"
-                      ]}
-                      style={idx === 0 ? `box-shadow: 0 0 0 1px ${sec.color}, 0 0 12px ${sec.color}33; border-color: ${sec.color}; scroll-snap-align: center;` : 'scroll-snap-align: center;'}
-                    >
-                      <span
-                        class="h-2 w-2 rounded-full shrink-0"
-                        style={`background-color: ${sec.color};`}
-                        aria-hidden="true"
-                      ></span>
-                      <span>{nbspAmp(sec.name)}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <!-- Tek Satır Bilgilendirme Metni (Masaüstünde görünür) -->
-            <p class="hero-anim-micro mt-3.5 sm:mt-5 text-xs sm:text-sm font-medium text-slate-400 hidden sm:block">
-              Vitrin • Katalog • Sipariş • Randevu • Ödeme • Özel Sistem
-            </p>
-          </div>
-
-          <!-- Sağ Kolon: İnteraktif Mini Demo Sahnesi -->
-          <div class="w-full lg:col-span-7 flex justify-center lg:justify-end">
-            <HeroStage />
-          </div>
-        </div>
+        <HeroShowcase />
       </Container>
     </section>
 
-    <!-- SEKTÖR İSİM ŞERİDİ (5.2 Marquee) -->
-    <SectorMarquee />
-
-    <!-- SECTION 2: NELER YAPIYORUZ (5.3 Bento Izgara Düzeni) -->
+    <!-- SECTION 2: NELER YAPIYORUZ (Bento Izgara Düzeni) -->
     <ServicesStorytelling />
 
-    <!-- SECTION 2.5: BİR TALEBİN YOLCULUĞU (5.4 Scrollytelling) -->
+    <!-- SECTION 2.5: BİR TALEBİN YOLCULUĞU (4 Adımlık Sade Çizelge) -->
     <RequestJourney />
 
-    <!-- SECTION 3: DEMOLAR (5.5 6 Büyük Önizleme Kartı) -->
+    <!-- SECTION 3: DEMOLAR (6 Büyük Önizleme Kartı) -->
     <DemoShowcase />
 
-    <!-- SECTION 4: PAKETLER ÖZETİ (5.6 4 Eşit Kart, Önerilen Altın Rozet) -->
+    <!-- SECTION 4: PAKETLER ÖZETİ (4 Eşit Kart, Önerilen Altın Rozet) -->
     <PackagesSummary />
 
-    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (5.7 Dikey Zaman Çizelgesi & İki Kart) -->
+    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (Dikey Zaman Çizelgesi & İki Kart) -->
     <HowItWorks />
 
-    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (5.8 Stüdyo Yaklaşımı & Manifesto) -->
+    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (Stüdyo Yaklaşımı & Manifesto) -->
     <AboutStudio />
 
-    <!-- SECTION 7: FINAL CTA (5.10 Aurora Mesh Panel) -->
+    <!-- SECTION 7: FINAL CTA (Aurora Mesh Panel) -->
     <FinalCta />
   </main>
 
   <Footer />
-
-  <!-- Hero Sektör Çipleri ve Arayüz Senkronizasyon Scripti -->
-  <script>
-    function setupHeroSectorChips() {
-      const chipContainer = document.getElementById('hero-sector-tabs');
-      if (!chipContainer || chipContainer.dataset.chipsInit === 'true') return;
-      chipContainer.dataset.chipsInit = 'true';
-      const chips = chipContainer.querySelectorAll<HTMLButtonElement>('.hero-sector-chip');
-      if (!chips.length) return;
-
-      function activateChip(idx: number, scrollIntoView = true) {
-        chips.forEach((chip, i) => {
-          const isSelected = i === idx;
-          const color = chip.getAttribute('data-sector-color') || '#4F7CFF';
-          chip.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          chip.tabIndex = isSelected ? 0 : -1;
-
-          if (isSelected) {
-            chip.classList.remove('bg-white/5', 'text-slate-400', 'border-white/8');
-            chip.classList.add('bg-white/10', 'text-white');
-            chip.style.borderColor = color;
-            chip.style.boxShadow = `0 0 0 1px ${color}, 0 0 14px ${color}40`;
-            if (scrollIntoView && chipContainer) {
-              const left = chip.offsetLeft - chipContainer.offsetLeft - 16;
-              chipContainer.scrollTo({ left, behavior: 'smooth' });
-            }
-          } else {
-            chip.classList.remove('bg-white/10', 'text-white');
-            chip.classList.add('bg-white/5', 'text-slate-400', 'border-white/8');
-            chip.style.borderColor = '';
-            chip.style.boxShadow = '';
-          }
-        });
-      }
-
-      chips.forEach((chip, idx) => {
-        const secId = chip.id.replace('hero-chip-', '');
-        chip.addEventListener('click', () => {
-          activateChip(idx, false);
-          window.dispatchEvent(new CustomEvent('hero:set-sector', {
-            detail: { sectorId: secId, index: idx }
-          }));
-        });
-
-        chip.addEventListener('keydown', (e) => {
-          let targetIdx = -1;
-          if (e.key === 'ArrowRight') {
-            targetIdx = (idx + 1) % chips.length;
-          } else if (e.key === 'ArrowLeft') {
-            targetIdx = (idx - 1 + chips.length) % chips.length;
-          } else if (e.key === 'Home') {
-            targetIdx = 0;
-          } else if (e.key === 'End') {
-            targetIdx = chips.length - 1;
-          }
-
-          if (targetIdx !== -1) {
-            e.preventDefault();
-            chips[targetIdx]?.focus();
-            activateChip(targetIdx, true);
-            const targetSecId = chips[targetIdx].id.replace('hero-chip-', '');
-            window.dispatchEvent(new CustomEvent('hero:set-sector', {
-              detail: { sectorId: targetSecId, index: targetIdx }
-            }));
-          }
-        });
-      });
-
-      window.addEventListener('hero-sector-changed', ((e: CustomEvent) => {
-        if (typeof e.detail?.index === 'number') {
-          activateChip(e.detail.index, true);
-        }
-      }) as EventListener);
-    }
-
-    setupHeroSectorChips();
-    document.addEventListener('astro:page-load', setupHeroSectorChips);
-  </script>
 
   <!-- Eski hash linkleri için /teklif yönlendirmesi -->
   <script is:inline>
