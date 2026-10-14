@@ -1,49 +1,46 @@
 ---
+/**
+ * SENİN MARKAN — BİR TALEBİN YOLCULUĞU (RequestJourney.astro)
+ *
+ * Sorumluluk:
+ * Tek kopya render (çift DOM kaldırıldı).
+ * 4 adımlık sade ve net süreç çizelgesi:
+ * - Masaüstünde yatay 4 kolon, mobilde dikey akış.
+ * - Scroll ile dolan bağlayıcı çizgi (yalnız transform: scale).
+ * - Adımlar IntersectionObserver ile sırayla görünür (450ms fade, 60ms aralık).
+ * - Tekil numaralama (1, 2, 3, 4).
+ * - Sahte simülasyon kartları ve "ÖRNEK VERİ" etiketleri kaldırılmıştır.
+ */
+
 import Container from './Container.astro';
 
 const STEPS = [
   {
-    num: '01',
-    step: 'Adım 1',
+    step: '1',
     title: 'Müşteri sitenizi açar',
-    desc: 'Hızlı açılan, temiz tasarımlı sayfanızda çalışma saatlerinizi, konumunuzu ve sunduğunuz hizmetleri inceler.',
-    phoneTitle: 'Vitrin Arayüzü',
-    phoneSub: 'Temiz kod & mobil uyum',
-    panelTitle: 'Ziyaretçi Sayacı',
-    panelSub: 'Örnek Görüntüleme',
+    desc: 'Hızlı açılan sayfanızda çalışma saatlerinizi, konumunuzu ve sunduğunuz hizmetleri inceler.',
+    svgPath: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 0a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10ZM2 12h20',
     color: '#4F7CFF'
   },
   {
-    num: '02',
-    step: 'Adım 2',
-    title: 'Seçimini yapar',
-    desc: 'İstediği hizmeti, menüdeki ürünü veya uygun randevu saat dilimini birkaç adımda belirler.',
-    phoneTitle: 'Hizmet & Saat Seçimi',
-    phoneSub: 'Salı 14:30 • Seçildi',
-    panelTitle: 'Talep Hazırlığı',
-    panelSub: 'Örnek Sepet / Randevu',
+    step: '2',
+    title: 'Hizmet veya ürününü seçer',
+    desc: 'İstediği hizmeti, menüdeki ürünü veya uygun randevu saat dilimini birkaç saniyede belirler.',
+    svgPath: 'm9 11 3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
     color: '#8B5CF6'
   },
   {
-    num: '03',
-    step: 'Adım 3',
-    title: 'Talep size ulaşır',
-    desc: 'Tercih ettiğiniz kanala (form bildirimi, WhatsApp yönlendirmesi veya telefon) net ve derli toplu bir özet olarak gelir.',
-    phoneTitle: 'Talep Özeti Gönderildi',
-    phoneSub: 'İşletmeye İletildi',
-    panelTitle: 'Gelen Bildirim',
-    panelSub: 'Örnek İletişim Kanalı',
+    step: '3',
+    title: 'Talep düzenli iletilir',
+    desc: 'Tercih ettiğiniz kanala (form bildirimi, WhatsApp yönlendirmesi veya telefon) derli toplu bir özet olarak gelir.',
+    svgPath: 'm22 2-7 20-4-9-9-4ZM22 2 11 13',
     color: '#22D3EE'
   },
   {
-    num: '04',
-    step: 'Adım 4',
-    title: 'Panelden yönetirsiniz',
-    desc: 'Telefonunuzdan veya bilgisayarınızdan Türkçe arayüzle talebi onaylar, takviminizi ve ürünlerinizi güncellersiniz.',
-    phoneTitle: 'Müşteri Bilgilendirildi',
-    phoneSub: 'Onaylandı Mesajı',
-    panelTitle: 'Yönetim Paneli',
-    panelSub: 'Örnek Takvim & Durum',
+    step: '4',
+    title: 'Panelden rahatça yönetirsiniz',
+    desc: 'Telefonunuzdan veya bilgisayarınızdan Türkçe arayüzle talebi onaylar, takviminizi güncellersiniz.',
+    svgPath: 'M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6',
     color: '#34D399'
   }
 ];
@@ -52,10 +49,11 @@ const STEPS = [
 <section
   id="talep-yolculugu"
   aria-labelledby="journey-title"
-  class="relative border-b border-white/[0.08] py-6 sm:py-20 lg:py-24 bg-[#090E1C]"
+  class="relative border-b border-white/[0.08] py-8 sm:py-20 lg:py-24 bg-[#090E1C]"
 >
   <Container>
-    <div class="mx-auto max-w-3xl text-center mb-5 sm:mb-16">
+    <!-- Başlık Alanı -->
+    <div class="mx-auto max-w-3xl text-center mb-8 sm:mb-16">
       <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400">
         <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
         BİR TALEBİN YOLCULUĞU
@@ -67,161 +65,56 @@ const STEPS = [
       >
         Müşteri ekranından yönetim paneline <span class="italic-accent text-gradient-aurora">akış</span>.
       </h2>
-      <p class="mt-3 text-sm sm:text-lg leading-relaxed text-slate-300 max-w-[56ch] mx-auto text-pretty">
-        Ziyaretçinizin sitenizi ilk açtığı andan talebin onaylanmasına kadar olan doğal süreç.
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300 max-w-[56ch] mx-auto text-pretty">
+        Ziyaretçinizin sitenizi ilk açtığı andan talebin onaylanmasına kadar olan doğal ve sade süreç.
       </p>
     </div>
 
-    <!-- Scrollytelling Kurgusu: Sol Metin Adımları, Sağ Sticky Görsel (Scroll hijack YOK) -->
-    <!-- MASAÜSTÜ (lg ve üzeri): İki Kolonlu Scrollytelling -->
-    <div class="max-lg:hidden grid lg:grid-cols-12 lg:gap-14 relative items-start">
-      <!-- Sol Kolon: 4 Adım Metni (IntersectionObserver ile tetiklenir) -->
-      <div class="lg:col-span-6 space-y-16 py-4">
+    <!-- 4 Adımlık Akış (Tek Kopya DOM - Masaüstü Yatay, Mobil Dikey) -->
+    <div id="journey-flow-root" class="relative w-full">
+      {/* 1. Masaüstü Bağlayıcı Çizgi (Yatay) */}
+      <div class="journey-connector-x hidden md:block absolute top-10 left-12 right-12 h-0.5 bg-white/10 -z-0" aria-hidden="true">
+        <div
+          id="journey-progress-x"
+          class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 origin-left scale-x-0 transition-transform duration-700 ease-out"
+        ></div>
+      </div>
+
+      {/* 2. Mobil Bağlayıcı Çizgi (Dikey) */}
+      <div class="journey-connector-y block md:hidden absolute top-8 bottom-8 left-8 w-0.5 bg-white/10 -z-0" aria-hidden="true">
+        <div
+          id="journey-progress-y"
+          class="w-full bg-gradient-to-b from-blue-500 via-indigo-500 to-emerald-400 origin-top scale-y-0 transition-transform duration-700 ease-out"
+        ></div>
+      </div>
+
+      {/* 3. 4 Adım Kartı */}
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 relative z-10">
         {STEPS.map((s, idx) => (
           <div
-            class="journey-step-item relative rounded-2xl border border-white/10 bg-[#0D1528]/80 p-8 backdrop-blur-sm transition-all duration-300 hover:border-white/20"
-            data-step-index={idx}
+            class="journey-step-card group relative flex flex-row md:flex-col items-start gap-4 p-5 sm:p-6 rounded-2xl border border-white/10 bg-[#0D1528]/85 hover:border-white/25 transition-all duration-300 opacity-0 translate-y-3 shadow-lg"
+            data-step-idx={idx}
+            style={`--step-color: ${s.color};`}
           >
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <span
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border"
-                style={`background-color: ${s.color}15; color: ${s.color}; border-color: ${s.color}35;`}
-              >
-                <span>{s.step}</span>
-              </span>
-              <span class="font-sans text-xs font-bold text-slate-500">{s.num}</span>
+            {/* Numara & İkon Rozeti */}
+            <div
+              class="h-11 w-11 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-300 group-hover:scale-105"
+              style={`background-color: ${s.color}20; border-color: ${s.color}45; color: ${s.color};`}
+              aria-hidden="true"
+            >
+              <span class="text-sm sm:text-base font-extrabold font-display">{s.step}</span>
             </div>
 
-            <h3 class="text-2xl font-display font-bold text-white">
-              {s.title}
-            </h3>
-
-            <p class="mt-3 text-base text-slate-300 leading-relaxed text-pretty">
-              {s.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Sağ Kolon: Masaüstünde Sticky Arayüz Maketi -->
-      <div class="lg:col-span-6 sticky top-28 pt-4">
-        <div class="relative rounded-3xl border border-white/12 bg-[#0D1528] p-6 shadow-2xl shadow-black/80 card-gradient-border overflow-hidden min-h-[460px] flex flex-col justify-between">
-          <!-- Üst Başlık & Örnek Etiketi -->
-          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-            <div class="flex items-center gap-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Örnek Talep Süreci
-              </span>
-            </div>
-            <span class="rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-300 uppercase tracking-wider">
-              ÖRNEK ARAYÜZ
-            </span>
-          </div>
-
-          <!-- Adıma Göre Değişen Katmanlar -->
-          <div class="relative flex-1 flex flex-col justify-center">
-            {STEPS.map((s, idx) => (
-              <div
-                class:list={[
-                  'journey-mockup-slide absolute inset-0 flex flex-col justify-center gap-5 transition-all duration-500 ease-out',
-                  idx === 0 ? 'opacity-100 translate-y-0 z-10 pointer-events-auto' : 'opacity-0 translate-y-3 z-0 pointer-events-none'
-                ]}
-                data-slide-index={idx}
-              >
-                <!-- 1. Mini Kart: Telefon Arayüzü -->
-                <div class="rounded-2xl border border-white/12 bg-[#070B14]/95 p-5 shadow-lg">
-                  <div class="flex items-center justify-between gap-3 mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Müşteri Ekranı
-                    </span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded" style={`background-color: ${s.color}20; color: ${s.color};`}>
-                      {s.step}
-                    </span>
-                  </div>
-                  <h4 class="text-sm font-bold text-white">{s.phoneTitle}</h4>
-                  <p class="text-xs text-slate-300 mt-1">{s.phoneSub}</p>
-                </div>
-
-                <!-- Bağlayıcı Ok / Parçacık Akışı -->
-                <div class="flex justify-center -my-1 text-slate-500" aria-hidden="true">
-                  <svg class="w-5 h-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
-                </div>
-
-                <!-- 2. Mini Kart: Panel Arayüzü -->
-                <div class="rounded-2xl border border-white/12 bg-[#070B14]/95 p-5 shadow-lg">
-                  <div class="flex items-center justify-between gap-3 mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                      İşletme Paneli
-                    </span>
-                    <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300 uppercase">
-                      ÖRNEK VERİ
-                    </span>
-                  </div>
-                  <h4 class="text-sm font-bold text-white">{s.panelTitle}</h4>
-                  <p class="text-xs text-slate-300 mt-1">{s.panelSub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <!-- Alt Bilgi Çubuğu -->
-          <div class="mt-6 pt-4 border-t border-white/8 flex items-center justify-between text-xs text-slate-400">
-            <span id="journey-active-step-label">Adım 1 / 4: Müşteri sitenizi açar</span>
-            <span class="font-sans text-[11px]">Doğal Sayfa Akışı</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MOBİL (lg altı): Kompakt Snap-Scroll Kartlar (Yükseklik bütçesini korur) -->
-    <div class="block lg:hidden">
-      <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
-        {STEPS.map((s) => (
-          <div
-            class="snap-center shrink-0 w-[85vw] max-w-sm rounded-2xl border border-white/10 bg-[#0D1528] p-4.5 shadow-lg flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span
-                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border"
-                  style={`background-color: ${s.color}15; color: ${s.color}; border-color: ${s.color}35;`}
-                >
-                  <span>{s.step}</span>
-                </span>
-                <span class="font-sans text-xs font-bold text-slate-500">{s.num}</span>
-              </div>
-
-              <h3 class="text-base font-display font-bold text-white">
+            {/* Metin İçeriği: Başlık + Tek Cümle */}
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-blue-300 transition-colors">
                 {s.title}
               </h3>
-
-              <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed text-pretty">
                 {s.desc}
               </p>
             </div>
-
-            <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="h-2 w-2 rounded-full shrink-0" style={`background-color: ${s.color};`}></span>
-                <span class="text-white font-medium text-[11px] truncate">{s.phoneTitle}</span>
-              </div>
-              <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 uppercase shrink-0">
-                ÖRNEK
-              </span>
-            </div>
           </div>
-        ))}
-      </div>
-
-      <div class="mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
-        {STEPS.map((s, idx) => (
-          <span
-            class="h-1.5 rounded-full"
-            style={idx === 0 ? `width: 1.25rem; background-color: ${s.color};` : 'width: 0.375rem; background-color: rgba(255,255,255,0.2);'}
-          ></span>
         ))}
       </div>
     </div>
@@ -229,53 +122,40 @@ const STEPS = [
 </section>
 
 <script>
-  function setupRequestJourneyScrolly() {
-    const steps = document.querySelectorAll<HTMLElement>('.journey-step-item');
-    const slides = document.querySelectorAll<HTMLElement>('.journey-mockup-slide');
-    const label = document.getElementById('journey-active-step-label');
+  function setupRequestJourney() {
+    const root = document.getElementById('journey-flow-root');
+    if (!root || root.dataset.journeyInit === 'true') return;
+    root.dataset.journeyInit = 'true';
 
-    if (!steps.length || !slides.length) return;
+    const cards = root.querySelectorAll<HTMLElement>('.journey-step-card');
+    const lineX = document.getElementById('journey-progress-x');
+    const lineY = document.getElementById('journey-progress-y');
 
-    const stepTitles = [
-      'Adım 1 / 4: Müşteri sitenizi açar',
-      'Adım 2 / 4: Seçimini yapar',
-      'Adım 3 / 4: Talep size ulaşır',
-      'Adım 4 / 4: Panelden yönetirsiniz'
-    ];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Bağlantı çizgisi dolumu
+          if (lineX) lineX.classList.remove('scale-x-0');
+          if (lineX) lineX.classList.add('scale-x-100');
+          if (lineY) lineY.classList.remove('scale-y-0');
+          if (lineY) lineY.classList.add('scale-y-100');
 
-    function activateSlide(idx: number) {
-      slides.forEach((slide, i) => {
-        if (i === idx) {
-          slide.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-          slide.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-        } else {
-          slide.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-          slide.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          // Kademeli opacity fade (450ms, 60ms aralık)
+          cards.forEach((card, idx) => {
+            setTimeout(() => {
+              card.classList.remove('opacity-0', 'translate-y-3');
+              card.classList.add('opacity-100', 'translate-y-0');
+            }, idx * 60);
+          });
+
+          observer.unobserve(entry.target);
         }
       });
-      if (label && stepTitles[idx]) {
-        label.textContent = stepTitles[idx];
-      }
-    }
+    }, { threshold: 0.2 });
 
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.getAttribute('data-step-index') || 0);
-            activateSlide(index);
-          }
-        });
-      }, {
-        root: null,
-        rootMargin: '-30% 0px -40% 0px',
-        threshold: 0.2
-      });
-
-      steps.forEach((step) => observer.observe(step));
-    }
+    observer.observe(root);
   }
 
-  setupRequestJourneyScrolly();
-  document.addEventListener('astro:page-load', setupRequestJourneyScrolly);
+  setupRequestJourney();
+  document.addEventListener('astro:page-load', setupRequestJourney);
 </script>
