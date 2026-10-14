@@ -32,7 +32,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Berber',
     fullName: 'Berber ve Kuaför Salonu',
     color: '#E58A4E',
-    glow: 'rgba(229, 138, 78, 0.28)',
+    glow: 'rgba(229, 138, 78, 0.45)',
     demoRoute: '/demolar/berber',
     features: 'Randevu Takvimi • Hizmet Seçimi',
     desktopImage: {
@@ -57,7 +57,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Güzellik',
     fullName: 'Güzellik ve Estetik Merkezi',
     color: '#F472B6',
-    glow: 'rgba(244, 114, 182, 0.28)',
+    glow: 'rgba(244, 114, 182, 0.42)',
     demoRoute: '/demolar/guzellik-merkezi',
     features: 'Bakım Paketleri • Uzman Randevusu',
     desktopImage: {
@@ -82,7 +82,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Restoran',
     fullName: 'Restoran ve Kafe',
     color: '#9DBF4A',
-    glow: 'rgba(157, 191, 74, 0.28)',
+    glow: 'rgba(157, 191, 74, 0.45)',
     demoRoute: '/demolar/restoran',
     features: 'Masa Rezervasyonu • Menü İnceleme',
     desktopImage: {
@@ -107,7 +107,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Kuyumcu',
     fullName: 'Kuyumcu ve Mücevher',
     color: '#E9B949',
-    glow: 'rgba(233, 185, 73, 0.28)',
+    glow: 'rgba(233, 185, 73, 0.45)',
     demoRoute: '/demolar/kuyumcu',
     features: 'Katalog Vitrini • Özel Koleksiyon',
     desktopImage: {
@@ -132,7 +132,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Emlak',
     fullName: 'Emlak ve Gayrimenkul',
     color: '#2DD4BF',
-    glow: 'rgba(45, 212, 191, 0.28)',
+    glow: 'rgba(45, 212, 191, 0.42)',
     demoRoute: '/demolar/emlak',
     features: 'Portföy Listeleme • Konum ve İletişim Bilgileri',
     desktopImage: {
@@ -157,7 +157,7 @@ export const HERO_SECTORS: SectorItem[] = [
     name: 'Yöresel',
     fullName: 'Yöresel ve Doğal Ürünler',
     color: '#E2704A',
-    glow: 'rgba(226, 112, 74, 0.28)',
+    glow: 'rgba(226, 112, 74, 0.45)',
     demoRoute: '/demolar/yoresel-urunler',
     features: 'Doğal Ürün Kataloğu • Sepet Siparişi',
     desktopImage: {

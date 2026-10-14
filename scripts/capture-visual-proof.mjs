@@ -10,85 +10,109 @@ async function capture() {
   const browser = await chromium.launch({ headless: true });
 
   try {
-    // 1. MOBİL 390x844: (a) Mobil menü KAPALI, (b) Mobil menü AÇIK
-    const mobContext = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2
-    });
-    const mobPage = await mobContext.newPage();
-    await mobPage.goto(`${url}/`, { waitUntil: 'networkidle' });
-    await mobPage.waitForTimeout(400);
-
-    // (a) Mobil menü KAPALI
-    await mobPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'mobile-menu-closed-390x844.png'),
-      fullPage: false
-    });
-    console.log('✅ mobile-menu-closed-390x844.png kaydedildi');
-
-    // (b) Mobil menü AÇIK
-    const toggle = await mobPage.$('#mobile-nav-toggle');
-    if (toggle) {
-      await toggle.click();
-      await mobPage.waitForTimeout(400);
-      await mobPage.screenshot({
-        path: path.join(ARTIFACTS_DIR, 'mobile-menu-open-390x844.png'),
-        fullPage: false
-      });
-      console.log('✅ mobile-menu-open-390x844.png kaydedildi');
-    }
-    await mobContext.close();
-
-    // 2. MASAÜSTÜ 1440x900
+    // ==========================================
+    // 1. MASAÜSTÜ (1440x900) HERO SAHNESİ KANITLARI
+    // ==========================================
     const deskContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor: 2
     });
     const deskPage = await deskContext.newPage();
     await deskPage.goto(`${url}/`, { waitUntil: 'networkidle' });
-    await deskPage.waitForTimeout(400);
+    await deskPage.waitForTimeout(600);
 
-    // (a) Hero v2 + Specular Frame
+    // 1.a Berber Seçili (Kehribar Stüdyo Işığı + Mac & iPhone Çift Katman)
     await deskPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'desktop-hero-specular-1440x900.png'),
+      path: path.join(ARTIFACTS_DIR, 'hero-studio-berber-1440x900.png'),
       fullPage: false
     });
-    console.log('✅ desktop-hero-specular-1440x900.png kaydedildi');
+    console.log('✅ hero-studio-berber-1440x900.png kaydedildi');
 
-    // (b) DemoShowcase Bento Spotlight kartları
-    const demoSection = await deskPage.$('#demolar');
-    if (demoSection) {
-      await demoSection.scrollIntoViewIfNeeded();
-      await deskPage.waitForTimeout(500);
+    // 1.b Güzellik Merkezi Seçili (Eflatun/Pembe Renk Dönüşümü Kanıtı)
+    const guzellikTab = await deskPage.$('#sector-tab-guzellik-merkezi');
+    if (guzellikTab) {
+      await guzellikTab.click();
+      await deskPage.waitForTimeout(700);
       await deskPage.screenshot({
-        path: path.join(ARTIFACTS_DIR, 'desktop-demoshowcase-bento-1440x900.png'),
+        path: path.join(ARTIFACTS_DIR, 'hero-studio-guzellik-1440x900.png'),
         fullPage: false
       });
-      console.log('✅ desktop-demoshowcase-bento-1440x900.png kaydedildi');
+      console.log('✅ hero-studio-guzellik-1440x900.png kaydedildi');
     }
 
-    // (c) RequestJourney ışıklı akış çizelgesi
-    const journeySection = await deskPage.$('#nasil-calisir');
-    if (journeySection) {
-      await journeySection.scrollIntoViewIfNeeded();
-      await deskPage.waitForTimeout(500);
+    // 1.c Restoran Seçili (Zümrüt Yeşili Renk Dönüşümü Kanıtı)
+    const restoranTab = await deskPage.$('#sector-tab-restoran');
+    if (restoranTab) {
+      await restoranTab.click();
+      await deskPage.waitForTimeout(700);
       await deskPage.screenshot({
-        path: path.join(ARTIFACTS_DIR, 'desktop-request-journey-1440x900.png'),
+        path: path.join(ARTIFACTS_DIR, 'hero-studio-restoran-1440x900.png'),
         fullPage: false
       });
-      console.log('✅ desktop-request-journey-1440x900.png kaydedildi');
+      console.log('✅ hero-studio-restoran-1440x900.png kaydedildi');
     }
 
-    // (d) İç sayfa / İletişim görünümü (Dokunsal Çipler)
-    await deskPage.goto(`${url}/iletisim`, { waitUntil: 'networkidle' });
-    await deskPage.waitForTimeout(400);
-    await deskPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, 'desktop-iletisim-page-1440x900.png'),
-      fullPage: false
-    });
-    console.log('✅ desktop-iletisim-page-1440x900.png kaydedildi');
+    // 1.d Vitrin Üzerinde Hover Durumu
+    const showcaseLink = await deskPage.$('#showcase-link');
+    if (showcaseLink) {
+      await showcaseLink.hover();
+      await deskPage.waitForTimeout(400);
+      await deskPage.screenshot({
+        path: path.join(ARTIFACTS_DIR, 'hero-studio-hover-1440x900.png'),
+        fullPage: false
+      });
+      console.log('✅ hero-studio-hover-1440x900.png kaydedildi');
+    }
 
     await deskContext.close();
+
+    // ==========================================
+    // 2. MOBİL (390x844) HERO SAHNESİ KANITI
+    // ==========================================
+    const mob390Context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2
+    });
+    const mob390Page = await mob390Context.newPage();
+    await mob390Page.goto(`${url}/`, { waitUntil: 'networkidle' });
+    await mob390Page.waitForTimeout(600);
+
+    // Yatay taşma (scrollWidth > innerWidth) kontrolü
+    const hasHorizontalOverflow390 = await mob390Page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    console.log(`📱 390x844 Yatay Taşma Durumu: ${hasHorizontalOverflow390 ? 'VAR (HATA!)' : 'YOK (0 Taşma ✅)'}`);
+
+    await mob390Page.screenshot({
+      path: path.join(ARTIFACTS_DIR, 'hero-studio-mobile-390x844.png'),
+      fullPage: false
+    });
+    console.log('✅ hero-studio-mobile-390x844.png kaydedildi');
+    await mob390Context.close();
+
+    // ==========================================
+    // 3. KOMPAKT MOBİL (320x720) HERO SAHNESİ KANITI
+    // ==========================================
+    const mob320Context = await browser.newContext({
+      viewport: { width: 320, height: 720 },
+      deviceScaleFactor: 2
+    });
+    const mob320Page = await mob320Context.newPage();
+    await mob320Page.goto(`${url}/`, { waitUntil: 'networkidle' });
+    await mob320Page.waitForTimeout(600);
+
+    const hasHorizontalOverflow320 = await mob320Page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    console.log(`📱 320x720 Yatay Taşma Durumu: ${hasHorizontalOverflow320 ? 'VAR (HATA!)' : 'YOK (0 Taşma ✅)'}`);
+
+    await mob320Page.screenshot({
+      path: path.join(ARTIFACTS_DIR, 'hero-studio-mobile-320x720.png'),
+      fullPage: false
+    });
+    console.log('✅ hero-studio-mobile-320x720.png kaydedildi');
+    await mob320Context.close();
+
   } finally {
     await browser.close();
     await close();
@@ -99,3 +123,4 @@ capture().catch((err) => {
   console.error('Hata:', err);
   process.exit(1);
 });
+

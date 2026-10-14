@@ -17,7 +17,7 @@ import ShowcaseFrame from './ShowcaseFrame.astro';
 import { nbspAmp } from '../../lib/text';
 ---
 
-<div class="grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 relative z-10 w-full">
+<div class="grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 relative z-10 w-full">
   {/* SOL KOLON: Metin Hiyerarşisi, Aksiyon Butonları ve Sektör Seçici */}
   <div class="flex flex-col items-start w-full min-w-0 lg:col-span-5 hero-content-ready">
     {/* 1. Üst Eyebrow */}
@@ -30,20 +30,20 @@ import { nbspAmp } from '../../lib/text';
     <h1
       id="hero-title"
       class="mt-3 sm:mt-4 font-display font-extrabold tracking-tight text-white text-balance"
-      style="font-size: clamp(1.85rem, 5.2vw, 4.25rem); line-height: 1.08; max-width: 19ch;"
+      style="font-size: clamp(1.85rem, 5vw, 4rem); line-height: 1.08; max-width: 19ch;"
     >
       İşletmenize özel web sitesi, sipariş ve randevu <span class="italic-accent text-gradient-aurora">sistemi</span>.
     </h1>
 
     {/* 3. Alt Açıklama */}
     <p
-      class="mt-2.5 sm:mt-5 text-xs sm:text-base leading-relaxed text-slate-300 max-w-[54ch] text-pretty"
+      class="mt-2.5 sm:mt-4 text-xs sm:text-base leading-relaxed text-slate-300 max-w-[52ch] text-pretty"
     >
       Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar işletmenizin ihtiyacına göre tasarlıyor ve kuruyoruz. Sistem sizin olur, aracı platforma bağımlı kalmazsınız.
     </p>
 
     {/* 4. Aksiyon Butonları (Primary Gradient & Secondary Outlined) */}
-    <div class="mt-4 sm:mt-7 grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:flex sm:flex-row sm:items-center sm:gap-4">
+    <div class="mt-4 sm:mt-6 grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:flex sm:flex-row sm:items-center sm:gap-3.5">
       <a
         href="/teklif"
         data-cta="hero-free-analysis"
@@ -65,8 +65,8 @@ import { nbspAmp } from '../../lib/text';
     <SectorPicker initialIndex={0} />
   </div>
 
-  {/* SAĞ KOLON: Tek Vitrin Çerçevesi (Mobilde altta) */}
-  <div class="w-full lg:col-span-7 flex justify-center lg:justify-end">
+  {/* SAĞ KOLON: Çift Katmanlı Mac + iPhone Vitrin Çerçevesi (Optik Denge & Taşma Güvencesi) */}
+  <div class="w-full lg:col-span-7 flex justify-center lg:justify-end items-center relative pr-0 sm:pr-4 lg:pr-6 pb-2 sm:pb-4">
     <ShowcaseFrame initialIndex={0} />
   </div>
 </div>
@@ -89,10 +89,15 @@ import { nbspAmp } from '../../lib/text';
     root.dataset.initialized = 'true';
 
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.sector-tab-btn'));
-    const layers = Array.from(panel.querySelectorAll<HTMLElement>('.showcase-layer'));
+    const desktopLayers = Array.from(panel.querySelectorAll<HTMLElement>('.showcase-desktop-layer'));
+    const iphoneLayers = Array.from(panel.querySelectorAll<HTMLElement>('.showcase-iphone-layer'));
     const link = panel.querySelector<HTMLAnchorElement>('#showcase-link');
+    const iphoneLink = panel.querySelector<HTMLAnchorElement>('#showcase-iphone-link');
     const addressBar = panel.querySelector<HTMLElement>('#showcase-address-bar');
-    const captionName = panel.querySelector<HTMLElement>('#showcase-caption-name');
+    const dockDemoAction = panel.querySelector<HTMLAnchorElement>('#dock-demo-action');
+    const dockSectorName = panel.querySelector<HTMLElement>('#dock-sector-name');
+    const dockSectorIcon = panel.querySelector<SVGElement>('#dock-sector-icon');
+    const dockIconWrapper = panel.querySelector<HTMLElement>('#dock-icon-wrapper');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isLite = document.documentElement.classList.contains('lite-mode') || document.documentElement.dataset.lite === 'true';
@@ -108,61 +113,102 @@ import { nbspAmp } from '../../lib/text';
     let autoPlayTimer: any = null;
     let isTransitioning = false;
 
-    // Sektör UI Güncelleme (Çapraz solma ve erişilebilirlik senkronizasyonu)
+    // Sektör UI Güncelleme (Çift katmanlı çapraz solma + parallax senkronizasyonu)
     async function updateUi(fromIndex: number, toIndex: number) {
-      if (fromIndex === toIndex && layers[toIndex]?.classList.contains('is-active')) return;
+      if (fromIndex === toIndex && desktopLayers[toIndex]?.classList.contains('is-active')) return;
       if (isTransitioning) return;
       isTransitioning = true;
 
       const targetSector = HERO_SECTORS[toIndex];
-      const fromLayer = layers[fromIndex];
-      const toLayer = layers[toIndex];
+      const fromDesktop = desktopLayers[fromIndex];
+      const toDesktop = desktopLayers[toIndex];
+      const fromIphone = iphoneLayers[fromIndex];
+      const toIphone = iphoneLayers[toIndex];
 
-      // Giren görseli img.decode() ile çözmeden gösterme (sıfır titreme)
-      if (toLayer) {
-        const img = toLayer.querySelector('img');
+      // Giren görselleri img.decode() ile çözmeden gösterme (sıfır titreme)
+      const decodePromises: Promise<void>[] = [];
+      if (toDesktop) {
+        const img = toDesktop.querySelector('img');
         if (img && img.decode && !img.complete) {
-          try {
-            await img.decode();
-          } catch (_) {}
+          decodePromises.push(img.decode().catch(() => {}));
         }
       }
+      if (toIphone) {
+        const img = toIphone.querySelector('img');
+        if (img && img.decode && !img.complete) {
+          decodePromises.push(img.decode().catch(() => {}));
+        }
+      }
+      if (decodePromises.length > 0) {
+        await Promise.all(decodePromises);
+      }
 
-      // 1. Çapraz Solma Katmanları
-      layers.forEach((l, i) => {
+      // 1. Masaüstü Katmanı Çapraz Solması (450ms)
+      desktopLayers.forEach((l, i) => {
         l.classList.remove('is-transitioning');
         if (i !== fromIndex && i !== toIndex) {
           l.classList.remove('is-active', 'is-entering', 'is-exiting');
           l.classList.add('opacity-0', 'pointer-events-none');
         }
       });
-
-      if (fromLayer) {
-        fromLayer.classList.add('is-transitioning', 'is-exiting');
-        fromLayer.classList.remove('is-active');
+      if (fromDesktop) {
+        fromDesktop.classList.add('is-transitioning', 'is-exiting');
+        fromDesktop.classList.remove('is-active');
+      }
+      if (toDesktop) {
+        toDesktop.classList.add('is-transitioning', 'is-entering', 'is-active');
+        toDesktop.classList.remove('opacity-0', 'pointer-events-none');
       }
 
-      if (toLayer) {
-        toLayer.classList.add('is-transitioning', 'is-entering', 'is-active');
-        toLayer.classList.remove('opacity-0', 'pointer-events-none');
+      // 2. iPhone Mobil Katmanı Yay/Fren Hareketi (70ms gecikmeli)
+      iphoneLayers.forEach((l, i) => {
+        l.classList.remove('is-transitioning');
+        if (i !== fromIndex && i !== toIndex) {
+          l.classList.remove('is-active', 'is-entering', 'is-exiting');
+          l.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+      if (fromIphone) {
+        fromIphone.classList.add('is-transitioning', 'is-exiting');
+        fromIphone.classList.remove('is-active');
+      }
+      if (toIphone) {
+        toIphone.classList.add('is-transitioning', 'is-entering', 'is-active');
+        toIphone.classList.remove('opacity-0', 'pointer-events-none');
       }
 
-      // 2. Çerçeve Meta Bilgileri
+      // 3. Çerçeve ve Dock Meta Bilgileri
       if (link && targetSector) {
         link.href = targetSector.demoRoute;
         link.setAttribute('aria-label', `${targetSector.fullName} örnek demosunu inceleyin`);
       }
+      if (iphoneLink && targetSector) {
+        iphoneLink.href = targetSector.demoRoute;
+        iphoneLink.setAttribute('aria-label', `${targetSector.fullName} mobil önizlemesi`);
+      }
       if (addressBar && targetSector) {
         addressBar.textContent = `seninmarkan.vercel.app${targetSector.demoRoute}`;
       }
-      if (captionName && targetSector) {
-        captionName.textContent = targetSector.name;
+      if (dockDemoAction && targetSector) {
+        dockDemoAction.href = targetSector.demoRoute;
+        dockDemoAction.setAttribute('aria-label', `${targetSector.fullName} örnek demosunu inceleyin`);
+      }
+      if (dockSectorName && targetSector) {
+        dockSectorName.textContent = targetSector.fullName;
+      }
+      if (dockSectorIcon && targetSector) {
+        dockSectorIcon.innerHTML = `<path d="${targetSector.svgIconPath}" />`;
+        dockSectorIcon.style.color = targetSector.color;
+      }
+      if (dockIconWrapper && targetSector) {
+        dockIconWrapper.style.background = `${targetSector.color}22`;
+        dockIconWrapper.style.borderColor = `${targetSector.color}55`;
       }
       if (panel && targetSector) {
         panel.style.setProperty('--sector-glow', targetSector.glow);
       }
 
-      // 3. Tab Seçicileri ve Roving Tabindex
+      // 4. Tab Seçicileri ve Roving Tabindex
       tabs.forEach((tab, i) => {
         const isCur = i === toIndex;
         const color = tab.getAttribute('data-sector-color') || '#4F7CFF';
@@ -173,20 +219,20 @@ import { nbspAmp } from '../../lib/text';
         tab.setAttribute('tabindex', isCur ? '0' : '-1');
 
         if (isCur) {
-          tab.classList.add('is-selected', 'text-white', 'border-white/30', 'shadow-md');
+          tab.classList.add('is-selected', 'text-white', 'border-white/40', 'shadow-lg');
           tab.classList.remove('text-slate-300', 'border-white/10');
-          tab.style.backgroundColor = `${color}22`;
-          tab.style.borderColor = `${color}88`;
-          tab.style.boxShadow = `0 0 16px -4px ${glow}`;
+          tab.style.background = `linear-gradient(135deg, ${color}2e, ${color}12)`;
+          tab.style.borderColor = `${color}bb`;
+          tab.style.boxShadow = `0 0 22px -2px ${glow}, inset 0 1px 0 0 rgba(255, 255, 255, 0.28)`;
           if (pBar && state.isAutoPlaying && !state.hasUserInteracted) {
             pBar.classList.remove('is-animating');
             void pBar.offsetWidth; // reflow
             pBar.classList.add('is-animating');
           }
         } else {
-          tab.classList.remove('is-selected', 'text-white', 'border-white/30', 'shadow-md');
+          tab.classList.remove('is-selected', 'text-white', 'border-white/40', 'shadow-lg');
           tab.classList.add('text-slate-300', 'border-white/10');
-          tab.style.backgroundColor = '';
+          tab.style.background = '';
           tab.style.borderColor = '';
           tab.style.boxShadow = '';
           if (pBar) {
@@ -195,19 +241,26 @@ import { nbspAmp } from '../../lib/text';
         }
       });
 
-      // 450ms sonra will-change ve transition sınıflarını temizle
+      // 520ms sonra will-change ve transition sınıflarını temizle (70ms iPhone gecikmesi dahil)
       setTimeout(() => {
-        if (fromLayer) {
-          fromLayer.classList.remove('is-transitioning', 'is-exiting');
-          fromLayer.classList.add('opacity-0', 'pointer-events-none');
+        if (fromDesktop) {
+          fromDesktop.classList.remove('is-transitioning', 'is-exiting');
+          fromDesktop.classList.add('opacity-0', 'pointer-events-none');
         }
-        if (toLayer) {
-          toLayer.classList.remove('is-transitioning', 'is-entering');
+        if (toDesktop) {
+          toDesktop.classList.remove('is-transitioning', 'is-entering');
+        }
+        if (fromIphone) {
+          fromIphone.classList.remove('is-transitioning', 'is-exiting');
+          fromIphone.classList.add('opacity-0', 'pointer-events-none');
+        }
+        if (toIphone) {
+          toIphone.classList.remove('is-transitioning', 'is-entering');
         }
         isTransitioning = false;
-      }, 450);
+      }, 520);
 
-      // Sıradaki sektör görselini idle'da önceden yükle
+      // Sıradaki sektör görsellerini idle'da önceden yükle
       const nextIdx = (toIndex + 1) % HERO_SECTORS.length;
       preloadSectorImage(nextIdx);
     }
@@ -216,8 +269,10 @@ import { nbspAmp } from '../../lib/text';
       const nextSec = HERO_SECTORS[idx];
       if (!nextSec) return;
       const pre = () => {
-        const img = new Image();
-        img.src = nextSec.desktopImage.webp;
+        const img1 = new Image();
+        img1.src = nextSec.desktopImage.webp;
+        const img2 = new Image();
+        img2.src = nextSec.mobileImage.webp;
       };
       if ('requestIdleCallback' in window) {
         (window as any).requestIdleCallback(pre);
