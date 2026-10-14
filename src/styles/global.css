@@ -311,6 +311,17 @@ body {
   line-height: 1.6;
 }
 
+/* Tıklanabilirlik ve Mobil Hız Güvencesi: 300ms tap delay engelleme ve donma koruması */
+button,
+[role="button"],
+a,
+input,
+select,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ==========================================================================
    TİPOGRAFİ HİYERARŞİSİ v2
    ========================================================================== */

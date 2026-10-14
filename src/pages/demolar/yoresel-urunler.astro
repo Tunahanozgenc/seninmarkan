@@ -1283,6 +1283,12 @@ const {
       animation: wheatSway 4s ease-in-out infinite;
       transform-origin: 45px 130px;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-wheat-sway { animation: none !important; }
+    }
+    :global(.lite-mode) .animate-wheat-sway {
+      animation: none !important;
+    }
   </style>
 
 </DemoShell>
