@@ -33,18 +33,18 @@ const sections = [
       tint="blue"
     />
 
-    <section class="py-14 sm:py-20 bg-[#F6F6F2]">
+    <section class="py-14 sm:py-20 bg-[#080808]">
       <Container class="max-w-5xl">
         <!-- Mobil Açılır İçindekiler Akordeonu -->
-        <details class="lg:hidden rounded-2xl border border-[#DCDCD5] bg-white p-4 mb-8">
-          <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-[#1841D9] select-none flex items-center justify-between">
+        <details class="lg:hidden rounded-2xl border border-[#262420] bg-[#111110] p-4 mb-8">
+          <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-[#D4B47C] select-none flex items-center justify-between">
             <span>İçindekiler</span>
-            <span class="text-[#71747B] text-[11px]">Bölümlere Atla ↓</span>
+            <span class="text-[#8C857A] text-[11px]">Bölümlere Atla ↓</span>
           </summary>
-          <ul class="mt-3 space-y-2 border-t border-white/5 pt-3 text-xs text-[#4F5259]">
+          <ul class="mt-3 space-y-2 border-t border-white/5 pt-3 text-xs text-[#B8B1A6]">
             {sections.map(s => (
               <li>
-                <a href={`#${s.id}`} class="hover:text-[#1841D9] transition-colors block py-1">
+                <a href={`#${s.id}`} class="hover:text-[#D4B47C] transition-colors block py-1">
                   {s.title}
                 </a>
               </li>
@@ -55,35 +55,35 @@ const sections = [
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <!-- Sol Kolon: Yapışkan İçindekiler (Masaüstü) -->
           <aside class="hidden lg:block lg:col-span-4 sticky top-28 space-y-4">
-            <div class="rounded-2xl border border-[#DCDCD5] bg-white p-5 space-y-4 shadow-xs">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#1841D9] block border-b border-[#DCDCD5] pb-2">
+            <div class="rounded-2xl border border-[#262420] bg-[#111110] p-5 space-y-4 shadow-xs">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#D4B47C] block border-b border-[#262420] pb-2">
                 İçindekiler
               </span>
               <nav aria-label="Sayfa İçi Gezinme">
-                <ul class="space-y-2.5 text-xs text-[#71747B]">
+                <ul class="space-y-2.5 text-xs text-[#8C857A]">
                   {sections.map(s => (
                     <li>
-                      <a href={`#${s.id}`} class="hover:text-[#101113] transition-colors block py-1 leading-snug">
+                      <a href={`#${s.id}`} class="hover:text-[#F5F2EB] transition-colors block py-1 leading-snug">
                         {s.title}
                       </a>
                     </li>
                   ))}
                 </ul>
               </nav>
-              <div class="border-t border-[#DCDCD5] pt-3 text-[11px] text-[#71747B]">
+              <div class="border-t border-[#262420] pt-3 text-[11px] text-[#8C857A]">
                 Son Güncelleme: {lastUpdated}
               </div>
             </div>
           </aside>
 
           <!-- Sağ Kolon: Okuma Düzeni Metinleri -->
-          <div class="lg:col-span-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#4F5259]">
+          <div class="lg:col-span-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#B8B1A6]">
             <!-- Bilgi Notu (Yanıltıcı Olmayan Açıklama) -->
-            <div class="rounded-2xl border border-[#C7D2FE] bg-blue-950/20 p-5 text-sm text-[#4F5259]">
-              <p class="font-semibold text-[#1841D9] mb-1">Şeffaflık & Hukuki Beyan Notu</p>
-              <p class="text-xs sm:text-sm leading-relaxed text-[#4F5259]">
+            <div class="rounded-2xl border border-[#D4B47C]/45 bg-blue-950/20 p-5 text-sm text-[#B8B1A6]">
+              <p class="font-semibold text-[#D4B47C] mb-1">Şeffaflık & Hukuki Beyan Notu</p>
+              <p class="text-xs sm:text-sm leading-relaxed text-[#B8B1A6]">
                 Senin Markan, ziyaretçilerini yanıltmayan dürüst bir yaklaşımı benimser. Web sitemiz statik ve modern bir mimariyle sunulmakta olup, arka planda kullanıcıları izleyen reklam ağları, gizli profil oluşturucular veya merkezi bir veritabanı bulunmamaktadır.
-                <span class="block mt-1 text-[#71747B] italic">
+                <span class="block mt-1 text-[#8C857A] italic">
                   * Resmi şirket unvanı, MERSİS no ve tescilli adres bilgileri resmi ticari operasyon aşamasında bu sayfaya eklenecektir.
                 </span>
               </p>
@@ -92,51 +92,51 @@ const sections = [
             <!-- Maddeler -->
             <div class="space-y-10">
               <section id="bolum-1" class="scroll-mt-28">
-                <h2 class="text-lg font-bold text-[#101113] mb-3">1. Toplanan Veriler ve Kullanım Amacı</h2>
-                <p class="text-[#4F5259]">
+                <h2 class="text-lg font-bold text-[#F5F2EB] mb-3">1. Toplanan Veriler ve Kullanım Amacı</h2>
+                <p class="text-[#B8B1A6]">
                   Sitemizi ziyaret ettiğinizde herhangi bir üyelik oluşturmanız, hesap açmanız veya kredi kartı bilgisi girmeniz talep edilmez.
                 </p>
-                <ul class="mt-3 list-disc pl-5 space-y-2 text-[#71747B] text-sm">
-                  <li><strong class="text-[#101113]">Sektörel Demolar ve Teklif Sihirbazı:</strong> Demolar ve teklif sihirbazı tamamen tarayıcınızın geçici belleğinde (in-memory state) çalışır. Hiçbir kişisel veri toplanmaz, sunucuya ağ isteği yapılmaz; localStorage, sessionStorage, IndexedDB veya çerez kullanılmaz.</li>
-                  <li><strong class="text-[#101113]">İletişim ve Teklif Formu:</strong> İletişim sayfasından veya teklif özetinden girdiğiniz bilgiler (ad, e-posta, proje notu) veri minimizasyonu ilkesiyle yalnızca projenizin kapsamını yanıtlamak amacıyla kullanılır. Form gönderimi Web3Forms altyapısı (yurt dışı sunucu aktarımı) üzerinden doğrudan e-posta olarak stüdyomuza iletilir.</li>
-                  <li><strong class="text-[#101113]">Barındırma ve Altyapı:</strong> Web sitemiz Vercel Inc. küresel CDN altyapısında statik olarak sunulmaktadır.</li>
-                  <li><strong class="text-[#101113]">WhatsApp Yönlendirmesi:</strong> Oluşturduğunuz mesaj şablonu sizin onayınızla kendi cihazınızdaki WhatsApp uygulamasına aktarılır; konuşma platformun kendi uçtan uca şifreleme güvencesindedir.</li>
+                <ul class="mt-3 list-disc pl-5 space-y-2 text-[#8C857A] text-sm">
+                  <li><strong class="text-[#F5F2EB]">Sektörel Demolar ve Teklif Sihirbazı:</strong> Demolar ve teklif sihirbazı tamamen tarayıcınızın geçici belleğinde (in-memory state) çalışır. Hiçbir kişisel veri toplanmaz, sunucuya ağ isteği yapılmaz; localStorage, sessionStorage, IndexedDB veya çerez kullanılmaz.</li>
+                  <li><strong class="text-[#F5F2EB]">İletişim ve Teklif Formu:</strong> İletişim sayfasından veya teklif özetinden girdiğiniz bilgiler (ad, e-posta, proje notu) veri minimizasyonu ilkesiyle yalnızca projenizin kapsamını yanıtlamak amacıyla kullanılır. Form gönderimi Web3Forms altyapısı (yurt dışı sunucu aktarımı) üzerinden doğrudan e-posta olarak stüdyomuza iletilir.</li>
+                  <li><strong class="text-[#F5F2EB]">Barındırma ve Altyapı:</strong> Web sitemiz Vercel Inc. küresel CDN altyapısında statik olarak sunulmaktadır.</li>
+                  <li><strong class="text-[#F5F2EB]">WhatsApp Yönlendirmesi:</strong> Oluşturduğunuz mesaj şablonu sizin onayınızla kendi cihazınızdaki WhatsApp uygulamasına aktarılır; konuşma platformun kendi uçtan uca şifreleme güvencesindedir.</li>
                 </ul>
               </section>
 
               <section id="bolum-2" class="scroll-mt-28">
-                <h2 class="text-lg font-bold text-[#101113] mb-3">2. Sıfır Çerez (Cookie-Free) Politikası ve İstemci Gizliliği</h2>
-                <p class="text-[#4F5259]">
+                <h2 class="text-lg font-bold text-[#F5F2EB] mb-3">2. Sıfır Çerez (Cookie-Free) Politikası ve İstemci Gizliliği</h2>
+                <p class="text-[#B8B1A6]">
                   Sitemiz kullanıcıları izleyen, profilleyen veya reklam hedeflemesi yapan üçüncü taraf çerezleri <strong>kullanmaz</strong>.
                 </p>
-                <ul class="mt-3 list-disc pl-5 space-y-2 text-[#71747B] text-sm">
-                  <li><strong class="text-[#101113]">Çerezsiz Mimari:</strong> Ziyaretiniz sırasında tarayıcınıza hiçbir takip çerezi yerleştirilmez.</li>
-                  <li><strong class="text-[#101113]">DNT ve GPC Uyumluluğu:</strong> Vercel Analytics çerezsiz çalışır; tarayıcınızda Do Not Track (DNT) veya Global Privacy Control (GPC) bayrağı aktifse sitemiz HİÇBİR analitik olayı göndermez.</li>
-                  <li><strong class="text-[#101113]">Bot Doğrulaması:</strong> Form güvenliği için Cloudflare Turnstile bot koruması varsayılan olarak kapalıdır; güvenlik nedeniyle açılması durumunda yalnızca form gönderim anında devreye girer.</li>
-                  <li><strong class="text-[#101113]">Uygulama Kurulumu (PWA):</strong> Sitemizde davetsiz veya kullanıcıyı rahatsız eden hiçbir açılır pencere ya da kurulum ekranı bulunmaz. Uygulamayı ana ekrana ekleme işlemi tamamen kullanıcı isteğine bağlıdır; tercihlerinizi saklamak için tarayıcınızda çerez, localStorage veya sessionStorage kullanılmaz.</li>
+                <ul class="mt-3 list-disc pl-5 space-y-2 text-[#8C857A] text-sm">
+                  <li><strong class="text-[#F5F2EB]">Çerezsiz Mimari:</strong> Ziyaretiniz sırasında tarayıcınıza hiçbir takip çerezi yerleştirilmez.</li>
+                  <li><strong class="text-[#F5F2EB]">DNT ve GPC Uyumluluğu:</strong> Vercel Analytics çerezsiz çalışır; tarayıcınızda Do Not Track (DNT) veya Global Privacy Control (GPC) bayrağı aktifse sitemiz HİÇBİR analitik olayı göndermez.</li>
+                  <li><strong class="text-[#F5F2EB]">Bot Doğrulaması:</strong> Form güvenliği için Cloudflare Turnstile bot koruması varsayılan olarak kapalıdır; güvenlik nedeniyle açılması durumunda yalnızca form gönderim anında devreye girer.</li>
+                  <li><strong class="text-[#F5F2EB]">Uygulama Kurulumu (PWA):</strong> Sitemizde davetsiz veya kullanıcıyı rahatsız eden hiçbir açılır pencere ya da kurulum ekranı bulunmaz. Uygulamayı ana ekrana ekleme işlemi tamamen kullanıcı isteğine bağlıdır; tercihlerinizi saklamak için tarayıcınızda çerez, localStorage veya sessionStorage kullanılmaz.</li>
                 </ul>
               </section>
 
               <section id="bolum-3" class="scroll-mt-28">
-                <h2 class="text-lg font-bold text-[#101113] mb-3">3. Dış Bağlantılar</h2>
-                <p class="text-[#4F5259]">
+                <h2 class="text-lg font-bold text-[#F5F2EB] mb-3">3. Dış Bağlantılar</h2>
+                <p class="text-[#B8B1A6]">
                   Sitemizde yer alan WhatsApp veya harici servis bağlantılarına tıkladığınızda ilgili platformun kendi gizlilik koşulları geçerli olur.
                 </p>
               </section>
 
               <section id="bolum-4" class="scroll-mt-28">
-                <h2 class="text-lg font-bold text-[#101113] mb-3">4. İletişim ve Haklarınız</h2>
-                <p class="text-[#4F5259]">
-                  Gizlilik prensiplerimiz veya verilerinizle ilgili sorularınız için doğrudan <a href="/iletisim" class="text-[#1841D9] underline hover:text-[#1841D9]">iletişim sayfamız</a> üzerinden bize ulaşabilirsiniz.
+                <h2 class="text-lg font-bold text-[#F5F2EB] mb-3">4. İletişim ve Haklarınız</h2>
+                <p class="text-[#B8B1A6]">
+                  Gizlilik prensiplerimiz veya verilerinizle ilgili sorularınız için doğrudan <a href="/iletisim" class="text-[#D4B47C] underline hover:text-[#D4B47C]">iletişim sayfamız</a> üzerinden bize ulaşabilirsiniz.
                 </p>
               </section>
             </div>
 
-            <div class="mt-12 pt-8 border-t border-[#DCDCD5] flex items-center justify-between">
-              <a href="/" class="text-sm font-semibold text-[#1841D9] hover:text-[#1841D9] transition-colors">
+            <div class="mt-12 pt-8 border-t border-[#262420] flex items-center justify-between">
+              <a href="/" class="text-sm font-semibold text-[#D4B47C] hover:text-[#D4B47C] transition-colors">
                 ← Ana Sayfaya Dön
               </a>
-              <a href="/kvkk" class="text-sm text-[#71747B] hover:text-[#101113] transition-colors">
+              <a href="/kvkk" class="text-sm text-[#8C857A] hover:text-[#F5F2EB] transition-colors">
                 KVKK Aydınlatma Metni →
               </a>
             </div>

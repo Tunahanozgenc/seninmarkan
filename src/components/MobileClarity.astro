@@ -17,44 +17,44 @@ const { compact = false } = Astro.props;
 
 {compact && (
   <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
-    <span class="text-[#71747B]">Mobil:</span>
-    <span class="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[#15803D] font-medium">
+    <span class="text-[#8C857A]">Mobil:</span>
+    <span class="rounded-full border border-[#3E7B5E]/50 bg-[#101C16] px-2.5 py-0.5 text-[#7BC49F] font-medium">
       Responsive web — Standart
     </span>
-    <span class="rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-0.5 text-[#1841D9] font-medium">
+    <span class="rounded-full border border-[#D4B47C]/45 bg-[#1B1710] px-2.5 py-0.5 text-[#D4B47C] font-medium">
       PWA — İsteğe bağlı
     </span>
-    <span class="rounded-full border border-[#DCDCD5] bg-[#F6F6F2] px-2.5 py-0.5 text-[#101113] font-medium">
+    <span class="rounded-full border border-[#262420] bg-[#080808] px-2.5 py-0.5 text-[#F5F2EB] font-medium">
       Native mobil — Ayrı proje
     </span>
-    <a href="/hizmetler#mobil" class="text-[#1841D9] hover:underline ml-1">Fark nedir?</a>
+    <a href="/hizmetler#mobil" class="text-[#D4B47C] hover:underline ml-1">Fark nedir?</a>
   </div>
 )}
 
 {!compact && (
-  <div class="rounded-2xl border border-[#DCDCD5] bg-white overflow-hidden">
-    <div class="px-5 py-3 border-b border-[#DCDCD5] flex items-center gap-2">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-[#71747B]">Mobil Seçenekleri Anlamak</span>
-      <span class="ml-auto text-[10px] text-[#71747B]">Mağaza uygulaması farklıdır</span>
+  <div class="rounded-2xl border border-[#262420] bg-[#111110] overflow-hidden">
+    <div class="px-5 py-3 border-b border-[#262420] flex items-center gap-2">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-[#8C857A]">Mobil Seçenekleri Anlamak</span>
+      <span class="ml-auto text-[10px] text-[#8C857A]">Mağaza uygulaması farklıdır</span>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#DCDCD5]">
+    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#262420]">
 
       {/* 1) Responsive Web */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 border border-[#A7F3D0] text-[#15803D] text-sm">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 border border-[#3E7B5E]/50 text-[#7BC49F] text-sm">
             <Icon name="globe" class="w-4 h-4" />
           </span>
-          <span class="text-xs font-bold text-[#101113]">Responsive Web</span>
-          <span class="badge ml-auto rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 text-[10px] font-semibold text-[#15803D] whitespace-nowrap">Standart</span>
+          <span class="text-xs font-bold text-[#F5F2EB]">Responsive Web</span>
+          <span class="badge ml-auto rounded-full bg-[#101C16] border border-[#3E7B5E]/50 px-2 py-0.5 text-[10px] font-semibold text-[#7BC49F] whitespace-nowrap">Standart</span>
         </div>
-        <ul class="space-y-1 text-[11px] text-[#4F5259] leading-relaxed">
+        <ul class="space-y-1 text-[11px] text-[#B8B1A6] leading-relaxed">
           <li>✓ Telefon, tablet ve masaüstünde uyumlu</li>
           <li>✓ Tarayıcıda çalışır; uygulama indirme yok</li>
           <li>✓ Her web paketinde varsayılan olarak gelir</li>
         </ul>
-        <p class="text-[10px] text-[#71747B] leading-snug pt-1">
+        <p class="text-[10px] text-[#8C857A] leading-snug pt-1">
           Mağaza uygulaması değildir; App Store / Google Play'de yer almaz.
         </p>
       </div>
@@ -62,18 +62,18 @@ const { compact = false } = Astro.props;
       {/* 2) PWA */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 border border-[#C7D2FE] text-[#1841D9] text-sm">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 border border-[#D4B47C]/45 text-[#D4B47C] text-sm">
             <Icon name="smartphone" class="w-4 h-4" />
           </span>
-          <span class="text-xs font-bold text-[#101113]">PWA</span>
-          <span class="badge ml-auto rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 text-[10px] font-semibold text-[#1841D9] whitespace-nowrap">İsteğe bağlı</span>
+          <span class="text-xs font-bold text-[#F5F2EB]">PWA</span>
+          <span class="badge ml-auto rounded-full bg-[#1B1710] border border-[#D4B47C]/45 px-2 py-0.5 text-[10px] font-semibold text-[#D4B47C] whitespace-nowrap">İsteğe bağlı</span>
         </div>
-        <ul class="space-y-1 text-[11px] text-[#4F5259] leading-relaxed">
+        <ul class="space-y-1 text-[11px] text-[#B8B1A6] leading-relaxed">
           <li>✓ Ana ekrana uygulama gibi eklenebilir</li>
           <li>✓ Çevrimdışı çalışma (bazı özellikler)</li>
           <li>✓ Uygulama inceleme süreci yok</li>
         </ul>
-        <p class="text-[10px] text-[#71747B] leading-snug pt-1">
+        <p class="text-[10px] text-[#8C857A] leading-snug pt-1">
           Bildirim ve bazı özellikler cihaza/tarayıcıya göre sınırlı olabilir. Mağaza uygulaması değildir.
         </p>
       </div>
@@ -81,25 +81,25 @@ const { compact = false } = Astro.props;
       {/* 3) Native */}
       <div class="p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/25 text-[#1841D9] text-sm">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/15 border border-[#3A352D] text-[#D4B47C] text-sm">
             <Icon name="building" class="w-4 h-4" />
           </span>
-          <span class="text-xs font-bold text-[#101113]">Native Mobil</span>
-          <span class="badge ml-auto rounded-full bg-[#EEF2FF] border border-purple-500/25 px-2 py-0.5 text-[10px] font-semibold text-[#1841D9] whitespace-nowrap">Ayrı proje</span>
+          <span class="text-xs font-bold text-[#F5F2EB]">Native Mobil</span>
+          <span class="badge ml-auto rounded-full bg-[#1B1710] border border-[#3A352D] px-2 py-0.5 text-[10px] font-semibold text-[#D4B47C] whitespace-nowrap">Ayrı proje</span>
         </div>
-        <ul class="space-y-1 text-[11px] text-[#4F5259] leading-relaxed">
+        <ul class="space-y-1 text-[11px] text-[#B8B1A6] leading-relaxed">
           <li>✓ App Store / Google Play yayını</li>
           <li>✓ Flutter ile Android + iOS</li>
           <li>✓ Tam donanım erişimi</li>
         </ul>
-        <p class="text-[10px] text-[#71747B] leading-snug pt-1">
+        <p class="text-[10px] text-[#8C857A] leading-snug pt-1">
           Web paketine dahil değildir. Mağaza hesapları ve onay süreçleri gereklidir.
         </p>
       </div>
 
     </div>
 
-    <div class="px-5 py-2.5 border-t border-[#DCDCD5] bg-[#F6F6F2] text-[10px] text-[#71747B]">
+    <div class="px-5 py-2.5 border-t border-[#262420] bg-[#080808] text-[10px] text-[#8C857A]">
       Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir.
     </div>
   </div>

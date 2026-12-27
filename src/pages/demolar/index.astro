@@ -5,7 +5,6 @@ import Footer from '../../components/Footer.astro';
 import Container from '../../components/Container.astro';
 import PageHero from '../../components/PageHero.astro';
 import PageNav from '../../components/PageNav.astro';
-import Icon from '../../components/Icon.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { DEMO_ITEMS } from '../../config/solutions';
 import { getDemoConfig } from '../../data/demo';
@@ -19,224 +18,133 @@ import { nbspAmp } from '../../lib/text';
 >
   <Header />
 
-  <main id="main-content" class="flex-1">
+  <main id="main-content" class="flex-1 bg-[#080808]">
     <PageHero
-      title="Gerçekte nasıl çalıştığını"
-      accentWord="görün."
-      description="Farklı sektörlerdeki yerel işletmeler için tasarladığımız web sitelerini, online katalogları ve randevu sistemlerini birebir deneyimleyin."
-      badge="ÖRNEK DEMO VİTRİNİ"
+      title="Çalışan örnek vitrinleri"
+      accentWord="deneyimleyin."
+      description="Her sektörde müşteri akışını ve yönetim panelini aynı anda görebileceğiniz altı farklı tasarım dili."
       currentPage="Demolar"
-      tint="purple"
     />
 
-    <section class="py-12 sm:py-16 bg-[#F6F6F2]">
+    <section class="py-14 sm:py-20">
       <Container>
-        <!-- Kategori Filtreleme Butonları: Hepsi / Randevu / Katalog-Sipariş -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs" role="group" aria-label="Demo Filtreleri">
-          <button
-            type="button"
-            data-hub-filter="all"
-            class="hub-filter-btn rounded-xl border border-[#101113] bg-[#101113] px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-none"
-          >
-            Tümü (6)
-          </button>
-          <button
-            type="button"
-            data-hub-filter="randevu"
-            class="hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer"
-          >
-            Randevu & Hizmet
-          </button>
-          <button
-            type="button"
-            data-hub-filter="katalog"
-            class="hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer whitespace-nowrap"
-          >
-            {nbspAmp('Katalog & Sipariş')}
-          </button>
-        </div>
-
-      <!-- SEKTÖREL İHTİYAÇ HARİTASI -->
-      <div class="mt-12 rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 max-w-5xl mx-auto shadow-sm card-gradient-border">
-        <div class="text-center mb-6">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#1841D9] font-sans">SEKTÖREL ÇÖZÜM FORMÜLÜ</span>
-          <h2 class="text-lg sm:text-xl font-display font-bold text-[#101113] mt-1">Farklı işletmeler, farklı ihtiyaçlar.</h2>
-          <p class="text-xs sm:text-sm text-[#4F5259] mt-1 max-w-lg mx-auto">
-            Her sektörün operasyonu farklıdır. Standart şablonlar yerine işletmenizin gerçek operasyonel ihtiyaç kombinasyonunu kurguluyoruz.
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-[#262420]">
+          <p class="text-[14px] text-[#8C857A]">
+            Üç karanlık editoryal, üç aydınlık lüks sektör konsepti.
           </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="gem" class="w-4 h-4 text-[#92400E]" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Kuyumcu & Mücevher')}</strong>
-            </div>
-            <p class="text-[#92400E] text-[11px] font-medium">Katalog + Fiyat Teklifi + Showroom</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Gramaj hesaplayıcı, kur tablosu ve fiyat teklifi akışı.</p>
-          </div>
-
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="shopping-bag" class="w-4 h-4 text-[#15803D]" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Yöresel & Şarküteri')}</strong>
-            </div>
-            <p class="text-[#15803D] text-[11px] font-medium">Katalog + Sipariş Akışı + Esnek Kanallar</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Gramaj/koli seçimi, düzenli gönderim ve sipariş kanalları.</p>
-          </div>
-
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="scissors" class="w-4 h-4 text-sky-400" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Berber & Kuaför')}</strong>
-            </div>
-            <p class="text-sky-300 text-[11px] font-medium">Randevu + Personel + Takvim</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Personel durumu, takvim müsaitliği ve işletme paneli senkronizasyonu.</p>
-          </div>
-
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="utensils" class="w-4 h-4 text-[#B91C1C]" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Restoran & Gastronomi')}</strong>
-            </div>
-            <p class="text-[#B91C1C] text-[11px] font-medium">Salon Planı + Masa Rezervasyonu</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Bahçe/Teras/İç salon planı, masa seçimi ve rezervasyon paneli.</p>
-          </div>
-
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="building" class="w-4 h-4 text-[#1841D9]" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Emlak & Portföy')}</strong>
-            </div>
-            <p class="text-[#1841D9] text-[11px] font-medium">İlan + Kredi Hesaplayıcı + Yer Gösterme</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Filtrelenebilir portföy, kredi taksit hesaplayıcı ve yer gösterme talebi.</p>
-          </div>
-
-          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <Icon name="sparkles" class="w-4 h-4 text-[#1841D9]" />
-              <strong class="text-[#101113] font-semibold">{nbspAmp('Güzellik & Bakım')}</strong>
-            </div>
-            <p class="text-[#1841D9] text-[11px] font-medium">Uzman Seçimi + Randevu Motoru</p>
-            <p class="text-[#71747B] text-[11px] leading-snug">Uzman seçimi, randevu motoru ve işletme paneli takibi.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Demo Kartları Grid (6 Demo) -->
-      <div class="mt-14 sm:mt-18 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="hub-demos-grid">
-        {DEMO_ITEMS.map((demo) => {
-          const inThisDemoText = getDemoConfig(demo.id)?.inThisDemo || 'Sektörel akış • İşletme paneli';
-          const filterGroup = (demo.category === 'ticaret' || demo.category === 'vitrin' || demo.category === 'kurumsal')
-            ? 'katalog'
-            : 'randevu';
-
-          return (
-            <article
-              class="demo-card-container spotlight-card card-gradient-border hub-demo-card group rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#B8B8AF] hover:bg-[#ECECE6] shadow-sm shadow-[#101113]/10"
-              data-category={filterGroup}
+          <div class="flex flex-wrap items-center gap-2 text-[13px]" role="group" aria-label="Demo Filtreleri">
+            <button
+              type="button"
+              data-hub-filter="all"
+              class="hub-filter-btn h-9 px-4 rounded-md border border-[#D4B47C] bg-[#1B1710] font-semibold text-[#F5F2EB] transition-colors cursor-pointer"
             >
-              <div>
-                <!-- Gallery Frame Önizleme -->
-                <div class="rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] overflow-hidden mb-5">
-                  <div class="flex items-center justify-between gap-2 border-b border-[#DCDCD5] px-3.5 py-2 text-xs bg-white">
-                    <span class="font-sans text-[11px] font-medium text-[#4F5259] truncate min-w-0">{demo.route}</span>
-                    <span class="text-[11px] text-[#595C62] font-medium shrink-0">Örnek</span>
+              Tümü (6)
+            </button>
+            <button
+              type="button"
+              data-hub-filter="randevu"
+              class="hub-filter-btn h-9 px-4 rounded-md border border-[#262420] bg-[#111110] font-medium text-[#B8B1A6] hover:border-[#3A352D] hover:text-[#F5F2EB] transition-colors cursor-pointer"
+            >
+              Randevu
+            </button>
+            <button
+              type="button"
+              data-hub-filter="katalog"
+              class="hub-filter-btn h-9 px-4 rounded-md border border-[#262420] bg-[#111110] font-medium text-[#B8B1A6] hover:border-[#3A352D] hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {nbspAmp('Katalog & Sipariş')}
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="hub-demos-grid">
+          {DEMO_ITEMS.map((demo) => {
+            const inThisDemoText = getDemoConfig(demo.id)?.inThisDemo || 'Sektörel akış ve yönetim paneli';
+            const filterGroup = (demo.category === 'ticaret' || demo.category === 'vitrin' || demo.category === 'kurumsal')
+              ? 'katalog'
+              : 'randevu';
+
+            return (
+              <article
+                class="hub-demo-card group rounded-xl border border-[#262420] bg-[#111110] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#D4B47C]/60"
+                data-category={filterGroup}
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 border-b border-[#262420] px-4 py-2.5 bg-[#0D0D0C]">
+                    <span class="text-[12px] font-medium text-[#B8B1A6] truncate min-w-0">{demo.route}</span>
+                    <span class="text-[11.5px] text-[#8C857A] shrink-0">Örnek</span>
                   </div>
 
-                  <!-- Önizleme Görseli -->
-                  <div class="relative h-48 sm:h-52 overflow-hidden bg-[#ECECE6]">
-                    <picture>
-                      <source media="(max-width: 640px)" srcset={`/demos/${demo.id}-mobile.webp`} type="image/webp" />
-                      <source srcset={`/demos/${demo.id}-desktop.webp`} type="image/webp" />
+                  <a href={demo.route} class="block relative aspect-[16/10] overflow-hidden bg-[#080808] border-b border-[#262420]">
+                    <picture class="block h-full w-full">
+                      <source srcset={`/demos/${demo.id}-desktop.avif?v=atelier3`} type="image/avif" />
+                      <source srcset={`/demos/${demo.id}-desktop.webp?v=atelier3`} type="image/webp" />
                       <img
-                        src={`/demos/${demo.id}-desktop.webp`}
+                        src={`/demos/${demo.id}-desktop.webp?v=atelier3`}
                         alt={`${demo.title} Örnek Demo Önizleme`}
                         width="640"
                         height="400"
                         loading="eager"
                         decoding="sync"
-                        class="demo-card-scroll-preview w-full h-full object-cover object-top transition-transform duration-500"
+                        class="demo-card-scroll-preview w-full h-full object-cover object-top"
                         style={`view-transition-name: demo-${demo.id};`}
                       />
                     </picture>
+                  </a>
+
+                  <div class="p-6 space-y-3">
+                    <div class="text-[12px] font-medium text-[#D4B47C]">{demo.sector}</div>
+                    <h2 class="font-display text-[21px] font-bold tracking-[-0.02em] text-[#F5F2EB] group-hover:text-[#D4B47C] transition-colors text-balance">
+                      {nbspAmp(demo.title)}
+                    </h2>
+                    <p class="text-[13.5px] text-[#B8B1A6] leading-[1.6]">
+                      {demo.description}
+                    </p>
+                    <p class="pt-3 border-t border-[#262420] text-[12.5px] text-[#8C857A] leading-relaxed">
+                      {inThisDemoText}
+                    </p>
                   </div>
                 </div>
 
-                <!-- Kalıcı demo şeridi -->
-                <div class="mb-3.5 rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] px-3 py-2 text-[11px] text-[#4F5259] leading-snug">
-                  <span class="font-semibold text-[#101113] block mb-0.5">Bu demoda:</span>
-                  {inThisDemoText}
+                <div class="px-6 py-4 border-t border-[#262420] bg-[#0D0D0C] flex items-center justify-between gap-3">
+                  <span class="text-[12px] text-[#8C857A]">Müşteri + Panel</span>
+                  <a
+                    href={demo.route}
+                    class="inline-flex h-9 items-center justify-center rounded-md bg-[#F5F2EB] px-4 text-[12.5px] font-semibold text-[#080808] hover:bg-[#D4B47C] transition-colors"
+                  >
+                    Demoyu aç
+                  </a>
                 </div>
-
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#1841D9] border border-[#C7D2FE]">
-                      <Icon name={demo.icon as any} class="w-3.5 h-3.5" />
-                    </span>
-                    <span class="text-xs font-sans text-[#4F5259]">{demo.sector}</span>
-                  </div>
-                  <span class:list={['badge rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide whitespace-nowrap', demo.badgeColor]}>
-                    {nbspAmp(demo.badge)}
-                  </span>
-                </div>
-
-                <h2 class="mt-3.5 text-xl font-display font-bold text-[#101113] group-hover:text-[#1841D9] transition-colors text-balance">
-                  {nbspAmp(demo.title)}
-                </h2>
-                <p class="mt-2 text-xs sm:text-sm text-[#4F5259] leading-relaxed text-pretty">
-                  {demo.description}
-                </p>
-
-                <!-- Öne Çıkan Özellikler -->
-                <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
-                  {demo.highlights.map((feat) => (
-                    <span class="chip inline-flex items-center gap-1 rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] px-2.5 py-1 text-[11px] text-[#4F5259] whitespace-nowrap">
-                      <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-                      {nbspAmp(feat)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div class="mt-6 pt-5 border-t border-[#DCDCD5] flex items-center justify-between">
-                <span class="text-xs text-[#71747B] font-sans text-[11px]">İnteraktif Deneyim</span>
-                <a
-                  href={demo.route}
-                  class="inline-flex items-center gap-2 rounded-md bg-[#101113] px-4 py-2 text-xs font-semibold text-[#F6F6F2] transition-colors hover:bg-[#1841D9]"
-                >
-                  <span>Demoyu Dene</span>
-                </a>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <!-- Alt Teklif Çağrısı -->
-      <div class="mt-16 sm:mt-20 rounded-3xl border border-[#DCDCD5] bg-white p-8 sm:p-10 text-center max-w-3xl mx-auto card-gradient-border shadow-sm">
-        <h3 class="text-xl sm:text-2xl font-display font-bold text-[#101113]">
-          Kendi işletmeniz için benzer bir dijital vitrin mi istiyorsunuz?
-        </h3>
-        <p class="mt-3 text-xs sm:text-sm text-[#4F5259] max-w-xl mx-auto leading-relaxed">
-          Sektörünüz ne olursa olsun, müşterilerinize güven veren ve işinizi kolaylaştıran sistemi birlikte kuralım.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            href="/teklif"
-            class="rounded-md bg-[#101113] px-7 py-3 text-xs sm:text-sm font-semibold text-[#F6F6F2] hover:bg-[#1841D9] transition-colors cursor-pointer"
-          >
-            Ön Analiz Alın & Teklif Hazırlayın
-          </a>
-          <a
-            href="/"
-            class="btn-secondary-interaction rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 py-3 text-xs sm:text-sm font-semibold text-[#101113] hover:text-[#101113] transition-colors cursor-pointer"
-          >
-            Ana Sayfaya Dön
-          </a>
+              </article>
+            );
+          })}
         </div>
-      </div>
-    </Container>
+
+        <div class="mt-20 rounded-xl border border-[#D4B47C]/35 bg-[#111110] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F5F2EB]">
+              Kendi işletmeniz için benzer bir vitrin mi planlıyorsunuz?
+            </h3>
+            <p class="mt-3 text-[15px] text-[#B8B1A6] leading-relaxed">
+              Sektörünüz ne olursa olsun, markanıza özel kurgulanmış ve mülkiyeti sizde kalan sistemi birlikte planlayalım.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="/teklif"
+              class="inline-flex h-11 items-center justify-center rounded-md bg-[#F5F2EB] px-7 text-[14px] font-semibold text-[#080808] hover:bg-[#D4B47C] transition-colors"
+            >
+              Ön analiz al
+            </a>
+            <a
+              href="/"
+              class="inline-flex h-11 items-center justify-center rounded-md border border-[#3A352D] px-6 text-[14px] font-medium text-[#F5F2EB] hover:border-[#D4B47C] hover:text-[#D4B47C] transition-colors"
+            >
+              Ana sayfa
+            </a>
+          </div>
+        </div>
+      </Container>
     </section>
   </main>
 
@@ -247,31 +155,23 @@ import { nbspAmp } from '../../lib/text';
     (function () {
       const buttons = document.querySelectorAll('.hub-filter-btn');
       const cards = document.querySelectorAll('.hub-demo-card');
-
       if (!buttons.length || !cards.length) return;
-
-      buttons.forEach(btn => {
+      buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.getAttribute('data-hub-filter') || 'all';
-
-          buttons.forEach(b => {
-            b.className = 'hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer';
+          buttons.forEach((b) => {
+            b.className = 'hub-filter-btn h-9 px-4 rounded-md border border-[#262420] bg-[#111110] font-medium text-[#B8B1A6] hover:border-[#3A352D] hover:text-[#F5F2EB] transition-colors cursor-pointer';
           });
-          btn.className = 'hub-filter-btn rounded-xl border border-[#101113] bg-[#101113] px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-none';
-
-          cards.forEach(card => {
+          btn.className = 'hub-filter-btn h-9 px-4 rounded-md border border-[#D4B47C] bg-[#1B1710] font-semibold text-[#F5F2EB] transition-colors cursor-pointer';
+          cards.forEach((card) => {
             const cat = card.getAttribute('data-category');
-            if (filter === 'all' || cat === filter) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
+            card.style.display = filter === 'all' || cat === filter ? 'flex' : 'none';
           });
         });
       });
     })();
   </script>
-  <!-- Speculation Rules: Demo kartları üzerinde gezinirken arka planda prerender et -->
+
   <script type="speculationrules" is:inline>
     {
       "prerender": [

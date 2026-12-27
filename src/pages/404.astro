@@ -22,7 +22,7 @@ import { SITE_CONFIG } from '../config/site';
         <!-- SVG İllüstrasyon (Rotasız / Pusula Ağı) -->
         <div class="relative mx-auto mb-8 h-40 w-40 sm:h-48 sm:w-48 flex items-center justify-center">
           <div
-            class="pointer-events-none absolute inset-0 rounded-full bg-[#EEF2FF] blur-2xl"
+            class="pointer-events-none absolute inset-0 rounded-full bg-[#1B1710] blur-2xl"
             aria-hidden="true"
           ></div>
           <svg
@@ -52,11 +52,11 @@ import { SITE_CONFIG } from '../config/site';
           </svg>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-[#101113] text-balance">
+        <h1 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-[#F5F2EB] text-balance">
           Bu sayfa burada değil.
         </h1>
 
-        <p class="mt-4 text-sm sm:text-base text-[#4F5259] leading-relaxed max-w-sm mx-auto text-pretty">
+        <p class="mt-4 text-sm sm:text-base text-[#B8B1A6] leading-relaxed max-w-sm mx-auto text-pretty">
           Girdiğiniz adres değişmiş, silinmiş ya da geçici olarak taşınmış olabilir. Aşağıdaki bağlantılardan veya arama paletinden devam edebilirsiniz.
         </p>
 
@@ -64,7 +64,7 @@ import { SITE_CONFIG } from '../config/site';
           <a
             href="/"
             id="cta-404-home"
-            class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#101113] px-6 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+            class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#1B1710] px-6 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
           >
             Ana Sayfaya Dön
           </a>
@@ -73,7 +73,7 @@ import { SITE_CONFIG } from '../config/site';
             type="button"
             data-open-palette
             id="cta-404-palette"
-            class="btn-secondary-interaction inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-5 text-xs sm:text-sm font-semibold text-[#1841D9] hover:bg-blue-500/20 hover:text-[#101113] active:scale-[0.98] transition-all cursor-pointer"
+            class="btn-secondary-interaction inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D4B47C]/45 bg-[#1B1710] px-5 text-xs sm:text-sm font-semibold text-[#D4B47C] hover:bg-[#E6CA98]/20 hover:text-[#F5F2EB] active:scale-[0.98] transition-all cursor-pointer"
           >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -84,15 +84,15 @@ import { SITE_CONFIG } from '../config/site';
           <a
             href="/demolar"
             id="cta-404-demos"
-            class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-5 text-xs sm:text-sm font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] active:scale-[0.98] transition-all cursor-pointer"
+            class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#262420] bg-[#080808] px-5 text-xs sm:text-sm font-semibold text-[#F5F2EB] hover:bg-[#181715] hover:text-[#F5F2EB] active:scale-[0.98] transition-all cursor-pointer"
           >
             Demoları Gör
           </a>
         </div>
 
         <!-- Quick links row -->
-        <div class="mt-10 pt-8 border-t border-[#DCDCD5]">
-          <p class="text-xs text-[#71747B] mb-4">Aradığınız bu olabilir mi?</p>
+        <div class="mt-10 pt-8 border-t border-[#262420]">
+          <p class="text-xs text-[#8C857A] mb-4">Aradığınız bu olabilir mi?</p>
           <div class="flex flex-wrap justify-center gap-2">
             {[
               { label: 'Hizmetler', href: '/hizmetler' },
@@ -103,7 +103,7 @@ import { SITE_CONFIG } from '../config/site';
             ].map(l => (
               <a
                 href={l.href}
-                class="rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] px-3.5 py-1.5 text-xs text-[#71747B] hover:text-[#101113] hover:border-[#B8B8AF] transition-colors"
+                class="rounded-lg border border-[#262420] bg-[#080808] px-3.5 py-1.5 text-xs text-[#8C857A] hover:text-[#F5F2EB] hover:border-[#3A352D] transition-colors"
               >
                 {l.label}
               </a>

@@ -8,13 +8,13 @@ interface Props {
 const { initialIndex = 0 } = Astro.props;
 ---
 
-<div id="hero-sector-picker-root" class="mt-9 w-full max-w-[460px]">
-  <p class="mb-2.5 text-[12.5px] font-medium text-[#71747B]">Örnek sektör seçin</p>
+<div id="hero-sector-picker-root" class="mt-10 w-full max-w-[460px]">
+  <p class="mb-2.5 text-[12.5px] font-medium text-[#8C857A]">Sektör seçin</p>
 
   <div
     role="tablist"
     aria-label="Sektör seçimi"
-    class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"
+    class="grid grid-cols-2 sm:grid-cols-3 gap-2"
   >
     {HERO_SECTORS.map((sec, idx) => {
       const isSelected = idx === initialIndex;
@@ -29,13 +29,13 @@ const { initialIndex = 0 } = Astro.props;
           data-sector-id={sec.id}
           data-sector-index={idx}
           class:list={[
-            'sector-tab-btn relative overflow-hidden h-10 px-3 rounded-md border text-[13px] font-medium text-left flex items-center justify-between cursor-pointer bg-white text-[#101113] border-[#DCDCD5] hover:border-[#101113]',
+            'sector-tab-btn relative overflow-hidden h-10 px-3 rounded-md border text-[13px] font-medium text-left flex items-center justify-between cursor-pointer bg-[#111110] text-[#B8B1A6] border-[#262420] hover:border-[#3A352D] hover:text-[#F5F2EB]',
             isSelected ? 'is-selected' : '',
           ]}
         >
           <span class="truncate">{sec.name}</span>
           <span
-            class="sector-progress-bar pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-[#1841D9]"
+            class="sector-progress-bar pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#D4B47C]"
             aria-hidden="true"
           ></span>
         </button>

@@ -45,7 +45,7 @@ export function initWizard(): void {
 
   function updateAuroraGlow(): void {
     const selBtn = document.querySelector(`.sector-card[data-value="${state.sector}"]`) as HTMLElement;
-    const glow = selBtn?.style.getPropertyValue('--sector-glow') || 'rgba(59, 130, 246, 0.15)';
+    const glow = selBtn?.style.getPropertyValue('--sector-glow') || 'rgba(212, 180, 124, 0.10)';
     root?.style.setProperty('--sector-glow', glow);
   }
 
@@ -56,13 +56,13 @@ export function initWizard(): void {
     if (!p1 || !p2 || !p3) return;
 
     p1.className = 'phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border transition-all ' +
-      (state.currentStep > 2 ? 'border-emerald-500/40 bg-emerald-500/10' : state.currentStep <= 2 ? 'border-blue-500/40 bg-blue-500/10' : 'border-white/5 bg-white/[0.02]');
+      (state.currentStep > 2 ? 'border-[#D4B47C]/50 bg-[#1B1710]' : state.currentStep <= 2 ? 'border-[#D4B47C]/40 bg-[#1B1710]' : 'border-[#262420] bg-[#080808]');
 
     p2.className = 'phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border transition-all ' +
-      (state.currentStep > 8 ? 'border-emerald-500/40 bg-emerald-500/10' : (state.currentStep >= 3 && state.currentStep <= 8) ? 'border-blue-500/40 bg-blue-500/10' : 'border-white/5 bg-white/[0.02]');
+      (state.currentStep > 8 ? 'border-[#D4B47C]/50 bg-[#1B1710]' : (state.currentStep >= 3 && state.currentStep <= 8) ? 'border-[#D4B47C]/40 bg-[#1B1710]' : 'border-[#262420] bg-[#080808]');
 
     p3.className = 'phase-indicator flex items-center gap-2 sm:gap-3.5 p-1.5 sm:p-3 rounded-xl border transition-all ' +
-      (state.currentStep === 9 ? 'border-purple-500/40 bg-purple-500/10' : 'border-white/5 bg-white/[0.02]');
+      (state.currentStep === 9 ? 'border-[#D4B47C]/50 bg-[#1B1710]' : 'border-[#262420] bg-[#080808]');
   }
 
   function renderStep(direction?: 'forward' | 'backward'): void {

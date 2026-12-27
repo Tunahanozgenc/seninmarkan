@@ -5,6 +5,7 @@ interface Props {
   variant?: 'emerald' | 'amber' | 'rose' | 'blue' | 'slate' | 'default';
   size?: 'sm' | 'md';
   showDot?: boolean;
+  theme?: 'dark' | 'light';
   class?: string;
 }
 
@@ -14,6 +15,7 @@ const {
   variant,
   size = 'sm',
   showDot = true,
+  theme = 'dark',
   class: className = '',
 } = Astro.props;
 
@@ -41,23 +43,43 @@ const autoVariant: Record<string, 'emerald' | 'amber' | 'rose' | 'blue' | 'slate
 
 const resolvedVariant = variant || autoVariant[status] || 'slate';
 
-const variantClasses = {
-  emerald: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400',
-  amber: 'bg-amber-500/10 border-amber-500/25 text-amber-400',
-  rose: 'bg-rose-500/10 border-rose-500/25 text-rose-400',
-  blue: 'bg-blue-500/10 border-blue-500/25 text-blue-400',
-  slate: 'bg-slate-500/10 border-slate-500/25 text-slate-300',
-  default: 'bg-slate-500/10 border-slate-500/25 text-slate-300',
-}[resolvedVariant];
+const isLight = theme === 'light';
 
-const dotClasses = {
-  emerald: 'bg-emerald-400',
-  amber: 'bg-amber-400',
-  rose: 'bg-rose-400',
-  blue: 'bg-blue-400',
-  slate: 'bg-slate-400',
-  default: 'bg-slate-400',
-}[resolvedVariant];
+const variantClasses = isLight
+  ? {
+      emerald: 'bg-[#E6F1EB] border-[#B9D5C6] text-[#1D4F35]',
+      amber: 'bg-[#F5EBD6] border-[#DFC99B] text-[#6E4F16]',
+      rose: 'bg-[#F6E5E2] border-[#DFB9B3] text-[#7D2E25]',
+      blue: 'bg-[#EFECE6] border-[#D5CEBF] text-[#3E3930]',
+      slate: 'bg-[#EFECE6] border-[#D5CEBF] text-[#4A463E]',
+      default: 'bg-[#EFECE6] border-[#D5CEBF] text-[#4A463E]',
+    }[resolvedVariant]
+  : {
+      emerald: 'bg-[#132018] border-[#3E6B50]/50 text-[#86CFA4]',
+      amber: 'bg-[#1B1710] border-[#C9A461]/45 text-[#E5CA94]',
+      rose: 'bg-[#211312] border-[#8A443E]/50 text-[#E6A09A]',
+      blue: 'bg-[#1A1713] border-[#6A6050]/45 text-[#D8D0C0]',
+      slate: 'bg-[#181614] border-[#3A352D] text-[#C5BDB0]',
+      default: 'bg-[#181614] border-[#3A352D] text-[#C5BDB0]',
+    }[resolvedVariant];
+
+const dotClasses = isLight
+  ? {
+      emerald: 'bg-[#1D4F35]',
+      amber: 'bg-[#7D5D2B]',
+      rose: 'bg-[#7D2E25]',
+      blue: 'bg-[#5A5347]',
+      slate: 'bg-[#5A5347]',
+      default: 'bg-[#5A5347]',
+    }[resolvedVariant]
+  : {
+      emerald: 'bg-[#86CFA4]',
+      amber: 'bg-[#C9A461]',
+      rose: 'bg-[#E6A09A]',
+      blue: 'bg-[#C5BDB0]',
+      slate: 'bg-[#9A9080]',
+      default: 'bg-[#9A9080]',
+    }[resolvedVariant];
 
 import { nbspAmp } from '../../lib/text';
 

@@ -107,31 +107,30 @@ export async function buildBrandAssets() {
     .toFile(path.join(PUBLIC_DIR, 'icon-maskable-512.png'));
   console.log('  ✓ icon-maskable-512.png (512x512 maskable) oluşturuldu');
 
-  // 7. og-image.png (1200x630, Swiss Daylight Paper & Ink)
+  // 7. og-image.png (1200x630, Atelier Noir & Brushed Champagne Gold)
   const ogSvgTemplate = `
   <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="630" fill="#F6F6F2" />
-    <line x1="72" y1="128" x2="1128" y2="128" stroke="#DCDCD5" stroke-width="2" />
-    <line x1="72" y1="536" x2="1128" y2="536" stroke="#DCDCD5" stroke-width="2" />
+    <rect width="1200" height="630" fill="#080808" />
+    <line x1="72" y1="128" x2="1128" y2="128" stroke="#262420" stroke-width="1.5" />
+    <line x1="72" y1="536" x2="1128" y2="536" stroke="#262420" stroke-width="1.5" />
 
-    <!-- SM Portal Muhru -->
-    <g transform="translate(72, 48) scale(0.115)">
-      <path d="M132 392 V156 L256 268 L380 156 V392" fill="none" stroke="#101113" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
-      <rect x="218" y="88" width="76" height="76" transform="rotate(45 256 126)" fill="#1841D9"/>
-      <line x1="104" y1="436" x2="408" y2="436" stroke="#101113" stroke-width="26" stroke-linecap="square"/>
+    <!-- SM Monogram -->
+    <g transform="translate(72, 48) scale(0.95)">
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#111110" stroke="#D4B47C" stroke-opacity="0.48" stroke-width="1.4" />
+      <path d="M18 24.5H28.5V28H21.5V31H28.5V39.5H18V36H25V33H18V24.5Z" fill="#F5F2EB" />
+      <path d="M33 39.5V24.5H36.6L41 32.8L45.4 24.5H49V39.5H45.5V31L42.1 37.3H39.9L36.5 31V39.5H33Z" fill="#F5F2EB" />
+      <rect x="18" y="43.5" width="31" height="1.8" rx="0.9" fill="#D4B47C" />
     </g>
 
-    <text x="148" y="90" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="30" letter-spacing="-0.03em">
-      <tspan font-weight="500">Senin</tspan><tspan font-weight="800"> Markan</tspan>
-    </text>
+    <text x="150" y="88" fill="#F5F2EB" font-family="'Manrope', system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em">Senin Markan</text>
 
-    <text x="72" y="294" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="-0.035em">İşletmenize özel web,</text>
-    <text x="72" y="370" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="-0.035em">sipariş ve randevu sistemi.</text>
+    <text x="72" y="294" fill="#F5F2EB" font-family="'Manrope', system-ui, sans-serif" font-size="62" font-weight="700" letter-spacing="-0.035em">İşletmenize özel web,</text>
+    <text x="72" y="368" fill="#F5F2EB" font-family="'Manrope', system-ui, sans-serif" font-size="62" font-weight="700" letter-spacing="-0.035em">sipariş ve randevu sistemi.</text>
 
-    <text x="72" y="446" fill="#4F5259" font-family="'Inter', system-ui, sans-serif" font-size="26" font-weight="400">Mülkiyeti tamamen sizde, aracı komisyonu olmadan çalışan dijital altyapı.</text>
+    <text x="72" y="446" fill="#B8B1A6" font-family="'Inter', system-ui, sans-serif" font-size="25" font-weight="400">Mülkiyeti tamamen sizde, aracı komisyonu olmadan çalışan dijital atölye.</text>
 
-    <text x="72" y="582" fill="#1841D9" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="600">seninmarkan.vercel.app</text>
-    <text x="1128" y="582" text-anchor="end" fill="#4F5259" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="500">6 örnek sektör demosu</text>
+    <text x="72" y="582" fill="#D4B47C" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="600">seninmarkan.vercel.app</text>
+    <text x="1128" y="582" text-anchor="end" fill="#8C857A" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="500">6 örnek sektör demosu</text>
   </svg>
   `;
 

@@ -1,68 +1,112 @@
 ---
 import Container from './Container.astro';
+import Icon from './Icon.astro';
 
-const SERVICES = [
+const SOLUTIONS = [
   {
-    title: 'Kurumsal web vitrini',
-    desc: 'İşletmenizi arama sonuçlarında ve haritalarda net şekilde temsil eden, yol tarifi ve doğrudan iletişimi kolaylaştıran site.',
-    scope: 'Standart',
+    num: '01',
+    icon: 'layout' as const,
+    title: 'Kurumsal Web Vitrini',
+    desc: 'Markanızın kimliğine göre hazırlanan, telefon ve masaüstünde kusursuz görünen dijital vitrin.',
+    tag: 'Standart',
+    href: '/hizmetler#kurumsal-vitrin',
   },
   {
-    title: 'Rezervasyon ve randevu motoru',
-    desc: 'Müşterilerinizin günün her saatinde uygun saat seçip randevu talep edebildiği sade takvim akışı.',
-    scope: 'Standart',
+    num: '02',
+    icon: 'shopping-bag' as const,
+    title: 'Ürün & Hizmet Kataloğu',
+    desc: 'Kategori filtreleri, görsel galeri ve telefondan güncellenebilir fiyat yapısıyla düzenli sunum.',
+    tag: 'Standart',
+    href: '/hizmetler#urun-katalogu',
   },
   {
-    title: 'Dijital katalog ve menü',
-    desc: 'Baskı masrafı olmadan ürün, hizmet ve fiyatlarınızı kolayca güncelleyeceğiniz mobil uyumlu vitrin.',
-    scope: 'Standart',
+    num: '03',
+    icon: 'calendar' as const,
+    title: 'Online Randevu & Takvim',
+    desc: 'Personel ve saat bazlı takvimle randevu taleplerini telefon trafiğine girmeden toplayın.',
+    tag: 'Standart',
+    href: '/hizmetler#online-randevu',
   },
   {
-    title: 'Çok kanallı talep yönlendirme',
-    desc: 'Form, WhatsApp veya telefon; müşteri taleplerini işletmenizin tercih ettiği kanalda düzenli toplarsınız.',
-    scope: 'Standart',
+    num: '04',
+    icon: 'smartphone' as const,
+    title: 'Masa & QR Dijital Menü',
+    desc: 'Baskı maliyetine girmeden fiyat, fotoğraf ve içeriklerinizi telefonunuzdan düzenleyin.',
+    tag: 'Standart',
+    href: '/hizmetler#qr-menu',
   },
   {
-    title: 'Sade yönetim paneli',
-    desc: 'Fotoğraf, ürün, fiyat ve çalışma saatlerinizi telefonunuzdan rahatça güncelleyebileceğiniz Türkçe arayüz.',
-    scope: 'Standart',
+    num: '05',
+    icon: 'mail' as const,
+    title: 'Esnek İletişim Kanalları',
+    desc: 'Form, e-posta, WhatsApp yönlendirmesi veya yönetim panelinde takip — işletmenize hangisi uygunsa.',
+    tag: 'İsteğe bağlı',
+    href: '/hizmetler#iletisim-kanallari',
   },
   {
-    title: 'Özel entegrasyon ve altyapı',
-    desc: 'Özel sipariş akışları veya üçüncü parti servis bağlantıları işletmenizin ihtiyacına göre kurulur.',
-    scope: 'İsteğe bağlı',
+    num: '06',
+    icon: 'settings' as const,
+    title: 'Sade Türkçe Yönetim Paneli',
+    desc: 'Teknik bilgi gerektirmeden ürün, fotoğraf, fiyat ve talepleri tek ekrandan yönetin.',
+    tag: 'Standart',
+    href: '/hizmetler#yonetim-paneli',
   },
 ];
 ---
 
-<section id="cozumler" aria-labelledby="cozumler-title" class="bg-[#FFFFFF] border-b border-[#DCDCD5] py-16 sm:py-24">
+<section
+  id="hizmetler"
+  aria-labelledby="hizmetler-title"
+  class="bg-[#080808] py-20 sm:py-28 border-b border-[#262420]"
+>
   <Container>
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-[#262420]">
       <div class="max-w-2xl">
-        <h2 id="cozumler-title" class="font-display font-extrabold tracking-[-0.03em] text-[#101113] leading-[1.08]" style="font-size: clamp(2rem, 3.8vw, 3rem);">
-          İşletmenizi dijitalde büyüten altı temel çözüm.
+        <h2
+          id="hizmetler-title"
+          class="font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold tracking-[-0.035em] leading-[1.08] text-[#F5F2EB] text-balance"
+        >
+          İşletmenizin ihtiyacına göre kurgulanan altı temel çözüm.
         </h2>
       </div>
-      <a href="/hizmetler" class="text-[14px] font-semibold text-[#1841D9] hover:text-[#1133B0] transition-colors shrink-0">
+      <a
+        href="/hizmetler"
+        class="shrink-0 text-[14px] font-medium text-[#D4B47C] hover:text-[#E6CA98] underline underline-offset-4 transition-colors"
+      >
         Tüm hizmetleri incele
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#DCDCD5]">
-      {SERVICES.map((s) => (
-        <div class="p-7 sm:p-8 border-r border-b border-[#DCDCD5] flex flex-col justify-between gap-8 bg-white">
-          <div class="space-y-3">
-            <h3 class="font-display text-[19px] font-bold tracking-[-0.02em] text-[#101113]">
-              {s.title}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 bg-[#262420] gap-[1px] border-x border-b border-[#262420]">
+      {SOLUTIONS.map((item) => (
+        <a
+          href={item.href}
+          class="group bg-[#111110] hover:bg-[#161513] p-8 sm:p-9 flex flex-col justify-between min-h-[250px] transition-colors"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-serif text-[34px] leading-none text-[#D4B47C]">
+                {item.num}
+              </span>
+              <span class="text-[#8C857A] group-hover:text-[#D4B47C] transition-colors mt-1">
+                <Icon name={item.icon} size={18} />
+              </span>
+            </div>
+
+            <h3 class="mt-6 font-display text-[19px] font-semibold tracking-[-0.02em] text-[#F5F2EB] group-hover:text-[#D4B47C] transition-colors">
+              {item.title}
             </h3>
-            <p class="text-[15px] leading-[1.6] text-[#4F5259]">
-              {s.desc}
+
+            <p class="mt-3 text-[14.5px] leading-[1.6] text-[#B8B1A6]">
+              {item.desc}
             </p>
           </div>
-          <div class="text-[12.5px] font-medium text-[#5A5E66]">
-            {s.scope}
+
+          <div class="mt-8 pt-4 border-t border-[#262420] flex items-center justify-between text-[12.5px]">
+            <span class="text-[#8C857A] font-medium">{item.tag}</span>
+            <span class="text-[#F5F2EB] group-hover:text-[#D4B47C] font-medium transition-colors">Detay</span>
           </div>
-        </div>
+        </a>
       ))}
     </div>
   </Container>

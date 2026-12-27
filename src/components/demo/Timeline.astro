@@ -25,12 +25,12 @@ const {
 } = Astro.props;
 ---
 
-<div class="rounded-2xl border border-white/8 bg-white/[0.02] p-4 space-y-3">
+<div class="rounded-2xl border border-[#2A251D] bg-[#11100E] p-4 space-y-3">
   <div class="flex items-center justify-between">
-    <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+    <h4 class="text-xs font-bold text-[#F5F1E8] uppercase tracking-wider">
       {title}
     </h4>
-    <span class="text-[10px] text-slate-400">
+    <span class="text-[10px] text-[#9A9080]">
       Saat Akışı
     </span>
   </div>
@@ -41,26 +41,26 @@ const {
       return (
         <div
           class:list={[
-            'p-2 rounded-xl border text-left transition-all',
+            'p-2.5 rounded-xl border text-left transition-all',
             isOccupied
-              ? 'bg-blue-950/20 border-blue-500/30 text-white'
-              : 'bg-white/[0.02] border-white/6 text-slate-400'
+              ? 'bg-[#1B1710] border-[#C9A461]/45 text-[#F5F1E8]'
+              : 'bg-[#090908] border-[#26221B] text-[#9A9080]'
           ]}
         >
           <div class="flex items-center justify-between pb-1">
-            <span class="text-[11px] font-mono font-bold text-slate-200">{s.time}</span>
+            <span class="text-[11px] font-mono font-bold text-[#E5CA94]">{s.time}</span>
             <span
               class:list={[
                 'h-1.5 w-1.5 rounded-full',
-                isOccupied ? 'bg-emerald-400' : 'bg-slate-500'
+                isOccupied ? 'bg-[#C9A461]' : 'bg-[#4E483E]'
               ]}
               aria-hidden="true"
             ></span>
           </div>
-          <div class="text-[10.5px] font-medium truncate text-white">
+          <div class="text-[10.5px] font-medium truncate text-[#F5F1E8]">
             {s.customer || 'Boş Randevu'}
           </div>
-          <div class="text-[9.5px] text-slate-400 truncate">
+          <div class="text-[9.5px] text-[#9A9080] truncate">
             {s.service || 'Rezervasyona Açık'}
           </div>
         </div>

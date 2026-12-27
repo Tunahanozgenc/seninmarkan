@@ -29,24 +29,24 @@ const shouldRender = currentUrl !== '/' && (prevItem !== null || nextItem !== nu
 ---
 
 {shouldRender && (
-  <nav aria-label="Sayfalar Arası Gezinme" class={`py-12 border-t border-[#DCDCD5] ${className}`}>
+  <nav aria-label="Sayfalar Arası Gezinme" class={`py-12 border-t border-[#262420] ${className}`}>
     <Container>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Önceki Sayfa -->
         {prevItem && (
           <a
             href={prevItem.href}
-            class="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-[#DCDCD5] bg-white hover:bg-[#ECECE6] transition-all duration-200 overflow-hidden text-left"
+            class="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-[#262420] bg-[#111110] hover:bg-[#181715] transition-all duration-200 overflow-hidden text-left"
             data-spotlight
           >
-            <div class="flex items-center gap-2 text-xs font-medium text-[#71747B] group-hover:text-[#1841D9] transition-colors mb-2">
+            <div class="flex items-center gap-2 text-xs font-medium text-[#8C857A] group-hover:text-[#D4B47C] transition-colors mb-2">
               <Icon name="arrow-left" size={16} class="transition-transform group-hover:-translate-x-1" />
               <span>Önceki Sayfa</span>
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#101113] group-hover:text-[#1841D9] transition-colors">{prevItem.label}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-[#F5F2EB] group-hover:text-[#D4B47C] transition-colors">{prevItem.label}</h3>
               {prevItem.desc && (
-                <p class="text-xs text-[#71747B] mt-1 line-clamp-1">{prevItem.desc}</p>
+                <p class="text-xs text-[#8C857A] mt-1 line-clamp-1">{prevItem.desc}</p>
               )}
             </div>
           </a>
@@ -56,17 +56,17 @@ const shouldRender = currentUrl !== '/' && (prevItem !== null || nextItem !== nu
         {nextItem && (
           <a
             href={nextItem.href}
-            class={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-[#DCDCD5] bg-white hover:bg-[#ECECE6] transition-all duration-200 overflow-hidden text-right ${!prevItem ? 'sm:col-start-2' : ''}`}
+            class={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-[#262420] bg-[#111110] hover:bg-[#181715] transition-all duration-200 overflow-hidden text-right ${!prevItem ? 'sm:col-start-2' : ''}`}
             data-spotlight
           >
-            <div class="flex items-center justify-end gap-2 text-xs font-medium text-[#71747B] group-hover:text-[#1841D9] transition-colors mb-2">
+            <div class="flex items-center justify-end gap-2 text-xs font-medium text-[#8C857A] group-hover:text-[#D4B47C] transition-colors mb-2">
               <span>Sonraki Sayfa</span>
               <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#101113] group-hover:text-[#1841D9] transition-colors">{nextItem.label}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-[#F5F2EB] group-hover:text-[#D4B47C] transition-colors">{nextItem.label}</h3>
               {nextItem.desc && (
-                <p class="text-xs text-[#71747B] mt-1 line-clamp-1">{nextItem.desc}</p>
+                <p class="text-xs text-[#8C857A] mt-1 line-clamp-1">{nextItem.desc}</p>
               )}
             </div>
           </a>

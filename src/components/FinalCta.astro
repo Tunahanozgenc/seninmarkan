@@ -2,32 +2,32 @@
 import Container from './Container.astro';
 ---
 
-<section id="iletisim-cta" aria-labelledby="final-cta-title" class="bg-[#ECECE6] border-b border-[#DCDCD5] py-20 sm:py-28">
+<section class="bg-[#080808] py-24 sm:py-32 border-t border-[#262420]">
   <Container>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-      <div class="lg:col-span-8">
-        <h2 id="final-cta-title" class="font-display font-extrabold tracking-[-0.035em] text-[#101113] leading-[1.06]" style="font-size: clamp(2.1rem, 4.4vw, 3.6rem);">
-          İşletmeniz için ne yapabileceğimizi birlikte konuşalım.
+    <div class="rounded-2xl border border-[#D4B47C]/35 bg-[#111110] px-7 py-14 sm:px-14 sm:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-[clamp(2rem,3.8vw,3.2rem)] font-bold tracking-[-0.035em] leading-[1.06] text-[#F5F2EB] text-balance">
+          Markanıza özel bir başlangıç planlayalım.
         </h2>
-        <p class="mt-4 text-[16px] sm:text-[17.5px] text-[#4F5259] max-w-[48ch]">
-          Ön görüşme ve analizde herhangi bir bağlayıcılık yoktur.
+        <p class="mt-4 text-[16px] leading-[1.65] text-[#B8B1A6]">
+          Kısa ön analiz formuyla ihtiyacınızı paylaşın; size en uygun vitrin ve yönetim kapsamını birlikte netleştirelim.
         </p>
       </div>
 
-      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+      <div class="flex flex-wrap gap-3 shrink-0">
         <a
           href="/teklif"
-          data-cta="final-cta-quote"
-          class="inline-flex h-12 items-center justify-center rounded-md bg-[#101113] px-7 text-[14.5px] font-semibold text-[#F6F6F2] hover:bg-[#1841D9] transition-colors whitespace-nowrap"
+          data-cta="final-cta-primary"
+          class="inline-flex h-12 items-center justify-center rounded-md bg-[#F5F2EB] px-8 text-[14.5px] font-semibold text-[#080808] hover:bg-[#D4B47C] transition-colors whitespace-nowrap"
         >
-          Projemi konuşalım
+          Ön analiz al
         </a>
         <a
-          href="/demolar"
-          data-cta="final-cta-demos"
-          class="inline-flex h-12 items-center justify-center rounded-md border border-[#B8B8AF] bg-white px-6 text-[14.5px] font-semibold text-[#101113] hover:border-[#101113] transition-colors whitespace-nowrap"
+          href="/iletisim"
+          data-cta="final-cta-secondary"
+          class="inline-flex h-12 items-center justify-center rounded-md border border-[#3A352D] px-7 text-[14.5px] font-medium text-[#F5F2EB] hover:border-[#D4B47C] hover:text-[#D4B47C] transition-colors whitespace-nowrap"
         >
-          Demolar
+          İletişime geç
         </a>
       </div>
     </div>

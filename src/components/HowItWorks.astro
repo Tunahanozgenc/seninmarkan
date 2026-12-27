@@ -1,70 +1,45 @@
 ---
 import Container from './Container.astro';
 
-const STEPS = [
-  {
-    num: '01',
-    title: 'Anlıyoruz',
-    desc: 'İşletmenizi, müşterinizi ve öncelikli ihtiyaçlarınızı kısa bir görüşmeyle netleştiriyoruz.',
-  },
-  {
-    num: '02',
-    title: 'Tasarlıyoruz',
-    desc: 'Müşterinizi talebe, randevuya veya siparişe götüren sade arayüzü kurguluyoruz.',
-  },
-  {
-    num: '03',
-    title: 'Geliştiriyoruz',
-    desc: 'Hızlı açılan kod mimarisi ve telefonunuzdan yöneteceğiniz Türkçe yönetim panelini kuruyoruz.',
-  },
-  {
-    num: '04',
-    title: 'Teslim ediyoruz',
-    desc: 'Alan adı, barındırma ve SSL kurulumlarını tamamlayıp mülkiyeti doğrudan size devrediyoruz.',
-  },
+const PHASES = [
+  { num: '01', title: 'Tanışma & Ön Analiz', desc: 'Sektörünüzü, müşteri profilinizi ve mevcut dijital kanallarınızı dinliyor; size gerekmeyen hiçbir kalemi dahil etmeden yol haritası çıkarıyoruz.' },
+  { num: '02', title: 'Özel Tasarım Kurgusu', desc: 'Markanızın tonuna uygun tipografi, renk dengesi ve mobil öncelikli vitrin ekranlarını hazırlayıp onayınıza sunuyoruz.' },
+  { num: '03', title: 'Geliştirme & Yönetim Paneli', desc: 'Randevu, katalog, menü veya iletişim akışlarını telefonunuzdan düzenleyebileceğiniz sade Türkçe yönetim paneliyle birleştiriyoruz.' },
+  { num: '04', title: 'Test & Devir', desc: 'Farklı ekran boyutlarında kontroller tamamlandıktan sonra alan adınız, tüm erişimler ve kullanım rehberiyle projeyi teslim ediyoruz.' },
 ];
 ---
 
-<section id="nasil-calisir" aria-labelledby="nasil-calisir-title" class="bg-[#F6F6F2] border-b border-[#DCDCD5] py-16 sm:py-24">
+<section id="surec" class="bg-[#080808] py-20 sm:py-28 border-b border-[#262420]">
   <Container>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      <div class="lg:col-span-5 space-y-8">
-        <div>
-          <h2 id="nasil-calisir-title" class="font-display font-extrabold tracking-[-0.03em] text-[#101113] leading-[1.08]" style="font-size: clamp(2rem, 3.6vw, 2.9rem);">
-            Karmaşık süreçler yok. Dört adımda teslim.
-          </h2>
-          <p class="mt-4 text-[16px] leading-[1.6] text-[#4F5259] max-w-[42ch]">
-            Gereksiz teknik terimlerle vakit kaybetmeden, baştan planlanan net bir akışla ilerliyoruz.
-          </p>
-        </div>
-
-        <div class="border-t border-[#DCDCD5] divide-y divide-[#DCDCD5]">
-          <div class="py-5">
-            <h3 class="text-[14px] font-semibold text-[#101113]">Sizden gerekenler</h3>
-            <p class="mt-1.5 text-[14.5px] leading-[1.6] text-[#4F5259]">
-              Logo, iletişim bilgileri, hizmet listesi ve varsa fotoğraflar. Hazır değilse ön analizde birlikte taslak oluşturuyoruz.
-            </p>
-          </div>
-          <div class="py-5">
-            <h3 class="text-[14px] font-semibold text-[#101113]">Teslimden sonra</h3>
-            <p class="mt-1.5 text-[14.5px] leading-[1.6] text-[#4F5259]">
-              Türkçe yönetim paneli kullanım rehberi ve alan adı ile barındırma mülkiyetinin doğrudan adınıza devri.
-            </p>
-          </div>
-        </div>
-
-        <a href="/surec" class="inline-block text-[14px] font-semibold text-[#1841D9] hover:text-[#1133B0] transition-colors">
-          Detaylı çalışma sürecini incele
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <h2 class="font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold tracking-[-0.035em] leading-[1.08] text-[#F5F2EB] text-balance">
+          Sade, planlı ve şeffaf bir üretim süreci.
+        </h2>
+        <p class="mt-4 text-[15.5px] leading-[1.65] text-[#B8B1A6] max-w-[40ch]">
+          Her aşamada ne teslim edileceğini baştan konuşuyor, projenin mülkiyetini tamamen size devrediyoruz.
+        </p>
+        <a
+          href="/surec"
+          class="mt-7 inline-flex h-11 items-center justify-center rounded-md border border-[#3A352D] px-6 text-[14px] font-medium text-[#F5F2EB] hover:border-[#D4B47C] hover:text-[#D4B47C] transition-colors"
+        >
+          Süreci incele
         </a>
       </div>
 
-      <div class="lg:col-span-7 border-t border-[#B8B8AF] divide-y divide-[#DCDCD5]">
-        {STEPS.map((s) => (
-          <div class="py-7 grid grid-cols-[56px_1fr] gap-4 items-baseline">
-            <span class="font-display text-[15px] font-bold text-[#1841D9] tabular-nums">{s.num}</span>
+      <div class="lg:col-span-7 divide-y divide-[#262420] border-y border-[#262420]">
+        {PHASES.map((p) => (
+          <div class="py-8 flex items-start gap-6 sm:gap-8">
+            <span class="font-serif text-[38px] leading-none text-[#D4B47C] shrink-0 w-12">
+              {p.num}
+            </span>
             <div>
-              <h3 class="font-display text-[22px] font-bold tracking-[-0.02em] text-[#101113]">{s.title}</h3>
-              <p class="mt-2 text-[15.5px] leading-[1.6] text-[#4F5259] max-w-[52ch]">{s.desc}</p>
+              <h3 class="font-display text-[20px] font-semibold tracking-[-0.02em] text-[#F5F2EB]">
+                {p.title}
+              </h3>
+              <p class="mt-2.5 text-[15px] leading-[1.65] text-[#B8B1A6]">
+                {p.desc}
+              </p>
             </div>
           </div>
         ))}

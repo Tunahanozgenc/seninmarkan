@@ -2,43 +2,25 @@
 import Container from './Container.astro';
 
 const STEPS = [
-  {
-    num: '1',
-    title: 'Müşteri sitenizi açar',
-    desc: 'Çalışma saatlerinizi, konumunuzu ve hizmetlerinizi sade bir ekranda inceler.',
-  },
-  {
-    num: '2',
-    title: 'Hizmet veya ürününü seçer',
-    desc: 'Menüdeki ürünü veya uygun randevu saatini zahmetsizce belirler.',
-  },
-  {
-    num: '3',
-    title: 'Talep düzenli iletilir',
-    desc: 'Seçtiğiniz kanala (form, WhatsApp veya telefon) özet halinde ulaşır.',
-  },
-  {
-    num: '4',
-    title: 'Panelden yönetirsiniz',
-    desc: 'Telefonunuzdan talebi onaylar, takviminizi veya fiyatlarınızı güncellersiniz.',
-  },
+  { num: '01', title: 'İhtiyacı dinliyoruz', desc: 'Kısa ön analizle sektörünüze ve günlük iş düzeninize uygun yapıyı netleştiriyoruz.' },
+  { num: '02', title: 'Tasarımı kurguluyoruz', desc: 'Hazır şablon yerine markanıza özel tipografi, renk ve vitrin dili oluşturuyoruz.' },
+  { num: '03', title: 'Sistemi teslim ediyoruz', desc: 'Telefon ve bilgisayarda test edilmiş siteyi Türkçe yönetim paneliyle devrediyoruz.' },
+  { num: '04', title: 'Mülkiyet sizde kalıyor', desc: 'Alan adı, erişimler ve içerik kontrolü bütünüyle işletmenizin elinde kalır.' },
 ];
 ---
 
-<section id="talep-yolculugu" aria-labelledby="journey-title" class="bg-[#ECECE6] border-b border-[#DCDCD5] py-16 sm:py-24">
+<section class="bg-[#0D0D0C] border-b border-[#262420] py-16 sm:py-24">
   <Container>
-    <div class="max-w-2xl mb-12">
-      <h2 id="journey-title" class="font-display font-extrabold tracking-[-0.03em] text-[#101113] leading-[1.08]" style="font-size: clamp(1.85rem, 3.4vw, 2.75rem);">
-        Müşteri ekranından yönetim paneline akış.
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#B8B8AF]">
-      {STEPS.map((s) => (
-        <div class="pt-7 pb-4 pr-6 sm:border-r sm:last:border-r-0 border-[#DCDCD5] sm:pl-6 sm:first:pl-0 flex flex-col gap-3">
-          <span class="font-display text-[32px] font-bold leading-none text-[#1841D9] tabular-nums">{s.num}</span>
-          <h3 class="font-display text-[17px] font-bold tracking-[-0.015em] text-[#101113]">{s.title}</h3>
-          <p class="text-[14.5px] leading-[1.6] text-[#4F5259]">{s.desc}</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      {STEPS.map((st) => (
+        <div class="flex flex-col border-t border-[#D4B47C]/40 pt-5">
+          <span class="font-serif text-[28px] leading-none text-[#D4B47C]">{st.num}</span>
+          <h3 class="mt-4 font-display text-[17px] font-semibold tracking-[-0.02em] text-[#F5F2EB]">
+            {st.title}
+          </h3>
+          <p class="mt-2.5 text-[14px] leading-[1.6] text-[#B8B1A6]">
+            {st.desc}
+          </p>
         </div>
       ))}
     </div>

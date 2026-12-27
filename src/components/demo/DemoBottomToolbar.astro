@@ -34,7 +34,7 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
   data-sector-name={sectorName}
   data-sticky-bar={hasStickyBar ? '1' : undefined}
   aria-label="Mobil Demo Kontrol Çubuğu"
-  class="sm:hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-16px)] max-w-[420px] rounded-2xl bg-slate-950/94 border border-white/12 backdrop-blur-xl shadow-[0_12px_36px_-6px_rgba(0,0,0,0.85)] p-1 select-none transition-[transform,opacity] duration-200"
+  class="sm:hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-16px)] max-w-[420px] rounded-xl bg-[#0B0B0A]/96 border border-[#2A2722] backdrop-blur-md shadow-[0_12px_36px_-6px_rgba(0,0,0,0.85)] p-1 select-none transition-[transform,opacity] duration-200"
   style="margin-bottom: env(safe-area-inset-bottom, 0px);"
 >
   <nav
@@ -87,7 +87,7 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
       class="demo-segment-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-slate-300 hover:text-white transition-all cursor-pointer min-w-0 w-full overflow-hidden"
       aria-label="Demoyu şekillendir ve seçenekleri özelleştir"
     >
-      <Icon name="settings" size={15} class="text-amber-400 shrink-0" />
+      <Icon name="settings" size={15} class="text-[#D4B47C] shrink-0" />
       <span class="segment-label label-full block w-full truncate text-center text-[10px] leading-tight font-medium">
         Şekillendir
       </span>
@@ -117,28 +117,28 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
   aria-label="Masaüstü Demo Kontrol Araç Çubuğu"
   class="hidden sm:block fixed z-50 transition-all duration-300 bottom-6 right-6"
 >
-  <div class="flex items-center gap-2 bg-slate-900/90 hover:bg-slate-900/95 border border-white/15 backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+  <div class="flex items-center gap-1.5 bg-[#0B0B0A]/95 border border-[#2A2722] backdrop-blur-md p-1.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
     <!-- Şekillendir Butonu (Masaüstü) -->
     <button
       type="button"
       id="btn-customize-desktop"
       aria-label="Demoyu Şekillendir"
       aria-expanded="false"
-      class="h-8 px-2.5 flex items-center gap-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-xs font-semibold"
+      class="h-8 px-3 flex items-center gap-1.5 rounded-full text-[#B8B1A6] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors cursor-pointer text-xs font-medium"
       title="Seçenekleri Değiştir"
     >
-      <Icon name="settings" size={14} class="text-amber-400" />
+      <Icon name="settings" size={14} class="text-[#D4B47C]" />
       <span>Şekillendir</span>
     </button>
 
-    <div class="w-px h-4 bg-white/12"></div>
+    <div class="w-px h-4 bg-[#2A2722]"></div>
 
     <!-- Sıfırla Butonu -->
     <button
       type="button"
       id="btn-reset"
       aria-label="Demoyu Sıfırla"
-      class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+      class="h-8 w-8 flex items-center justify-center rounded-full text-[#B8B1A6] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors cursor-pointer"
       title="Verileri Sıfırla"
     >
       <Icon name="refresh-cw" size={14} />
@@ -149,7 +149,7 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
       type="button"
       id="btn-coachmark"
       aria-label="Demo Rehberi"
-      class="h-8 w-8 flex items-center justify-center rounded-full text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors cursor-pointer font-bold text-xs"
+      class="h-8 w-8 flex items-center justify-center rounded-full text-[#B8B1A6] hover:text-[#D4B47C] hover:bg-white/10 transition-colors cursor-pointer font-bold text-xs"
       title="Nasıl Kullanılır?"
     >
       <Icon name="help-circle" size={15} />
@@ -159,7 +159,7 @@ const { demoId, sectorName, teklifUrl, hasStickyBar = false } = Astro.props;
     <a
       id="desktop-toolbar-cta"
       href={teklifUrl}
-      class="h-8 px-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors flex items-center gap-1 shadow-sm shrink-0 whitespace-nowrap"
+      class="h-8 px-3.5 rounded-full bg-[#F5F2EB] hover:bg-[#D4B47C] text-[#080808] font-semibold text-xs transition-colors flex items-center gap-1 shrink-0 whitespace-nowrap"
     >
       <span>Teklif İste</span>
       <Icon name="arrow-right" size={12} />

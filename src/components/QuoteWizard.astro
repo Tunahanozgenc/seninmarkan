@@ -27,7 +27,7 @@ import {
 } from '../data/wizard/steps';
 ---
 
-<section id="wizard-root" class="relative py-10 sm:py-16 bg-[#F6F6F2] overflow-hidden scroll-mt-24" aria-label="Teklif sihirbazı" style="--sector-glow: rgba(59, 130, 246, 0.15);">
+<section id="wizard-root" class="relative py-10 sm:py-16 bg-[#080808] overflow-hidden scroll-mt-24" aria-label="Teklif sihirbazı" style="--sector-glow: rgba(212, 180, 124, 0.10);">
   <div id="wz-aurora-bg" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,var(--sector-glow),transparent_70%)] transition-all duration-700" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -43,7 +43,7 @@ import {
             {SECTOR_OPTIONS.map(s => (
               <OptionCard name="sector" value={s.value} label={s.label} desc={s.desc} badge={s.badge} icon={s.icon} color={s.color} glow={s.glow} isSector={true} />
             ))}
-            <button slot="footer" type="button" data-wz-select="sector" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] py-3 text-xs font-medium text-[#71747B] hover:text-[#101113] hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
+            <button slot="footer" type="button" data-wz-select="sector" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-[#262420] bg-[#080808] py-3 text-xs font-medium text-[#8C857A] hover:text-[#F5F2EB] hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
               Farklı bir sektördeyim / Emin değilim, birlikte karar verelim
             </button>
           </OptionGrid>
@@ -88,7 +88,7 @@ import {
             {MOBILE_OPTIONS.filter(o => o.value !== 'uncertain').map(o => (
               <OptionCard name="mobile" value={o.value} label={o.label} desc={o.desc} badge={o.badge} icon={o.icon} />
             ))}
-            <button slot="footer" type="button" data-wz-select="mobile" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] py-3 text-xs font-medium text-[#71747B] hover:text-[#101113] hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
+            <button slot="footer" type="button" data-wz-select="mobile" data-value="uncertain" data-label="Emin değilim" class="wz-option-btn mt-4 w-full rounded-xl border border-[#262420] bg-[#080808] py-3 text-xs font-medium text-[#8C857A] hover:text-[#F5F2EB] hover:bg-white/8 transition-all cursor-pointer" aria-pressed="false">
               Emin değilim, işletmeme en uygun mobil yapıyı birlikte belirleyelim
             </button>
           </OptionGrid>
@@ -98,12 +98,12 @@ import {
             {EXTRAS_OPTIONS.filter(o => o.value !== 'uncertain').map(o => (
               <OptionCard type="multi" name="extras" value={o.value} label={o.label} icon={o.icon} />
             ))}
-            <div slot="footer" class="mt-5 pt-4 border-t border-[#DCDCD5]">
-              <label for="wz-extras-note" class="block text-xs font-semibold text-[#4F5259] mb-2">
-                Aklınızdaki özel bir detayı veya isteği belirtmek ister misiniz? <span class="text-[#71747B] font-normal">(İsteğe bağlı, max. 300 karakter)</span>
+            <div slot="footer" class="mt-5 pt-4 border-t border-[#262420]">
+              <label for="wz-extras-note" class="block text-xs font-semibold text-[#B8B1A6] mb-2">
+                Aklınızdaki özel bir detayı veya isteği belirtmek ister misiniz? <span class="text-[#8C857A] font-normal">(İsteğe bağlı, max. 300 karakter)</span>
               </label>
-              <textarea id="wz-extras-note" name="extras_note" maxlength="300" rows="3" placeholder="Örneğin: '2 farklı şubemiz için ortak menü istiyoruz' veya 'Mevcut logomuzu korumak istiyoruz'..." class="w-full rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] text-xs sm:text-sm text-[#101113] placeholder:text-[#71747B] p-3.5 focus:border-[#101113] focus:outline-none resize-none transition-colors"></textarea>
-              <p id="wz-extras-counter" class="text-right text-[11px] text-[#71747B] mt-1 tabular-nums">0 / 300</p>
+              <textarea id="wz-extras-note" name="extras_note" maxlength="300" rows="3" placeholder="Örneğin: '2 farklı şubemiz için ortak menü istiyoruz' veya 'Mevcut logomuzu korumak istiyoruz'..." class="w-full rounded-xl border border-[#262420] bg-[#080808] text-xs sm:text-sm text-[#F5F2EB] placeholder:text-[#8C857A] p-3.5 focus:border-[#D4B47C] focus:outline-none resize-none transition-colors"></textarea>
+              <p id="wz-extras-counter" class="text-right text-[11px] text-[#8C857A] mt-1 tabular-nums">0 / 300</p>
             </div>
           </OptionGrid>
 
@@ -113,11 +113,11 @@ import {
 
         <!-- NAVİGASYON BUTONLARI -->
         <div class="flex items-center gap-3 mt-6">
-          <button type="button" id="wz-prev-btn" class="hidden h-12 flex-1 rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] text-xs font-bold text-[#4F5259] hover:bg-[#ECECE6] hover:text-[#101113] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2" aria-label="Önceki adım">
+          <button type="button" id="wz-prev-btn" class="hidden h-12 flex-1 rounded-xl border border-[#262420] bg-[#080808] text-xs font-bold text-[#B8B1A6] hover:bg-[#181715] hover:text-[#F5F2EB] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4B47C] flex items-center justify-center gap-2" aria-label="Önceki adım">
             <Icon name="arrow-left" class="w-4 h-4" />
             <span>Geri</span>
           </button>
-          <button type="button" id="wz-next-btn" class="h-12 flex-1 rounded-xl bg-[#101113] text-xs font-bold text-white shadow-lg shadow-none hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 flex items-center justify-center gap-2" aria-label="Sonraki adım">
+          <button type="button" id="wz-next-btn" class="h-12 flex-1 rounded-md bg-[#F5F2EB] text-xs font-semibold text-[#080808] hover:bg-[#D4B47C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4B47C] flex items-center justify-center gap-2" aria-label="Sonraki adım">
             <span>Devam Et</span>
             <Icon name="arrow-right" class="w-4 h-4" />
           </button>
@@ -148,23 +148,23 @@ import {
     to { opacity: 1; transform: translateX(0); }
   }
   .sector-card[aria-pressed="true"] {
-    border-color: var(--sector-color, #3B82F6) !important;
-    background-color: rgba(13, 20, 36, 0.95) !important;
-    box-shadow: 0 0 25px var(--sector-glow, rgba(59,130,246,0.25)), 0 0 0 1px var(--sector-color, #3B82F6) !important;
+    border-color: #D4B47C !important;
+    background-color: #1B1710 !important;
+    box-shadow: 0 0 0 1px #D4B47C !important;
   }
   .wz-option-btn[aria-pressed="true"]:not(.sector-card) {
-    border-color: rgba(59, 130, 246, 0.6) !important;
-    background-color: rgba(13, 20, 36, 0.95) !important;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(59, 130, 246, 0.4) !important;
+    border-color: rgba(212, 180, 124, 0.7) !important;
+    background-color: #1B1710 !important;
+    box-shadow: 0 0 0 1px rgba(212, 180, 124, 0.45) !important;
   }
   .wz-multi-btn[aria-pressed="true"] {
-    border-color: rgba(59, 130, 246, 0.6) !important;
-    background-color: rgba(13, 20, 36, 0.95) !important;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(212, 180, 124, 0.7) !important;
+    background-color: #1B1710 !important;
+    box-shadow: 0 0 0 1px rgba(212, 180, 124, 0.35) !important;
   }
   .wz-multi-btn[aria-pressed="true"] .wz-check {
-    border-color: #3B82F6 !important;
-    background-color: #2563EB !important;
+    border-color: #D4B47C !important;
+    background-color: #D4B47C !important;
   }
   .wz-multi-btn[aria-pressed="true"] .wz-check svg { display: block !important; }
 </style>

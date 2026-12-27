@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Container from '../components/Container.astro';
 import HeroShowcase from '../components/hero/HeroShowcase.astro';
+import SectorMarquee from '../components/SectorMarquee.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
 import RequestJourney from '../components/RequestJourney.astro';
 import DemoShowcase from '../components/DemoShowcase.astro';
@@ -19,17 +19,9 @@ import FinalCta from '../components/FinalCta.astro';
 >
   <Header />
 
-  <main id="main-content" class="flex-1 pt-16">
-    <section
-      id="hero"
-      aria-labelledby="hero-title"
-      class="bg-[#F6F6F2] border-b border-[#DCDCD5] py-12 sm:py-16 lg:py-20"
-    >
-      <Container>
-        <HeroShowcase />
-      </Container>
-    </section>
-
+  <main id="main-content" class="flex-1 bg-[#080808]">
+    <HeroShowcase />
+    <SectorMarquee />
     <ServicesStorytelling />
     <RequestJourney />
     <DemoShowcase />

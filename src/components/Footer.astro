@@ -21,71 +21,71 @@ const legalLinks = [
 ];
 ---
 
-<footer class="mt-auto bg-[#111214] text-[#F6F6F2]">
-  <Container class="py-14 sm:py-20">
+<footer class="mt-auto bg-[#060606] border-t border-[#262420] text-[#F5F2EB]">
+  <Container class="py-16 sm:py-24">
     <div class="grid grid-cols-2 gap-10 lg:grid-cols-12">
-      <div class="col-span-2 lg:col-span-4 space-y-4">
-        <BrandLogo variant="mono" size="md" />
-        <p class="text-[14.5px] leading-relaxed text-[#A1A4AC] max-w-sm">
+      <div class="col-span-2 lg:col-span-4 space-y-5">
+        <BrandLogo variant="default" size="md" />
+        <p class="text-[14.5px] leading-relaxed text-[#B8B1A6] max-w-sm">
           {SITE_CONFIG.description}
         </p>
         {SITE_CONFIG.domain && (
-          <div class="text-[13px] text-[#787C86]">{SITE_CONFIG.domain}</div>
+          <div class="text-[13px] text-[#D4B47C] font-medium">{SITE_CONFIG.domain}</div>
         )}
       </div>
 
-      <div class="col-span-1 lg:col-span-2 space-y-3">
-        <h3 class="text-[13px] font-semibold text-[#F6F6F2]">Sayfalar</h3>
-        <ul class="space-y-2 text-[14px] text-[#A1A4AC]">
+      <div class="col-span-1 lg:col-span-2 space-y-3.5">
+        <h3 class="text-[12.5px] font-medium text-[#8C857A]">Sayfalar</h3>
+        <ul class="space-y-2.5 text-[14px] text-[#B8B1A6]">
           {pageLinks.map((item) => (
             <li>
-              <a href={item.href} class="hover:text-white transition-colors">{item.label}</a>
+              <a href={item.href} class="hover:text-[#F5F2EB] transition-colors">{item.label}</a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="col-span-1 lg:col-span-3 space-y-3">
-        <h3 class="text-[13px] font-semibold text-[#F6F6F2]">Örnek demolar</h3>
-        <ul class="space-y-2 text-[14px] text-[#A1A4AC]">
+      <div class="col-span-1 lg:col-span-3 space-y-3.5">
+        <h3 class="text-[12.5px] font-medium text-[#8C857A]">Örnek demolar</h3>
+        <ul class="space-y-2.5 text-[14px] text-[#B8B1A6]">
           {demoLinks.map((item) => (
             <li>
-              <a href={item.href} class="hover:text-white transition-colors">{item.label}</a>
+              <a href={item.href} class="hover:text-[#F5F2EB] transition-colors">{item.label}</a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="col-span-2 lg:col-span-3 space-y-3">
-        <h3 class="text-[13px] font-semibold text-[#F6F6F2]">İletişim</h3>
-        <div class="space-y-2 text-[14px] text-[#A1A4AC]">
+      <div class="col-span-2 lg:col-span-3 space-y-4">
+        <h3 class="text-[12.5px] font-medium text-[#8C857A]">İletişim</h3>
+        <div class="space-y-2 text-[14px] text-[#B8B1A6]">
           {contactLinks.phone && (
-            <div><a href={contactLinks.phone} class="hover:text-white transition-colors">{PHONE_DISPLAY}</a></div>
+            <div><a href={contactLinks.phone} class="hover:text-[#F5F2EB] transition-colors">{PHONE_DISPLAY}</a></div>
           )}
           {contactLinks.email && (
-            <div><a href={contactLinks.email} class="hover:text-white transition-colors">{PUBLIC_CONTACT_EMAIL}</a></div>
+            <div><a href={contactLinks.email} class="hover:text-[#F5F2EB] transition-colors">{PUBLIC_CONTACT_EMAIL}</a></div>
           )}
           {SITE_CONFIG.businessHours && <div>{SITE_CONFIG.businessHours}</div>}
-          {SITE_CONFIG.serviceArea && <p class="text-[13px] text-[#787C86]">{SITE_CONFIG.serviceArea}</p>}
+          {SITE_CONFIG.serviceArea && <p class="text-[13px] text-[#8C857A]">{SITE_CONFIG.serviceArea}</p>}
         </div>
-        <div class="pt-2 flex flex-wrap gap-2">
-          <a href="/teklif" class="inline-flex items-center justify-center h-9 px-4 rounded-md bg-[#F6F6F2] text-[#111214] text-[13px] font-semibold hover:bg-white transition-colors">
-            Teklif al
+        <div class="pt-2 flex flex-wrap gap-2.5">
+          <a href="/teklif" class="inline-flex items-center justify-center h-10 px-5 rounded-md bg-[#F5F2EB] text-[#080808] text-[13px] font-semibold hover:bg-[#D4B47C] transition-colors">
+            Ön analiz
           </a>
-          <a href="/iletisim" class="inline-flex items-center justify-center h-9 px-4 rounded-md border border-white/20 text-[#F6F6F2] text-[13px] font-semibold hover:border-white/40 transition-colors">
+          <a href="/iletisim" class="inline-flex items-center justify-center h-10 px-5 rounded-md border border-[#3A352D] text-[#F5F2EB] text-[13px] font-medium hover:border-[#D4B47C] transition-colors">
             İletişim
           </a>
         </div>
       </div>
     </div>
 
-    <div class="mt-14 pt-6 border-t border-white/12 flex flex-col gap-3 text-[13px] text-[#787C86] sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-16 pt-6 border-t border-[#262420] flex flex-col gap-3 text-[13px] text-[#8C857A] sm:flex-row sm:items-center sm:justify-between">
       <div>© {CURRENT_YEAR} Senin Markan. Tüm hakları saklıdır.</div>
-      <div class="flex flex-wrap items-center gap-5">
+      <div class="flex flex-wrap items-center gap-6">
         {legalLinks.map((item) => (
-          <a href={item.href} class="hover:text-[#F6F6F2] transition-colors">{item.label}</a>
+          <a href={item.href} class="hover:text-[#F5F2EB] transition-colors">{item.label}</a>
         ))}
-        <button type="button" data-pwa-install class="hidden hover:text-[#F6F6F2] transition-colors cursor-pointer">
+        <button type="button" data-pwa-install class="hidden hover:text-[#D4B47C] transition-colors cursor-pointer">
           Uygulamayı yükle
         </button>
       </div>

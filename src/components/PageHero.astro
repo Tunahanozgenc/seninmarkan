@@ -1,68 +1,34 @@
 ---
 import Container from './Container.astro';
-import { nbspAmp } from '../lib/text';
-
-interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
 
 interface Props {
-  title?: string;
-  titleHtml?: string;
+  title: string;
   accentWord?: string;
-  description?: string;
+  description: string;
   badge?: string;
-  breadcrumbs?: BreadcrumbItem[];
   currentPage?: string;
-  tint?: 'blue' | 'indigo' | 'purple' | 'amber' | 'emerald' | 'cyan';
+  tint?: string;
 }
 
-const { title, titleHtml, accentWord, description, breadcrumbs, currentPage } = Astro.props;
-
-const items: BreadcrumbItem[] = breadcrumbs || [
-  { label: 'Ana sayfa', href: '/' },
-  { label: currentPage || title || '' },
-];
-
-const fullHeading = accentWord && title ? `${title.replace(accentWord, '').trim()} ${accentWord}` : title;
+const { title, accentWord, description, currentPage } = Astro.props;
 ---
 
-<section class="bg-[#F6F6F2] border-b border-[#DCDCD5] pt-28 pb-12 sm:pt-32 sm:pb-16">
+<section class="relative bg-[#080808] border-b border-[#262420] pt-28 pb-14 sm:pt-36 sm:pb-20">
   <Container>
-    <div class="max-w-3xl">
-      <nav aria-label="Sayfa konumu" class="mb-5">
-        <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="flex flex-wrap items-center gap-2 text-[13px] text-[#71747B]">
-          {items.map((item, idx) => (
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="inline-flex items-center gap-2">
-              {idx > 0 && <span aria-hidden="true">/</span>}
-              {item.href ? (
-                <a itemprop="item" href={item.href} class="hover:text-[#101113] transition-colors">
-                  <span itemprop="name">{nbspAmp(item.label)}</span>
-                </a>
-              ) : (
-                <span class="text-[#101113] font-medium" aria-current="page" itemprop="name">
-                  {nbspAmp(item.label)}
-                </span>
-              )}
-              <meta itemprop="position" content={String(idx + 1)} />
-            </li>
-          ))}
-        </ol>
+    {currentPage && (
+      <nav aria-label="Sayfa konumu" class="mb-6 flex items-center gap-2 text-[13px] text-[#8C857A]">
+        <a href="/" class="hover:text-[#F5F2EB] transition-colors">Ana sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#D4B47C] font-medium">{currentPage}</span>
       </nav>
+    )}
 
-      <h1
-        class="font-display font-extrabold tracking-[-0.035em] text-[#101113] leading-[1.06]"
-        style="font-size: clamp(2.1rem, 4.4vw, 3.5rem);"
-      >
-        {titleHtml ? <Fragment set:html={titleHtml} /> : fullHeading || <slot name="title" />}
-      </h1>
+    <h1 class="font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-bold tracking-[-0.04em] leading-[1.06] text-[#F5F2EB] max-w-4xl text-balance">
+      {title}{accentWord ? ` ${accentWord}` : ''}
+    </h1>
 
-      {description && (
-        <p class="mt-4 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#4F5259] max-w-[58ch]">
-          {description}
-        </p>
-      )}
-    </div>
+    <p class="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-[#B8B1A6] max-w-2xl">
+      {description}
+    </p>
   </Container>
 </section>

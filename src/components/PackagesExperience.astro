@@ -12,26 +12,26 @@ import {
 <section
   id="paketler"
   aria-labelledby="paketler-title"
-  class="is-revealed relative border-b border-[#DCDCD5] py-12 sm:py-20 lg:py-24 bg-[#F6F6F2]"
+  class="is-revealed relative border-b border-[#262420] py-12 sm:py-20 lg:py-24 bg-[#080808]"
 >
   <div class="pointer-events-none hidden" aria-hidden="true"></div>
 
   <Container>
     <!-- Section Başlık Alanı -->
     <div class="mx-auto max-w-3xl text-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#1841D9]">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#D4B47C]/45 bg-[#1B1710] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#D4B47C]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#D4B47C]"></span>
         ÇÖZÜM KAPSAMLARI
       </span>
 
       <h2
         id="paketler-title"
-        class="mt-4 text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl lg:text-4xl"
+        class="mt-4 text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl lg:text-4xl"
       >
         Pakette ne var, ne yok? Tamamen net.
       </h2>
 
-      <p class="mt-4 text-sm leading-relaxed text-[#4F5259] sm:text-base">
+      <p class="mt-4 text-sm leading-relaxed text-[#B8B1A6] sm:text-base">
         Standart temel kapsam ve isteğe bağlı yetenekler; ihtiyacınıza göre ön analizde netleşir.
       </p>
     </div>
@@ -47,12 +47,12 @@ import {
           <div
             class={`relative flex flex-col justify-between rounded-xl border p-5 sm:p-6 transition-colors min-w-0 w-[82vw] max-w-xs shrink-0 snap-center md:w-auto md:max-w-none md:shrink overflow-visible ${
               isPopular
-                ? 'border-[#111214] bg-[#111214] text-[#F6F6F2]'
-                : 'border-[#DCDCD5] bg-white text-[#101113] hover:border-[#101113]'
+                ? 'border-[#D4B47C]/65 bg-[#17130D] text-[#F5F2EB]'
+                : 'border-[#262420] bg-[#111110] text-[#F5F2EB] hover:border-[#D4B47C]'
             }`}
           >
             {isPopular && (
-              <div class="pointer-events-none absolute top-0 left-5 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#1841D9] px-3 py-1 text-[11px] font-semibold text-white z-10">
+              <div class="pointer-events-none absolute top-0 left-5 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#D4B47C] px-3 py-1 text-[11px] font-semibold text-white z-10">
                 Önerilen
               </div>
             )}
@@ -60,29 +60,29 @@ import {
             <div>
               <!-- Kart Başlık & Rozet -->
               <div class="flex items-center justify-between gap-2">
-                <span class={`text-xs font-semibold ${isPopular ? 'text-[#A5B4FC]' : 'text-[#1841D9]'}`}>
+                <span class={`text-xs font-semibold ${isPopular ? 'text-[#A5B4FC]' : 'text-[#D4B47C]'}`}>
                   {pkg.badge}
                 </span>
               </div>
 
-              <h3 class={`mt-2 text-xl font-bold ${isPopular ? 'text-white' : 'text-[#101113]'}`}>
+              <h3 class={`mt-2 text-xl font-bold ${isPopular ? 'text-white' : 'text-[#F5F2EB]'}`}>
                 {pkg.name}
               </h3>
 
               <!-- Kimler İçin -->
-              <p class={`mt-2.5 text-xs leading-relaxed min-h-[2.5rem] ${isPopular ? 'text-[#D4D4CE]' : 'text-[#4F5259]'}`}>
+              <p class={`mt-2.5 text-xs leading-relaxed min-h-[2.5rem] ${isPopular ? 'text-[#D4D4CE]' : 'text-[#B8B1A6]'}`}>
                 {pkg.idealFor}
               </p>
 
               <!-- Fiyat Alanı -->
-              <div class={`mt-5 pb-5 border-b ${isPopular ? 'border-white/15' : 'border-[#DCDCD5]'}`}>
+              <div class={`mt-5 pb-5 border-b ${isPopular ? 'border-white/15' : 'border-[#262420]'}`}>
                 {price ? (
                   <div>
-                    <span class={`text-xs ${isPopular ? 'text-[#C8C8C0]' : 'text-[#71747B]'}`}>Başlangıç</span>
-                    <div class={`text-2xl font-extrabold ${isPopular ? 'text-white' : 'text-[#101113]'}`}>{price}</div>
+                    <span class={`text-xs ${isPopular ? 'text-[#C8C8C0]' : 'text-[#8C857A]'}`}>Başlangıç</span>
+                    <div class={`text-2xl font-extrabold ${isPopular ? 'text-white' : 'text-[#F5F2EB]'}`}>{price}</div>
                   </div>
                 ) : (
-                  <div class={`text-xs font-medium rounded-lg py-2 px-3 border text-center ${isPopular ? 'text-[#D4D4CE] bg-white/5 border-white/15' : 'text-[#4F5259] bg-[#F6F6F2] border-[#DCDCD5]'}`}>
+                  <div class={`text-xs font-medium rounded-lg py-2 px-3 border text-center ${isPopular ? 'text-[#D4D4CE] bg-white/5 border-white/15' : 'text-[#B8B1A6] bg-[#080808] border-[#262420]'}`}>
                     Başlangıç Fiyatı İçin Görüşelim
                   </div>
                 )}
@@ -90,13 +90,13 @@ import {
 
               <!-- 5 Teslim Maddesi -->
               <div class="mt-5 space-y-2.5">
-                <div class={`text-[11px] font-semibold ${isPopular ? 'text-[#C8C8C0]' : 'text-[#71747B]'}`}>
+                <div class={`text-[11px] font-semibold ${isPopular ? 'text-[#C8C8C0]' : 'text-[#8C857A]'}`}>
                   Standart Özellikler
                 </div>
                 <ul class="space-y-2">
                   {topDeliverables.map((item) => (
-                    <li class={`flex items-start gap-2 text-xs ${isPopular ? 'text-[#E5E5DF]' : 'text-[#101113]'}`}>
-                      <Icon name="check" class={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isPopular ? 'text-[#6EE7B7]' : 'text-[#15803D]'}`} />
+                    <li class={`flex items-start gap-2 text-xs ${isPopular ? 'text-[#E5E5DF]' : 'text-[#F5F2EB]'}`}>
+                      <Icon name="check" class={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isPopular ? 'text-[#6EE7B7]' : 'text-[#7BC49F]'}`} />
                       <span class="leading-tight">{item}</span>
                     </li>
                   ))}
@@ -104,15 +104,15 @@ import {
               </div>
             </div>
 
-            <div class={`mt-6 pt-5 border-t space-y-4 ${isPopular ? 'border-white/15' : 'border-[#DCDCD5]'}`}>
+            <div class={`mt-6 pt-5 border-t space-y-4 ${isPopular ? 'border-white/15' : 'border-[#262420]'}`}>
               <!-- CTA Buton -->
               <a
                 href={`/teklif?package=${pkg.id}`}
                 data-package-select={pkg.id}
                 class={`inline-flex h-11 w-full items-center justify-center rounded-md text-xs font-semibold transition-colors ${
                   isPopular
-                    ? 'bg-[#F6F6F2] text-[#101113] hover:bg-white'
-                    : 'border border-[#DCDCD5] bg-[#F6F6F2] text-[#101113] hover:border-[#101113] hover:bg-[#ECECE6]'
+                    ? 'bg-[#080808] text-[#F5F2EB] hover:bg-[#111110]'
+                    : 'border border-[#262420] bg-[#080808] text-[#F5F2EB] hover:border-[#D4B47C] hover:bg-[#181715]'
                 }`}
               >
                 Bu Paketle Teklif Hazırla
@@ -120,23 +120,23 @@ import {
 
               <!-- Tek Akordeon: Tüm Kapsam ve Detaylar -->
               <details class="group/details text-xs">
-                <summary class="flex items-center justify-between cursor-pointer text-[#71747B] hover:text-[#101113] transition-colors py-1 select-none list-none [&::-webkit-details-marker]:hidden font-medium">
+                <summary class="flex items-center justify-between cursor-pointer text-[#8C857A] hover:text-[#F5F2EB] transition-colors py-1 select-none list-none [&::-webkit-details-marker]:hidden font-medium">
                   <span>Tüm kapsam ve detaylar</span>
                   <Icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200 group-open/details:rotate-180" />
                 </summary>
 
-                <div class="mt-3 pt-3 border-t border-white/5 space-y-3.5 text-[#4F5259]">
+                <div class="mt-3 pt-3 border-t border-white/5 space-y-3.5 text-[#B8B1A6]">
                   <div>
-                    <div class="font-semibold text-[#101113] text-[11px] mb-1">Ne problemi çözer?</div>
-                    <p class="text-[11px] text-[#71747B] leading-relaxed">{pkg.whatProblemSolves}</p>
+                    <div class="font-semibold text-[#F5F2EB] text-[11px] mb-1">Ne problemi çözer?</div>
+                    <p class="text-[11px] text-[#8C857A] leading-relaxed">{pkg.whatProblemSolves}</p>
                   </div>
 
                   <div>
-                    <div class="font-semibold text-[#101113] text-[11px] mb-1">Yönetim Kapsamı:</div>
-                    <ul class="space-y-1 text-[11px] text-[#71747B]">
+                    <div class="font-semibold text-[#F5F2EB] text-[11px] mb-1">Yönetim Kapsamı:</div>
+                    <ul class="space-y-1 text-[11px] text-[#8C857A]">
                       {pkg.managementScope.slice(0, 3).map((m) => (
                         <li class="flex items-start gap-1.5">
-                          <span class="text-[#1841D9] shrink-0">•</span>
+                          <span class="text-[#D4B47C] shrink-0">•</span>
                           <span>{m}</span>
                         </li>
                       ))}
@@ -144,11 +144,11 @@ import {
                   </div>
 
                   <div>
-                    <div class="font-semibold text-[#101113] text-[11px] mb-1">Ayrı Planlananlar:</div>
-                    <ul class="space-y-1 text-[11px] text-[#71747B]">
+                    <div class="font-semibold text-[#F5F2EB] text-[11px] mb-1">Ayrı Planlananlar:</div>
+                    <ul class="space-y-1 text-[11px] text-[#8C857A]">
                       {pkg.excluded.slice(0, 3).map((ex) => (
                         <li class="flex items-start gap-1.5">
-                          <span class="text-[#71747B] shrink-0">–</span>
+                          <span class="text-[#8C857A] shrink-0">–</span>
                           <span>{ex}</span>
                         </li>
                       ))}
@@ -156,8 +156,8 @@ import {
                   </div>
 
                   <div>
-                    <div class="font-semibold text-[#101113] text-[11px] mb-1">Mobil & Ödeme:</div>
-                    <p class="text-[11px] text-[#71747B] leading-relaxed">{pkg.mobileAppStatus}</p>
+                    <div class="font-semibold text-[#F5F2EB] text-[11px] mb-1">Mobil & Ödeme:</div>
+                    <p class="text-[11px] text-[#8C857A] leading-relaxed">{pkg.mobileAppStatus}</p>
                   </div>
                 </div>
               </details>
@@ -169,62 +169,62 @@ import {
 
     <!-- Tüm Paketleri Detaylı Karşılaştırın Akordeonu -->
     <div class="mt-10 sm:mt-14 max-w-4xl mx-auto">
-      <details class="group/matrix rounded-2xl border border-[#DCDCD5] bg-white p-5 sm:p-6 transition-all hover:border-[#B8B8AF]">
+      <details class="group/matrix rounded-2xl border border-[#262420] bg-[#111110] p-5 sm:p-6 transition-all hover:border-[#3A352D]">
         <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
           <div class="flex items-center gap-3">
-            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1841D9] border border-[#C7D2FE]">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1B1710] text-[#D4B47C] border border-[#D4B47C]/45">
               <Icon name="layout" class="h-4 w-4" />
             </div>
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-[#101113]">
+              <h3 class="text-sm sm:text-base font-bold text-[#F5F2EB]">
                 Tüm paketleri detaylı karşılaştırın
               </h3>
-              <p class="text-xs text-[#71747B]">
+              <p class="text-xs text-[#8C857A]">
                 Özelliklerin hangi pakette dahil veya opsiyonel olduğunu matriste inceleyin
               </p>
             </div>
           </div>
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F6F2] text-[#4F5259] transition-transform duration-300 group-open/matrix:rotate-180">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#080808] text-[#B8B1A6] transition-transform duration-300 group-open/matrix:rotate-180">
             <Icon name="chevron-down" class="h-4 w-4" />
           </span>
         </summary>
 
         <!-- Karşılaştırma Tablosu -->
-        <div class="mt-6 pt-6 border-t border-[#DCDCD5] overflow-x-auto">
+        <div class="mt-6 pt-6 border-t border-[#262420] overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse min-w-[600px]">
             <thead>
-              <tr class="border-b border-[#DCDCD5] text-[#4F5259]">
+              <tr class="border-b border-[#262420] text-[#B8B1A6]">
                 <th class="py-3 px-3 font-semibold">Özellik</th>
                 <th class="py-3 px-3 text-center font-semibold">Dijital Vitrin</th>
-                <th class="py-3 px-3 text-center font-semibold text-[#1841D9]">Katalog & Yönetim</th>
+                <th class="py-3 px-3 text-center font-semibold text-[#D4B47C]">Katalog & Yönetim</th>
                 <th class="py-3 px-3 text-center font-semibold">İşletme Araçları</th>
                 <th class="py-3 px-3 text-center font-semibold">Özel Sistem</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-white/5">
               {PACKAGE_COMPARISON_MATRIX.map((row: MatrixRow) => (
-                <tr class="hover:bg-[#F6F6F2] transition-colors">
+                <tr class="hover:bg-[#080808] transition-colors">
                   <td class="py-3 px-3">
-                    <div class="font-medium text-[#101113]">{row.feature}</div>
-                    <div class="text-[11px] text-[#71747B]">{row.desc}</div>
+                    <div class="font-medium text-[#F5F2EB]">{row.feature}</div>
+                    <div class="text-[11px] text-[#8C857A]">{row.desc}</div>
                   </td>
                   {(['vitrin', 'katalog', 'isletme', 'ozel'] as const).map((col) => {
                     const val = row[col];
                     return (
                       <td class="py-3 px-3 text-center">
                         {val === 'included' && (
-                          <span class="inline-flex items-center gap-1 text-[#15803D] font-medium">
+                          <span class="inline-flex items-center gap-1 text-[#7BC49F] font-medium">
                             <Icon name="check" class="h-3.5 w-3.5" />
                             Standart
                           </span>
                         )}
                         {val === 'optional' && (
-                          <span class="rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2 py-0.5 text-[#1841D9] text-[11px] font-medium">
+                          <span class="rounded-full bg-[#1B1710] border border-[#D4B47C]/45 px-2 py-0.5 text-[#D4B47C] text-[11px] font-medium">
                             İsteğe bağlı
                           </span>
                         )}
                         {val === 'custom' && (
-                          <span class="rounded-full bg-[#EEF2FF] border border-purple-500/25 px-2 py-0.5 text-[#1841D9] text-[11px] font-medium">
+                          <span class="rounded-full bg-[#1B1710] border border-[#3A352D] px-2 py-0.5 text-[#D4B47C] text-[11px] font-medium">
                             Ayrı proje
                           </span>
                         )}

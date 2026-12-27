@@ -10,7 +10,7 @@ const PWA_TABS = [
   { href: '/', label: 'Ana sayfa', icon: 'home' as const, id: 'home' },
   { href: '/demolar', label: 'Demolar', icon: 'layout' as const, id: 'demolar' },
   { href: '/paketler', label: 'Paketler', icon: 'package' as const, id: 'paketler' },
-  { href: '/teklif', label: 'Teklif al', icon: 'mail' as const, id: 'teklif' },
+  { href: '/teklif', label: 'Ön analiz', icon: 'mail' as const, id: 'teklif' },
 ];
 ---
 
@@ -18,23 +18,23 @@ const PWA_TABS = [
   <nav
     id="mobile-action-bar"
     aria-label="Mobil kısayollar"
-    class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCDCD5] transition-transform duration-200 select-none"
+    class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#080808]/95 backdrop-blur-md border-t border-[#262420] transition-transform duration-200 select-none"
     style="padding-bottom: env(safe-area-inset-bottom, 0px);"
   >
     <div id="mobile-bar-standard" class="h-15 px-4 flex items-center gap-2.5">
       <a
         href="/demolar"
         data-cta="mobile-bar-demos"
-        class="flex-1 inline-flex items-center justify-center h-10 px-3 rounded-md border border-[#DCDCD5] bg-[#F6F6F2] text-[13px] font-semibold text-[#101113]"
+        class="flex-1 inline-flex items-center justify-center h-10 px-3 rounded-md border border-[#3A352D] bg-[#111110] text-[13px] font-medium text-[#F5F2EB]"
       >
-        Örnek demolar
+        Demolar
       </a>
       <a
         href="/teklif"
         data-cta="mobile-bar-quote"
-        class="flex-1 inline-flex items-center justify-center h-10 px-3 rounded-md bg-[#101113] text-[#F6F6F2] text-[13px] font-semibold"
+        class="flex-1 inline-flex items-center justify-center h-10 px-3 rounded-md bg-[#F5F2EB] text-[#080808] text-[13px] font-semibold"
       >
-        Teklif al
+        Ön analiz
       </a>
     </div>
 
@@ -47,7 +47,7 @@ const PWA_TABS = [
             data-pwa-tab={tab.id}
             class:list={[
               'flex flex-col items-center justify-center h-full min-h-[48px] py-1 transition-colors',
-              isActive ? 'text-[#1841D9] font-semibold' : 'text-[#4F5259]',
+              isActive ? 'text-[#D4B47C] font-semibold' : 'text-[#8C857A]',
             ]}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -98,14 +98,6 @@ const PWA_TABS = [
       isMenuOpen = Boolean(e.detail?.open);
       syncBar();
     }) as EventListener);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', () => {
-        const vv = window.visualViewport;
-        if (!vv) return;
-        isKeyboardOpen = vv.height < window.innerHeight * 0.75;
-        syncBar();
-      });
-    }
   }
   setupMobileActionBar();
   document.addEventListener('astro:page-load', setupMobileActionBar);

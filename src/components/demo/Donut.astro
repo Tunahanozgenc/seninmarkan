@@ -16,6 +16,7 @@ interface Props {
   bgColor?: string;
   label?: string;
   showText?: boolean;
+  theme?: 'dark' | 'light';
 }
 
 const {
@@ -23,10 +24,14 @@ const {
   size = 44,
   strokeWidth = 4.5,
   color = '#10b981',
-  bgColor = 'rgba(255, 255, 255, 0.08)',
+  bgColor,
   label,
-  showText = true
+  showText = true,
+  theme = 'dark'
 } = Astro.props;
+
+const resolvedBg = bgColor || (theme === 'light' ? 'rgba(29, 24, 21, 0.10)' : 'rgba(255, 255, 255, 0.08)');
+const textClass = theme === 'light' ? 'text-[#1D1815]' : 'text-white';
 
 const radius = (size - strokeWidth) / 2;
 const circumference = Number((2 * Math.PI * radius).toFixed(2));
@@ -49,7 +54,7 @@ const offset = Number((circumference - (validPct / 100) * circumference).toFixed
       cy={size / 2}
       r={radius}
       fill="none"
-      stroke={bgColor}
+      stroke={resolvedBg}
       stroke-width={strokeWidth}
     />
     <!-- İlerleme yayı -->
@@ -67,7 +72,7 @@ const offset = Number((circumference - (validPct / 100) * circumference).toFixed
     />
   </svg>
   {showText && (
-    <span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white font-mono">
+    <span class={`absolute inset-0 flex items-center justify-center text-[10px] font-bold font-mono ${textClass}`}>
       %{validPct}
     </span>
   )}

@@ -6,17 +6,17 @@ import paletteMeta from '../config/palette-meta.json';
   id="command-palette-backdrop"
   aria-hidden="true"
   transition:persist
-  class="fixed inset-0 z-[90] hidden items-start justify-center bg-[#101113]/50 backdrop-blur-xs pt-[12vh] px-4"
+  class="fixed inset-0 z-[90] hidden items-start justify-center bg-black/75 backdrop-blur-sm pt-[12vh] px-4"
 >
   <div
     id="command-palette-modal"
     role="dialog"
     aria-modal="true"
     aria-label="Gezinme ve arama"
-    class="w-full max-w-xl rounded-xl border border-[#DCDCD5] bg-white shadow-[0_28px_70px_-24px_rgba(16,17,19,0.35)] overflow-hidden transition-all duration-150 opacity-0 -translate-y-4 scale-95"
+    class="w-full max-w-xl rounded-xl border border-[#3A352D] bg-[#111110] overflow-hidden transition-all duration-150 opacity-0 -translate-y-4 scale-95 text-[#F5F2EB]"
   >
-    <div class="flex items-center gap-3 px-4 h-13 border-b border-[#DCDCD5]">
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" class="text-[#71747B] shrink-0" aria-hidden="true">
+    <div class="flex items-center gap-3 px-4 h-13 border-b border-[#262420]">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" class="text-[#D4B47C] shrink-0" aria-hidden="true">
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
       </svg>
@@ -29,9 +29,9 @@ import paletteMeta from '../config/palette-meta.json';
         aria-expanded="true"
         aria-controls="palette-results-list"
         aria-autocomplete="list"
-        class="flex-1 bg-transparent border-0 text-[14.5px] text-[#101113] placeholder:text-[#71747B] focus:outline-none"
+        class="flex-1 bg-transparent border-0 text-[14.5px] text-[#F5F2EB] placeholder:text-[#8C857A] focus:outline-none"
       />
-      <button type="button" data-close-palette class="text-[11px] font-medium text-[#71747B] border border-[#DCDCD5] rounded px-1.5 py-0.5 hover:text-[#101113] cursor-pointer">
+      <button type="button" data-close-palette class="text-[11px] font-medium text-[#8C857A] border border-[#262420] rounded px-1.5 py-0.5 hover:text-[#F5F2EB] cursor-pointer">
         Esc
       </button>
     </div>
@@ -41,7 +41,7 @@ import paletteMeta from '../config/palette-meta.json';
     <div id="palette-results-list" role="listbox" class="max-h-[55vh] overflow-y-auto p-2"></div>
 
     <template id="palette-empty-template">
-      <div class="py-10 text-center text-[13.5px] text-[#71747B]">Sonuç bulunamadı.</div>
+      <div class="py-10 text-center text-[13.5px] text-[#8C857A]">Sonuç bulunamadı.</div>
     </template>
 
     <!-- Sprite definitions used by palette-engine.js -->

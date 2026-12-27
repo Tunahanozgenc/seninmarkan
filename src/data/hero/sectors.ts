@@ -36,15 +36,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/berber',
     features: 'Randevu Takvimi • Hizmet Seçimi',
     desktopImage: {
-      avif: '/demos/berber-desktop.avif',
-      webp: '/demos/berber-desktop.webp',
+      avif: '/demos/berber-desktop.avif?v=atelier3',
+      webp: '/demos/berber-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Berber ve Kuaför Salonu Randevu Sistemi Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/berber-mobile.avif',
-      webp: '/demos/berber-mobile.webp',
+      avif: '/demos/berber-mobile.avif?v=atelier3',
+      webp: '/demos/berber-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Berber ve Kuaför Salonu Mobil Randevu Arayüzü'
@@ -61,15 +61,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/guzellik-merkezi',
     features: 'Bakım Paketleri • Uzman Randevusu',
     desktopImage: {
-      avif: '/demos/guzellik-merkezi-desktop.avif',
-      webp: '/demos/guzellik-merkezi-desktop.webp',
+      avif: '/demos/guzellik-merkezi-desktop.avif?v=atelier3',
+      webp: '/demos/guzellik-merkezi-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Güzellik ve Estetik Merkezi Hizmet Kataloğu Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/guzellik-merkezi-mobile.avif',
-      webp: '/demos/guzellik-merkezi-mobile.webp',
+      avif: '/demos/guzellik-merkezi-mobile.avif?v=atelier3',
+      webp: '/demos/guzellik-merkezi-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Güzellik ve Estetik Merkezi Mobil Hizmet Arayüzü'
@@ -86,15 +86,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/restoran',
     features: 'Masa Rezervasyonu • Menü İnceleme',
     desktopImage: {
-      avif: '/demos/restoran-desktop.avif',
-      webp: '/demos/restoran-desktop.webp',
+      avif: '/demos/restoran-desktop.avif?v=atelier3',
+      webp: '/demos/restoran-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Restoran ve Kafe Masa Rezervasyonu Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/restoran-mobile.avif',
-      webp: '/demos/restoran-mobile.webp',
+      avif: '/demos/restoran-mobile.avif?v=atelier3',
+      webp: '/demos/restoran-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Restoran ve Kafe Mobil Rezervasyon Arayüzü'
@@ -111,15 +111,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/kuyumcu',
     features: 'Katalog Vitrini • Özel Koleksiyon',
     desktopImage: {
-      avif: '/demos/kuyumcu-desktop.avif',
-      webp: '/demos/kuyumcu-desktop.webp',
+      avif: '/demos/kuyumcu-desktop.avif?v=atelier3',
+      webp: '/demos/kuyumcu-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Kuyumcu ve Mücevherat Özel Koleksiyon Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/kuyumcu-mobile.avif',
-      webp: '/demos/kuyumcu-mobile.webp',
+      avif: '/demos/kuyumcu-mobile.avif?v=atelier3',
+      webp: '/demos/kuyumcu-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Kuyumcu ve Mücevherat Mobil Vitrin Arayüzü'
@@ -136,15 +136,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/emlak',
     features: 'Portföy Listeleme • Konum ve İletişim Bilgileri',
     desktopImage: {
-      avif: '/demos/emlak-desktop.avif',
-      webp: '/demos/emlak-desktop.webp',
+      avif: '/demos/emlak-desktop.avif?v=atelier3',
+      webp: '/demos/emlak-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Emlak ve Gayrimenkul Portföy Listeleme Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/emlak-mobile.avif',
-      webp: '/demos/emlak-mobile.webp',
+      avif: '/demos/emlak-mobile.avif?v=atelier3',
+      webp: '/demos/emlak-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Emlak ve Gayrimenkul Mobil Portföy Arayüzü'
@@ -161,15 +161,15 @@ export const HERO_SECTORS: SectorItem[] = [
     demoRoute: '/demolar/yoresel-urunler',
     features: 'Doğal Ürün Kataloğu • Sepet Siparişi',
     desktopImage: {
-      avif: '/demos/yoresel-urunler-desktop.avif',
-      webp: '/demos/yoresel-urunler-desktop.webp',
+      avif: '/demos/yoresel-urunler-desktop.avif?v=atelier3',
+      webp: '/demos/yoresel-urunler-desktop.webp?v=atelier3',
       width: 1280,
       height: 800,
       alt: 'Yöresel ve Doğal Ürünler Katalog Arayüz Önizlemesi'
     },
     mobileImage: {
-      avif: '/demos/yoresel-urunler-mobile.avif',
-      webp: '/demos/yoresel-urunler-mobile.webp',
+      avif: '/demos/yoresel-urunler-mobile.avif?v=atelier3',
+      webp: '/demos/yoresel-urunler-mobile.webp?v=atelier3',
       width: 780,
       height: 1040,
       alt: 'Yöresel ve Doğal Ürünler Mobil Sipariş Arayüzü'

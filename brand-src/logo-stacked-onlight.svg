@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460">
-  <g transform="translate(172 28) scale(0.5)">
-  <path d="M132 392 V156 L256 268 L380 156 V392" fill="none" stroke="#101113" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
-  <rect x="218" y="88" width="76" height="76" transform="rotate(45 256 126)" fill="#1841D9"/>
-  <line x1="104" y1="436" x2="408" y2="436" stroke="#101113" stroke-width="26" stroke-linecap="square"/>
-</g>
-  <text x="300" y="392" text-anchor="middle" font-family="'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="72" letter-spacing="-2.2" fill="#101113">
-    <tspan font-weight="500">Senin</tspan><tspan font-weight="800"> Markan</tspan>
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 148" width="220" height="148" fill="none">
+  <g transform="translate(74,10) scale(1.125)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#F3EFE6" stroke="#9A7B47" stroke-opacity="0.38" stroke-width="1.2"/>
+  <path d="M18 24.5H28.5V28H21.5V31H28.5V39.5H18V36H25V33H18V24.5Z" fill="#0D0C0A"/>
+  <path d="M33 39.5V24.5H36.6L41 32.8L45.4 24.5H49V39.5H45.5V31L42.1 37.3H39.9L36.5 31V39.5H33Z" fill="#0D0C0A"/>
+  <rect x="18" y="43.5" width="31" height="1.8" rx="0.9" fill="#9A7B47"/>
+  </g>
+  <text x="110" y="114" text-anchor="middle" fill="#0D0C0A" font-family="Manrope, Inter, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">Senin Markan</text>
+  <text x="110" y="133" text-anchor="middle" fill="#5E584F" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="500" letter-spacing="0.2em">DİJİTAL ATÖLYE</text>
 </svg>

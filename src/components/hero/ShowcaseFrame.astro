@@ -1,8 +1,7 @@
 ---
 /**
- * SENİN MARKAN — GALERİ VİTRİN ÇERÇEVESİ (ShowcaseFrame.astro)
- * Sıfır sahte OS penceresi (macOS traffic lights yok, iPhone Dynamic Island yok).
- * Saf beyaz mimari paspartu üzerinde gerçek demo ekran görüntüleri.
+ * SENİN MARKAN — ATELIER NOIR GALERİ ÇERÇEVESİ (ShowcaseFrame.astro)
+ * Zero fake macOS traffic lights, zero Dynamic Island, pure architectural gallery frame.
  */
 import { HERO_SECTORS } from '../../data/hero/sectors';
 
@@ -19,27 +18,26 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
   role="tabpanel"
   aria-labelledby={`sector-tab-${firstSector.id}`}
   data-view-mode="desktop"
-  class="w-full rounded-xl border border-[#DCDCD5] bg-white overflow-hidden shadow-[0_24px_60px_-34px_rgba(16,17,19,0.22)]"
+  class="w-full rounded-xl border border-[#262420] bg-[#111110] overflow-hidden"
 >
-  <!-- Üst İnce Galeri Şeridi -->
-  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#DCDCD5] bg-[#FFFFFF]">
+  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#262420] bg-[#111110]">
     <div class="flex items-center gap-3 min-w-0">
-      <span id="dock-sector-name" class="text-[13.5px] font-semibold text-[#101113] truncate">
+      <span id="dock-sector-name" class="text-[13.5px] font-semibold text-[#F5F2EB] truncate">
         {firstSector.fullName}
       </span>
-      <span id="showcase-address-bar" class="hidden sm:inline text-[12px] text-[#71747B] truncate">
+      <span id="showcase-address-bar" class="hidden sm:inline text-[12px] text-[#8C857A] truncate">
         seninmarkan.vercel.app{firstSector.demoRoute}
       </span>
     </div>
 
-    <div class="inline-flex items-center p-0.5 rounded-md border border-[#DCDCD5] bg-[#F6F6F2]" role="tablist" aria-label="Önizleme cihazı">
+    <div class="inline-flex items-center p-0.5 rounded-md border border-[#262420] bg-[#080808]" role="tablist" aria-label="Önizleme cihazı">
       <button
         type="button"
         role="tab"
         id="device-toggle-desktop"
         aria-selected="true"
         aria-controls="showcase-stage-area"
-        class="device-toggle-btn is-active h-7 px-2.5 rounded text-[12px] font-semibold text-[#4F5259] cursor-pointer"
+        class="device-toggle-btn is-active h-7 px-3 rounded text-[12px] font-semibold text-[#B8B1A6] cursor-pointer"
       >
         Masaüstü
       </button>
@@ -49,20 +47,18 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
         id="device-toggle-mobile"
         aria-selected="false"
         aria-controls="showcase-stage-area"
-        class="device-toggle-btn h-7 px-2.5 rounded text-[12px] font-semibold text-[#4F5259] cursor-pointer"
+        class="device-toggle-btn h-7 px-3 rounded text-[12px] font-semibold text-[#B8B1A6] cursor-pointer"
       >
         Mobil
       </button>
     </div>
   </div>
 
-  <!-- Ekran Görüntüsü Sahnesi -->
-  <div id="showcase-stage-area" class="bg-[#ECECE6] p-3 sm:p-5">
-    <!-- Masaüstü Görünümü (16:10) -->
+  <div id="showcase-stage-area" class="bg-[#0B0B0A] p-3 sm:p-4">
     <a
       id="showcase-link"
       href={firstSector.demoRoute}
-      class="showcase-mac-window block relative rounded-lg overflow-hidden border border-[#DCDCD5] bg-[#0E1117]"
+      class="showcase-mac-window block relative rounded-lg overflow-hidden border border-[#262420] bg-[#080808]"
       aria-label={`${firstSector.fullName} örnek demosunu inceleyin`}
     >
       <div id="showcase-screen" class="relative w-full aspect-[16/10] overflow-hidden">
@@ -98,12 +94,11 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
       </div>
     </a>
 
-    <!-- Mobil Görünümü (3:4, sade ince çerçeve) -->
     <a
       id="showcase-iphone-link"
       href={firstSector.demoRoute}
       aria-label={`${firstSector.fullName} mobil önizlemesi`}
-      class="showcase-iphone-device rounded-xl overflow-hidden border border-[#DCDCD5] bg-[#0E1117]"
+      class="showcase-iphone-device rounded-lg overflow-hidden border border-[#262420] bg-[#080808]"
     >
       <div class="relative w-full aspect-[3/4] overflow-hidden">
         {HERO_SECTORS.map((sec, idx) => {
@@ -138,13 +133,12 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
     </a>
   </div>
 
-  <!-- Alt Bilgi Şeridi -->
-  <div class="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#DCDCD5] bg-white text-[13px]">
-    <span class="text-[#71747B]">Örnek sektör önizlemesi</span>
+  <div class="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#262420] bg-[#111110] text-[13px]">
+    <span class="text-[#8C857A]">Örnek sektör önizlemesi</span>
     <a
       id="dock-demo-action"
       href={firstSector.demoRoute}
-      class="font-semibold text-[#1841D9] hover:text-[#1133B0] transition-colors"
+      class="font-semibold text-[#D4B47C] hover:text-[#E6CA98] transition-colors"
     >
       Demoyu incele
     </a>

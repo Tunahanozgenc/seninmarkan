@@ -1,45 +1,34 @@
 ---
 const SECTORS = [
-  { name: 'Berber & Kuaför', color: 'var(--c-berber)' },
-  { name: 'Güzellik & Estetik', color: 'var(--c-guzellik)' },
-  { name: 'Restoran & Kafe', color: 'var(--c-restoran)' },
-  { name: 'Kuyumcu & Mücevher', color: 'var(--c-kuyumcu)' },
-  { name: 'Emlak & Portföy', color: 'var(--c-emlak)' },
-  { name: 'Yöresel & Şarküteri', color: 'var(--c-yoresel)' },
-  { name: 'Butik & Mağaza', color: 'var(--cyan)' },
-  { name: 'Hizmet & Atölye', color: 'var(--blue)' },
+  { name: 'Berber & Kuaför', color: '#C9A461' },
+  { name: 'Güzellik & Estetik', color: '#C28A7A' },
+  { name: 'Restoran & Kafe', color: '#D97746' },
+  { name: 'Kuyumcu & Mücevher', color: '#D6B676' },
+  { name: 'Emlak & Portföy', color: '#6E9A8A' },
+  { name: 'Yöresel & Şarküteri', color: '#B57B40' },
+  { name: 'Butik & Mağaza', color: '#D4B47C' },
+  { name: 'Hizmet & Atölye', color: '#B8B1A6' },
 ];
 ---
 
 <div
-  class="relative w-full border-y border-[#DCDCD5] bg-[#ECECE6] py-3.5 overflow-hidden select-none"
+  class="relative w-full border-y border-[#262420] bg-[#0D0D0C] py-3.5 overflow-hidden select-none"
   aria-label="Hizmet Verilen Sektörler"
 >
   <div class="marquee-wrapper w-full">
     <div class="marquee-track flex items-center">
-      <!-- 1. Tur -->
-      <div class="marquee-content flex items-center gap-8 shrink-0 pr-8">
+      <div class="marquee-content flex items-center gap-10 shrink-0 pr-10">
         {SECTORS.map((s) => (
-          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#4F5259]">
-            <span
-              class="h-2 w-2 rounded-full shrink-0"
-              style={`background-color: ${s.color};`}
-              aria-hidden="true"
-            ></span>
+          <div class="inline-flex items-center gap-2.5 text-[12.5px] font-medium tracking-wide text-[#B8B1A6]">
+            <span class="h-1.5 w-1.5 rounded-full shrink-0" style={`background-color: ${s.color};`} aria-hidden="true"></span>
             <span>{s.name}</span>
           </div>
         ))}
       </div>
-
-      <!-- 2. Tur (Kesintisiz döngü) -->
-      <div class="marquee-content flex items-center gap-8 shrink-0 pr-8" aria-hidden="true">
+      <div class="marquee-content flex items-center gap-10 shrink-0 pr-10" aria-hidden="true">
         {SECTORS.map((s) => (
-          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#4F5259]">
-            <span
-              class="h-2 w-2 rounded-full shrink-0"
-              style={`background-color: ${s.color};`}
-              aria-hidden="true"
-            ></span>
+          <div class="inline-flex items-center gap-2.5 text-[12.5px] font-medium tracking-wide text-[#B8B1A6]">
+            <span class="h-1.5 w-1.5 rounded-full shrink-0" style={`background-color: ${s.color};`} aria-hidden="true"></span>
             <span>{s.name}</span>
           </div>
         ))}
@@ -47,50 +36,3 @@ const SECTORS = [
     </div>
   </div>
 </div>
-
-<style>
-  .marquee-track {
-    width: max-content;
-    animation: marqueeScroll 36s linear infinite;
-  }
-
-  .marquee-wrapper:hover .marquee-track,
-  .marquee-wrapper:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marqueeScroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none !important;
-      transform: none !important;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      width: 100%;
-    }
-    .marquee-content:last-child {
-      display: none !important;
-    }
-  }
-
-  :global(.lite-mode) .marquee-track {
-    animation: none !important;
-    transform: none !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-    width: 100%;
-  }
-  :global(.lite-mode) .marquee-content:last-child {
-    display: none !important;
-  }
-</style>

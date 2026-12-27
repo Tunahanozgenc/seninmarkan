@@ -1,296 +1,145 @@
-/* hallmark: v2.0.0 · genre: modern-minimal · theme: Swiss Daylight Paper & Ink (custom) */
-/* critique: replaced dark-navy neon glassmorphism, aurora blobs, and gimmicky 3D wireframe with architectural paper, jet ink, and ultramarine discipline */
+/* Hallmark: atelier-noir-champagne-gold (Bottega Veneta × Leica × Aman) */
 @import "tailwindcss";
-
-/* ==========================================================================
-   SELF-HOSTED VARIABLE FONTS (Manrope Variable + Inter Variable / Türkçe)
-   ========================================================================== */
-@font-face {
-  font-family: 'Manrope Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('/fonts/manrope-latin-ext.woff2') format('woff2-variations');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 @font-face {
-  font-family: 'Manrope Variable';
+  font-family: "Instrument Serif";
   font-style: normal;
+  font-weight: 400;
   font-display: swap;
-  font-weight: 200 800;
-  src: url('/fonts/manrope-latin.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Inter Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/inter-latin-ext.woff2') format('woff2-variations');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Inter Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/inter-latin.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* ==========================================================================
-   SENİN MARKAN — SWISS DAYLIGHT PAPER & INK DESIGN SYSTEM
-   ========================================================================== */
-:root {
-  --font-display: 'Manrope Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-
-  /* Daylight Architectural Palette */
-  --ground: #F6F6F2;
-  --surface: #FFFFFF;
-  --surface-subtle: #ECECE6;
-  --charcoal: #111214;
-  --hairline: #DCDCD5;
-  --hairline-strong: #B8B8AF;
-
-  --ink: #101113;
-  --ink-secondary: #4F5259;
-  --ink-muted: #5A5E66;
-  --ink-inverse: #F6F6F2;
-  --ink-inverse-muted: #A1A4AC;
-
-  --accent: #1841D9;
-  --accent-hover: #1133B0;
-  --accent-soft: #EEF2FF;
-
-  /* Sector Signifiers (Muted Editorial Tones) */
-  --c-berber: #B45309;
-  --c-guzellik: #BE185D;
-  --c-restoran: #3F6212;
-  --c-kuyumcu: #92400E;
-  --c-emlak: #0F766E;
-  --c-yoresel: #9A3412;
-
-  /* Semantic */
-  --ok: #15803D;
-  --warn: #B45309;
-  --err: #B91C1C;
-  --info: #1841D9;
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 420ms;
-
-  /* Aliases preserved for demo shells */
-  --bg: var(--ground);
-  --bg-2: var(--surface-subtle);
-  --s1: var(--surface);
-  --s2: var(--surface-subtle);
-  --s3: #E2E2DB;
-  --line: var(--hairline);
-  --line-2: var(--hairline-strong);
-  --border-subtle: var(--hairline);
-  --border-default: var(--hairline-strong);
-  --border-strong: #8F918A;
-  --border-focus: var(--accent);
-  --text: var(--ink);
-  --muted: var(--ink-secondary);
-  --dim: var(--ink-muted);
-  --text-primary: var(--ink);
-  --text-secondary: var(--ink-secondary);
-  --text-muted: var(--ink-muted);
-  --text-inverse: var(--ink-inverse);
-  --blue: var(--accent);
-  --violet: var(--accent);
-  --fuchsia: var(--accent);
-  --cyan: var(--accent);
-  --paper: var(--ground);
-  --paper-bg: var(--ground);
-  --paper-text: var(--ink);
-  --paper-border: var(--hairline);
-  --container-max-width: 80rem;
-  --header-height: 4rem;
+  src: local("Instrument Serif"), local("Georgia");
 }
 
 @theme {
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope Variable", "Manrope", "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-charcoal: var(--charcoal);
-  --color-hairline: var(--hairline);
-  --color-hairline-strong: var(--hairline-strong);
-  --color-ink: var(--ink);
-  --color-ink-secondary: var(--ink-secondary);
-  --color-ink-muted: var(--ink-muted);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-
-  --color-bg: var(--bg);
-  --color-s1: var(--s1);
-  --color-s2: var(--s2);
-  --color-line: var(--line);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-dim: var(--dim);
-  --color-blue: var(--blue);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-err: var(--err);
-  --color-info: var(--info);
+  /* Legacy alias harmonization into Atelier Noir */
+  --color-navy-950: #080808;
+  --color-navy-900: #111110;
+  --color-navy-800: #181715;
+  --color-navy-700: #262420;
+  --color-ivory: #F5F2EB;
+  --color-gold: #D4B47C;
+  --color-gold-hover: #E6CA98;
 }
 
-/* ==========================================================================
-   BASE LAYER
-   ========================================================================== */
-html {
-  background-color: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --surface: #111110;
+  --surface-elevated: #181715;
+  --surface-bronze: #17130D;
+  --border: #262420;
+  --border-strong: #3A352D;
+  --ink: #F5F2EB;
+  --ink-soft: #B8B1A6;
+  --ink-muted: #8C857A;
+  --gold: #D4B47C;
+  --gold-hover: #E6CA98;
+  --paper-band: #F3EFE6;
+  --paper-ink: #0D0C0A;
+
+  /* Sector Accents */
+  --c-berber: #C9A461;
+  --c-guzellik: #C28A7A;
+  --c-restoran: #D97746;
+  --c-kuyumcu: #D6B676;
+  --c-emlak: #6E9A8A;
+  --c-yoresel: #B57B40;
+  --blue: #D4B47C;
+  --cyan: #B8B1A6;
+
+  --header-h: 68px;
+  --announce-h: 0px;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  overflow-x: clip;
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(212, 180, 124, 0.28);
+    color: #F5F2EB;
+  }
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-::selection {
-  background-color: var(--accent);
-  color: #FFFFFF;
-}
-
-.scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* Neutralized legacy visual utility classes */
-.bg-grid-faint,
-.hero-aurora-bg,
-.mesh-drift-container {
-  background-image: none;
-}
-
-.card-gradient-border,
-.spotlight-card,
-.apple-glass-card,
-.apple-spotlight-card,
-.border-rotate-recommended {
-  background-image: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* Subtle reveal (always visible if scripting is off or reduced motion is active) */
-[data-reveal],
-.reveal {
+/* Reveal utility — content is always visible so sections never stall as blank voids */
+[data-reveal], .reveal {
   opacity: 1;
   transform: none;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.js-ready [data-reveal]:not(.is-revealed),
-html.js-ready .reveal:not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
-  transition-delay: calc(var(--stagger-i, 0) * 45ms);
-}
-
-html.js-ready [data-reveal].is-revealed,
-html.js-ready .reveal.is-revealed {
+.js-ready [data-reveal].is-revealed,
+.js-ready .reveal.is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   HERO SHOWCASE STAGE (Gallery Mat — Zero OS Chrome, Zero Floating Overlap)
-   ========================================================================== */
-.showcase-layer,
-.showcase-desktop-layer,
-.showcase-iphone-layer {
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
-}
+/* Scrollbar minimalism */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
 
-.showcase-desktop-layer.is-active,
-.showcase-iphone-layer.is-active {
-  opacity: 1;
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.showcase-desktop-layer.is-exiting,
-.showcase-iphone-layer.is-exiting {
-  opacity: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
+/* View-mode toggles for Hero ShowcaseFrame */
 [data-view-mode="desktop"] .showcase-mac-window {
   display: block;
 }
-
 [data-view-mode="desktop"] .showcase-iphone-device {
   display: none;
 }
-
 [data-view-mode="mobile"] .showcase-mac-window {
   display: none;
 }
-
 [data-view-mode="mobile"] .showcase-iphone-device {
   display: block;
   width: min(100%, 330px);
   margin: 0 auto;
 }
 
-/* Sector picker buttons */
+/* Sector picker buttons (Obsidian + Brushed Champagne Gold) */
 .sector-tab-btn {
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .sector-tab-btn.is-selected {
-  background-color: var(--ink) !important;
-  color: #FFFFFF !important;
-  border-color: var(--ink) !important;
+  background-color: #1B1710 !important;
+  color: #F5F2EB !important;
+  border-color: var(--gold) !important;
   box-shadow: none !important;
 }
 
 .showcase-layer,
 .showcase-iphone-layer {
-  transition: opacity 140ms ease;
+  transition: opacity 160ms ease;
 }
 
 .sector-progress-bar {
@@ -307,24 +156,24 @@ html.js-ready .reveal.is-revealed {
   to { transform: scaleX(1); }
 }
 
-/* Header & Device Segmented Toggle */
+/* Segmented device toggle */
 .device-toggle-btn {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .device-toggle-btn.is-active {
-  background-color: var(--ink);
-  color: #FFFFFF;
+  background-color: #F5F2EB;
+  color: #080808;
 }
 
-/* Apple Segmented Control (reused inside DemoShell dark top strip) */
+/* DemoShell top strip segmented control */
 .apple-segmented-control {
   display: inline-flex;
   align-items: center;
   padding: 2px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(245, 242, 235, 0.06);
+  border: 1px solid rgba(212, 180, 124, 0.2);
 }
 
 .apple-segmented-btn {
@@ -333,146 +182,118 @@ html.js-ready .reveal.is-revealed {
   gap: 0.35rem;
   padding: 0.25rem 0.7rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #CBD5E1;
-  background: transparent;
-  border: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #B8B1A6;
   cursor: pointer;
-  white-space: nowrap;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.apple-segmented-btn.is-active,
-.apple-segmented-btn[aria-selected="true"] {
-  background: #FFFFFF;
-  color: #101113;
-  font-weight: 600;
+.apple-segmented-btn.is-active {
+  background-color: #F5F2EB;
+  color: #080808;
 }
 
-/* Command Palette Items */
-.palette-result-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color 120ms ease;
+/* Demo card preview hover scroll */
+.demo-card-scroll-preview {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .demo-card-scroll-preview {
+  transform: scale(1.035);
 }
 
-.palette-result-item[aria-selected="true"],
-.palette-result-item:hover {
-  background-color: var(--surface-subtle);
+/* Clean luxury card defaults replacing legacy neon/glass classes */
+.spotlight-card,
+.apple-glass-card,
+.apple-spotlight-card,
+.card-gradient-border {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
 
-.palette-result-item .p-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+.spotlight-card:hover,
+.apple-spotlight-card:hover {
+  border-color: var(--border-strong);
 }
 
-.palette-result-item .p-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--ground);
-  border: 1px solid var(--hairline);
-  color: var(--ink-secondary);
-  flex-shrink: 0;
-}
-
-.palette-result-item .p-icon svg {
-  width: 15px;
-  height: 15px;
-}
-
-.palette-result-item .p-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.palette-result-item .p-desc {
-  font-size: 12px;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.palette-result-item .p-end {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.palette-result-item .p-cat {
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.palette-result-item .p-enter {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 5px;
-  border: 1px solid var(--hairline);
-  color: var(--ink-secondary);
-  background: var(--surface);
-}
-
-.p-mark {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 2px;
-  padding: 0 2px;
-}
-
-/* Mobile drawer hamburger bars */
-.hamburger-bar {
-  transition: transform 200ms var(--ease-out), opacity 140ms ease;
-  transform-origin: center;
-}
-
-button[aria-expanded="true"] .bar-top {
-  transform: translateY(6.5px) rotate(45deg);
-}
-
-button[aria-expanded="true"] .bar-mid {
-  opacity: 0;
-}
-
-button[aria-expanded="true"] .bar-bot {
-  transform: translateY(-6.5px) rotate(-45deg);
-}
-
-/* Wizard & Contact selection chips */
+/* Contact solution chip active state */
 .contact-solution-chip.is-selected {
-  border-color: var(--ink) !important;
-  background-color: var(--surface-subtle) !important;
+  background-color: #1B1710 !important;
+  border-color: var(--gold) !important;
+  color: #F5F2EB !important;
 }
 
+/* Neutralized legacy gradient text utilities */
+.text-gradient-aurora {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--gold) !important;
+}
+
+.italic-accent {
+  font-style: normal;
+  font-family: var(--font-display);
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  [data-reveal],
-  .reveal {
+  .js-ready [data-reveal], .js-ready .reveal {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
-  .sector-progress-bar.is-animating {
+}
+
+/* Header scroll polish */
+#site-header.is-scrolled #header-pill {
+  background-color: rgba(8, 8, 8, 0.96);
+  border-bottom-color: var(--border-strong);
+}
+
+/* Utility buttons */
+.btn-primary-interaction {
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+.btn-primary-interaction:active {
+  transform: translateY(1px);
+}
+.btn-secondary-interaction {
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+/* Hide legacy border animation wrapper */
+.border-rotate-recommended {
+  animation: none !important;
+}
+
+/* Luxury marquee track */
+.marquee-track {
+  width: max-content;
+  animation: atelierMarquee 42s linear infinite;
+}
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes atelierMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
     animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .marquee-content:last-child {
+    display: none !important;
   }
 }

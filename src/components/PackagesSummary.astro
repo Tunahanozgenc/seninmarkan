@@ -1,58 +1,89 @@
 ---
 import Container from './Container.astro';
+import Icon from './Icon.astro';
 import { PACKAGES } from '../config/solutions';
 import { nbspAmp } from '../lib/text';
 ---
 
-<section id="paketler" aria-labelledby="paketler-summary-title" class="bg-[#FFFFFF] border-b border-[#DCDCD5] py-16 sm:py-24">
+<section
+  id="paketler-ozet"
+  aria-labelledby="paketler-ozet-title"
+  class="bg-[#0D0D0C] py-20 sm:py-28 border-b border-[#262420]"
+>
   <Container>
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-[#262420]">
       <div class="max-w-2xl">
-        <h2 id="paketler-summary-title" class="font-display font-extrabold tracking-[-0.03em] text-[#101113] leading-[1.08]" style="font-size: clamp(2rem, 3.8vw, 3rem);">
-          İşletmenizin ihtiyacına uygun paketler.
+        <h2
+          id="paketler-ozet-title"
+          class="font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold tracking-[-0.035em] leading-[1.08] text-[#F5F2EB]"
+        >
+          Kapsamlar açık, sürpriz maliyet yok.
         </h2>
-        <p class="mt-3 text-[16px] text-[#4F5259] max-w-[52ch]">
-          Kapsam, fiyat ve teslim takvimi ücretsiz ön analizin ardından netleşir.
+        <p class="mt-3 text-[15.5px] text-[#B8B1A6]">
+          İhtiyacınız olmayan modülleri eklemiyoruz; kapsam ve takvim ön analizde netleşiyor.
         </p>
       </div>
-      <a href="/paketler" class="text-[14px] font-semibold text-[#1841D9] hover:text-[#1133B0] transition-colors shrink-0">
-        Tüm paketleri karşılaştır
+      <a
+        href="/paketler"
+        class="shrink-0 text-[14px] font-medium text-[#D4B47C] hover:text-[#E6CA98] underline underline-offset-4 transition-colors"
+      >
+        Karşılaştırma tablosu
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DCDCD5]">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
       {PACKAGES.map((pkg) => {
-        const isRecommended = pkg.id === 'katalog';
+        const isRec = pkg.id === 'katalog';
         return (
           <div
             class:list={[
-              'p-7 border-r border-b border-[#DCDCD5] flex flex-col justify-between gap-8',
-              isRecommended ? 'bg-[#111214] text-[#F6F6F2]' : 'bg-white text-[#101113]',
+              'flex flex-col justify-between rounded-xl border p-7 transition-colors',
+              isRec
+                ? 'border-[#D4B47C]/65 bg-[#17130D]'
+                : 'border-[#262420] bg-[#111110] hover:border-[#3A352D]',
             ]}
           >
-            <div class="space-y-3">
-              <div class:list={['text-[12.5px] font-semibold', isRecommended ? 'text-[#93C5FD]' : 'text-[#71747B]']}>
-                {isRecommended ? 'Önerilen kapsam' : nbspAmp(pkg.badge)}
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class:list={['font-medium', isRec ? 'text-[#D4B47C]' : 'text-[#8C857A]']}>
+                  {nbspAmp(pkg.badge)}
+                </span>
+                {isRec && (
+                  <span class="rounded px-2 py-0.5 bg-[#D4B47C] text-[#080808] text-[11px] font-semibold">
+                    Önerilen
+                  </span>
+                )}
               </div>
-              <h3 class:list={['font-display text-[22px] font-bold tracking-[-0.02em] leading-tight', isRecommended ? 'text-[#F6F6F2]' : 'text-[#101113]']}>
+
+              <h3 class="mt-4 font-display text-[21px] font-bold tracking-[-0.025em] text-[#F5F2EB]">
                 {nbspAmp(pkg.name)}
               </h3>
-              <p class:list={['text-[14.5px] leading-[1.6]', isRecommended ? 'text-[#A1A4AC]' : 'text-[#4F5259]']}>
+
+              <p class="mt-2.5 text-[13.5px] leading-[1.6] text-[#B8B1A6]">
                 {pkg.idealFor}
               </p>
+
+              <div class="mt-6 pt-5 border-t border-[#262420] space-y-2.5">
+                {pkg.deliverables.slice(0, 4).map((d) => (
+                  <div class="flex items-start gap-2.5 text-[13px] text-[#E5E0D7]">
+                    <Icon name="check" size={14} class="text-[#D4B47C] shrink-0 mt-0.5" />
+                    <span class="leading-snug">{d}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div class="pt-5 border-t border-current/15">
+            <div class="mt-8 pt-5 border-t border-[#262420]">
               <a
-                href={`/paketler#paket-${pkg.id}`}
+                href={`/teklif?package=${pkg.id}`}
                 class:list={[
-                  'inline-flex h-10 w-full items-center justify-center rounded-md text-[13.5px] font-semibold transition-colors',
-                  isRecommended
-                    ? 'bg-[#F6F6F2] text-[#111214] hover:bg-white'
-                    : 'border border-[#DCDCD5] bg-[#F6F6F2] text-[#101113] hover:border-[#101113]',
+                  'inline-flex h-11 w-full items-center justify-center rounded-md text-[13.5px] font-semibold transition-colors',
+                  isRec
+                    ? 'bg-[#F5F2EB] text-[#080808] hover:bg-[#D4B47C]'
+                    : 'border border-[#3A352D] bg-[#080808] text-[#F5F2EB] hover:border-[#D4B47C] hover:text-[#D4B47C]',
                 ]}
               >
-                Detayları gör
+                Bu kapsamla başla
               </a>
             </div>
           </div>

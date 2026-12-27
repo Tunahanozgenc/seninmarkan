@@ -1,7 +1,7 @@
 ---
 /**
- * SENİN MARKAN — İSVİÇRE MİMARİ ÜST BARI (Header.astro)
- * Tam genişlikte, temiz `border-b` çizgili, yüzen koyu hap olmadan.
+ * SENİN MARKAN — ATELIER NOIR HEADER
+ * Warm Obsidian (#080808) + brushed champagne gold (#D4B47C) hairline navigation.
  */
 import { NAV_ORDER, SERVICES, SECTORS } from '../config/nav';
 import { ANNOUNCEMENT } from '../config/site';
@@ -16,15 +16,15 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
 {ANNOUNCEMENT && (
   <div
     id="site-announcement"
-    class="fixed top-0 left-0 right-0 z-[60] h-9 bg-[#101113] text-[#F6F6F2] px-4 text-xs font-medium flex items-center justify-between"
+    class="fixed top-0 left-0 right-0 z-[60] h-9 bg-[#111110] border-b border-[#262420] text-[#F5F2EB] px-4 text-xs font-medium flex items-center justify-between"
   >
     <div class="mx-auto flex items-center gap-2 truncate">
-      <a href={ANNOUNCEMENT.href} class="hover:underline truncate">{ANNOUNCEMENT.text}</a>
+      <a href={ANNOUNCEMENT.href} class="hover:text-[#D4B47C] transition-colors truncate">{ANNOUNCEMENT.text}</a>
     </div>
     <button
       type="button"
       id="announcement-dismiss"
-      class="text-[#A1A4AC] hover:text-white p-1 shrink-0 cursor-pointer"
+      class="text-[#8C857A] hover:text-[#F5F2EB] p-1 shrink-0 cursor-pointer"
       aria-label="Duyuruyu kapat"
     >
       <Icon name="x" size={14} />
@@ -35,29 +35,26 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
 <header
   id="site-header"
   transition:persist
-  class="fixed top-0 left-0 right-0 z-50 w-full bg-[#F6F6F2]/95 border-b border-[#DCDCD5] backdrop-blur-md"
+  class="fixed top-0 left-0 right-0 z-50 w-full bg-[#080808]/92 border-b border-[#262420] backdrop-blur-md"
   style="top: var(--announce-h, 0px);"
 >
   <div
     id="header-pill"
-    class="relative mx-auto grid grid-cols-[auto_1fr_auto] items-center w-full max-w-7xl h-16 px-4 sm:px-6 lg:px-8 gap-4"
+    class="relative mx-auto grid grid-cols-[auto_1fr_auto] items-center w-full max-w-7xl h-[68px] px-4 sm:px-6 lg:px-8 gap-4"
   >
-    <!-- Scroll hairline -->
     <div
       id="header-scroll-progress"
-      class="pointer-events-none absolute -bottom-[1px] left-0 right-0 h-[2px] bg-[#1841D9] origin-left scale-x-0 transition-transform duration-75"
+      class="pointer-events-none absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-[#D4B47C] origin-left scale-x-0 transition-transform duration-75"
       aria-hidden="true"
     ></div>
 
-    <!-- Sol: Logo -->
     <div class="flex items-center shrink-0">
-      <BrandLogo variant="horizontal" size="md" />
+      <BrandLogo variant="default" size="md" />
     </div>
 
-    <!-- Orta: Masaüstü Navigasyon -->
     <nav aria-label="Ana navigasyon" class="justify-self-center hidden lg:flex items-center shrink-0" id="desktop-nav-container">
       <ul class="relative flex items-center gap-1 list-none p-0 m-0" id="desktop-nav-list">
-        <li id="nav-pill-indicator" class="pointer-events-none absolute rounded-md bg-[#ECECE6] transition-transform duration-200 opacity-0 z-0" aria-hidden="true"></li>
+        <li id="nav-pill-indicator" class="pointer-events-none absolute rounded-md bg-[#181715] transition-transform duration-200 opacity-0 z-0" aria-hidden="true"></li>
         {desktopNavItems.map((item) => {
           const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
           const isMegaTrigger = item.id === 'hizmetler' || item.id === 'demolar';
@@ -67,8 +64,8 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
                 <button
                   type="button"
                   class:list={[
-                    'nav-link-item inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] leading-none whitespace-nowrap cursor-pointer transition-colors',
-                    isActive ? 'text-[#101113] font-semibold' : 'text-[#4F5259] hover:text-[#101113] font-medium',
+                    'nav-link-item inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[13.5px] leading-none whitespace-nowrap cursor-pointer transition-colors',
+                    isActive ? 'text-[#F5F2EB] font-semibold' : 'text-[#B8B1A6] hover:text-[#F5F2EB] font-medium',
                   ]}
                   aria-haspopup="true"
                   aria-expanded="false"
@@ -76,14 +73,14 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
                   data-mega-trigger={item.id}
                 >
                   <span>{item.label}</span>
-                  <Icon name="chevron-down" size={13} class="chevron-icon text-[#71747B]" />
+                  <Icon name="chevron-down" size={13} class="chevron-icon text-[#8C857A]" />
                 </button>
               ) : (
                 <a
                   href={item.href}
                   class:list={[
-                    'nav-link-item inline-flex items-center rounded-md px-3 py-2 text-[14px] leading-none whitespace-nowrap transition-colors',
-                    isActive ? 'text-[#101113] font-semibold' : 'text-[#4F5259] hover:text-[#101113] font-medium',
+                    'nav-link-item inline-flex items-center rounded-md px-3.5 py-2 text-[13.5px] leading-none whitespace-nowrap transition-colors',
+                    isActive ? 'text-[#D4B47C] font-semibold' : 'text-[#B8B1A6] hover:text-[#F5F2EB] font-medium',
                   ]}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -96,83 +93,82 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       </ul>
     </nav>
 
-    <!-- Sağ: Kontroller -->
-    <div class="justify-self-end flex items-center gap-2 shrink-0">
+    <div class="justify-self-end flex items-center gap-2.5 shrink-0">
       <button
         type="button"
         data-open-palette
         id="header-search-trigger"
-        class="inline-flex items-center justify-center xl:justify-start gap-2 h-9 w-9 xl:w-auto xl:px-3 rounded-md border border-[#DCDCD5] bg-white text-[#4F5259] hover:text-[#101113] hover:border-[#B8B8AF] transition-colors cursor-pointer"
+        class="inline-flex items-center justify-center xl:justify-start gap-2 h-9 w-9 xl:w-auto xl:px-3 rounded-md border border-[#262420] bg-[#111110] text-[#B8B1A6] hover:text-[#F5F2EB] hover:border-[#3A352D] transition-colors cursor-pointer"
         aria-label="Site içi ara (Ctrl+K)"
       >
-        <Icon name="search" size={15} />
+        <Icon name="search" size={14} />
         <span class="hidden xl:inline text-[13px] font-medium">Ara</span>
-        <kbd class="kbd-mod hidden xl:inline text-[11px] font-sans text-[#71747B] pl-1">Ctrl K</kbd>
+        <kbd class="kbd-mod hidden xl:inline text-[11px] font-sans text-[#8C857A] pl-1">Ctrl K</kbd>
       </button>
 
       <a
         href="/teklif"
         data-cta="header-quote-desktop"
-        class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-md bg-[#101113] text-[#F6F6F2] text-[13.5px] font-semibold hover:bg-[#1841D9] transition-colors whitespace-nowrap"
+        class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-md bg-[#F5F2EB] text-[#080808] text-[13px] font-semibold hover:bg-[#D4B47C] transition-colors whitespace-nowrap"
       >
-        Teklif al
+        Ön analiz
       </a>
 
       <button
         type="button"
         id="mobile-nav-toggle"
-        class="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-[#DCDCD5] bg-white text-[#101113] cursor-pointer"
+        class="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-[#262420] bg-[#111110] text-[#F5F2EB] cursor-pointer"
         aria-label="Menüyü aç"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
         <span class="sr-only">Menü</span>
         <span class="w-4 h-3.5 flex flex-col justify-between items-center pointer-events-none" id="hamburger-bars">
-          <span class="hamburger-bar bar-top block w-4 h-[1.5px] bg-[#101113]"></span>
-          <span class="hamburger-bar bar-mid block w-4 h-[1.5px] bg-[#101113]"></span>
-          <span class="hamburger-bar bar-bot block w-4 h-[1.5px] bg-[#101113]"></span>
+          <span class="hamburger-bar bar-top block w-4 h-[1.5px] bg-[#F5F2EB]"></span>
+          <span class="hamburger-bar bar-mid block w-4 h-[1.5px] bg-[#D4B47C]"></span>
+          <span class="hamburger-bar bar-bot block w-4 h-[1.5px] bg-[#F5F2EB]"></span>
         </span>
       </button>
     </div>
   </div>
 
-  <!-- Mega Menü Paneli (Saf Beyaz Mimari Panel) -->
+  <!-- Mega Menü Paneli (Warm Basalt Velvet) -->
   <div
     id="mega-menu-panel"
-    class="hidden absolute top-full left-1/2 -translate-x-1/2 w-[min(760px,calc(100%-32px))] bg-white border border-t-0 border-[#DCDCD5] shadow-[0_24px_48px_-20px_rgba(16,17,19,0.16)] p-6 text-[#101113] z-50 transition-opacity duration-150 opacity-0 pointer-events-none"
+    class="hidden absolute top-full left-1/2 -translate-x-1/2 w-[min(780px,calc(100%-32px))] bg-[#111110] border border-t-0 border-[#262420] p-6 text-[#F5F2EB] z-50 transition-opacity duration-150 opacity-0 pointer-events-none"
     role="region"
     aria-label="Hizmetler ve sektörler menüsü"
   >
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
       <div class="md:col-span-7 space-y-3">
-        <div class="flex items-center justify-between pb-2 border-b border-[#DCDCD5]">
-          <span class="text-[12.5px] font-semibold text-[#4F5259]">Hizmetlerimiz</span>
-          <a href="/hizmetler" class="text-[12.5px] font-semibold text-[#1841D9] hover:underline">Tümü</a>
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#262420]">
+          <span class="text-[12.5px] font-medium text-[#8C857A]">Hizmetlerimiz</span>
+          <a href="/hizmetler" class="text-[12.5px] font-medium text-[#D4B47C] hover:underline">Tümü</a>
         </div>
         <div class="grid grid-cols-1 gap-1">
           {SERVICES.map((s) => (
-            <a href={s.href} class="flex items-start gap-3 p-2 rounded-md hover:bg-[#F6F6F2] transition-colors">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F6F6F2] border border-[#DCDCD5] text-[#101113]">
-                <Icon name={s.icon as any} size={16} />
+            <a href={s.href} class="flex items-start gap-3 p-2.5 rounded-md hover:bg-[#181715] transition-colors">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#080808] border border-[#262420] text-[#D4B47C]">
+                <Icon name={s.icon as any} size={15} />
               </span>
               <div class="min-w-0">
-                <div class="text-[13.5px] font-semibold text-[#101113]">{nbspAmp(s.title)}</div>
-                <div class="text-[12px] text-[#4F5259] truncate">{s.desc}</div>
+                <div class="text-[13.5px] font-semibold text-[#F5F2EB]">{nbspAmp(s.title)}</div>
+                <div class="text-[12px] text-[#8C857A] truncate">{s.desc}</div>
               </div>
             </a>
           ))}
         </div>
       </div>
 
-      <div class="md:col-span-5 space-y-3 md:border-l md:border-[#DCDCD5] md:pl-6">
-        <div class="flex items-center justify-between pb-2 border-b border-[#DCDCD5]">
-          <span class="text-[12.5px] font-semibold text-[#4F5259]">Örnek demolar</span>
-          <a href="/demolar" class="text-[12.5px] font-semibold text-[#1841D9] hover:underline">Tümü</a>
+      <div class="md:col-span-5 space-y-3 md:border-l md:border-[#262420] md:pl-6">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#262420]">
+          <span class="text-[12.5px] font-medium text-[#8C857A]">Örnek demolar</span>
+          <a href="/demolar" class="text-[12.5px] font-medium text-[#D4B47C] hover:underline">Tümü</a>
         </div>
         <div class="grid grid-cols-1 gap-1">
           {SECTORS.map((sec) => (
-            <a href={sec.href} class="flex items-center gap-2.5 p-2 rounded-md hover:bg-[#F6F6F2] text-[13.5px] font-medium text-[#101113] transition-colors">
-              <Icon name={sec.icon as any} size={15} class="text-[#4F5259]" />
+            <a href={sec.href} class="flex items-center gap-2.5 p-2 rounded-md hover:bg-[#181715] text-[13.5px] font-medium text-[#F5F2EB] transition-colors">
+              <Icon name={sec.icon as any} size={15} class="text-[#D4B47C]" />
               <span>{nbspAmp(sec.title)}</span>
             </a>
           ))}
@@ -182,24 +178,24 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
   </div>
 </header>
 
-<!-- Mobil Çekmece (Daylight Paper) -->
+<!-- Mobil Çekmece (Atelier Noir) -->
 <div
   id="mobile-nav-drawer"
   transition:persist
-  class="fixed inset-0 z-[60] hidden h-[100dvh] w-full overflow-y-auto bg-[#F6F6F2] text-[#101113] px-5 pt-4 pb-10 flex-col justify-between transition-opacity duration-200 opacity-0 pointer-events-none"
+  class="fixed inset-0 z-[60] hidden h-[100dvh] w-full overflow-y-auto bg-[#080808] text-[#F5F2EB] px-5 pt-4 pb-10 flex-col justify-between transition-opacity duration-200 opacity-0 pointer-events-none"
   role="dialog"
   aria-modal="true"
   aria-hidden="true"
   aria-label="Mobil navigasyon menüsü"
   tabindex="-1"
 >
-  <div class="space-y-5">
-    <div class="flex items-center justify-between pb-4 border-b border-[#DCDCD5]">
-      <BrandLogo variant="horizontal" size="md" />
+  <div class="space-y-6">
+    <div class="flex items-center justify-between pb-4 border-b border-[#262420]">
+      <BrandLogo variant="default" size="md" />
       <button
         type="button"
         id="mobile-drawer-close-btn"
-        class="h-10 w-10 flex items-center justify-center rounded-md border border-[#DCDCD5] bg-white text-[#101113] cursor-pointer"
+        class="h-10 w-10 flex items-center justify-center rounded-md border border-[#262420] bg-[#111110] text-[#F5F2EB] cursor-pointer"
         aria-label="Menüyü kapat"
       >
         <Icon name="x" size={18} />
@@ -209,21 +205,21 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     <button
       type="button"
       data-open-palette
-      class="flex items-center gap-2.5 w-full h-11 px-3.5 rounded-md border border-[#DCDCD5] bg-white text-[#4F5259] text-sm font-medium cursor-pointer"
+      class="flex items-center gap-2.5 w-full h-11 px-3.5 rounded-md border border-[#262420] bg-[#111110] text-[#B8B1A6] text-sm font-medium cursor-pointer"
     >
       <Icon name="search" size={16} />
       <span>Sayfa, hizmet veya sektör ara</span>
     </button>
 
-    <nav aria-label="Mobil sayfa bağlantıları" class="flex flex-col divide-y divide-[#DCDCD5]">
+    <nav aria-label="Mobil sayfa bağlantıları" class="flex flex-col divide-y divide-[#262420]">
       {NAV_ORDER.map((item) => {
         const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
         return (
           <a
             href={item.href}
             class:list={[
-              'mobile-drawer-link py-4 text-xl font-display font-bold tracking-tight transition-colors',
-              isActive ? 'text-[#1841D9]' : 'text-[#101113]',
+              'mobile-drawer-link py-4 text-2xl font-serif transition-colors',
+              isActive ? 'text-[#D4B47C]' : 'text-[#F5F2EB]',
             ]}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -234,11 +230,11 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
     </nav>
   </div>
 
-  <div class="pt-6 border-t border-[#DCDCD5] flex flex-col gap-2.5">
-    <a href="/teklif" data-cta="mobile-drawer-quote" class="mobile-drawer-link flex h-12 w-full items-center justify-center rounded-md bg-[#101113] text-[#F6F6F2] text-sm font-semibold">
-      Ücretsiz ön analiz
+  <div class="pt-6 border-t border-[#262420] flex flex-col gap-2.5">
+    <a href="/teklif" data-cta="mobile-drawer-quote" class="mobile-drawer-link flex h-12 w-full items-center justify-center rounded-md bg-[#F5F2EB] text-[#080808] text-sm font-semibold hover:bg-[#D4B47C] transition-colors">
+      Ön analiz al
     </a>
-    <a href="/iletisim" data-cta="mobile-drawer-contact" class="mobile-drawer-link flex h-11 w-full items-center justify-center rounded-md border border-[#DCDCD5] bg-white text-[#101113] text-sm font-semibold">
+    <a href="/iletisim" data-cta="mobile-drawer-contact" class="mobile-drawer-link flex h-11 w-full items-center justify-center rounded-md border border-[#262420] bg-[#111110] text-[#F5F2EB] text-sm font-semibold">
       İletişim
     </a>
   </div>

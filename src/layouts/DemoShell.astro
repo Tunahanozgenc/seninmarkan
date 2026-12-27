@@ -86,14 +86,17 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
   <link rel="icon" type="image/svg+xml" href={`/favicon.svg?v=${FAVICON_HASH}`} />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#070B14">
+  <meta name="theme-color" content="#080808">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       font-family: var(--font-sans), 'Inter Variable', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
     }
     .hidden { display: none !important; }
     
@@ -152,19 +155,18 @@ const canonicalURL = Astro.url ? Astro.url.href : `${SITE_URL}/demolar/${demoId}
   </script>
 </head>
 
-<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body class="bg-[#080808] text-[#F5F2EB] min-h-screen flex flex-col selection:bg-[#D4B47C]/30 selection:text-[#F5F2EB]">
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!-- 1. KROM DİYETİ: TEK İNCE ÜST ŞERİT (36px)                       -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <div id="demo-top-strip" class="h-9 w-full bg-black/60 border-b border-white/8 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between text-[11px] select-none shrink-0 z-40 sticky top-0">
-    <div class="flex items-center gap-2 text-slate-400 font-medium truncate">
-      <span class="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold tracking-wider text-[10px] uppercase shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+  <div id="demo-top-strip" class="h-9 w-full bg-[#080808]/95 border-b border-[#262420] backdrop-blur-md px-3 sm:px-6 flex items-center justify-between text-[11px] select-none shrink-0 z-40 sticky top-0">
+    <div class="flex items-center gap-2 text-[#B8B1A6] font-medium truncate">
+      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1B1710] border border-[#D4B47C]/35 text-[#D4B47C] font-semibold tracking-wider text-[10px] uppercase shrink-0">
         Örnek Demo
       </span>
-      <span class="hidden md:inline text-slate-500">·</span>
-      <span class="hidden md:inline text-slate-400">kurgusal işletme</span>
+      <span class="hidden md:inline text-[#3A352D]">·</span>
+      <span class="hidden md:inline text-[#8C857A]">kurgusal işletme</span>
     </div>
 
     <!-- Segment Control: Müşteri vs Panel (Apple iOS Segmented Control) -->

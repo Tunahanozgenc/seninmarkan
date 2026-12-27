@@ -49,22 +49,22 @@ const faqSchema = JSON.stringify({
 <section
   id="sss"
   aria-labelledby="sss-title"
-  class="is-revealed relative border-b border-[#DCDCD5] py-12 sm:py-20 lg:py-24 bg-[#ECECE6] overflow-hidden"
+  class="is-revealed relative border-b border-[#262420] py-12 sm:py-20 lg:py-24 bg-[#181715] overflow-hidden"
 >
   <Container>
     <!-- Section Başlık Alanı -->
     <div class="mx-auto max-w-3xl text-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#1841D9]">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#D4B47C]/45 bg-[#1B1710] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#D4B47C]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#D4B47C]"></span>
         MERAK EDİLENLER
       </span>
       <h2
         id="sss-title"
-        class="mt-4 text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl lg:text-4xl"
+        class="mt-4 text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl lg:text-4xl"
       >
         Sıkça Sorulan Sorular
       </h2>
-      <p class="mt-4 text-sm leading-relaxed text-[#4F5259] sm:text-base">
+      <p class="mt-4 text-sm leading-relaxed text-[#B8B1A6] sm:text-base">
         Yerel işletmelerin aklına takılan en yaygın sorular ve net cevaplarımız.
       </p>
     </div>
@@ -72,14 +72,14 @@ const faqSchema = JSON.stringify({
     <!-- SSS 7 Kapalı Akordeon -->
     <div class="mt-12 sm:mt-16 max-w-3xl mx-auto space-y-3.5">
       {faqs.map((item) => (
-        <details class="group rounded-2xl border border-[#DCDCD5] bg-white p-5 transition-colors hover:border-[#B8B8AF] hover:bg-white">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-[#101113] text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden select-none">
+        <details class="group rounded-2xl border border-[#262420] bg-[#111110] p-5 transition-colors hover:border-[#3A352D] hover:bg-[#111110]">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-[#F5F2EB] text-sm sm:text-base list-none [&::-webkit-details-marker]:hidden select-none">
             <span>{item.q}</span>
-            <span class="shrink-0 font-sans text-[#1841D9] transition-transform duration-300 group-open:rotate-45 text-lg">
+            <span class="shrink-0 font-sans text-[#D4B47C] transition-transform duration-300 group-open:rotate-45 text-lg">
               +
             </span>
           </summary>
-          <p class="mt-3 text-xs sm:text-sm text-[#4F5259] leading-relaxed pt-3 border-t border-white/6">
+          <p class="mt-3 text-xs sm:text-sm text-[#B8B1A6] leading-relaxed pt-3 border-t border-white/6">
             {item.a}
           </p>
         </details>

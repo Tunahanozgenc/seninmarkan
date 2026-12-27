@@ -77,39 +77,39 @@ const postDeliveryItems = [
     />
 
     <!-- DİKEY ZAMAN ÇİZELGESİ (Scroll İlerleme Çizgisi ile) -->
-    <section class="py-14 sm:py-20 bg-[#F6F6F2]">
+    <section class="py-14 sm:py-20 bg-[#080808]">
       <Container>
         <div class="relative max-w-4xl mx-auto pl-6 sm:pl-10">
           <!-- Dikey Scroll-Driven Çizgi -->
-          <div class="absolute left-2 sm:left-4 top-4 bottom-4 w-[2px] bg-[#ECECE6]" aria-hidden="true">
-            <div class="scroll-line-fill w-full bg-[#101113] origin-top h-full"></div>
+          <div class="absolute left-2 sm:left-4 top-4 bottom-4 w-[2px] bg-[#181715]" aria-hidden="true">
+            <div class="scroll-line-fill w-full bg-[#1B1710] origin-top h-full"></div>
           </div>
 
           <div class="space-y-8 sm:space-y-10">
             {workflowSteps.map((step) => (
               <div class="relative">
                 <!-- Adım İşaretçisi -->
-                <div class="absolute -left-[29px] sm:-left-[39px] top-6 h-6 w-6 rounded-full bg-white border-2 border-[#101113] flex items-center justify-center text-[10px] tabular-nums font-bold text-[#101113] shadow-md shadow-none">
-                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+                <div class="absolute -left-[29px] sm:-left-[39px] top-6 h-6 w-6 rounded-full bg-[#111110] border-2 border-[#D4B47C] flex items-center justify-center text-[10px] tabular-nums font-bold text-[#F5F2EB] shadow-md shadow-none">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#D4B47C]"></span>
                 </div>
 
                 <!-- Kart -->
                 <div class="apple-glass-card apple-spotlight-card spotlight-card card-gradient-border p-6 sm:p-8 transition-all shadow-xs" data-reveal>
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DCDCD5] pb-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#262420] pb-4">
                     <div class="flex items-center gap-4">
-                      <span class="tabular-nums text-3xl font-extrabold text-[#1841D9]">
+                      <span class="tabular-nums text-3xl font-extrabold text-[#D4B47C]">
                         {step.num}
                       </span>
-                      <h2 class="text-lg sm:text-xl font-display font-bold text-[#101113]">
+                      <h2 class="text-lg sm:text-xl font-display font-bold text-[#F5F2EB]">
                         {step.title}
                       </h2>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold text-[#1841D9] w-fit">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#D4B47C]/45 bg-[#1B1710] px-3.5 py-1 text-xs font-semibold text-[#D4B47C] w-fit">
                       <Icon name="check" class="h-3 w-3" />
                       {step.duration}
                     </span>
                   </div>
-                  <p class="mt-4 text-xs sm:text-sm text-[#4F5259] leading-relaxed text-pretty">
+                  <p class="mt-4 text-xs sm:text-sm text-[#B8B1A6] leading-relaxed text-pretty">
                     {step.desc}
                   </p>
                 </div>
@@ -119,20 +119,20 @@ const postDeliveryItems = [
         </div>
 
         <!-- Paket Kapsam ve Çalışma Planı -->
-        <div class="mt-16 max-w-4xl mx-auto rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 card-gradient-border">
-          <h2 class="text-base sm:text-lg font-display font-bold text-[#101113] mb-2">
+        <div class="mt-16 max-w-4xl mx-auto rounded-3xl border border-[#262420] bg-[#111110] p-6 sm:p-8 card-gradient-border">
+          <h2 class="text-base sm:text-lg font-display font-bold text-[#F5F2EB] mb-2">
             Paket Bazlı Kapsam ve Çalışma Planı
           </h2>
-          <p class="text-xs sm:text-sm text-[#71747B] mb-6">
+          <p class="text-xs sm:text-sm text-[#8C857A] mb-6">
             Net takvim, ücretsiz ön analizin ardından belirlenir. Kapsam netleştikten sonra şeffaf bir proje planı sunulur.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {packageFocus.map((pkg) => (
-              <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4">
-                <span class="text-xs font-bold text-[#101113] block">{pkg.name}</span>
-                <span class="text-xs font-semibold text-[#1841D9] mt-1 block">{pkg.tag}</span>
-                <span class="text-[11px] text-[#71747B] mt-1.5 block leading-snug">{pkg.desc}</span>
+              <div class="rounded-2xl border border-[#262420] bg-[#080808] p-4">
+                <span class="text-xs font-bold text-[#F5F2EB] block">{pkg.name}</span>
+                <span class="text-xs font-semibold text-[#D4B47C] mt-1 block">{pkg.tag}</span>
+                <span class="text-[11px] text-[#8C857A] mt-1.5 block leading-snug">{pkg.desc}</span>
               </div>
             ))}
           </div>
@@ -141,25 +141,25 @@ const postDeliveryItems = [
         <!-- 2 Kolon Kartı: Sizden Gerekenler vs Teslimden Sonra -->
         <div class="mt-14 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           <!-- Sol: Sizden Gerekenler -->
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 space-y-4">
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#262420] bg-[#111110] p-6 sm:p-8 space-y-4">
             <div class="flex items-center gap-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-[#C7D2FE] text-[#1841D9]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-[#D4B47C]/45 text-[#D4B47C]">
                 <Icon name="package" class="h-4 w-4" />
               </span>
-              <h2 class="text-base sm:text-lg font-display font-bold text-[#101113]">
+              <h2 class="text-base sm:text-lg font-display font-bold text-[#F5F2EB]">
                 Sizden Ne Gerekiyor?
               </h2>
             </div>
-            <p class="text-xs text-[#71747B] leading-relaxed">
+            <p class="text-xs text-[#8C857A] leading-relaxed">
               Projeye başlamak için aşağıdaki materyalleri paylaşmanız yeterlidir. Eksik olanları birlikte planlarız:
             </p>
 
             <ul class="space-y-3 pt-2">
               {clientRequirements.map((item) => (
-                <li class="flex items-start gap-2.5 text-xs text-[#4F5259] leading-relaxed">
-                  <Icon name="check" class="h-3.5 w-3.5 text-[#1841D9] shrink-0 mt-0.5" />
+                <li class="flex items-start gap-2.5 text-xs text-[#B8B1A6] leading-relaxed">
+                  <Icon name="check" class="h-3.5 w-3.5 text-[#D4B47C] shrink-0 mt-0.5" />
                   <div>
-                    <strong class="text-[#101113] font-semibold">{item.title}: </strong>
+                    <strong class="text-[#F5F2EB] font-semibold">{item.title}: </strong>
                     <span>{item.desc}</span>
                   </div>
                 </li>
@@ -168,25 +168,25 @@ const postDeliveryItems = [
           </div>
 
           <!-- Sağ: Teslimden Sonra -->
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 space-y-4">
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#262420] bg-[#111110] p-6 sm:p-8 space-y-4">
             <div class="flex items-center gap-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-[#A7F3D0] text-[#15803D]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-[#3E7B5E]/50 text-[#7BC49F]">
                 <Icon name="shield-check" class="h-4 w-4" />
               </span>
-              <h2 class="text-base sm:text-lg font-display font-bold text-[#101113]">
+              <h2 class="text-base sm:text-lg font-display font-bold text-[#F5F2EB]">
                 Teslimden Sonra Ne Olur?
               </h2>
             </div>
-            <p class="text-xs text-[#71747B] leading-relaxed">
+            <p class="text-xs text-[#8C857A] leading-relaxed">
               Sitenizi yayına aldıktan sonra yalnız kalmazsınız. Tam bağımsızlık ve şeffaflık ilkemiz:
             </p>
 
             <ul class="space-y-3 pt-2">
               {postDeliveryItems.map((item) => (
-                <li class="flex items-start gap-2.5 text-xs text-[#4F5259] leading-relaxed">
-                  <Icon name="check" class="h-3.5 w-3.5 text-[#15803D] shrink-0 mt-0.5" />
+                <li class="flex items-start gap-2.5 text-xs text-[#B8B1A6] leading-relaxed">
+                  <Icon name="check" class="h-3.5 w-3.5 text-[#7BC49F] shrink-0 mt-0.5" />
                   <div>
-                    <strong class="text-[#101113] font-semibold">{item.title}: </strong>
+                    <strong class="text-[#F5F2EB] font-semibold">{item.title}: </strong>
                     <span>{item.desc}</span>
                   </div>
                 </li>
@@ -197,20 +197,20 @@ const postDeliveryItems = [
 
         <!-- SSS Bağlantısı & CTA -->
         <div class="mt-14 max-w-2xl mx-auto text-center space-y-4">
-          <p class="text-xs sm:text-sm text-[#71747B]">
+          <p class="text-xs sm:text-sm text-[#8C857A]">
             Aklınıza takılan diğer teknik veya operasyonel sorular için:
           </p>
           <div class="flex flex-wrap items-center justify-center gap-4">
             <a
               href="/sss"
-              class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 text-xs sm:text-sm font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] transition-all cursor-pointer"
+              class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#262420] bg-[#080808] px-6 text-xs sm:text-sm font-semibold text-[#F5F2EB] hover:bg-[#181715] hover:text-[#F5F2EB] transition-all cursor-pointer"
             >
               <span>Sıkça Sorulan Soruları İnceleyin</span>
               <Icon name="arrow-right" class="w-3.5 h-3.5 ml-1.5" />
             </a>
             <a
               href="/teklif"
-              class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#101113] px-7 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+              class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#1B1710] px-7 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
             >
               <span>Ön Analiz Başlat</span>
             </a>

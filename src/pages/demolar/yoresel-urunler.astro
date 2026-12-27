@@ -40,12 +40,12 @@ const {
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- 1. MÜŞTERİ VİTRİNİ & ETKİLEŞİM MOTORU                       -->
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <div slot="customer" id="yoresel-customer" class="pb-24 sm:pb-16 text-slate-100 bg-[#09110a]">
+  <div slot="customer" id="yoresel-customer" class="pb-24 sm:pb-16 text-[#263827] bg-[#F7F3EA]">
 
     <!-- A) İŞLETME HEADER (56px) -->
-    <header class="h-14 w-full bg-[#09110a]/90 border-b border-white/8 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-9 z-30">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+    <header class="h-14 w-full bg-[#F7F3EA]/95 border-b border-[#E3DAC8] backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-9 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 shrink-0 rounded-lg bg-[#EAE4D4] border border-[#263827]/25 flex items-center justify-center text-[#263827]">
           <!-- Botanical Leaf / Harvest SVG -->
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 01-9-9c0-4.97 4.03-9 9-9 4.97 0 9 4.03 9 9 0 4.97-4.03 9-9 9z" />
@@ -53,157 +53,91 @@ const {
           </svg>
         </div>
         <div>
-          <span class="text-sm font-bold text-white tracking-wide block leading-none">{BUSINESS_NAME}</span>
-          <span class="text-[10px] text-emerald-400/80 font-medium tracking-wider uppercase">Doğal Yayla & Köy Şarküterisi</span>
+          <span class="text-sm font-bold text-[#263827] tracking-wide block leading-none">{BUSINESS_NAME}</span>
+          <span class="text-[10px] text-[#263827] font-medium tracking-wider uppercase">Doğal Yayla & Köy Şarküterisi</span>
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300 font-medium">
-        <a href="#urunler" class="hover:text-emerald-400 transition-colors">Ürünler</a>
-        <a href="#soguk-zincir" class="hover:text-emerald-400 transition-colors">Soğuk Muhafaza</a>
-        <a href="#sepet-alani" class="hover:text-emerald-400 transition-colors">Sepetim</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs text-[#555246] font-medium">
+        <a href="#urunler" class="hover:text-[#263827] transition-colors">Ürünler</a>
+        <a href="#soguk-zincir" class="hover:text-[#263827] transition-colors">Soğuk Muhafaza</a>
+        <a href="#sepet-alani" class="hover:text-[#263827] transition-colors">Sepetim</a>
       </nav>
 
       <a
         href="#sepet-alani"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors shadow-sm"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#263827] hover:bg-[#9A5318] text-[#F7F3EA] font-semibold text-xs transition-colors shadow-sm whitespace-nowrap shrink-0"
       >
         <span>Sipariş Ver</span>
         <Icon name="arrow-right" size={13} />
       </a>
     </header>
 
-    <!-- B) HERO BÖLÜMÜ (DOĞAL YAYLA & ŞARKÜTERİ HİSSİ) -->
-    <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#111f13] via-[#09110a] to-[#09110a]">
-      
-      <!-- Subtle Botanical Texture SVG -->
-      <div class="absolute inset-0 pointer-events-none opacity-15">
-        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50%" cy="0" r="500" fill="url(#herb-glow)" />
-          <defs>
-            <radialGradient id="herb-glow" cx="50%" cy="0" r="100%">
-              <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
-              <stop offset="100%" stop-color="#09110a" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        
-        <!-- Sol Metin Alanı -->
-        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Geleneksel Üretim & Özenli Paketleme</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-serif">
-            Yaylaların Zengin Aroması, <br class="hidden sm:inline" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-emerald-400 to-amber-200">
-              Geleneksel Çiftlik Lezzetleri
-            </span>
+    <!-- B) HERO BÖLÜMÜ (ARTISANAL LINEN — LIGHT LUXURY) -->
+    <section class="relative overflow-hidden border-b border-[#E3DAC8] bg-[#F7F3EA]">
+      <div class="relative min-h-[460px] sm:min-h-[540px] max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-6 px-5 py-12 sm:px-10 sm:py-16 lg:py-20 flex flex-col justify-center space-y-6 relative z-10">
+          <h1 class="font-serif text-[clamp(2.4rem,5vw,4rem)] font-normal text-[#263827] leading-[1.04] tracking-[-0.02em]">
+            Yaylalardan gelen doğal hasat seçkisi.
           </h1>
-
-          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Yayla peynirleri, süzme çiçek balı ve tereyağını dilediğiniz gramaj veya koli seçeneğiyle sepetinize ekleyin; tek seferlik veya düzenli gönderim seçeneğiyle sipariş talebi oluşturun.
+          <p class="text-[15px] sm:text-[16px] text-[#555246] max-w-md leading-[1.65]">
+            Dinlenmiş peynirler, süzme çiçek balı ve soğuk sıkım zeytinyağını gramaj seçerek sepetinize ekleyin; soğuk muhafazayla kapınıza ulaşsın.
           </p>
-
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <a
               href="#urunler"
-              class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/15 flex items-center gap-2"
+              class="h-12 px-7 rounded-md bg-[#263827] hover:bg-[#A95F21] text-[#F7F3EA] font-semibold text-sm flex items-center justify-center transition-colors"
             >
-              <span>Ürünleri İncele</span>
-              <Icon name="arrow-right" size={15} />
+              Ürünleri incele
             </a>
             <a
               href="#soguk-zincir"
-              class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm transition-all"
+              class="h-12 px-6 rounded-md border border-[#D4C9B3] bg-[#FFFDF8] hover:border-[#A95F21] text-[#263827] font-medium text-sm flex items-center justify-center transition-colors"
             >
-              Paketleme Bilgisi
+              Paketleme bilgisi
             </a>
           </div>
-
-          <!-- Micro Stats -->
-          <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/8 max-w-md mx-auto lg:mx-0">
+          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-[#E3DAC8] max-w-md">
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-sans">4 Çeşit</div>
-              <div class="text-[11px] text-slate-400">Örnek Seçki</div>
+              <span class="block font-serif text-2xl text-[#263827]">4 Çeşit</span>
+              <span class="text-[11.5px] text-[#756F60]">Örnek seçki</span>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-emerald-400 font-sans">Yalıtımlı Kutu</div>
-              <div class="text-[11px] text-slate-400">Soğuk Muhafaza</div>
+              <span class="block font-serif text-2xl text-[#263827]">Yalıtımlı</span>
+              <span class="text-[11.5px] text-[#756F60]">Soğuk kutu</span>
             </div>
             <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white font-sans">%10</div>
-              <div class="text-[11px] text-slate-400">Düzenli Paket İndirimi</div>
+              <span class="block font-serif text-2xl text-[#263827]">%10</span>
+              <span class="text-[11.5px] text-[#756F60]">Düzenli paket</span>
             </div>
           </div>
         </div>
-
-        <!-- Sağ Vektör Şarküteri Görseli (Handcrafted Rustic SVG) -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-[#132316] to-[#0a140c] p-6 shadow-2xl">
-            <div class="flex items-center justify-between pb-4 border-b border-white/8 text-[11px]">
-              <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Taze Yayık & Şarküteri
-              </span>
-              <span class="text-slate-400">Doğal Yayla Seçkisi</span>
-            </div>
-
-            <!-- Rustic Harvest Vector Illustration -->
-            <div class="py-6 flex items-center justify-center">
-              <svg class="w-56 h-44" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Wooden Board -->
-                <ellipse cx="110" cy="120" rx="90" ry="25" fill="#2d2217" stroke="#4a3725" stroke-width="2" />
-                
-                <!-- Cheese Wedge -->
-                <path d="M 60 110 L 95 65 L 140 85 L 125 125 Z" fill="#d4af37" stroke="#aa7c11" stroke-width="1.75" />
-                <!-- Cheese Holes -->
-                <circle cx="85" cy="95" r="4" fill="#aa7c11" opacity="0.4" />
-                <circle cx="105" cy="85" r="3" fill="#aa7c11" opacity="0.4" />
-                <circle cx="115" cy="105" r="5" fill="#aa7c11" opacity="0.4" />
-
-                <!-- Honey Jar -->
-                <rect x="135" y="80" width="35" height="40" rx="6" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="1.5" />
-                <!-- Honey Jar Lid & Cloth -->
-                <path d="M 130 80 Q 152 72 175 80 L 172 85 L 133 85 Z" fill="#b45309" stroke="#78350f" stroke-width="1" />
-                <line x1="133" y1="85" x2="172" y2="85" stroke="#f59e0b" stroke-width="1" />
-
-                <!-- Wheat Spikes (Gentle Sway) -->
-                <g class="animate-wheat-sway">
-                  <path d="M 45 130 Q 55 80 40 40" stroke="#84cc16" stroke-width="1.5" fill="none" />
-                  <path d="M 40 45 Q 45 42 42 35 Q 35 40 40 45 Z" fill="#84cc16" />
-                  <path d="M 43 55 Q 50 52 48 45 Q 40 50 43 55 Z" fill="#84cc16" />
-                  <path d="M 45 68 Q 53 66 52 58 Q 42 62 45 68 Z" fill="#84cc16" />
-                </g>
-              </svg>
-            </div>
-
-            <div class="mt-2 pt-3 border-t border-white/8 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400">Ürün: <strong>Eski Kaşar (Dinlenmiş)</strong></span>
-              <span class="text-emerald-400 font-mono font-bold">₺ 240 / 500g</span>
-            </div>
-          </div>
+        <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[380px] lg:min-h-full overflow-hidden bg-[#ECE3D1]">
+          <img
+            src="/images/demos/yoresel-urunler-hero.webp"
+            alt="Ham bal, zeytinyağı ve olgunlaştırılmış peynir hasat sofrası"
+            width="1280"
+            height="800"
+            loading="eager"
+            decoding="sync"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
         </div>
-
       </div>
     </section>
 
     <!-- C) SOĞUK MUHAFAZA BİLGİLENDİRMESİ -->
-    <section id="soguk-zincir" class="py-8 px-4 sm:px-8 border-b border-white/6 bg-[#0d170f]">
-      <div class="max-w-4xl mx-auto rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-5 flex flex-col sm:flex-row items-center gap-4 text-xs">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+    <section id="soguk-zincir" class="py-8 px-4 sm:px-8 border-b border-[#E3DAC8] bg-[#F7F3EA]">
+      <div class="max-w-4xl mx-auto rounded-2xl border border-[#263827]/25 bg-[#EFE9DA] p-5 flex flex-col sm:flex-row items-center gap-4 text-xs">
+        <div class="w-12 h-12 rounded-2xl bg-[#EAE4D4] border border-[#263827]/25 flex items-center justify-center text-[#263827] shrink-0">
           <!-- Cold Chain Package Box SVG -->
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
         <div class="space-y-1 text-center sm:text-left">
-          <strong class="text-white text-sm block">Özenli Paketleme & Soğuk Muhafaza Güvencesi</strong>
-          <p class="text-slate-300 leading-relaxed">
+          <strong class="text-[#263827] text-sm block">Özenli Paketleme & Soğuk Muhafaza Güvencesi</strong>
+          <p class="text-[#555246] leading-relaxed">
             Süt ve şarküteri ürünlerimiz tazeliğini koruması amacıyla kalınlaştırılmış özel strafor kutu ve gıdaya uygun buz aküleri ile sevk edilir.
           </p>
         </div>
@@ -211,19 +145,19 @@ const {
     </section>
 
     <!-- D) ÜRÜNLER & GRAMAJ SEÇİCİ -->
-    <section id="urunler" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6">
+    <section id="urunler" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-[#E3DAC8]">
       <div class="max-w-6xl mx-auto space-y-8">
         
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Doğal Lezzetler</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#263827]">Doğal Lezzetler</span>
               <ExampleTag text="Örnek Fiyatlar" />
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif mt-1">Yöresel Ürünler & Gramaj Seçimi</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Dilediğiniz gramajı işaretleyip sepetinize ekleyin; sipariş özeti güncellenir.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#263827] font-serif mt-1">Yöresel Ürünler & Gramaj Seçimi</h2>
+            <p class="text-xs sm:text-sm text-[#756F60] mt-1">Dilediğiniz gramajı işaretleyip sepetinize ekleyin; sipariş özeti güncellenir.</p>
           </div>
-          <span class="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+          <span class="text-xs font-mono text-[#263827] bg-[#EAE4D4] px-3 py-1 rounded-full border border-[#263827]/25">
             4 Geleneksel Ürün
           </span>
         </div>
@@ -232,7 +166,7 @@ const {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PRODUCTS.map((prod) => (
             <article
-              class="yor-product-card rounded-3xl border border-white/10 bg-slate-900/70 hover:border-emerald-500/40 transition-all p-6 flex flex-col justify-between space-y-5"
+              class="yor-product-card rounded-3xl border border-[#E3DAC8] bg-[#FFFDF8] hover:border-[#263827]/25 transition-all p-6 flex flex-col justify-between space-y-5"
               data-id={prod.id}
               data-name={prod.name}
               data-base-price={prod.prices['500g']}
@@ -241,34 +175,34 @@ const {
                 
                 <!-- Üst Etiketler -->
                 <div class="flex items-center justify-between gap-2">
-                  <StatusBadge label={prod.badge} variant="emerald" size="sm" />
-                  <span class="text-xs font-mono text-slate-500">{prod.code}</span>
+                  <StatusBadge label={prod.badge} variant="emerald" size="sm" theme="light" />
+                  <span class="text-xs font-mono text-[#756F60]">{prod.code}</span>
                 </div>
 
                 <!-- Başlık & Açıklama -->
                 <div>
-                  <h3 class="text-xl font-bold text-white font-serif">{prod.name}</h3>
-                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">{prod.desc}</p>
+                  <h3 class="text-xl font-bold text-[#263827] font-serif">{prod.name}</h3>
+                  <p class="text-xs text-[#555246] mt-1 leading-relaxed">{prod.desc}</p>
                 </div>
 
                 <!-- Gramaj / Ebat Seçici Butonları -->
-                <div class="space-y-2 pt-2 border-t border-white/8">
-                  <label class="block text-[11px] font-semibold text-slate-400">Gramaj / Koli Tercihi:</label>
+                <div class="space-y-2 pt-2 border-t border-[#E3DAC8]">
+                  <label class="block text-[11px] font-semibold text-[#756F60]">Gramaj / Koli Tercihi:</label>
                   <div class="grid grid-cols-3 gap-2">
                     {prod.weightOpts.map((w, idx) => (
                       <button
                         type="button"
                         class={`yor-weight-btn py-2 px-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                           idx === 0
-                            ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold'
-                            : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/30'
+                            ? 'border-[#263827] bg-[#263827]/15 text-[#263827] font-bold'
+                            : 'border-[#E3DAC8] bg-[#F2ECE0] text-[#555246] hover:border-white/30'
                         }`}
                         data-weight-key={w.key}
                         data-weight-label={w.label}
                         data-price={prod.prices[w.key as '500g' | '1000g' | '4000g']}
                       >
-                        <span class="block text-[11px] text-slate-300">{w.label}</span>
-                        <strong class="block text-xs font-mono text-emerald-400 mt-0.5">{w.priceFormatted}</strong>
+                        <span class="block text-[11px] text-[#555246]">{w.label}</span>
+                        <strong class="block text-xs font-mono text-[#263827] mt-0.5">{w.priceFormatted}</strong>
                       </button>
                     ))}
                   </div>
@@ -277,17 +211,17 @@ const {
               </div>
 
               <!-- Alt Çubuk: Seçili Fiyat & Sepete Ekle -->
-              <div class="pt-4 border-t border-white/8 flex items-center justify-between gap-4">
+              <div class="pt-4 border-t border-[#E3DAC8] flex items-center justify-between gap-4">
                 <div>
-                  <span class="text-[10px] text-slate-400 block">Seçilen Tutar</span>
-                  <div class="yor-card-price text-2xl font-extrabold text-emerald-400 font-mono tracking-tight">
+                  <span class="text-[10px] text-[#756F60] block">Seçilen Tutar</span>
+                  <div class="yor-card-price text-2xl font-extrabold text-[#263827] font-mono tracking-tight">
                     ₺ {prod.prices['500g']}
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  class="yor-add-to-cart-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                  class="yor-add-to-cart-btn px-4 py-2.5 rounded-xl bg-[#263827] hover:bg-[#A95F21] text-[#F7F3EA] font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
                   data-prod-id={prod.id}
                   data-prod-name={prod.name}
                   data-initial-price={prod.prices['500g']}
@@ -304,16 +238,16 @@ const {
     </section>
 
     <!-- E) SEPET & SİPARİŞ MOTORU -->
-    <section id="sepet-alani" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-white/6 bg-gradient-to-b from-[#09110a] via-[#101b12] to-[#09110a]">
+    <section id="sepet-alani" class="py-14 sm:py-20 px-4 sm:px-8 border-b border-[#E3DAC8] bg-[#EFE9DA]">
       <div class="max-w-4xl mx-auto space-y-8">
         
         <div class="text-center max-w-xl mx-auto space-y-2">
           <div class="flex items-center justify-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sipariş Akışı</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#263827]">Sipariş Akışı</span>
             <ExampleTag text="Örnek Akış" />
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-serif">Sepetim ve Gönderim Tercihi</h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#263827] font-serif">Sepetim ve Gönderim Tercihi</h2>
+          <p class="text-xs sm:text-sm text-[#756F60]">
             Seçtiğiniz ürünleri inceleyin; dilerseniz düzenli gönderim avantajından faydalanın.
           </p>
         </div>
@@ -324,50 +258,50 @@ const {
           <div class="lg:col-span-7 space-y-6">
             
             <!-- Sepet Kartı -->
-            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-white/8">
-                <h3 class="text-sm font-bold text-white font-serif">Sepetteki Ürünler</h3>
-                <span id="yor-cart-count-badge" class="text-xs font-mono text-emerald-400 font-semibold">1 Kalem</span>
+            <div class="rounded-3xl border border-[#E3DAC8] bg-[#FFFDF8] p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-[#E3DAC8]">
+                <h3 class="text-sm font-bold text-[#263827] font-serif">Sepetteki Ürünler</h3>
+                <span id="yor-cart-count-badge" class="text-xs font-mono text-[#263827] font-semibold">1 Kalem</span>
               </div>
 
               <!-- Sepet Listesi -->
               <div id="yor-cart-items-list" class="space-y-3">
-                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/6 flex items-center justify-between gap-3 text-xs">
+                <div class="p-3.5 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <strong class="text-white block">Eski Kaşar (Dinlenmiş)</strong>
-                    <span class="text-[11px] text-slate-400">500 gr • 1 Adet</span>
+                    <strong class="text-[#263827] block">Eski Kaşar (Dinlenmiş)</strong>
+                    <span class="text-[11px] text-[#756F60]">500 gr • 1 Adet</span>
                   </div>
                   <div class="text-right">
-                    <span class="font-mono text-emerald-400 font-bold text-sm block">₺ 240</span>
-                    <span class="text-[10px] text-slate-500">Taze Paket</span>
+                    <span class="font-mono text-[#263827] font-bold text-sm block">₺ 240</span>
+                    <span class="text-[10px] text-[#756F60]">Taze Paket</span>
                   </div>
                 </div>
               </div>
 
               <!-- Gönderim Modeli Seçici (Abonelik vs Tek Seferlik) -->
-              <div class="pt-4 border-t border-white/8 space-y-3">
-                <label class="block text-xs font-semibold text-slate-300">Gönderim Modeli</label>
+              <div class="pt-4 border-t border-[#E3DAC8] space-y-3">
+                <label class="block text-xs font-semibold text-[#555246]">Gönderim Modeli</label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   
-                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-emerald-500 bg-emerald-500/10 cursor-pointer">
+                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-[#263827] bg-[#EAE4D4] cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <input type="radio" name="yor-delivery-model" value="once" checked class="accent-emerald-500" />
+                      <input type="radio" name="yor-delivery-model" value="once" checked class="accent-[#263827]" />
                       <div>
-                        <strong class="text-white block">Tek Seferlik Sipariş</strong>
-                        <span class="text-[10px] text-slate-400">Hemen hazırlandığında sevk</span>
+                        <strong class="text-[#263827] block">Tek Seferlik Sipariş</strong>
+                        <span class="text-[10px] text-[#756F60]">Hemen hazırlandığında sevk</span>
                       </div>
                     </div>
                   </label>
 
-                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                  <label class="yor-model-opt flex items-center justify-between p-3.5 rounded-2xl border border-[#E3DAC8] bg-[#F2ECE0] hover:bg-[#FFFDF8] cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <input type="radio" name="yor-delivery-model" value="sub" class="accent-emerald-500" />
+                      <input type="radio" name="yor-delivery-model" value="sub" class="accent-[#263827]" />
                       <div>
-                        <strong class="text-amber-300 block">Düzenli Yayla Paketi</strong>
-                        <span class="text-[10px] text-slate-400">Aylık düzenli gönderim</span>
+                        <strong class="text-[#263827] block">Düzenli Yayla Paketi</strong>
+                        <span class="text-[10px] text-[#756F60]">Aylık düzenli gönderim</span>
                       </div>
                     </div>
-                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    <span class="text-[10px] font-bold text-[#263827] bg-[#EAE4D4] px-2 py-0.5 rounded border border-[#263827]/25">
                       %10 İndirim
                     </span>
                   </label>
@@ -378,60 +312,60 @@ const {
             </div>
 
             <!-- Ödeme & İletişim Tercihleri -->
-            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-4 text-xs">
-              <h3 class="text-sm font-bold text-white font-serif">Teslimat & Bildirim Tercihi</h3>
+            <div class="rounded-3xl border border-[#E3DAC8] bg-[#FFFDF8] p-5 sm:p-6 space-y-4 text-xs">
+              <h3 class="text-sm font-bold text-[#263827] font-serif">Teslimat & Bildirim Tercihi</h3>
 
               <!-- Kanal Tercihi -->
               <div class="space-y-2">
-                <label class="block text-slate-300 font-semibold">Sipariş Bilgilendirme Kanalı</label>
+                <label class="block text-[#555246] font-semibold">Sipariş Bilgilendirme Kanalı</label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label class="flex items-center justify-between p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-[#263827]/25 bg-[#EAE4D4] cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <input type="radio" name="yor-channel" value="form-email" checked class="accent-emerald-500" />
+                      <input type="radio" name="yor-channel" value="form-email" checked class="accent-[#263827]" />
                       <div>
-                        <strong class="text-white block">E-posta + Panel</strong>
-                        <span class="text-[10px] text-slate-400">Şarküteri paneline iletilir</span>
+                        <strong class="text-[#263827] block">E-posta + Panel</strong>
+                        <span class="text-[10px] text-[#756F60]">Şarküteri paneline iletilir</span>
                       </div>
                     </div>
-                    <span class="text-[10px] font-bold text-emerald-400">Standart</span>
+                    <span class="text-[10px] font-bold text-[#263827]">Standart</span>
                   </label>
 
-                  <label class="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-slate-950 hover:bg-slate-900 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-xl border border-[#E3DAC8] bg-[#F2ECE0] hover:bg-[#FFFDF8] cursor-pointer">
                     <div class="flex items-center gap-2">
-                      <input type="radio" name="yor-channel" value="whatsapp" class="accent-emerald-500" />
+                      <input type="radio" name="yor-channel" value="whatsapp" class="accent-[#263827]" />
                       <div>
-                        <strong class="text-white block">WhatsApp İle Sipariş</strong>
-                        <span class="text-[10px] text-slate-400">WhatsApp yönlendirme (hazır mesaj)</span>
+                        <strong class="text-[#263827] block">WhatsApp İle Sipariş</strong>
+                        <span class="text-[10px] text-[#756F60]">WhatsApp yönlendirme (hazır mesaj)</span>
                       </div>
                     </div>
-                    <span class="text-[10px] font-bold text-amber-400">İsteğe Bağlı</span>
+                    <span class="text-[10px] font-bold text-[#8A4A14]">İsteğe Bağlı</span>
                   </label>
                 </div>
               </div>
 
               <!-- Ödeme Yöntemi Tercihi (Kart Girişi Yok!) -->
               <div class="space-y-2 pt-2">
-                <label class="block text-slate-300 font-semibold">Ödeme Seçeneği (Örnek Tercih)</label>
+                <label class="block text-[#555246] font-semibold">Ödeme Seçeneği (Örnek Tercih)</label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="yor-pay-method" value="door" checked class="accent-emerald-500" />
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-[#E3DAC8] bg-[#F2ECE0] cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="door" checked class="accent-[#263827]" />
                     <div>
-                      <strong class="text-white block">Kapıda Ödeme</strong>
-                      <span class="text-[10px] text-slate-400">Nakit / POS</span>
+                      <strong class="text-[#263827] block">Kapıda Ödeme</strong>
+                      <span class="text-[10px] text-[#756F60]">Nakit / POS</span>
                     </div>
                   </label>
-                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="yor-pay-method" value="eft" class="accent-emerald-500" />
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-[#E3DAC8] bg-[#F2ECE0] cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="eft" class="accent-[#263827]" />
                     <div>
-                      <strong class="text-white block">Havale / EFT</strong>
-                      <span class="text-[10px] text-slate-400">Banka IBAN</span>
+                      <strong class="text-[#263827] block">Havale / EFT</strong>
+                      <span class="text-[10px] text-[#756F60]">Banka IBAN</span>
                     </div>
                   </label>
-                  <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="yor-pay-method" value="online" class="accent-emerald-500" />
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-[#E3DAC8] bg-[#F2ECE0] cursor-pointer">
+                    <input type="radio" name="yor-pay-method" value="online" class="accent-[#263827]" />
                     <div>
-                      <strong class="text-white block">Online Ödeme</strong>
-                      <span class="text-[10px] text-slate-400">Örnek Gösterge</span>
+                      <strong class="text-[#263827] block">Online Ödeme</strong>
+                      <span class="text-[10px] text-[#756F60]">Örnek Gösterge</span>
                     </div>
                   </label>
                 </div>
@@ -440,21 +374,21 @@ const {
               <!-- Müşteri Bilgileri Formu -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad <span class="text-[10px] text-slate-500">(Gerçek bilgi girmeyin)</span></label>
+                  <label class="block text-[11px] text-[#756F60] mb-1">Ad Soyad <span class="text-[10px] text-[#756F60]">(Gerçek bilgi girmeyin)</span></label>
                   <input
                     type="text"
                     id="yor-input-name"
                     value="Banu Yılmaz"
-                    class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"
+                    class="w-full bg-[#F2ECE0] border border-[#E3DAC8] rounded-xl px-3.5 py-2 text-xs text-[#263827] focus:outline-none focus:border-[#263827]"
                   />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">Teslimat Şehri</label>
+                  <label class="block text-[11px] text-[#756F60] mb-1">Teslimat Şehri</label>
                   <input
                     type="text"
                     id="yor-input-city"
                     value="Beşiktaş / İstanbul"
-                    class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"
+                    class="w-full bg-[#F2ECE0] border border-[#E3DAC8] rounded-xl px-3.5 py-2 text-xs text-[#263827] focus:outline-none focus:border-[#263827]"
                   />
                 </div>
               </div>
@@ -465,25 +399,25 @@ const {
 
           <!-- Sağ: Tutar Özeti & Siparişi Tamamla -->
           <div class="lg:col-span-5 space-y-6">
-            <div class="rounded-3xl border border-white/12 bg-slate-900/80 p-5 sm:p-6 space-y-5 sticky top-28">
-              <h3 class="text-sm font-bold text-white font-serif">Sipariş Özeti</h3>
+            <div class="rounded-3xl border border-[#E3DAC8] bg-[#FFFDF8] p-5 sm:p-6 space-y-5 sticky top-28">
+              <h3 class="text-sm font-bold text-[#263827] font-serif">Sipariş Özeti</h3>
 
               <div class="space-y-2 text-xs">
-                <div class="flex justify-between text-slate-400">
+                <div class="flex justify-between text-[#756F60]">
                   <span>Ürünler Ara Toplamı:</span>
-                  <span id="yor-subtotal-text" class="font-mono text-white">₺ 240</span>
+                  <span id="yor-subtotal-text" class="font-mono text-[#263827]">₺ 240</span>
                 </div>
-                <div class="flex justify-between text-slate-400">
+                <div class="flex justify-between text-[#756F60]">
                   <span>Soğuk Muhafaza & Sevk:</span>
-                  <span class="font-mono text-emerald-400 font-semibold">Ücretsiz</span>
+                  <span class="font-mono text-[#263827] font-semibold">Ücretsiz</span>
                 </div>
-                <div id="yor-discount-row" class="hidden flex justify-between text-amber-400 font-semibold">
+                <div id="yor-discount-row" class="hidden flex justify-between text-[#8A4A14] font-semibold">
                   <span>Düzenli Paket İndirimi (%10):</span>
                   <span id="yor-discount-text" class="font-mono">-₺ 24</span>
                 </div>
-                <div class="pt-3 border-t border-white/8 flex justify-between items-baseline">
-                  <span class="text-sm font-bold text-white">Toplam Tutar:</span>
-                  <span id="yor-total-text" class="text-2xl font-extrabold text-emerald-400 font-mono">₺ 240</span>
+                <div class="pt-3 border-t border-[#E3DAC8] flex justify-between items-baseline">
+                  <span class="text-sm font-bold text-[#263827]">Toplam Tutar:</span>
+                  <span id="yor-total-text" class="text-2xl font-extrabold text-[#263827] font-mono">₺ 240</span>
                 </div>
               </div>
 
@@ -491,42 +425,42 @@ const {
               <button
                 type="button"
                 id="yor-submit-order-btn"
-                class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full py-3.5 rounded-xl bg-[#263827] hover:bg-[#9A5318] text-[#F7F3EA] font-bold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Sipariş Talebini Gönder</span>
                 <Icon name="arrow-right" size={15} />
               </button>
 
-              <span class="text-[11px] text-slate-500 text-center block">
+              <span class="text-[11px] text-[#756F60] text-center block">
                 * Bu sipariş kurgusal şarküteri demosu içindir; gerçek ödeme tahsil edilmez.
               </span>
 
               <!-- Onay / Başarı Kutusu -->
-              <div id="yor-success-box" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-4">
+              <div id="yor-success-box" class="hidden rounded-2xl border border-[#263827]/25 bg-[#EFE9DA] p-5 space-y-4">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+                  <div class="w-10 h-10 rounded-full bg-[#EAE4D4] border border-[#263827]/25 flex items-center justify-center text-[#263827] shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
                   <div>
-                    <h4 class="text-sm font-bold text-white">Sipariş Talebiniz Alındı!</h4>
-                    <p class="text-xs text-slate-300">Şarküteri yönetim paneline eklendi.</p>
+                    <h4 class="text-sm font-bold text-[#263827]">Sipariş Talebiniz Alındı!</h4>
+                    <p class="text-xs text-[#555246]">Şarküteri yönetim paneline eklendi.</p>
                   </div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-black/40 border border-white/8 text-xs space-y-1.5">
-                  <div class="flex justify-between text-slate-400">
+                <div class="p-3.5 rounded-xl bg-[#EFE9DA] border border-[#E3DAC8] text-xs space-y-1.5">
+                  <div class="flex justify-between text-[#756F60]">
                     <span>Sipariş Kodu:</span>
-                    <strong id="yor-res-code" class="text-amber-400 font-mono">YR-319</strong>
+                    <strong id="yor-res-code" class="text-[#8A4A14] font-mono">YR-319</strong>
                   </div>
-                  <div class="flex justify-between text-slate-400">
+                  <div class="flex justify-between text-[#756F60]">
                     <span>Teslim Alacak:</span>
-                    <strong id="yor-res-name" class="text-white">Banu Yılmaz</strong>
+                    <strong id="yor-res-name" class="text-[#263827]">Banu Yılmaz</strong>
                   </div>
-                  <div class="flex justify-between text-slate-400">
+                  <div class="flex justify-between text-[#756F60]">
                     <span>Model:</span>
-                    <strong id="yor-res-model" class="text-emerald-300">Tek Seferlik</strong>
+                    <strong id="yor-res-model" class="text-[#263827]">Tek Seferlik</strong>
                   </div>
                 </div>
 
@@ -534,14 +468,14 @@ const {
                   <button
                     type="button"
                     id="yor-btn-to-panel"
-                    class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer text-center"
+                    class="flex-1 py-2.5 rounded-xl bg-[#263827] hover:bg-[#A95F21] text-[#F7F3EA] font-bold text-xs transition-colors cursor-pointer text-center"
                   >
                     Şarküteri Paneline Git →
                   </button>
                   <button
                     type="button"
                     id="yor-btn-reset-cart"
-                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors cursor-pointer"
+                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#263827] font-medium text-xs transition-colors cursor-pointer"
                   >
                     Yeni Sipariş
                   </button>
@@ -557,22 +491,22 @@ const {
     </section>
 
     <!-- F) KURGUSAL İŞLETME FOOTER & CTA BANDI -->
-    <footer class="py-12 px-4 sm:px-8 bg-black/60 text-center space-y-6">
+    <footer class="py-12 px-4 sm:px-8 bg-[#EBE4D3] border-t border-[#DDD2BC] text-center space-y-6">
       <div class="max-w-xl mx-auto space-y-2">
-        <p class="text-xs text-slate-400">
+        <p class="text-xs text-[#756F60]">
           {BUSINESS_NAME} — Kurgusal Şarküteri Demosu · Gerçek sipariş veya ödeme alınmaz.
         </p>
       </div>
 
-      <div class="p-6 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-emerald-400/5 to-transparent max-w-2xl mx-auto space-y-3">
-        <h3 class="text-base sm:text-lg font-bold text-white font-serif">Bu e-ticaret ve sipariş sistemini üretici markanıza kuralım</h3>
-        <p class="text-xs text-slate-300">
+      <div class="p-6 rounded-3xl border border-[#263827]/25 bg-[#FFFDF8] max-w-2xl mx-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-[#263827] font-serif">Bu e-ticaret ve sipariş sistemini üretici markanıza kuralım</h3>
+        <p class="text-xs text-[#555246]">
           Ürün gramaj seçenekleriniz, düzenli sipariş altyapınız ve sevk yönetim panelinizle müşterilerinize ulaşın.
         </p>
         <div class="pt-2">
           <a
-            href="/teklif"
-            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors"
+            href="/teklif?demo=yoresel-urunler"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#263827] hover:bg-[#A95F21] text-[#F7F3EA] font-bold text-xs transition-colors"
           >
             <span>Yöresel Ürünler İçin Teklif Al</span>
             <Icon name="arrow-right" size={13} />
@@ -586,145 +520,145 @@ const {
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- 2. İŞLETME YÖNETİM PANELİ (DOLU AÇILIR)                      -->
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <div slot="panel" id="yoresel-panel-flow" class="w-full flex-1 bg-[#09110a] text-slate-100 p-4 sm:p-8 pb-28 sm:pb-12 space-y-6">
+  <div slot="panel" id="yoresel-panel-flow" class="w-full flex-1 bg-[#F7F3EA] text-[#263827] p-4 sm:p-8 pb-28 sm:pb-24 space-y-6">
     <div class="max-w-5xl mx-auto space-y-6">
 
       <!-- Panel Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E3DAC8]">
         <div>
           <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-            <h2 class="text-lg font-bold text-white font-serif">Yöre Sofrası Sipariş & Sevk Paneli</h2>
+            <span class="h-2 w-2 rounded-full bg-[#263827]"></span>
+            <h2 class="text-lg font-bold text-[#263827] font-serif">Yöre Sofrası Sipariş & Sevk Paneli</h2>
             <ExampleTag text="Örnek Kayıtlar" />
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">{BUSINESS_NAME} gelen şarküteri siparişleri ve soğuk sevk çizelgesi</p>
+          <p class="text-xs text-[#756F60] mt-0.5">{BUSINESS_NAME} gelen şarküteri siparişleri ve soğuk sevk çizelgesi</p>
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="text-xs text-slate-400">Sevk Saatleri: 10:00 - 17:00</span>
+          <span class="text-xs text-[#756F60]">Sevk Saatleri: 10:00 - 17:00</span>
         </div>
       </div>
 
       <!-- KPI Sayaç Kartları -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+        <div class="p-4 rounded-2xl border border-[#E3DAC8] bg-[#FFFDF8] space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] text-slate-400 font-medium">Bugünkü Sipariş</span>
-            <Sparkline data={[2, 3, 5, 4, 6, 5]} color="#10b981" width={44} height={16} />
+            <span class="text-[11px] text-[#756F60] font-medium">Bugünkü Sipariş</span>
+            <Sparkline data={[2, 3, 5, 4, 6, 5]} color="#263827" width={44} height={16} />
           </div>
           <div class="flex items-baseline gap-2">
-            <span id="yor-kpi-count" class="text-2xl font-bold text-white font-mono">4</span>
-            <span class="text-[10px] text-emerald-400 font-medium">+1 yeni</span>
+            <span id="yor-kpi-count" class="text-2xl font-bold text-[#263827] font-mono">4</span>
+            <span class="text-[10px] text-[#263827] font-medium">+1 yeni</span>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+        <div class="p-4 rounded-2xl border border-[#E3DAC8] bg-[#FFFDF8] space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] text-slate-400 font-medium">Bekleyen Hazırlık</span>
-            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-[11px] text-[#756F60] font-medium">Bekleyen Hazırlık</span>
+            <span class="h-2 w-2 rounded-full bg-[#9A5318] animate-pulse"></span>
           </div>
           <div class="flex items-baseline gap-2">
-            <span id="yor-kpi-pending" class="text-2xl font-bold text-amber-400 font-mono">1</span>
-            <span class="text-[10px] text-slate-400">sipariş</span>
+            <span id="yor-kpi-pending" class="text-2xl font-bold text-[#8A4A14] font-mono">1</span>
+            <span class="text-[10px] text-[#756F60]">sipariş</span>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-1">
+        <div class="p-4 rounded-2xl border border-[#E3DAC8] bg-[#FFFDF8] space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] text-slate-400 font-medium">Sevk Edilen Ağırlık</span>
-            <Sparkline data={[12, 14, 16, 17, 18.5]} color="#34d399" width={44} height={16} />
+            <span class="text-[11px] text-[#756F60] font-medium">Sevk Edilen Ağırlık</span>
+            <Sparkline data={[12, 14, 16, 17, 18.5]} color="#9A5318" width={44} height={16} />
           </div>
           <div class="flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-white font-mono">18.5 kg</span>
+            <span class="text-2xl font-bold text-[#263827] font-mono">18.5 kg</span>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl border border-white/8 bg-slate-900/60 space-y-2">
+        <div class="p-4 rounded-2xl border border-[#E3DAC8] bg-[#FFFDF8] space-y-2">
           <div class="flex justify-between items-center text-[11px] gap-2">
-            <span class="text-slate-400 font-medium">Soğuk Muhafaza Hazır</span>
-            <span class="text-emerald-400 font-bold font-mono whitespace-nowrap shrink-0">%92</span>
+            <span class="text-[#756F60] font-medium">Soğuk Muhafaza Hazır</span>
+            <span class="text-[#263827] font-bold font-mono whitespace-nowrap shrink-0">%92</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 w-[92%]"></div>
+          <div class="w-full h-1.5 rounded-full bg-[#DDD4C1] overflow-hidden">
+            <div class="h-full rounded-full bg-[#263827] w-[92%]"></div>
           </div>
         </div>
       </div>
 
       <!-- Depo & Ambar Stok Seviyeleri (Türetilmiş Seviyeler) -->
-      <div class="rounded-3xl border border-emerald-500/20 bg-slate-900/70 p-5 space-y-3">
-        <div class="flex items-center justify-between pb-2 border-b border-white/8">
+      <div class="rounded-3xl border border-[#263827]/25 bg-[#FFFDF8] p-5 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-[#E3DAC8]">
           <div>
-            <h3 class="text-xs font-bold text-white uppercase tracking-wider">Depo Stok Seviyeleri</h3>
-            <span class="text-[11px] text-slate-400">Güncel ambar ve soğuk oda stok takibi</span>
+            <h3 class="text-xs font-bold text-[#263827] uppercase tracking-wider">Depo Stok Seviyeleri</h3>
+            <span class="text-[11px] text-[#756F60]">Güncel ambar ve soğuk oda stok takibi</span>
           </div>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-mono">Örnek Stok</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#EAE4D4] text-[#263827] font-mono">Örnek Stok</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+          <div class="p-3 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] space-y-2">
             <div class="flex justify-between items-center text-[11px]">
-              <span class="text-white font-medium">Eski Kaşar</span>
-              <span class="text-emerald-400 font-mono font-bold">42 kg</span>
+              <span class="text-[#263827] font-medium">Eski Kaşar</span>
+              <span class="text-[#263827] font-mono font-bold">42 kg</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-emerald-400 w-[84%]"></div>
+            <div class="w-full h-1.5 rounded-full bg-[#DDD4C1] overflow-hidden">
+              <div class="h-full rounded-full bg-[#263827] w-[84%]"></div>
             </div>
-            <span class="text-[10px] text-slate-500 block">Kritik sınır: 10 kg</span>
+            <span class="text-[10px] text-[#756F60] block">Kritik sınır: 10 kg</span>
           </div>
 
-          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+          <div class="p-3 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] space-y-2">
             <div class="flex justify-between items-center text-[11px]">
-              <span class="text-white font-medium">Karakovan Balı</span>
-              <span class="text-amber-400 font-mono font-bold">18 kavanoz</span>
+              <span class="text-[#263827] font-medium">Karakovan Balı</span>
+              <span class="text-[#8A4A14] font-mono font-bold">18 kavanoz</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-amber-400 w-[72%]"></div>
+            <div class="w-full h-1.5 rounded-full bg-[#DDD4C1] overflow-hidden">
+              <div class="h-full rounded-full bg-[#9A5318] w-[72%]"></div>
             </div>
-            <span class="text-[10px] text-slate-500 block">Kritik sınır: 5 kavanoz</span>
+            <span class="text-[10px] text-[#756F60] block">Kritik sınır: 5 kavanoz</span>
           </div>
 
-          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+          <div class="p-3 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] space-y-2">
             <div class="flex justify-between items-center text-[11px]">
-              <span class="text-white font-medium">Yayık Tereyağı</span>
-              <span class="text-emerald-400 font-mono font-bold">12 kg</span>
+              <span class="text-[#263827] font-medium">Yayık Tereyağı</span>
+              <span class="text-[#263827] font-mono font-bold">12 kg</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-emerald-400 w-[60%]"></div>
+            <div class="w-full h-1.5 rounded-full bg-[#DDD4C1] overflow-hidden">
+              <div class="h-full rounded-full bg-[#263827] w-[60%]"></div>
             </div>
-            <span class="text-[10px] text-slate-500 block">Kritik sınır: 5 kg</span>
+            <span class="text-[10px] text-[#756F60] block">Kritik sınır: 5 kg</span>
           </div>
 
-          <div class="p-3 rounded-2xl bg-black/40 border border-white/6 space-y-2">
+          <div class="p-3 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] space-y-2">
             <div class="flex justify-between items-center text-[11px]">
-              <span class="text-white font-medium">Tulum Peyniri</span>
-              <span class="text-emerald-400 font-mono font-bold">16 kg</span>
+              <span class="text-[#263827] font-medium">Tulum Peyniri</span>
+              <span class="text-[#263827] font-mono font-bold">16 kg</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full bg-emerald-400 w-[80%]"></div>
+            <div class="w-full h-1.5 rounded-full bg-[#DDD4C1] overflow-hidden">
+              <div class="h-full rounded-full bg-[#263827] w-[80%]"></div>
             </div>
-            <span class="text-[10px] text-slate-500 block">Kritik sınır: 6 kg</span>
+            <span class="text-[10px] text-[#756F60] block">Kritik sınır: 6 kg</span>
           </div>
         </div>
       </div>
 
       <!-- Sipariş Çizelgesi & Talep Listesi -->
-      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/8">
+      <div class="rounded-3xl border border-[#E3DAC8] bg-[#FFFDF8] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E3DAC8]">
           <div>
-            <h3 class="text-sm font-bold text-white font-serif">Gelen Şarküteri Siparişleri</h3>
-            <span class="text-[11px] text-slate-400">Satıra tıklayarak sipariş ve teslimat detayını görüntüleyin</span>
+            <h3 class="text-sm font-bold text-[#263827] font-serif">Gelen Şarküteri Siparişleri</h3>
+            <span class="text-[11px] text-[#756F60]">Satıra tıklayarak sipariş ve teslimat detayını görüntüleyin</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/8 text-[11px]" id="yor-filter-chips">
-              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer">Hepsi</button>
-              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Bekleyen</button>
-              <button type="button" data-filter="prepared" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Hazırlandı</button>
-              <button type="button" data-filter="shipped" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">Kargoda</button>
+            <div class="flex items-center gap-1 bg-[#EFE9DA] p-1 rounded-xl border border-[#E3DAC8] text-[11px]" id="yor-filter-chips">
+              <button type="button" data-filter="all" class="px-2.5 py-1 rounded-lg bg-[#263827] text-[#F7F3EA] font-bold transition-all cursor-pointer">Hepsi</button>
+              <button type="button" data-filter="pending" class="px-2.5 py-1 rounded-lg text-[#756F60] hover:text-[#263827] transition-all cursor-pointer">Bekleyen</button>
+              <button type="button" data-filter="prepared" class="px-2.5 py-1 rounded-lg text-[#756F60] hover:text-[#263827] transition-all cursor-pointer">Hazırlandı</button>
+              <button type="button" data-filter="shipped" class="px-2.5 py-1 rounded-lg text-[#756F60] hover:text-[#263827] transition-all cursor-pointer">Kargoda</button>
             </div>
             <input
               type="search"
               id="yor-panel-search-input"
               placeholder="İsim veya ürün ara..."
-              class="px-2.5 py-1 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/50 w-full sm:w-44"
+              class="px-2.5 py-1 rounded-xl bg-[#EFE9DA] border border-[#E3DAC8] text-xs text-[#263827] placeholder-[#6E6758] focus:outline-none focus:border-[#263827] w-full sm:w-44"
             />
           </div>
         </div>
@@ -732,108 +666,108 @@ const {
         <!-- Kayıt Listesi Container -->
         <div id="yor-panel-list" class="space-y-3">
           <!-- Örnek Sipariş 1 -->
-          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="yor-panel-row p-4 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <strong class="text-white text-sm">Sevim Gürbüz</strong>
-                <span class="text-[10px] font-mono text-slate-400">(YR-105)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag">Hazırlandı</span>
+                <strong class="text-[#263827] text-sm">Sevim Gürbüz</strong>
+                <span class="text-[10px] font-mono text-[#756F60]">(YR-105)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[#EAE4D4] border border-[#263827]/25 text-[#263827] font-semibold yor-status-tag">Hazırlandı</span>
               </div>
-              <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                <span class="text-emerald-300">2x Eski Kaşar (1000g) + 1x Karakovan Balı</span>
+              <div class="text-[#756F60] flex flex-wrap items-center gap-2">
+                <span class="text-[#263827]">2x Eski Kaşar (1000g) + 1x Karakovan Balı</span>
                 <span>•</span>
                 <span>Kadıköy / İstanbul</span>
                 <span>•</span>
-                <span class="font-mono text-white">₺ 1.460</span>
+                <span class="font-mono text-[#263827]">₺ 1.460</span>
               </div>
             </div>
 
             <div class="yor-actions-container flex items-center gap-2">
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
               </button>
-              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
               </button>
             </div>
           </div>
 
           <!-- Örnek Sipariş 2 -->
-          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="yor-panel-row p-4 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <strong class="text-white text-sm">Tahsin Polat</strong>
-                <span class="text-[10px] font-mono text-slate-400">(YR-106)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold yor-status-tag">Bekliyor</span>
+                <strong class="text-[#263827] text-sm">Tahsin Polat</strong>
+                <span class="text-[10px] font-mono text-[#756F60]">(YR-106)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[#F5EBD6] border border-[#DFC99B] text-[#6E4F16] font-semibold yor-status-tag">Bekliyor</span>
               </div>
-              <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                <span class="text-emerald-300">1x Yayla Tereyağı (500g) + 1x Tulum Peyniri</span>
+              <div class="text-[#756F60] flex flex-wrap items-center gap-2">
+                <span class="text-[#263827]">1x Yayla Tereyağı (500g) + 1x Tulum Peyniri</span>
                 <span>•</span>
                 <span>Çankaya / Ankara</span>
                 <span>•</span>
-                <span class="font-mono text-white">₺ 490</span>
+                <span class="font-mono text-[#263827]">₺ 490</span>
               </div>
             </div>
 
             <div class="yor-actions-container flex items-center gap-2">
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
               </button>
-              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
               </button>
             </div>
           </div>
 
           <!-- Örnek Sipariş 3 -->
-          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="yor-panel-row p-4 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <strong class="text-white text-sm">Melike Dağ</strong>
-                <span class="text-[10px] font-mono text-slate-400">(YR-107)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag">Hazırlandı</span>
+                <strong class="text-[#263827] text-sm">Melike Dağ</strong>
+                <span class="text-[10px] font-mono text-[#756F60]">(YR-107)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[#EAE4D4] border border-[#263827]/25 text-[#263827] font-semibold yor-status-tag">Hazırlandı</span>
               </div>
-              <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                <span class="text-emerald-300">1x Avantaj Kolisi (4kg Kaşar) · Düzenli Paket</span>
+              <div class="text-[#756F60] flex flex-wrap items-center gap-2">
+                <span class="text-[#263827]">1x Avantaj Kolisi (4kg Kaşar) · Düzenli Paket</span>
                 <span>•</span>
                 <span>Karşıyaka / İzmir</span>
                 <span>•</span>
-                <span class="font-mono text-white">₺ 1.485</span>
+                <span class="font-mono text-[#263827]">₺ 1.485</span>
               </div>
             </div>
 
             <div class="yor-actions-container flex items-center gap-2">
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer" data-action="ship">
                 Kargoya Ver
               </button>
-              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
               </button>
             </div>
           </div>
 
           <!-- Örnek Sipariş 4 -->
-          <div class="yor-panel-row p-4 rounded-2xl bg-black/40 border border-white/6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="yor-panel-row p-4 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <strong class="text-white text-sm">Oğuz V.</strong>
-                <span class="text-[10px] font-mono text-slate-400">(YR-108)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold yor-status-tag">Kargoda</span>
+                <strong class="text-[#263827] text-sm">Oğuz V.</strong>
+                <span class="text-[10px] font-mono text-[#756F60]">(YR-108)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[#EFECE6] border border-[#D5CEBF] text-[#3E3930] font-semibold yor-status-tag">Kargoda</span>
               </div>
-              <div class="text-slate-400 flex flex-wrap items-center gap-2">
-                <span class="text-emerald-300">2x Karakovan Balı (1000g)</span>
+              <div class="text-[#756F60] flex flex-wrap items-center gap-2">
+                <span class="text-[#263827]">2x Karakovan Balı (1000g)</span>
                 <span>•</span>
                 <span>Nilüfer / Bursa</span>
                 <span>•</span>
-                <span class="font-mono text-white">₺ 1.160</span>
+                <span class="font-mono text-[#263827]">₺ 1.160</span>
               </div>
             </div>
 
             <div class="yor-actions-container flex items-center gap-2">
-              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
+              <button type="button" class="yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer" data-action="complete">
                 Tamamla
               </button>
-              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
+              <button type="button" class="yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer" data-action="cancel" aria-label="Siparişi Sil">
                 Sil
               </button>
             </div>
@@ -868,11 +802,11 @@ const {
         weightBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             weightBtns.forEach(b => {
-              b.classList.remove('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300', 'font-bold');
-              b.classList.add('border-white/10', 'bg-slate-950', 'text-slate-300');
+              b.classList.remove('border-[#263827]', 'bg-[#263827]/15', 'text-[#263827]', 'font-bold');
+              b.classList.add('border-[#E3DAC8]', 'bg-[#F2ECE0]', 'text-[#555246]');
             });
-            btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300', 'font-bold');
-            btn.classList.remove('border-white/10', 'bg-slate-950', 'text-slate-300');
+            btn.classList.add('border-[#263827]', 'bg-[#263827]/15', 'text-[#263827]', 'font-bold');
+            btn.classList.remove('border-[#E3DAC8]', 'bg-[#F2ECE0]', 'text-[#555246]');
 
             const price = btn.getAttribute('data-price');
             const weightLabel = btn.getAttribute('data-weight-label');
@@ -910,25 +844,25 @@ const {
         cartItems.forEach((item, idx) => {
           subtotal += item.price;
           const row = document.createElement('div');
-          row.className = 'p-3.5 rounded-2xl bg-black/40 border border-white/6 flex items-center justify-between gap-3 text-xs';
+          row.className = 'p-3.5 rounded-2xl bg-[#EFE9DA] border border-[#E3DAC8] flex items-center justify-between gap-3 text-xs';
 
           const textDiv = document.createElement('div');
           const titleEl = document.createElement('strong');
-          titleEl.className = 'text-white block';
+          titleEl.className = 'text-[#263827] block';
           titleEl.textContent = item.name;
           const specEl = document.createElement('span');
-          specEl.className = 'text-[11px] text-slate-400';
+          specEl.className = 'text-[11px] text-[#756F60]';
           specEl.textContent = `${item.weight} • 1 Adet`;
           textDiv.append(titleEl, specEl);
 
           const rightDiv = document.createElement('div');
           rightDiv.className = 'flex items-center gap-3';
           const priceEl = document.createElement('span');
-          priceEl.className = 'font-mono text-emerald-400 font-bold text-sm';
+          priceEl.className = 'font-mono text-[#263827] font-bold text-sm';
           priceEl.textContent = '₺' + item.price.toLocaleString('tr-TR');
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'yor-del-item text-slate-500 hover:text-rose-400 transition-colors p-1 text-xs font-semibold';
+          delBtn.className = 'yor-del-item text-[#756F60] hover:text-[#9B2C2C] transition-colors p-1 text-xs font-semibold';
           delBtn.setAttribute('data-idx', String(idx));
           delBtn.setAttribute('title', 'Kaldır');
           delBtn.setAttribute('aria-label', 'Ürünü sepetten çıkar');
@@ -981,13 +915,13 @@ const {
         radio.addEventListener('change', () => {
           isSubscription = radio.value === 'sub';
           document.querySelectorAll('.yor-model-opt').forEach(opt => {
-            opt.classList.remove('border-emerald-500', 'bg-emerald-500/10');
-            opt.classList.add('border-white/10', 'bg-slate-950');
+            opt.classList.remove('border-[#263827]', 'bg-[#EAE4D4]');
+            opt.classList.add('border-[#E3DAC8]', 'bg-[#F2ECE0]');
           });
           const parent = radio.closest('.yor-model-opt');
           if (parent) {
-            parent.classList.add('border-emerald-500', 'bg-emerald-500/10');
-            parent.classList.remove('border-white/10', 'bg-slate-950');
+            parent.classList.add('border-[#263827]', 'bg-[#EAE4D4]');
+            parent.classList.remove('border-[#E3DAC8]', 'bg-[#F2ECE0]');
           }
           renderCart();
         });
@@ -1037,7 +971,7 @@ const {
             const grandTotalVal = totalText ? totalText.textContent : '₺240';
 
             const newCard = document.createElement('div');
-            newCard.className = 'yor-panel-row p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all';
+            newCard.className = 'yor-panel-row p-4 rounded-2xl bg-[#EAE4D4] border border-[#263827]/25 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-all';
 
             const infoDiv = document.createElement('div');
             infoDiv.className = 'space-y-1';
@@ -1045,20 +979,20 @@ const {
             const topRow = document.createElement('div');
             topRow.className = 'flex items-center gap-2';
             const nameEl = document.createElement('strong');
-            nameEl.className = 'text-white text-sm';
+            nameEl.className = 'text-[#263827] text-sm';
             nameEl.textContent = clientName;
             const codeEl = document.createElement('span');
-            codeEl.className = 'text-[10px] font-mono text-emerald-400';
+            codeEl.className = 'text-[10px] font-mono text-[#263827]';
             codeEl.textContent = `(${randomCode})`;
             const statusEl = document.createElement('span');
-            statusEl.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold yor-status-tag';
+            statusEl.className = 'text-[10px] px-2 py-0.5 rounded bg-[#EAE4D4] border border-[#263827]/25 text-[#263827] font-bold yor-status-tag';
             statusEl.textContent = 'Yeni Sipariş';
             topRow.append(nameEl, codeEl, statusEl);
 
             const detailsRow = document.createElement('div');
-            detailsRow.className = 'text-slate-400 flex flex-wrap items-center gap-2';
+            detailsRow.className = 'text-[#756F60] flex flex-wrap items-center gap-2';
             const summaryEl = document.createElement('span');
-            summaryEl.className = 'text-emerald-300 font-medium';
+            summaryEl.className = 'text-[#263827] font-medium';
             summaryEl.textContent = summaryItems;
             const dot1 = document.createElement('span');
             dot1.textContent = '•';
@@ -1067,7 +1001,7 @@ const {
             const dot2 = document.createElement('span');
             dot2.textContent = '•';
             const totalEl = document.createElement('span');
-            totalEl.className = 'font-mono text-white font-bold';
+            totalEl.className = 'font-mono text-[#263827] font-bold';
             totalEl.textContent = grandTotalVal;
             detailsRow.append(summaryEl, dot1, cityEl, dot2, totalEl);
 
@@ -1078,13 +1012,13 @@ const {
 
             const shipBtn = document.createElement('button');
             shipBtn.type = 'button';
-            shipBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer';
+            shipBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer';
             shipBtn.setAttribute('data-action', 'ship');
             shipBtn.textContent = 'Kargoya Ver';
 
             const cancelBtn = document.createElement('button');
             cancelBtn.type = 'button';
-            cancelBtn.className = 'yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer';
+            cancelBtn.className = 'yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer';
             cancelBtn.setAttribute('data-action', 'cancel');
             cancelBtn.setAttribute('aria-label', 'Siparişi Sil');
             cancelBtn.textContent = 'Sil';
@@ -1126,26 +1060,26 @@ const {
         var name = row.querySelector('strong')?.textContent || 'Müşteri';
         var code = row.querySelector('.font-mono')?.textContent || '(YR)';
         var status = row.querySelector('.yor-status-tag')?.textContent || 'Yeni';
-        var items = row.querySelector('.text-emerald-300')?.textContent || 'Ürünler';
-        var meta = row.querySelector('.text-slate-400')?.textContent || '';
+        var items = row.querySelector('.text-[#263827]')?.textContent || 'Ürünler';
+        var meta = row.querySelector('.text-[#756F60]')?.textContent || '';
 
         detailBody.innerHTML = `
-          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
-            <div class="flex items-center justify-between pb-3 border-b border-white/8">
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-[#E3DAC8] space-y-3.5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E3DAC8]">
               <div>
-                <span class="block font-bold text-white text-base">${name}</span>
-                <span class="text-xs text-slate-400">Sipariş Takip Kodu: ${code}</span>
+                <span class="block font-bold text-[#263827] text-base">${name}</span>
+                <span class="text-xs text-[#756F60]">Sipariş Takip Kodu: ${code}</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-emerald-500/30 text-emerald-300 bg-emerald-500/10">${status}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-[#263827]/25 text-[#263827] bg-[#EAE4D4]">${status}</span>
             </div>
             <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
-                <span class="text-[10px] text-slate-400 block uppercase font-mono">Sipariş İçeriği</span>
-                <span class="font-semibold text-emerald-300 block mt-0.5">${items}</span>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-[#E3DAC8] col-span-2">
+                <span class="text-[10px] text-[#756F60] block uppercase font-mono">Sipariş İçeriği</span>
+                <span class="font-semibold text-[#263827] block mt-0.5">${items}</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/6 col-span-2">
-                <span class="text-[10px] text-slate-400 block uppercase font-mono">Teslimat & Tutar Notu</span>
-                <span class="text-slate-300 block mt-0.5">${meta}</span>
+              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-[#E3DAC8] col-span-2">
+                <span class="text-[10px] text-[#756F60] block uppercase font-mono">Teslimat & Tutar Notu</span>
+                <span class="text-[#555246] block mt-0.5">${meta}</span>
               </div>
             </div>
           </div>
@@ -1181,9 +1115,9 @@ const {
           activeFilter = btn.getAttribute('data-filter') || 'all';
           filterBtns.forEach(b => {
             if (b === btn) {
-              b.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer';
+              b.className = 'px-2.5 py-1 rounded-lg bg-[#263827] text-[#F7F3EA] font-bold transition-all cursor-pointer';
             } else {
-              b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer';
+              b.className = 'px-2.5 py-1 rounded-lg text-[#756F60] hover:text-[#263827] transition-all cursor-pointer';
             }
           });
           filterRows();
@@ -1231,7 +1165,7 @@ const {
               if (totalBadge) totalBadge.textContent = orderCount + ' Sipariş';
             } else if (action === 'ship' && statusTag) {
               statusTag.textContent = 'Kargoda';
-              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-300 font-semibold yor-status-tag';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-[#EFECE6] border border-[#D5CEBF] text-[#3E3930] font-semibold yor-status-tag';
               if (pendingCount > 0) {
                 pendingCount--;
                 if (kpiPending) kpiPending.textContent = pendingCount;
@@ -1240,13 +1174,13 @@ const {
                 actionsDiv.textContent = '';
                 const compBtn = document.createElement('button');
                 compBtn.type = 'button';
-                compBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs transition-colors cursor-pointer';
+                compBtn.className = 'yor-action-btn px-3 py-1.5 rounded-lg bg-[#EAE4D4] hover:bg-[#263827]/30 text-[#263827] font-semibold text-xs transition-colors cursor-pointer';
                 compBtn.setAttribute('data-action', 'complete');
                 compBtn.textContent = 'Tamamla';
 
                 const canBtn = document.createElement('button');
                 canBtn.type = 'button';
-                canBtn.className = 'yor-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs transition-colors cursor-pointer';
+                canBtn.className = 'yor-action-btn px-2.5 py-1.5 rounded-lg bg-[#FBECEC] hover:bg-[#F3D8D8] text-[#9B2C2C] font-semibold text-xs transition-colors cursor-pointer';
                 canBtn.setAttribute('data-action', 'cancel');
                 canBtn.setAttribute('aria-label', 'Siparişi Sil');
                 canBtn.textContent = 'Sil';
@@ -1256,11 +1190,11 @@ const {
               }
             } else if (action === 'complete' && statusTag) {
               statusTag.textContent = 'Tamamlandı';
-              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold yor-status-tag';
+              statusTag.className = 'text-[10px] px-2 py-0.5 rounded bg-[#EAE4D4] border border-[#263827]/25 text-[#263827] font-semibold yor-status-tag';
               if (actionsDiv) {
                 actionsDiv.textContent = '';
                 const span = document.createElement('span');
-                span.className = 'text-[11px] text-slate-500 font-medium px-2 py-1';
+                span.className = 'text-[11px] text-[#756F60] font-medium px-2 py-1';
                 span.textContent = 'Teslim Edildi';
                 actionsDiv.appendChild(span);
               }

@@ -27,9 +27,9 @@ export const guzellikConfig: GuzellikConfig = {
   defaultPayment: 'none',
   hasStickyBar: true,
   experts: [
-    { id: 'melis', name: 'Melis V.', title: 'Cilt Bakımı', initials: 'MV', exp: 'Cilt Bakımı', status: 'available' },
-    { id: 'eda',   name: 'Eda K.',    title: 'Bölgesel Seans', initials: 'EK', exp: 'Bölgesel Seans', status: 'busy' },
-    { id: 'derya', name: 'Derya A.', title: 'Vücut Masajı', initials: 'DA', exp: 'Vücut Masajı', status: 'available' },
+    { id: 'melis', name: 'Melis V.', title: 'Cilt Bakımı', initials: 'MV', exp: 'Kabin 1 • Özel Bakım', status: 'available' },
+    { id: 'eda',   name: 'Eda K.',    title: 'Bölgesel Seans', initials: 'EK', exp: 'Kabin 2 • Lazer Ünitesi', status: 'busy' },
+    { id: 'derya', name: 'Derya A.', title: 'Vücut Masajı', initials: 'DA', exp: 'Kabin 3 • Spa & Masaj', status: 'available' },
   ],
   singleServices: [
     { id: 'cilt',    name: 'Derin Cilt Temizliği & Bakım',   duration: 60, price: 450, badge: 'Öne Çıkan', desc: 'Gözenek arındırma, nem takviyesi ve dinlendirici bakım maskesi.' },
