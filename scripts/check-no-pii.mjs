@@ -98,8 +98,9 @@ let scannedFileCount = 0;
 const violations = [];
 
 function checkFile(filePath) {
-  // Never check check-no-pii.mjs itself
+  // Never check check-no-pii.mjs itself or third-party Three.js math bundle (float constants like PI match phone regex)
   if (filePath.endsWith('check-no-pii.mjs')) return;
+  if (/(?:^|[\\/])three\.module\.[A-Za-z0-9_-]+\.js$/.test(filePath)) return;
 
   const ext = path.extname(filePath).toLowerCase();
   const basename = path.basename(filePath).toLowerCase();

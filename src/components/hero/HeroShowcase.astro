@@ -98,6 +98,38 @@ import { nbspAmp } from '../../lib/text';
     const dockSectorName = panel.querySelector<HTMLElement>('#dock-sector-name');
     const dockSectorIcon = panel.querySelector<SVGElement>('#dock-sector-icon');
     const dockIconWrapper = panel.querySelector<HTMLElement>('#dock-icon-wrapper');
+    const deviceToggleDesktop = panel.querySelector<HTMLButtonElement>('#device-toggle-desktop');
+    const deviceToggleMobile = panel.querySelector<HTMLButtonElement>('#device-toggle-mobile');
+
+    // Cihaz Görünüm Modu Yönetimi (Masaüstü vs Mobil)
+    function setViewMode(mode: 'desktop' | 'mobile') {
+      panel?.setAttribute('data-view-mode', mode);
+      if (mode === 'desktop') {
+        deviceToggleDesktop?.classList.add('is-active', 'text-white');
+        deviceToggleDesktop?.classList.remove('text-slate-400');
+        deviceToggleDesktop?.setAttribute('aria-selected', 'true');
+        deviceToggleMobile?.classList.remove('is-active', 'text-white');
+        deviceToggleMobile?.classList.add('text-slate-400');
+        deviceToggleMobile?.setAttribute('aria-selected', 'false');
+      } else {
+        deviceToggleMobile?.classList.add('is-active', 'text-white');
+        deviceToggleMobile?.classList.remove('text-slate-400');
+        deviceToggleMobile?.setAttribute('aria-selected', 'true');
+        deviceToggleDesktop?.classList.remove('is-active', 'text-white');
+        deviceToggleDesktop?.classList.add('text-slate-400');
+        deviceToggleDesktop?.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    // Mobilde (<768px) varsayılan olarak Mobil görünümünü öne çıkar
+    if (window.innerWidth < 768) {
+      setViewMode('mobile');
+    } else {
+      setViewMode('desktop');
+    }
+
+    deviceToggleDesktop?.addEventListener('click', () => setViewMode('desktop'));
+    deviceToggleMobile?.addEventListener('click', () => setViewMode('mobile'));
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isLite = document.documentElement.classList.contains('lite-mode') || document.documentElement.dataset.lite === 'true';
@@ -206,6 +238,11 @@ import { nbspAmp } from '../../lib/text';
       }
       if (panel && targetSector) {
         panel.style.setProperty('--sector-glow', targetSector.glow);
+        window.dispatchEvent(
+          new CustomEvent('sm:sector-change', {
+            detail: { color: targetSector.color, glow: targetSector.glow }
+          })
+        );
       }
 
       // 4. Tab Seçicileri ve Roving Tabindex

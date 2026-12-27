@@ -123,19 +123,19 @@
   --text-muted: #7C8AA5;
   --text-inverse: #070B14;
 
-  /* MARKA RENKLERİ v3 */
+  /* MARKA RENKLERİ v4 (Obsidian, Cobalt & Champagne Gold) */
   --blue: #4F7CFF;
-  --violet: #8B5CF6;
-  --fuchsia: #D946EF;
-  --cyan: #22D3EE;
-  --aurora: linear-gradient(120deg, #22D3EE 0%, #4F7CFF 35%, #8B5CF6 70%, #D946EF 100%);
-  --btn-primary-bg: linear-gradient(135deg, #3B63F0 0%, #6D4AE8 100%);
-  --btn-primary-hover: linear-gradient(135deg, #4A70FF 0%, #7B57F5 100%);
+  --violet: #C9943E;
+  --fuchsia: #E5A94C;
+  --cyan: #93C5FD;
+  --aurora: linear-gradient(120deg, #F6D58E 0%, #E5A94C 38%, #60A5FA 78%, #3B82F6 100%);
+  --btn-primary-bg: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  --btn-primary-hover: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
   --accent-blue: #4F7CFF;
-  --accent-purple: #8B5CF6;
-  --accent-gradient: linear-gradient(135deg, #4F7CFF 0%, #8B5CF6 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #638DFF 0%, #9D75FF 100%);
-  --accent-glow: rgba(79, 124, 255, 0.25);
+  --accent-purple: #E5A94C;
+  --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #E5A94C 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #60A5FA 0%, #F6D58E 100%);
+  --accent-glow: rgba(229, 169, 76, 0.22);
 
   /* ANLAMSAL RENKLER */
   --ok: #34D399;
@@ -673,6 +673,104 @@ header {
 
 .showcase-iphone-layer.is-transitioning {
   will-change: opacity, transform;
+}
+
+/* Mobil cihaz ekranı pürüzsüz kaydırma efekti */
+.showcase-iphone-layer img {
+  transition: object-position 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  object-position: top center;
+}
+
+@media (hover: hover) {
+  .showcase-iphone-device:hover .showcase-iphone-layer img {
+    object-position: center 40%;
+  }
+}
+
+/* Cihaz Görünüm Modları (Masaüstü vs Mobil) */
+.device-toggle-btn {
+  min-height: 40px;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.device-toggle-btn.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+}
+
+.showcase-mac-window {
+  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-iphone-device {
+  transition: all 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Masaüstü Modu Aktifken */
+[data-view-mode="desktop"] .showcase-mac-window {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+[data-view-mode="desktop"] .showcase-iphone-device {
+  position: absolute;
+  bottom: -0.75rem;
+  right: -0.5rem;
+  width: 170px;
+  z-index: 20;
+}
+
+@media (min-width: 640px) {
+  [data-view-mode="desktop"] .showcase-iphone-device {
+    bottom: -1.25rem;
+    right: -1rem;
+    width: 195px;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-view-mode="desktop"] .showcase-iphone-device {
+    bottom: -1.5rem;
+    right: -1.25rem;
+    width: 220px;
+  }
+}
+
+/* Mobil Modu Aktifken */
+[data-view-mode="mobile"] .showcase-mac-window {
+  position: absolute;
+  inset: 0 0 auto 0;
+  opacity: 0.14;
+  transform: scale(0.95);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+[data-view-mode="mobile"] .showcase-iphone-device {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  width: 275px;
+  max-width: 92%;
+  z-index: 25;
+  transform: translateY(0) scale(1);
+  box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.95), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+@media (min-width: 640px) {
+  [data-view-mode="mobile"] .showcase-iphone-device {
+    width: 310px;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-view-mode="mobile"] .showcase-mac-window {
+    display: none;
+  }
 }
 
 /* Yüzen Cam Dock Aksiyon Barı */

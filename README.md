@@ -1,110 +1,47 @@
 # Senin Markan
 
-Yerel işletmeler ve esnaflar için modern, yüksek performanslı ve dönüştürücü web çözümleri.
+Yerel işletmeler ve esnaflar için modern, yüksek performanslı web sistemleri, 6 farklı sektöre özel interaktif demolar ve modüler teklif sihirbazı.
 
-Bu depo, **Senin Markan** kurumsal web platformunu, 6 farklı sektöre özel interaktif demoları ve modüler teklif sihirbazını barındıran Astro tabanlı bir web uygulamasıdır.
-
----
-
-## Temel İlkeler ve Tavizsiz Kurallar
-
-- **Sıfır Sahte Veri:** Uydurma müşteri yorumları, sahte sayaçlar, gerçek dışı ödüller veya sertifikalar kesinlikle bulunmaz.
-- **Sıfır Stok İnsan Çizimi:** Jenerik stok avatarlar veya soyut illüstrasyonlar yerine somut arayüz önizlemeleri ve net tipografi kullanılır.
-- **Sıfır Çerez ve Kalıcı Depolama:** Sitede ve demolarda `localStorage`, `sessionStorage`, `document.cookie` ve `IndexedDB` kullanılmaz. Durum yönetimi tamamen tarayıcı belleğindedir (in-memory state).
-- **Sıfır Süre ve Kesin Fiyat Vaadi:** *"Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir."* ilkesi esastır.
-- **Sıfır Emoji:** Kod tabanında, dokümantasyonda ve kullanıcı arayüzlerinde hiçbir emoji kullanılmaz.
-- **UTF-8 Karakter Bütünlüğü:** Tüm dosyalar BOM'suz UTF-8 kodlamasında tutulur; otomatik denetleyici ile taranır.
+**Canlı Site:** [seninmarkan.vercel.app](https://seninmarkan.vercel.app/)
 
 ---
+
+## Öne Çıkan Özellikler
+
+- **Obsidian & Champagne-Gold Marka Kimliği:** Vektörel SM portal mührü, çok boyutlu favicon/PWA ikon paketi ve otomatik `og-image.png` üretim hattı (`npm run brand`).
+- **Sektör Duyarlı Three.js WebGL Sahnesi:** Hero arka planında LCP bloklamayan, seçilen sektöre göre ışık rengini yumuşak geçişle değiştiren 3B mimari prizma sahnesi (`HeroThreeBackdrop.astro`).
+- **6 İnteraktif Sektör Demosu:**
+  - `/demolar/berber` — Randevu, personel seçimi ve yönetim paneli
+  - `/demolar/guzellik-merkezi` — Uzman ve hizmet seçimli randevu akışı
+  - `/demolar/restoran` — Salon planı, masa seçimi ve rezervasyon paneli
+  - `/demolar/kuyumcu` — Ürün kataloğu, gramaj hesaplama ve teklif akışı
+  - `/demolar/emlak` — Filtrelenebilir portföy, kredi hesaplayıcı ve yer gösterme
+  - `/demolar/yoresel-urunler` — Katalog, gramaj seçimi ve sipariş akışı
+- **Çift Görünümlü Teklif Sihirbazı (`/teklif`):** Adım adım kapsam belirleme ve özet ekranı.
+- **Katı Kalite ve Güvenlik Kapıları:** Otomatik UTF-8 kontrolü, PII taraması, içerik/iddia denetimi, CSS sınıf bütünlüğü, SEO ve favicon denetimleri (`prebuild` / `postbuild`).
+
+## Temel İlkeler
+
+- **Sıfır Sahte Veri:** Uydurma yorum, sayaç veya doğrulanmamış ödül yer almaz.
+- **Sıfır Çerez ve Kalıcı Depolama:** `localStorage`, `sessionStorage`, `document.cookie` ve `IndexedDB` kullanılmaz; durum yalnızca bellek içindedir.
+- **Sıfır Emoji:** Kod tabanında, arayüzde ve dokümantasyonda emoji kullanılmaz.
 
 ## Teknoloji Yığını
 
-- **Çatı:** Astro (Static Site Generation / SSG)
-- **Stil:** Tailwind CSS v4 + Vanilla CSS (Design System v3)
-- **Tip Güvenliği:** TypeScript (Strict Mode)
-- **Animasyon:** Motion + CSS Donanım Hızlandırmalı Geçişler
-- **Tipografi:** `@fontsource-variable/inter`, `@fontsource-variable/manrope` (Kendi sunucumuzdan servis)
-- **Test:** Vitest (Birim Testleri) + Playwright (Çoklu Cihaz ve E2E Testleri)
-- **PWA:** Vanilla Service Worker (Statik, Network-First Gezinme, Çevrimdışı Desteği)
+- **Çatı:** Astro 7 (Static Site Generation)
+- **3B Sahne:** Three.js (gecikmeli istemci yüklemesi, `prefers-reduced-motion` ve `lite-mode` uyumlu)
+- **Stil:** Tailwind CSS v4 + CSS Design Tokens
+- **Tip Güvenliği:** TypeScript (Strict)
+- **Tipografi:** Manrope Variable, Inter Variable, Instrument Serif Italic
+- **Test ve Denetim:** Vitest + Playwright + özel Node kalite scriptleri
 
----
-
-## Dizin Yapısı
-
-```text
-seninmarkan/
-├── public/                    # Statik varlıklar, ikonlar, manifest ve sw.js
-├── src/
-│   ├── components/            # Yeniden kullanılabilir Astro arayüz bileşenleri
-│   │   ├── demo/              # Sektörel demoların paylaşılan araç çubuğu ve çekmeceleri
-│   │   ├── wizard/            # Teklif sihirbazı alt bileşenleri (hepsi <= 400 satır)
-│   │   └── BrandLogo.astro    # Tek kaynak SVG marka logosu
-│   ├── config/                # Site, navigasyon ve çözüm tanımları
-│   ├── data/
-│   │   ├── demo/              # 6 sektörün tip-güvenli kurgusal veri modelleri
-│   │   └── wizard/            # 9 adımlı sihirbaz soru ve seçenek havuzu
-│   ├── layouts/               # Layout.astro ve DemoShell.astro
-│   ├── lib/
-│   │   ├── demo/              # Demo matematik, tarih, a11y ve ICS motorları
-│   │   └── wizard/            # Teklif öneri motoru, bellek durumu ve istemci yöneticisi
-│   ├── pages/                 # Sayfa rotaları (demolar, teklif, hizmetler, paketler vb.)
-│   └── styles/                # Global CSS ve tasarım sistemi değişkenleri
-├── scripts/                   # Prebuild/Postbuild otomatik denetim koruyucuları
-├── docs/                      # Mimari, içerik kuralları, kararlar ve yol haritası
-└── tests/                     # Birim ve E2E test paketleri
-```
-
----
-
-## Geliştirme Komutları
+## Yerel Geliştirme ve Doğrulama
 
 ```bash
-# Bağımlılıkları yükle
 npm install
-
-# Geliştirme sunucusunu başlat (localhost:4321)
-npm run dev
-
-# Arka planda dev sunucusu başlat (AGENTS.md kuralı)
-astro dev --background
-
-# Marka ikonlarını ve türevlerini üret (sharp tabanlı)
-npm run brand
-
-# Birim testlerini çalıştır (Vitest)
-npm run test:unit
-
-# E2E demo testlerini çalıştır (Playwright - 6 demo, 7 viewport)
-npm run test:e2e
-
-# Tip denetimi yap
-npm run typecheck
-
-# Üretim derlemesi (Prebuild + Build + Postbuild kontrolleri)
-npm run build
-
-# Tek komutla tam doğrulama (Typecheck + Unit + Build + E2E + Guards)
-npm run verify
+npm run brand      # Marka SVG/PNG/ICO ve OG görselini üretir
+npm run dev        # Geliştirme sunucusunu başlatır
+npm run typecheck  # Astro & TypeScript denetimi
+npm test           # Birim testleri (Vitest)
+npm run build      # Tüm prebuild/postbuild kalite kapılarıyla derleme
 ```
-
----
-
-## Otomatik Denetim Korumaları (Guards)
-
-Build öncesinde ve sonrasında otomatik çalışan denetim araçları:
-
-1. `check-encoding.mjs`: Dosyaların BOM'suz UTF-8 kodlamasında olduğunu doğrular.
-2. `check-brand-fresh.mjs`: Marka türev dosyalarının (`favicon.ico`, `icon-192.png` vb.) güncelliğini denetler.
-3. `check-no-pii.mjs`: Kaynak kodda ve build çıktısında gerçek telefon, e-posta veya kişisel veri sızıntılarını engeller.
-4. `check-content-claims.mjs`: Yasaklı süre vaatlerini, abartılı iddiaları ve sahte beyanları engeller.
-5. `check-css-classes.mjs`: Dinamik sınıf birleştirmelerini ve derlenmiş CSS'te eksik Tailwind sınıflarını yakalar.
-
----
-
-## Dokümantasyon Bağlantıları
-
-- [Mimari Rehberi (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)
-- [İçerik ve Dürüstlük Kuralları (docs/CONTENT-RULES.md)](docs/CONTENT-RULES.md)
-- [Mimari Karar Kayıtları (docs/DECISIONS.md)](docs/DECISIONS.md)
-- [Yol Haritası ve Görevler (docs/TODO.md)](docs/TODO.md)
-- [Marka Kılavuzu (docs/BRAND.md)](docs/BRAND.md)
