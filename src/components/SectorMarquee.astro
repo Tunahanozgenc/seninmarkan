@@ -12,7 +12,7 @@ const SECTORS = [
 ---
 
 <div
-  class="relative w-full border-y border-white/[0.07] bg-[#070B14]/85 py-3.5 overflow-hidden backdrop-blur-sm select-none"
+  class="relative w-full border-y border-[#DCDCD5] bg-[#ECECE6] py-3.5 overflow-hidden select-none"
   aria-label="Hizmet Verilen Sektörler"
 >
   <div class="marquee-wrapper w-full">
@@ -20,10 +20,10 @@ const SECTORS = [
       <!-- 1. Tur -->
       <div class="marquee-content flex items-center gap-8 shrink-0 pr-8">
         {SECTORS.map((s) => (
-          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#4F5259]">
             <span
-              class="h-2 w-2 rounded-full shrink-0 shadow-sm"
-              style={`background-color: ${s.color}; box-shadow: 0 0 6px ${s.color};`}
+              class="h-2 w-2 rounded-full shrink-0"
+              style={`background-color: ${s.color};`}
               aria-hidden="true"
             ></span>
             <span>{s.name}</span>
@@ -34,10 +34,10 @@ const SECTORS = [
       <!-- 2. Tur (Kesintisiz döngü) -->
       <div class="marquee-content flex items-center gap-8 shrink-0 pr-8" aria-hidden="true">
         {SECTORS.map((s) => (
-          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-300">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#4F5259]">
             <span
-              class="h-2 w-2 rounded-full shrink-0 shadow-sm"
-              style={`background-color: ${s.color}; box-shadow: 0 0 6px ${s.color};`}
+              class="h-2 w-2 rounded-full shrink-0"
+              style={`background-color: ${s.color};`}
               aria-hidden="true"
             ></span>
             <span>{s.name}</span>

@@ -29,96 +29,96 @@ import { nbspAmp } from '../../lib/text';
       tint="purple"
     />
 
-    <section class="py-12 sm:py-16 bg-[#070B14]">
+    <section class="py-12 sm:py-16 bg-[#F6F6F2]">
       <Container>
         <!-- Kategori Filtreleme Butonları: Hepsi / Randevu / Katalog-Sipariş -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs" role="group" aria-label="Demo Filtreleri">
           <button
             type="button"
             data-hub-filter="all"
-            class="hub-filter-btn rounded-xl border border-blue-500 bg-blue-600/20 px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-blue-500/20"
+            class="hub-filter-btn rounded-xl border border-[#101113] bg-[#101113] px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-none"
           >
             Tümü (6)
           </button>
           <button
             type="button"
             data-hub-filter="randevu"
-            class="hub-filter-btn rounded-xl border border-white/10 bg-[#0D1424] px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer"
+            class="hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer"
           >
             Randevu & Hizmet
           </button>
           <button
             type="button"
             data-hub-filter="katalog"
-            class="hub-filter-btn rounded-xl border border-white/10 bg-[#0D1424] px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer whitespace-nowrap"
           >
             {nbspAmp('Katalog & Sipariş')}
           </button>
         </div>
 
       <!-- SEKTÖREL İHTİYAÇ HARİTASI -->
-      <div class="mt-12 rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 max-w-5xl mx-auto shadow-2xl card-gradient-border">
+      <div class="mt-12 rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 max-w-5xl mx-auto shadow-sm card-gradient-border">
         <div class="text-center mb-6">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 font-mono">SEKTÖREL ÇÖZÜM FORMÜLÜ</span>
-          <h2 class="text-lg sm:text-xl font-display font-bold text-white mt-1">Farklı işletmeler, farklı ihtiyaçlar.</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-lg mx-auto">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#1841D9] font-sans">SEKTÖREL ÇÖZÜM FORMÜLÜ</span>
+          <h2 class="text-lg sm:text-xl font-display font-bold text-[#101113] mt-1">Farklı işletmeler, farklı ihtiyaçlar.</h2>
+          <p class="text-xs sm:text-sm text-[#4F5259] mt-1 max-w-lg mx-auto">
             Her sektörün operasyonu farklıdır. Standart şablonlar yerine işletmenizin gerçek operasyonel ihtiyaç kombinasyonunu kurguluyoruz.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
-              <Icon name="gem" class="w-4 h-4 text-amber-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Kuyumcu & Mücevher')}</strong>
+              <Icon name="gem" class="w-4 h-4 text-[#92400E]" />
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Kuyumcu & Mücevher')}</strong>
             </div>
-            <p class="text-amber-300 text-[11px] font-medium">Katalog + Fiyat Teklifi + Showroom</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Gramaj hesaplayıcı, kur tablosu ve fiyat teklifi akışı.</p>
+            <p class="text-[#92400E] text-[11px] font-medium">Katalog + Fiyat Teklifi + Showroom</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Gramaj hesaplayıcı, kur tablosu ve fiyat teklifi akışı.</p>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
-              <Icon name="shopping-bag" class="w-4 h-4 text-emerald-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Yöresel & Şarküteri')}</strong>
+              <Icon name="shopping-bag" class="w-4 h-4 text-[#15803D]" />
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Yöresel & Şarküteri')}</strong>
             </div>
-            <p class="text-emerald-300 text-[11px] font-medium">Katalog + Sipariş Akışı + Esnek Kanallar</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Gramaj/koli seçimi, düzenli gönderim ve sipariş kanalları.</p>
+            <p class="text-[#15803D] text-[11px] font-medium">Katalog + Sipariş Akışı + Esnek Kanallar</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Gramaj/koli seçimi, düzenli gönderim ve sipariş kanalları.</p>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
               <Icon name="scissors" class="w-4 h-4 text-sky-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Berber & Kuaför')}</strong>
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Berber & Kuaför')}</strong>
             </div>
             <p class="text-sky-300 text-[11px] font-medium">Randevu + Personel + Takvim</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Personel durumu, takvim müsaitliği ve işletme paneli senkronizasyonu.</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Personel durumu, takvim müsaitliği ve işletme paneli senkronizasyonu.</p>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
-              <Icon name="utensils" class="w-4 h-4 text-rose-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Restoran & Gastronomi')}</strong>
+              <Icon name="utensils" class="w-4 h-4 text-[#B91C1C]" />
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Restoran & Gastronomi')}</strong>
             </div>
-            <p class="text-rose-300 text-[11px] font-medium">Salon Planı + Masa Rezervasyonu</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Bahçe/Teras/İç salon planı, masa seçimi ve rezervasyon paneli.</p>
+            <p class="text-[#B91C1C] text-[11px] font-medium">Salon Planı + Masa Rezervasyonu</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Bahçe/Teras/İç salon planı, masa seçimi ve rezervasyon paneli.</p>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
-              <Icon name="building" class="w-4 h-4 text-indigo-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Emlak & Portföy')}</strong>
+              <Icon name="building" class="w-4 h-4 text-[#1841D9]" />
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Emlak & Portföy')}</strong>
             </div>
-            <p class="text-indigo-300 text-[11px] font-medium">İlan + Kredi Hesaplayıcı + Yer Gösterme</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Filtrelenebilir portföy, kredi taksit hesaplayıcı ve yer gösterme talebi.</p>
+            <p class="text-[#1841D9] text-[11px] font-medium">İlan + Kredi Hesaplayıcı + Yer Gösterme</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Filtrelenebilir portföy, kredi taksit hesaplayıcı ve yer gösterme talebi.</p>
           </div>
 
-          <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-4 space-y-1.5">
+          <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-4 space-y-1.5">
             <div class="flex items-center gap-2">
-              <Icon name="sparkles" class="w-4 h-4 text-fuchsia-400" />
-              <strong class="text-white font-semibold">{nbspAmp('Güzellik & Bakım')}</strong>
+              <Icon name="sparkles" class="w-4 h-4 text-[#1841D9]" />
+              <strong class="text-[#101113] font-semibold">{nbspAmp('Güzellik & Bakım')}</strong>
             </div>
-            <p class="text-fuchsia-300 text-[11px] font-medium">Uzman Seçimi + Randevu Motoru</p>
-            <p class="text-slate-400 text-[11px] leading-snug">Uzman seçimi, randevu motoru ve işletme paneli takibi.</p>
+            <p class="text-[#1841D9] text-[11px] font-medium">Uzman Seçimi + Randevu Motoru</p>
+            <p class="text-[#71747B] text-[11px] leading-snug">Uzman seçimi, randevu motoru ve işletme paneli takibi.</p>
           </div>
         </div>
       </div>
@@ -133,24 +133,19 @@ import { nbspAmp } from '../../lib/text';
 
           return (
             <article
-              class="demo-card-container spotlight-card card-gradient-border hub-demo-card group rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-white/25 hover:bg-[#121B30] shadow-2xl shadow-black/50"
+              class="demo-card-container spotlight-card card-gradient-border hub-demo-card group rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#B8B8AF] hover:bg-[#ECECE6] shadow-sm shadow-[#101113]/10"
               data-category={filterGroup}
             >
               <div>
-                <!-- Browser Mockup Çerçevesi ile Hover Kaydırmalı Görsel -->
-                <div class="rounded-2xl border border-white/10 bg-[#070B14] overflow-hidden mb-6 shadow-inner">
-                  <div class="flex items-center justify-between border-b border-white/10 px-3.5 py-2 text-xs bg-[#070B14]/90">
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
-                      <span class="h-2 w-2 rounded-full bg-amber-500/80"></span>
-                      <span class="h-2 w-2 rounded-full bg-emerald-500/80"></span>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-400">{SITE_CONFIG.domain ? `${SITE_CONFIG.domain}${demo.route}` : demo.route}</span>
-                    <span class="text-[9px] text-blue-400 font-bold uppercase tracking-wider">ÖRNEK DEMO</span>
+                <!-- Gallery Frame Önizleme -->
+                <div class="rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] overflow-hidden mb-5">
+                  <div class="flex items-center justify-between gap-2 border-b border-[#DCDCD5] px-3.5 py-2 text-xs bg-white">
+                    <span class="font-sans text-[11px] font-medium text-[#4F5259] truncate min-w-0">{demo.route}</span>
+                    <span class="text-[11px] text-[#595C62] font-medium shrink-0">Örnek</span>
                   </div>
 
-                  <!-- Önizleme Görseli (Hover Kaydırma Özellikli) -->
-                  <div class="relative h-48 sm:h-52 overflow-hidden bg-[#070B14]">
+                  <!-- Önizleme Görseli -->
+                  <div class="relative h-48 sm:h-52 overflow-hidden bg-[#ECECE6]">
                     <picture>
                       <source media="(max-width: 640px)" srcset={`/demos/${demo.id}-mobile.webp`} type="image/webp" />
                       <source srcset={`/demos/${demo.id}-desktop.webp`} type="image/webp" />
@@ -159,45 +154,44 @@ import { nbspAmp } from '../../lib/text';
                         alt={`${demo.title} Örnek Demo Önizleme`}
                         width="640"
                         height="400"
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        decoding="sync"
                         class="demo-card-scroll-preview w-full h-full object-cover object-top transition-transform duration-500"
                         style={`view-transition-name: demo-${demo.id};`}
                       />
                     </picture>
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent pointer-events-none"></div>
                   </div>
                 </div>
 
-                <!-- Kalıcı demo şeridi (DEMO CONFIG'den türetilmiş) -->
-                <div class="mb-3.5 rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2 text-[11px] text-blue-200 leading-snug">
-                  <span class="font-semibold text-blue-300 block mb-0.5">Bu demoda:</span>
+                <!-- Kalıcı demo şeridi -->
+                <div class="mb-3.5 rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] px-3 py-2 text-[11px] text-[#4F5259] leading-snug">
+                  <span class="font-semibold text-[#101113] block mb-0.5">Bu demoda:</span>
                   {inThisDemoText}
                 </div>
 
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#1841D9] border border-[#C7D2FE]">
                       <Icon name={demo.icon as any} class="w-3.5 h-3.5" />
                     </span>
-                    <span class="text-xs font-sans text-slate-300">{demo.sector}</span>
+                    <span class="text-xs font-sans text-[#4F5259]">{demo.sector}</span>
                   </div>
                   <span class:list={['badge rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide whitespace-nowrap', demo.badgeColor]}>
                     {nbspAmp(demo.badge)}
                   </span>
                 </div>
 
-                <h2 class="mt-3.5 text-xl font-display font-bold text-white group-hover:text-blue-400 transition-colors text-balance">
+                <h2 class="mt-3.5 text-xl font-display font-bold text-[#101113] group-hover:text-[#1841D9] transition-colors text-balance">
                   {nbspAmp(demo.title)}
                 </h2>
-                <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed text-pretty">
+                <p class="mt-2 text-xs sm:text-sm text-[#4F5259] leading-relaxed text-pretty">
                   {demo.description}
                 </p>
 
                 <!-- Öne Çıkan Özellikler -->
                 <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
                   {demo.highlights.map((feat) => (
-                    <span class="chip inline-flex items-center gap-1 rounded-lg border border-white/8 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 whitespace-nowrap">
+                    <span class="chip inline-flex items-center gap-1 rounded-lg border border-[#DCDCD5] bg-[#F6F6F2] px-2.5 py-1 text-[11px] text-[#4F5259] whitespace-nowrap">
                       <span class="h-1 w-1 rounded-full bg-blue-400"></span>
                       {nbspAmp(feat)}
                     </span>
@@ -205,14 +199,13 @@ import { nbspAmp } from '../../lib/text';
                 </div>
               </div>
 
-              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-sans text-[11px]">İnteraktif Deneyim</span>
+              <div class="mt-6 pt-5 border-t border-[#DCDCD5] flex items-center justify-between">
+                <span class="text-xs text-[#71747B] font-sans text-[11px]">İnteraktif Deneyim</span>
                 <a
                   href={demo.route}
-                  class="btn-primary-interaction inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-900/30 transition-all hover:bg-blue-500"
+                  class="inline-flex items-center gap-2 rounded-md bg-[#101113] px-4 py-2 text-xs font-semibold text-[#F6F6F2] transition-colors hover:bg-[#1841D9]"
                 >
                   <span>Demoyu Dene</span>
-                  <Icon name="arrow-right" class="w-3.5 h-3.5" />
                 </a>
               </div>
             </article>
@@ -221,23 +214,23 @@ import { nbspAmp } from '../../lib/text';
       </div>
 
       <!-- Alt Teklif Çağrısı -->
-      <div class="mt-16 sm:mt-20 rounded-3xl border border-white/10 bg-[#0D1424] p-8 sm:p-10 text-center max-w-3xl mx-auto card-gradient-border shadow-2xl">
-        <h3 class="text-xl sm:text-2xl font-display font-bold text-white">
+      <div class="mt-16 sm:mt-20 rounded-3xl border border-[#DCDCD5] bg-white p-8 sm:p-10 text-center max-w-3xl mx-auto card-gradient-border shadow-sm">
+        <h3 class="text-xl sm:text-2xl font-display font-bold text-[#101113]">
           Kendi işletmeniz için benzer bir dijital vitrin mi istiyorsunuz?
         </h3>
-        <p class="mt-3 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+        <p class="mt-3 text-xs sm:text-sm text-[#4F5259] max-w-xl mx-auto leading-relaxed">
           Sektörünüz ne olursa olsun, müşterilerinize güven veren ve işinizi kolaylaştıran sistemi birlikte kuralım.
         </p>
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="/teklif"
-            class="btn-primary-interaction rounded-xl bg-blue-600 px-7 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/30 cursor-pointer"
+            class="rounded-md bg-[#101113] px-7 py-3 text-xs sm:text-sm font-semibold text-[#F6F6F2] hover:bg-[#1841D9] transition-colors cursor-pointer"
           >
             Ön Analiz Alın & Teklif Hazırlayın
           </a>
           <a
             href="/"
-            class="btn-secondary-interaction rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors cursor-pointer"
+            class="btn-secondary-interaction rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 py-3 text-xs sm:text-sm font-semibold text-[#101113] hover:text-[#101113] transition-colors cursor-pointer"
           >
             Ana Sayfaya Dön
           </a>
@@ -262,9 +255,9 @@ import { nbspAmp } from '../../lib/text';
           const filter = btn.getAttribute('data-hub-filter') || 'all';
 
           buttons.forEach(b => {
-            b.className = 'hub-filter-btn rounded-xl border border-white/10 bg-[#0D1424] px-4 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all cursor-pointer';
+            b.className = 'hub-filter-btn rounded-xl border border-[#DCDCD5] bg-white px-4 py-2 font-medium text-[#4F5259] hover:border-[#B8B8AF] hover:text-[#101113] transition-all cursor-pointer';
           });
-          btn.className = 'hub-filter-btn rounded-xl border border-blue-500 bg-blue-600/20 px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-blue-500/20';
+          btn.className = 'hub-filter-btn rounded-xl border border-[#101113] bg-[#101113] px-4 py-2 font-semibold text-white transition-all cursor-pointer shadow-sm shadow-none';
 
           cards.forEach(card => {
             const cat = card.getAttribute('data-category');

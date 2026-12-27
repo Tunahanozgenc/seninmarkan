@@ -1,19 +1,9 @@
 ---
 /**
- * SENİN MARKAN — APPLE STUDIO ÇİFT KATMANLI HERO VİTRİNİ (ShowcaseFrame.astro)
- *
- * Sorumluluk:
- * Seçili sektörün hem web hem mobil gücünü aynı anda gösteren derinlikli vitrin sahnesi:
- * 1. Cihaz Görünüm Seçici: [Masaüstü | Mobil] Apple tarzı cam hap sekme.
- * 2. Ana Katman (Masaüstü): macOS Safari cam penceresi (16:10 en-boy oranı, macOS trafik ışıkları, adres kapsülü).
- * 3. İkinci Katman (Mobil): Otantik iPhone 16 Pro çerçevesi (3:4 tam en-boy oranı, üst durum çubuğu + Dynamic Island, alt ev çubuğu).
- *    Görsel asla kesilmez/kırpılmaz; mobil başlık ve butonlar %100 net ve okunabilirdir.
- * 4. Çift Katmanlı Stüdyo Ambiyans Parıltısı: Seçilen sektörün rengine duyarlı @property --sector-glow radyal ışık ve zemin yansıması.
- * 5. Yüzen Cam Dock: Apple tarzı cam kapsül (sektör ikonu, adı, örnek arayüz rozeti ve "Demoyu İncele →" butonu).
- * - Yatay taşma (overflow-x) kesinlikle sıfırdır (mobilde güvenli iç ofset, masaüstünde kontrollü parallax).
- * - İlk sektör görselleri LCP koruması için eager + fetchpriority="high".
+ * SENİN MARKAN — GALERİ VİTRİN ÇERÇEVESİ (ShowcaseFrame.astro)
+ * Sıfır sahte OS penceresi (macOS traffic lights yok, iPhone Dynamic Island yok).
+ * Saf beyaz mimari paspartu üzerinde gerçek demo ekran görüntüleri.
  */
-
 import { HERO_SECTORS } from '../../data/hero/sectors';
 
 interface Props {
@@ -29,35 +19,29 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
   role="tabpanel"
   aria-labelledby={`sector-tab-${firstSector.id}`}
   data-view-mode="desktop"
-  class="relative w-full max-w-[560px] sm:max-w-[620px] lg:max-w-[680px] xl:max-w-[720px] mx-auto hero-frame-opening"
-  style={`--sector-glow: ${firstSector.glow};`}
+  class="w-full rounded-xl border border-[#DCDCD5] bg-white overflow-hidden shadow-[0_24px_60px_-34px_rgba(16,17,19,0.22)]"
 >
-  {/* 1. Üst Cihaz Görünüm Seçici (Masaüstü / Mobil Görünüm Geçişi) */}
-  <div class="flex items-center justify-between mb-2.5 sm:mb-3 px-1 select-none">
-    <div class="flex items-center gap-2">
-      <span class="h-2 w-2 rounded-full bg-blue-400 animate-pulse" aria-hidden="true"></span>
-      <span class="text-xs font-semibold text-slate-300">Cihaz Görünümü</span>
+  <!-- Üst İnce Galeri Şeridi -->
+  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#DCDCD5] bg-[#FFFFFF]">
+    <div class="flex items-center gap-3 min-w-0">
+      <span id="dock-sector-name" class="text-[13.5px] font-semibold text-[#101113] truncate">
+        {firstSector.fullName}
+      </span>
+      <span id="showcase-address-bar" class="hidden sm:inline text-[12px] text-[#71747B] truncate">
+        seninmarkan.vercel.app{firstSector.demoRoute}
+      </span>
     </div>
 
-    {/* Apple Tarzı Cihaz Hap Seçicisi */}
-    <div
-      class="inline-flex items-center p-1 rounded-xl bg-white/[0.08] border border-white/12 backdrop-blur-md shadow-sm"
-      role="tablist"
-      aria-label="Önizleme Cihazı Seçimi"
-    >
+    <div class="inline-flex items-center p-0.5 rounded-md border border-[#DCDCD5] bg-[#F6F6F2]" role="tablist" aria-label="Önizleme cihazı">
       <button
         type="button"
         role="tab"
         id="device-toggle-desktop"
         aria-selected="true"
         aria-controls="showcase-stage-area"
-        class="device-toggle-btn is-active px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-blue-500"
+        class="device-toggle-btn is-active h-7 px-2.5 rounded text-[12px] font-semibold text-[#4F5259] cursor-pointer"
       >
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="12" rx="2" />
-          <path stroke-linecap="round" d="M8 20h8M12 16v4" />
-        </svg>
-        <span>Masaüstü</span>
+        Masaüstü
       </button>
       <button
         type="button"
@@ -65,80 +49,23 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
         id="device-toggle-mobile"
         aria-selected="false"
         aria-controls="showcase-stage-area"
-        class="device-toggle-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-blue-500"
+        class="device-toggle-btn h-7 px-2.5 rounded text-[12px] font-semibold text-[#4F5259] cursor-pointer"
       >
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-          <path stroke-linecap="round" d="M10.5 18.5h3" />
-        </svg>
-        <span>Mobil</span>
+        Mobil
       </button>
     </div>
   </div>
 
-  {/* 2. Stüdyo Çift Katmanlı Ambiyans Aydınlatması (GPU dostu @property) */}
-  <div
-    id="showcase-glow"
-    class="pointer-events-none absolute -inset-6 sm:-inset-14 -z-10 rounded-[40px] sm:rounded-[56px] transition-[--sector-glow] duration-700 ease-out"
-    style="background: radial-gradient(ellipse 85% 70% at 50% 40%, var(--sector-glow) 0%, transparent 72%); opacity: 0.88;"
-    aria-hidden="true"
-  ></div>
-  <div
-    id="showcase-glow-core"
-    class="pointer-events-none absolute -inset-2 sm:-inset-6 -z-10 rounded-[32px] sm:rounded-[48px] transition-[--sector-glow] duration-700 ease-out"
-    style="background: radial-gradient(ellipse 60% 50% at 50% 50%, var(--sector-glow) 0%, transparent 68%); opacity: 0.95;"
-    aria-hidden="true"
-  ></div>
-
-  {/* Vitrin Altı Stüdyo Zemin Yansıma Çizgisi */}
-  <div
-    id="showcase-ground-reflection"
-    class="pointer-events-none absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 w-[80%] h-[3px] opacity-85 blur-[1px] transition-[--sector-glow] duration-700 ease-out"
-    style="background: radial-gradient(ellipse at center, var(--sector-glow), transparent 75%);"
-    aria-hidden="true"
-  ></div>
-
-  {/* 3. Sahne Gövdesi: macOS Masaüstü Penceresi + Üzerinde Yüzen iPhone */}
-  <div id="showcase-stage-area" class="relative w-full">
-    {/* ANA KATMAN: macOS Safari Cam Penceresi */}
+  <!-- Ekran Görüntüsü Sahnesi -->
+  <div id="showcase-stage-area" class="bg-[#ECECE6] p-3 sm:p-5">
+    <!-- Masaüstü Görünümü (16:10) -->
     <a
       id="showcase-link"
       href={firstSector.demoRoute}
-      class="showcase-mac-window group/mac block relative rounded-2xl sm:rounded-3xl border border-white/20 bg-[#0A0F1D] p-2 sm:p-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.06)] hover:border-white/35 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 overflow-hidden"
+      class="showcase-mac-window block relative rounded-lg overflow-hidden border border-[#DCDCD5] bg-[#0E1117]"
       aria-label={`${firstSector.fullName} örnek demosunu inceleyin`}
     >
-      {/* macOS Tarayıcı Üst Kontrol Çubuğu */}
-      <div class="flex items-center justify-between px-2.5 py-1.5 sm:px-3 sm:py-2 border-b border-white/10 bg-[#070B14]/95 rounded-t-xl sm:rounded-t-2xl">
-        {/* 3 macOS Trafik Işığı Düğmesi */}
-        <div class="flex items-center gap-1.5 sm:gap-2" aria-hidden="true">
-          <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/50 shadow-[0_0_6px_rgba(255,95,86,0.3)]"></span>
-          <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/50 shadow-[0_0_6px_rgba(255,189,46,0.3)]"></span>
-          <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/50 shadow-[0_0_6px_rgba(39,201,63,0.3)]"></span>
-        </div>
-
-        {/* Cam Adres Kapsülü */}
-        <div class="flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.06] border border-white/12 text-[10px] sm:text-[11px] text-slate-300 font-mono shadow-inner max-w-[200px] sm:max-w-xs truncate" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3 w-3 text-emerald-400 shrink-0">
-            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-          <span id="showcase-address-bar" class="truncate tracking-tight font-medium text-slate-200">
-            seninmarkan.vercel.app{firstSector.demoRoute}
-          </span>
-        </div>
-
-        {/* Sağ Mini Demo İkonu */}
-        <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-semibold text-emerald-400 uppercase tracking-wider" aria-hidden="true">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="hidden sm:inline">Web Demo</span>
-        </div>
-      </div>
-
-      {/* Ekran Alanı & Masaüstü Çapraz Solma Katmanları (16:10 En-Boy Oranı) */}
-      <div
-        id="showcase-screen"
-        class="showcase-desktop-stage relative w-full aspect-[16/10] bg-[#050811] rounded-b-xl sm:rounded-b-2xl overflow-hidden"
-      >
+      <div id="showcase-screen" class="relative w-full aspect-[16/10] overflow-hidden">
         {HERO_SECTORS.map((sec, idx) => {
           const isDefault = idx === initialIndex;
           return (
@@ -147,8 +74,8 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
               data-layer-id={sec.id}
               data-layer-index={idx}
               class:list={[
-                'showcase-desktop-layer showcase-layer absolute inset-0 w-full h-full select-none',
-                isDefault ? 'is-active opacity-100' : 'opacity-0 pointer-events-none'
+                'showcase-desktop-layer showcase-layer absolute inset-0 w-full h-full',
+                isDefault ? 'is-active opacity-100' : 'opacity-0 pointer-events-none',
               ]}
             >
               <picture class="block w-full h-full">
@@ -159,8 +86,8 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
                   alt={sec.desktopImage.alt}
                   width={sec.desktopImage.width}
                   height={sec.desktopImage.height}
-                  loading={isDefault ? 'eager' : 'lazy'}
-                  fetchpriority={isDefault ? 'high' : 'auto'}
+                  loading="eager"
+                  fetchpriority={isDefault ? 'high' : 'low'}
                   decoding="async"
                   class="w-full h-full object-cover object-top"
                 />
@@ -171,30 +98,14 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
       </div>
     </a>
 
-    {/* İKİNCİ KATMAN: Ön Planda Yüzen iPhone Cihaz Çerçevesi (3:4 Tam En-Boy Oranı, Sıfır Kırpılma) */}
+    <!-- Mobil Görünümü (3:4, sade ince çerçeve) -->
     <a
       id="showcase-iphone-link"
       href={firstSector.demoRoute}
       aria-label={`${firstSector.fullName} mobil önizlemesi`}
-      class="showcase-iphone-device group/iphone rounded-[32px] sm:rounded-[38px] p-2 bg-[#0C1222] border-2 sm:border-[3px] border-[#2E3C56] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.95),inset_0_1px_0_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(0,0,0,0.8)] hover:scale-[1.025] hover:-translate-y-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 select-none block cursor-pointer"
+      class="showcase-iphone-device rounded-xl overflow-hidden border border-[#DCDCD5] bg-[#0E1117]"
     >
-      {/* iPhone Üst Donanımsal Durum Çubuğu (Saat + Dynamic Island + 5G/Batarya) */}
-      <div class="flex items-center justify-between px-3 py-1 bg-[#070B14] rounded-t-[24px] sm:rounded-t-[30px] border-b border-white/5 select-none" aria-hidden="true">
-        <span class="text-[10px] font-semibold text-white tracking-tight pl-1">09:41</span>
-        <div class="w-14 sm:w-16 h-3 bg-black rounded-full border border-white/10 flex items-center justify-between px-1.5 shadow-inner">
-          <span class="h-1 w-1 rounded-full bg-blue-500/80"></span>
-          <span class="h-1 w-1 rounded-full bg-slate-700"></span>
-        </div>
-        <div class="flex items-center gap-1 text-[9px] text-slate-300 pr-1">
-          <span class="font-bold">5G</span>
-          <div class="w-3.5 h-1.5 border border-slate-300 rounded-xs p-0.5 flex items-center">
-            <div class="w-full h-full bg-emerald-400 rounded-xs"></div>
-          </div>
-        </div>
-      </div>
-
-      {/* iPhone Ekran Alanı (3:4 En-Boy Oranı: 780x1040 Görsellerle %100 Birebir, Sıfır Kırpılma) */}
-      <div class="showcase-iphone-stage relative w-full aspect-[3/4] rounded-b-[20px] sm:rounded-b-[26px] overflow-hidden bg-black">
+      <div class="relative w-full aspect-[3/4] overflow-hidden">
         {HERO_SECTORS.map((sec, idx) => {
           const isDefault = idx === initialIndex;
           return (
@@ -203,8 +114,8 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
               data-iphone-id={sec.id}
               data-iphone-index={idx}
               class:list={[
-                'showcase-iphone-layer absolute inset-0 w-full h-full select-none',
-                isDefault ? 'is-active opacity-100' : 'opacity-0 pointer-events-none'
+                'showcase-iphone-layer absolute inset-0 w-full h-full',
+                isDefault ? 'is-active opacity-100' : 'opacity-0 pointer-events-none',
               ]}
             >
               <picture class="block w-full h-full">
@@ -212,11 +123,10 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
                 <source srcset={sec.mobileImage.webp} type="image/webp" />
                 <img
                   src={sec.mobileImage.webp}
-                  alt={`${sec.name} mobil uygulama önizlemesi`}
+                  alt={`${sec.fullName} mobil önizleme`}
                   width={sec.mobileImage.width}
                   height={sec.mobileImage.height}
-                  loading={isDefault ? 'eager' : 'lazy'}
-                  fetchpriority={isDefault ? 'high' : 'auto'}
+                  loading="eager"
                   decoding="async"
                   class="w-full h-full object-cover object-top"
                 />
@@ -225,69 +135,18 @@ const firstSector = HERO_SECTORS[initialIndex] || HERO_SECTORS[0];
           );
         })}
       </div>
-
-      {/* iPhone Alt Ev Çubuğu (Home Indicator) */}
-      <div class="py-1 bg-[#070B14] rounded-b-[24px] sm:rounded-b-[30px] flex justify-center" aria-hidden="true">
-        <div class="w-20 sm:w-24 h-1 bg-white/35 rounded-full"></div>
-      </div>
     </a>
   </div>
 
-  {/* 4. Yüzen Cam Dock Aksiyon Barı (Floating Glass Dock) */}
-  <div class="mt-4 sm:mt-5 w-full">
-    <div
-      id="showcase-dock"
-      class="showcase-dock flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-2xl border border-white/12 bg-[#090E1A]/85 backdrop-blur-xl shadow-2xl"
+  <!-- Alt Bilgi Şeridi -->
+  <div class="flex items-center justify-between gap-4 px-4 py-3 border-t border-[#DCDCD5] bg-white text-[13px]">
+    <span class="text-[#71747B]">Örnek sektör önizlemesi</span>
+    <a
+      id="dock-demo-action"
+      href={firstSector.demoRoute}
+      class="font-semibold text-[#1841D9] hover:text-[#1133B0] transition-colors"
     >
-      {/* Sol: Sektör İkonu + Tam Adı + Alt Bilgi */}
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div
-          id="dock-icon-wrapper"
-          class="h-8 w-8 sm:h-9 sm:w-9 rounded-xl flex items-center justify-center shrink-0 border border-white/10 transition-all duration-300"
-          style={`background: ${firstSector.color}22; border-color: ${firstSector.color}55;`}
-        >
-          <svg
-            id="dock-sector-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-colors duration-300"
-            style={`color: ${firstSector.color};`}
-            aria-hidden="true"
-          >
-            <path d={firstSector.svgIconPath} />
-          </svg>
-        </div>
-        <div class="min-w-0 flex flex-col">
-          <div class="flex items-center gap-2">
-            <span id="dock-sector-name" class="font-bold text-white text-xs sm:text-sm tracking-tight truncate">
-              {firstSector.fullName}
-            </span>
-            <span class="hidden min-[480px]:inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-slate-300 border border-white/10">
-              Web & Mobil
-            </span>
-          </div>
-          <span id="dock-subtitle" class="text-[11px] text-slate-400 truncate hidden min-[360px]:inline">
-            Örnek arayüz ve online randevu sistemi
-          </span>
-        </div>
-      </div>
-
-      {/* Sağ: Parlayan Kapsül Buton ("Demoyu İncele →") */}
-      <a
-        id="dock-demo-action"
-        href={firstSector.demoRoute}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-500/30 transition-all duration-200 shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-        aria-label={`${firstSector.fullName} örnek demosunu inceleyin`}
-      >
-        <span>Demoyu İncele</span>
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
-      </a>
-    </div>
+      Demoyu incele
+    </a>
   </div>
 </div>
-
-

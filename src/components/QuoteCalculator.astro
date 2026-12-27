@@ -47,45 +47,45 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
 <section
   id="teklif-hesapla"
   aria-labelledby="teklif-title"
-  class={`is-revealed relative border-b border-white/8 ${hideHeader ? 'pt-4 pb-16 sm:pb-24' : 'py-16 sm:py-24 lg:py-28'} bg-[#080d19]`}
+  class={`is-revealed relative border-b border-[#DCDCD5] ${hideHeader ? 'pt-4 pb-16 sm:pb-24' : 'py-16 sm:py-24 lg:py-28'} bg-[#F6F6F2]`}
 >
   <Container>
     <!-- Section Başlık Alanı -->
     {!hideHeader && (
       <div class="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-        <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#1841D9]">
           <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
           TEKLİF SİHİRBAZI
         </span>
         <h2
           id="teklif-title"
-          class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
+          class="mt-4 text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl lg:text-4xl"
         >
           İhtiyacınıza Uygun Kapsamı 4 Adımda Belirleyin
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p class="mt-4 text-sm leading-relaxed text-[#4F5259] sm:text-base">
           Sektörünüzü ve hedefinizi seçin; size en uygun çözümü ve kapsam detaylarını birlikte netleştirelim.
         </p>
       </div>
     )}
 
     <!-- 4-ADIMLI SİHİRBAZ KUTUSU -->
-    <div class="mt-12 sm:mt-16 max-w-4xl mx-auto rounded-3xl border border-white/12 bg-slate-900/90 p-5 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md relative overflow-hidden">
+    <div class="mt-12 sm:mt-16 max-w-4xl mx-auto rounded-3xl border border-[#DCDCD5] bg-white p-5 sm:p-8 lg:p-10 shadow-sm  relative overflow-hidden">
       
       <!-- Wizard Üst Bar: İlerleme & Sayaç -->
-      <div class="border-b border-white/10 pb-5 mb-6">
+      <div class="border-b border-[#DCDCD5] pb-5 mb-6">
         <div class="flex items-center justify-between gap-3 text-xs mb-3">
           <div class="flex items-center gap-2">
-            <span class="font-mono text-sm font-bold text-blue-400" id="wizard-step-counter">01</span>
-            <span class="font-mono text-xs text-slate-400">/ 04</span>
+            <span class="font-sans text-sm font-bold text-[#1841D9]" id="wizard-step-counter">01</span>
+            <span class="font-sans text-xs text-[#71747B]">/ 04</span>
             <span class="h-3 w-px bg-white/15"></span>
-            <span class="font-medium text-slate-300" id="wizard-step-name">Sektörünüz</span>
+            <span class="font-medium text-[#4F5259]" id="wizard-step-name">Sektörünüz</span>
           </div>
 
           <button
             type="button"
             id="wizard-reset-btn"
-            class="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+            class="text-xs text-[#71747B] hover:text-[#101113] transition-colors cursor-pointer flex items-center gap-1.5"
           >
             <Icon name="refresh-cw" class="h-3.5 w-3.5" />
             <span>Sıfırla</span>
@@ -93,10 +93,10 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         </div>
 
         <!-- İlerleme Çubuğu -->
-        <div class="h-1.5 w-full rounded-full bg-slate-950 overflow-hidden">
+        <div class="h-1.5 w-full rounded-full bg-[#F6F6F2] overflow-hidden">
           <div
             id="wizard-progress-bar"
-            class="h-full w-1/4 bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-300 ease-out"
+            class="h-full w-1/4 bg-[#101113] transition-all duration-300 ease-out"
           ></div>
         </div>
       </div>
@@ -104,8 +104,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       <!-- ADIM 1: SEKTÖR SEÇİMİ -->
       <div id="step-1" class="wizard-step space-y-6">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">İşletmenizin sektörü nedir?</h3>
-          <p class="text-xs text-slate-400 mt-1">İşletme türünüze göre en verimli araçları eşleştirelim.</p>
+          <h3 class="text-base sm:text-lg font-bold text-[#101113]">İşletmenizin sektörü nedir?</h3>
+          <p class="text-xs text-[#71747B] mt-1">İşletme türünüze göre en verimli araçları eşleştirelim.</p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -114,15 +114,15 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
               type="button"
               data-sector-id={sector.id}
               data-suggested-pkg={sector.suggestedPackageId}
-              class="sector-option-btn group relative flex flex-col items-start p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-blue-500/50 hover:bg-slate-900 transition-all text-left cursor-pointer"
+              class="sector-option-btn group relative flex flex-col items-start p-4 rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] hover:border-[#101113]/50 hover:bg-white transition-all text-left cursor-pointer"
             >
-              <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-colors mb-3">
+              <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#1841D9] border border-[#C7D2FE] group-hover:bg-blue-600 group-hover:text-[#101113] transition-colors mb-3">
                 <Icon name={sector.icon as any} class="h-4 w-4" />
               </div>
-              <span class="text-xs font-bold text-white group-hover:text-blue-200 transition-colors">
+              <span class="text-xs font-bold text-[#101113] group-hover:text-blue-200 transition-colors">
                 {sector.name}
               </span>
-              <span class="text-[10px] text-slate-400 mt-1 line-clamp-1">
+              <span class="text-[10px] text-[#71747B] mt-1 line-clamp-1">
                 {sector.badge}
               </span>
             </button>
@@ -133,8 +133,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       <!-- ADIM 2: HEDEF VE ÖNERİLEN PAKET -->
       <div id="step-2" class="wizard-step hidden space-y-6">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Temel dijital hedefiniz nedir?</h3>
-          <p class="text-xs text-slate-400 mt-1">Hedefinize göre en uygun paket önerilir, dilerseniz değiştirebilirsiniz.</p>
+          <h3 class="text-base sm:text-lg font-bold text-[#101113]">Temel dijital hedefiniz nedir?</h3>
+          <p class="text-xs text-[#71747B] mt-1">Hedefinize göre en uygun paket önerilir, dilerseniz değiştirebilirsiniz.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -143,17 +143,17 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
               type="button"
               data-goal-id={goal.id}
               data-target-package={goal.packageId}
-              class="goal-option-btn group flex flex-col items-start p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-blue-500/50 hover:bg-slate-900 transition-all text-left cursor-pointer"
+              class="goal-option-btn group flex flex-col items-start p-4 rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] hover:border-[#101113]/50 hover:bg-white transition-all text-left cursor-pointer"
             >
               <div class="flex items-center justify-between w-full">
-                <span class="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
+                <span class="text-xs font-bold text-[#101113] group-hover:text-[#1841D9] transition-colors">
                   {goal.title}
                 </span>
-                <span class="goal-radio h-4 w-4 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                <span class="goal-radio h-4 w-4 rounded-full border border-[#B8B8AF] flex items-center justify-center shrink-0">
                   <span class="h-2 w-2 rounded-full bg-blue-400 hidden"></span>
                 </span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+              <p class="text-[11px] text-[#71747B] mt-2 leading-relaxed">
                 {goal.desc}
               </p>
             </button>
@@ -161,13 +161,13 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         </div>
 
         <!-- Seçilen Paket Özeti -->
-        <div class="rounded-xl border border-blue-500/30 bg-blue-950/20 p-4 flex items-center justify-between gap-4">
+        <div class="rounded-xl border border-[#C7D2FE] bg-blue-950/20 p-4 flex items-center justify-between gap-4">
           <div>
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Önerilen Paket</div>
-            <div class="text-sm font-bold text-white" id="selected-package-title">Katalog & Yönetim</div>
-            <div class="text-[11px] text-slate-300" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, doğrudan sipariş ve talep toplayın.</div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#1841D9]">Önerilen Paket</div>
+            <div class="text-sm font-bold text-[#101113]" id="selected-package-title">Katalog & Yönetim</div>
+            <div class="text-[11px] text-[#4F5259]" id="selected-package-desc">Ürünlerinizi kendiniz güncelleyin, doğrudan sipariş ve talep toplayın.</div>
           </div>
-          <span class="inline-flex items-center gap-1 rounded-md border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 shrink-0" id="selected-package-time">
+          <span class="inline-flex items-center gap-1 rounded-md border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 text-xs font-medium text-[#1841D9] shrink-0" id="selected-package-time">
             Ön Analizle Netleşir
           </span>
         </div>
@@ -176,38 +176,38 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       <!-- ADIM 3: KAPSAM & ÖZELLEŞTİRME -->
       <div id="step-3" class="wizard-step hidden space-y-6">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Kapsamı Özelleştirin</h3>
-          <p class="text-xs text-slate-400 mt-1">Ana paketinizin teslimatları dahildir. İhtiyacınıza göre ek modüller seçebilirsiniz.</p>
+          <h3 class="text-base sm:text-lg font-bold text-[#101113]">Kapsamı Özelleştirin</h3>
+          <p class="text-xs text-[#71747B] mt-1">Ana paketinizin teslimatları dahildir. İhtiyacınıza göre ek modüller seçebilirsiniz.</p>
         </div>
 
         <!-- Dahil Olan Temel Özellikler -->
-        <div class="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-4">
-          <div class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5 mb-2">
+        <div class="rounded-xl border border-[#A7F3D0] bg-emerald-950/10 p-4">
+          <div class="text-xs font-semibold text-[#15803D] flex items-center gap-1.5 mb-2">
             <Icon name="check-circle" class="h-4 w-4" />
             <span>Paketinize Dahil Olan Standartlar:</span>
           </div>
-          <p class="text-xs text-slate-300" id="included-deliverables-text">
+          <p class="text-xs text-[#4F5259]" id="included-deliverables-text">
             Özel kurumsal tasarım, mobil-first kodlama, Türkçe yönetim paneli, tercih ettiğiniz iletişim kanalı ve temel Google SEO altyapısı.
           </p>
         </div>
 
         <!-- Akordeon: Ek Modüller -->
-        <details class="group/addons rounded-xl border border-white/10 bg-slate-950/40 p-4" open>
-          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-white select-none">
+        <details class="group/addons rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] p-4" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-[#101113] select-none">
             <span>İsteğe Bağlı Ek Modüller</span>
-            <Icon name="chevron-down" class="h-3.5 w-3.5 text-slate-400 transition-transform group-open/addons:rotate-180" />
+            <Icon name="chevron-down" class="h-3.5 w-3.5 text-[#71747B] transition-transform group-open/addons:rotate-180" />
           </summary>
           <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/5">
             {ADDON_MODULES.map((mod) => (
-              <label class="flex items-start gap-3 p-3 rounded-lg border border-white/5 bg-slate-900/60 hover:border-white/20 transition-all cursor-pointer">
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-white/5 bg-white hover:border-[#B8B8AF] transition-all cursor-pointer">
                 <input
                   type="checkbox"
                   value={mod.name}
-                  class="addon-checkbox mt-0.5 rounded border-white/20 bg-slate-800 text-blue-600 focus:ring-0"
+                  class="addon-checkbox mt-0.5 rounded border-[#B8B8AF] bg-[#ECECE6] text-blue-600 focus:ring-0"
                 />
                 <div>
-                  <div class="text-xs font-medium text-white">{mod.name}</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5">{mod.desc}</div>
+                  <div class="text-xs font-medium text-[#101113]">{mod.name}</div>
+                  <div class="text-[10px] text-[#71747B] mt-0.5">{mod.desc}</div>
                 </div>
               </label>
             ))}
@@ -215,19 +215,19 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         </details>
 
         <!-- Akordeon: Gelişmiş Tercihler -->
-        <details class="group/advanced rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-slate-300 select-none">
+        <details class="group/advanced rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-xs text-[#4F5259] select-none">
             <span>Gelişmiş Seçenekler (Mobil & Ödeme)</span>
-            <Icon name="chevron-down" class="h-3.5 w-3.5 text-slate-400 transition-transform group-open/advanced:rotate-180" />
+            <Icon name="chevron-down" class="h-3.5 w-3.5 text-[#71747B] transition-transform group-open/advanced:rotate-180" />
           </summary>
-          <div class="mt-4 space-y-3 pt-2 border-t border-white/5 text-xs text-slate-300">
-            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-slate-900/40">
+          <div class="mt-4 space-y-3 pt-2 border-t border-white/5 text-xs text-[#4F5259]">
+            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-white">
               <span>Mobil Görünüm</span>
-              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">Mobil Uyumlu & PWA (Dahil)</span>
+              <span class="font-medium text-[#101113] text-[11px] bg-[#F6F6F2] px-2 py-0.5 rounded">Mobil Uyumlu & PWA (Dahil)</span>
             </div>
-            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-slate-900/40">
+            <div class="flex items-center justify-between gap-4 p-2.5 rounded-lg bg-white">
               <span>Ödeme Modeli</span>
-              <span class="font-medium text-white text-[11px] bg-white/5 px-2 py-0.5 rounded">Doğrudan Sipariş (Dahil) / Opsiyonel Shopier</span>
+              <span class="font-medium text-[#101113] text-[11px] bg-[#F6F6F2] px-2 py-0.5 rounded">Doğrudan Sipariş (Dahil) / Opsiyonel Shopier</span>
             </div>
           </div>
         </details>
@@ -236,27 +236,27 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       <!-- ADIM 4: ÖZET VE İLETİŞİM -->
       <div id="step-4" class="wizard-step hidden space-y-6">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Kapsam Özeti Hazır</h3>
-          <p class="text-xs text-slate-400 mt-1">Aşağıdaki formu doldurun, en kısa sürede size dönüş yapalım.</p>
+          <h3 class="text-base sm:text-lg font-bold text-[#101113]">Kapsam Özeti Hazır</h3>
+          <p class="text-xs text-[#71747B] mt-1">Aşağıdaki formu doldurun, en kısa sürede size dönüş yapalım.</p>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-white/8 text-xs">
+        <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-[#DCDCD5] text-xs">
             <div>
-              <span class="text-slate-400 block text-[11px]">Seçilen Sektör</span>
-              <span class="text-white font-semibold text-sm" id="summary-sector">–</span>
+              <span class="text-[#71747B] block text-[11px]">Seçilen Sektör</span>
+              <span class="text-[#101113] font-semibold text-sm" id="summary-sector">–</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[11px]">Seçilen Paket</span>
-              <span class="text-blue-400 font-semibold text-sm" id="summary-package">Katalog & Yönetim</span>
+              <span class="text-[#71747B] block text-[11px]">Seçilen Paket</span>
+              <span class="text-[#1841D9] font-semibold text-sm" id="summary-package">Katalog & Yönetim</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[11px]">Proje Takvimi</span>
-              <span class="text-white font-medium" id="summary-delivery">Ön analiz sonrası netleşir</span>
+              <span class="text-[#71747B] block text-[11px]">Proje Takvimi</span>
+              <span class="text-[#101113] font-medium" id="summary-delivery">Ön analiz sonrası netleşir</span>
             </div>
             <div>
-              <span class="text-slate-400 block text-[11px]">Ek Seçilen Modüller</span>
-              <span class="text-slate-200" id="summary-addons">Standart Paket</span>
+              <span class="text-[#71747B] block text-[11px]">Ek Seçilen Modüller</span>
+              <span class="text-[#101113]" id="summary-addons">Standart Paket</span>
             </div>
           </div>
 
@@ -275,7 +275,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="wizard-name" class="block text-[11px] font-medium text-slate-300 mb-1">Ad Soyad <span class="text-rose-400">*</span></label>
+                <label for="wizard-name" class="block text-[11px] font-medium text-[#4F5259] mb-1">Ad Soyad <span class="text-[#B91C1C]">*</span></label>
                 <input
                   type="text"
                   id="wizard-name"
@@ -285,11 +285,11 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
                   autocomplete="name"
                   inputmode="text"
                   placeholder="Ad Soyad"
-                  class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+                  class="w-full rounded-lg border border-[#DCDCD5] bg-white px-3 py-2 text-xs text-[#101113] placeholder-slate-500 focus:border-[#101113] focus:outline-none transition-colors"
                 />
               </div>
               <div>
-                <label for="wizard-business" class="block text-[11px] font-medium text-slate-300 mb-1">İşletme Adı</label>
+                <label for="wizard-business" class="block text-[11px] font-medium text-[#4F5259] mb-1">İşletme Adı</label>
                 <input
                   type="text"
                   id="wizard-business"
@@ -298,12 +298,12 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
                   autocomplete="organization"
                   inputmode="text"
                   placeholder="İşletme Adı"
-                  class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+                  class="w-full rounded-lg border border-[#DCDCD5] bg-white px-3 py-2 text-xs text-[#101113] placeholder-slate-500 focus:border-[#101113] focus:outline-none transition-colors"
                 />
               </div>
             </div>
             <div>
-              <label for="wizard-contact" class="block text-[11px] font-medium text-slate-300 mb-1">Telefon veya E-posta <span class="text-rose-400">*</span></label>
+              <label for="wizard-contact" class="block text-[11px] font-medium text-[#4F5259] mb-1">Telefon veya E-posta <span class="text-[#B91C1C]">*</span></label>
               <input
                 type="text"
                 id="wizard-contact"
@@ -313,7 +313,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
                 autocomplete="email"
                 inputmode="email"
                 placeholder="Telefon numaranız veya e-posta adresiniz"
-                class="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none transition-colors"
+                class="w-full rounded-lg border border-[#DCDCD5] bg-white px-3 py-2 text-xs text-[#101113] placeholder-slate-500 focus:border-[#101113] focus:outline-none transition-colors"
               />
             </div>
             <label class="flex items-start gap-2 cursor-pointer">
@@ -322,10 +322,10 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
                 id="wizard-kvkk"
                 name="kvkk_consent"
                 required
-                class="mt-0.5 rounded border-white/20 bg-slate-800 text-blue-600 focus:ring-0"
+                class="mt-0.5 rounded border-[#B8B8AF] bg-[#ECECE6] text-blue-600 focus:ring-0"
               />
-              <span class="text-[10px] text-slate-400">
-                <a href="/kvkk" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.
+              <span class="text-[10px] text-[#71747B]">
+                <a href="/kvkk" target="_blank" rel="noopener noreferrer" class="text-[#1841D9] hover:underline">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.
               </span>
             </label>
 
@@ -336,7 +336,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
               <button
                 type="submit"
                 id="wizard-submit-btn"
-                class="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 transition-all gap-2 cursor-pointer"
+                class="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-blue-600 px-6 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-none hover:bg-blue-500 transition-all gap-2 cursor-pointer"
               >
                 <span id="wizard-submit-text">Talebi Gönder</span>
               </button>
@@ -344,7 +344,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
               <button
                 type="button"
                 id="wizard-copy-btn"
-                class="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all gap-2 cursor-pointer"
+                class="inline-flex h-11 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 text-xs sm:text-sm font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] transition-all gap-2 cursor-pointer"
               >
                 <span id="copy-btn-text">Özeti Kopyala</span>
               </button>
@@ -354,11 +354,11 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
       </div>
 
       <!-- Alt Gezinme Butonları (Geri / İleri) -->
-      <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+      <div class="mt-8 pt-5 border-t border-[#DCDCD5] flex items-center justify-between">
         <button
           type="button"
           id="wizard-prev-btn"
-          class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-[#71747B] hover:text-[#101113] transition-colors cursor-pointer"
         >
           <Icon name="arrow-left" class="h-3.5 w-3.5" />
           <span>Geri</span>
@@ -368,7 +368,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
           <button
             type="button"
             id="wizard-next-btn"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition-all shadow-md shadow-none cursor-pointer"
           >
             <span>Devam Et</span>
             <Icon name="arrow-right" class="h-3.5 w-3.5" />
@@ -496,10 +496,10 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         const isMatch = gBtn.getAttribute('data-target-package') === pkgId;
         const dot = gBtn.querySelector('.goal-radio span');
         if (isMatch) {
-          gBtn.classList.add('border-blue-500', 'bg-slate-900');
+          gBtn.classList.add('border-[#101113]', 'bg-white');
           dot?.classList.remove('hidden');
         } else {
-          gBtn.classList.remove('border-blue-500', 'bg-slate-900');
+          gBtn.classList.remove('border-[#101113]', 'bg-white');
           dot?.classList.add('hidden');
         }
       });
@@ -509,8 +509,8 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
     const sectorBtns = document.querySelectorAll('.sector-option-btn');
     sectorBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        sectorBtns.forEach(b => b.classList.remove('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50'));
-        btn.classList.add('border-blue-500', 'bg-slate-900', 'ring-1', 'ring-blue-500/50');
+        sectorBtns.forEach(b => b.classList.remove('border-[#101113]', 'bg-white', 'ring-1', 'ring-blue-500/50'));
+        btn.classList.add('border-[#101113]', 'bg-white', 'ring-1', 'ring-blue-500/50');
 
         state.sectorId = btn.getAttribute('data-sector-id') || 'diger';
         state.sectorName = btn.querySelector('span.font-bold')?.textContent?.trim() || 'İşletme';
@@ -598,13 +598,13 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         const kvkkEl = document.getElementById('wizard-kvkk') as HTMLInputElement;
 
         if (!nameEl.value.trim() || !contactEl.value.trim()) {
-          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-[#FECACA] text-[#B91C1C]';
           formStatus.textContent = 'Ad Soyad ve iletişim bilgisi gereklidir.';
           formStatus.classList.remove('hidden');
           return;
         }
         if (!kvkkEl.checked) {
-          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-[#FECACA] text-[#B91C1C]';
           formStatus.textContent = 'KVKK metnini onaylamanız gereklidir.';
           formStatus.classList.remove('hidden');
           return;
@@ -635,7 +635,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
           clearTimeout(timeout);
 
           if (response.ok) {
-            formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-900/30 border border-emerald-500/30 text-emerald-300';
+            formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-900/30 border border-[#A7F3D0] text-[#15803D]';
             formStatus.textContent = '✓ Talebiniz alındı. En kısa sürede size dönüş yapılacak.';
             formStatus.classList.remove('hidden');
             wizardForm.reset();
@@ -648,7 +648,7 @@ const ADDON_MODULES = MODULE_ITEMS.filter(m =>
         } catch {
           submitBtn.disabled = false;
           submitText.textContent = 'Talebi Gönder';
-          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-rose-500/30 text-rose-300';
+          formStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-900/30 border border-[#FECACA] text-[#B91C1C]';
           formStatus.textContent = 'Gönderilemedi, lütfen tekrar deneyin.';
           formStatus.classList.remove('hidden');
         }

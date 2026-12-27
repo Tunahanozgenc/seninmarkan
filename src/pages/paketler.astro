@@ -57,18 +57,18 @@ const guideItems = [
     />
 
     <!-- Görünüm Değiştirici: Kartlar / Karşılaştırma Tablosu -->
-    <div class="sticky top-16 z-30 w-full border-y border-white/[0.08] bg-[#070B14]/90 backdrop-blur-md py-3">
+    <div class="sticky top-16 z-30 w-full border-y border-[#DCDCD5] bg-[#F6F6F2]  py-3">
       <Container>
         <div class="flex items-center justify-between gap-4">
-          <div class="text-xs font-semibold text-slate-300 hidden sm:block">
+          <div class="text-xs font-semibold text-[#4F5259] hidden sm:block">
             İşletmenizin ölçeğine uygun yapıyı seçin
           </div>
           <!-- Görünüm Anahtarı -->
-          <div class="inline-flex items-center rounded-xl border border-white/10 bg-[#0D1424] p-1 mx-auto sm:mx-0 select-none" role="group" aria-label="Görünüm Seçimi">
+          <div class="inline-flex items-center rounded-xl border border-[#DCDCD5] bg-white p-1 mx-auto sm:mx-0 select-none" role="group" aria-label="Görünüm Seçimi">
             <button
               type="button"
               id="view-cards-btn"
-              class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all cursor-pointer"
+              class="inline-flex items-center gap-2 rounded-md bg-[#101113] px-4 py-1.5 text-xs font-semibold text-[#F6F6F2] transition-colors cursor-pointer"
               aria-pressed="true"
             >
               <Icon name="layout" class="w-3.5 h-3.5" />
@@ -77,7 +77,7 @@ const guideItems = [
             <button
               type="button"
               id="view-table-btn"
-              class="inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+              class="inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-[#71747B] hover:text-[#101113] transition-all cursor-pointer"
               aria-pressed="false"
             >
               <Icon name="search" class="w-3.5 h-3.5" />
@@ -89,7 +89,7 @@ const guideItems = [
     </div>
 
     <!-- 4 Paket Kartı Bölümü -->
-    <section class="py-14 sm:py-20 bg-[#070B14]" id="packages-section">
+    <section class="py-14 sm:py-20 bg-[#F6F6F2]" id="packages-section">
       <Container>
         <div id="cards-view-container" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch">
           {PACKAGES.map((pkg) => {
@@ -100,14 +100,14 @@ const guideItems = [
               <div
                 id={`paket-${pkg.id}`}
                 class:list={[
-                  'spotlight-card card-gradient-border relative flex flex-col justify-between rounded-[22px] border p-5 sm:p-7 pt-7 sm:pt-8 transition-all duration-300 min-w-0 overflow-visible',
+                  'relative flex flex-col justify-between rounded-xl border p-5 sm:p-7 pt-7 sm:pt-8 transition-colors min-w-0 overflow-visible',
                   isRecommended
-                    ? 'border-rotate-recommended bg-gradient-to-b from-[#18233D] to-[#0D1424] shadow-2xl shadow-[#E9B949]/15'
-                    : 'border-white/10 bg-[#0D1424] hover:border-white/25 hover:bg-[#121B30]'
+                    ? 'border-[#111214] bg-[#111214] text-[#F6F6F2]'
+                    : 'border-[#DCDCD5] bg-white text-[#101113] hover:border-[#101113]'
                 ]}
               >
                 {isRecommended && (
-                  <div class="badge absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#E9B949] px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#070B14] shadow-md shadow-[#E9B949]/40 whitespace-nowrap z-20">
+                  <div class="badge absolute -top-3 left-5 rounded-md bg-[#1841D9] px-3 py-1 text-[11px] font-semibold text-white whitespace-nowrap z-20">
                     Önerilen
                   </div>
                 )}
@@ -116,39 +116,48 @@ const guideItems = [
                   <!-- Kart Başlık & Rozet -->
                   <div class="h-5 flex items-center">
                     <span class:list={[
-                      'badge text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap',
-                      isRecommended ? 'text-[#E9B949]' : 'text-blue-400'
+                      'badge text-[11px] font-semibold whitespace-nowrap',
+                      isRecommended ? 'text-[#A5B4FC]' : 'text-[#1841D9]'
                     ]}>
                       {nbspAmp(pkg.badge)}
                     </span>
                   </div>
 
-                  <h3 class="mt-2.5 text-xl font-display font-bold text-white tracking-tight flex items-center text-balance min-h-[3rem] sm:min-h-[3.25rem] leading-tight">
+                  <h3 class:list={[
+                    'mt-2.5 text-xl font-display font-bold tracking-tight flex items-center text-balance min-h-[3rem] sm:min-h-[3.25rem] leading-tight',
+                    isRecommended ? 'text-white' : 'text-[#101113]'
+                  ]}>
                     {nbspAmp(pkg.name)}
                   </h3>
 
                   <!-- Kimler İçin -->
-                  <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3.25rem] line-clamp-3 text-pretty">
+                  <p class:list={[
+                    'mt-2.5 text-xs sm:text-sm leading-relaxed min-h-[3.25rem] line-clamp-3 text-pretty',
+                    isRecommended ? 'text-[#D4D4CE]' : 'text-[#4F5259]'
+                  ]}>
                     {pkg.idealFor}
                   </p>
 
                   <!-- Fiyatsız Şeffaf Durum Çubuğu -->
-                  <div class="mt-4 pb-4 border-b border-white/8">
-                    <div class="rounded-xl border border-white/8 bg-[#070B14]/80 px-2.5 py-2 flex items-center justify-between text-xs gap-1">
-                      <span class="text-slate-400 text-[10px] sm:text-[11px] whitespace-nowrap">{nbspAmp('Kapsam & Maliyet')}</span>
-                      <span class="font-semibold text-blue-400 text-[10px] sm:text-[11px] whitespace-nowrap">Ön Analizde Netleşir</span>
+                  <div class:list={['mt-4 pb-4 border-b', isRecommended ? 'border-white/15' : 'border-[#DCDCD5]']}>
+                    <div class:list={[
+                      'rounded-lg border px-2.5 py-2 flex items-center justify-between text-xs gap-1',
+                      isRecommended ? 'border-white/15 bg-white/5' : 'border-[#DCDCD5] bg-[#F6F6F2]'
+                    ]}>
+                      <span class:list={['text-[11px] whitespace-nowrap', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>{nbspAmp('Kapsam & Maliyet')}</span>
+                      <span class:list={['font-semibold text-[11px] whitespace-nowrap', isRecommended ? 'text-[#C7D2FE]' : 'text-[#1841D9]']}>Ön Analizde Netleşir</span>
                     </div>
                   </div>
 
                   <!-- Standart Teslim Maddeleri -->
                   <div class="mt-4 space-y-2.5 flex-1">
-                    <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400 tabular-nums">
+                    <div class:list={['text-[11px] font-semibold tabular-nums', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>
                       Standart Özellikler
                     </div>
                     <ul class="space-y-2">
                       {topDeliverables.map((item) => (
-                        <li class="flex items-start gap-2 text-xs text-slate-300">
-                          <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <li class:list={['flex items-start gap-2 text-xs', isRecommended ? 'text-[#E5E5DF]' : 'text-[#4F5259]']}>
+                          <Icon name="check" class={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isRecommended ? 'text-[#6EE7B7]' : 'text-[#15803D]'}`} />
                           <span class="leading-tight">{item}</span>
                         </li>
                       ))}
@@ -156,39 +165,41 @@ const guideItems = [
                   </div>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-white/8 space-y-4">
+                <div class:list={['mt-6 pt-5 border-t space-y-4', isRecommended ? 'border-white/15' : 'border-[#DCDCD5]']}>
                   <!-- Tek CTA Buton -->
                   <a
                     href={`/teklif?package=${pkg.id}`}
-                    class={`btn-primary-interaction inline-flex h-11 w-full items-center justify-center rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    class={`inline-flex h-11 w-full items-center justify-center rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       isRecommended
-                        ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl shadow-blue-600/30 hover:brightness-110'
-                        : 'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white'
+                        ? 'bg-[#F6F6F2] text-[#101113] hover:bg-white'
+                        : 'border border-[#DCDCD5] bg-[#F6F6F2] text-[#101113] hover:border-[#101113] hover:bg-[#ECECE6]'
                     }`}
                   >
                     <span>Bu Paketle Ön Analiz Al</span>
-                    <Icon name="arrow-right" class="h-3.5 w-3.5 ml-1.5" />
                   </a>
 
                   <!-- Kapsam Akordeonları -->
                   <details class="group/details text-xs">
-                    <summary class="flex items-center justify-between cursor-pointer text-slate-400 hover:text-white transition-colors py-1 select-none list-none [&::-webkit-details-marker]:hidden font-medium">
+                    <summary class:list={[
+                      'flex items-center justify-between cursor-pointer transition-colors py-1 select-none list-none [&::-webkit-details-marker]:hidden font-medium',
+                      isRecommended ? 'text-[#C8C8C0] hover:text-white' : 'text-[#71747B] hover:text-[#101113]'
+                    ]}>
                       <span>Tüm kapsam ve detaylar</span>
                       <Icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200 group-open/details:rotate-180" />
                     </summary>
 
-                    <div class="mt-3 pt-3 border-t border-white/5 space-y-3.5 text-slate-300">
+                    <div class:list={['mt-3 pt-3 border-t space-y-3.5', isRecommended ? 'border-white/15 text-[#D4D4CE]' : 'border-[#DCDCD5] text-[#4F5259]']}>
                       <div>
-                        <div class="font-semibold text-white text-[11px] mb-1">Ne problemi çözer?</div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">{pkg.whatProblemSolves}</p>
+                        <div class:list={['font-semibold text-[11px] mb-1', isRecommended ? 'text-white' : 'text-[#101113]']}>Ne problemi çözer?</div>
+                        <p class:list={['text-[11px] leading-relaxed', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>{pkg.whatProblemSolves}</p>
                       </div>
 
                       <div>
-                        <div class="font-semibold text-white text-[11px] mb-1">Yönetim Kapsamı:</div>
-                        <ul class="space-y-1 text-[11px] text-slate-400">
+                        <div class:list={['font-semibold text-[11px] mb-1', isRecommended ? 'text-white' : 'text-[#101113]']}>Yönetim Kapsamı:</div>
+                        <ul class:list={['space-y-1 text-[11px]', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>
                           {pkg.managementScope.slice(0, 3).map((m) => (
                             <li class="flex items-start gap-1.5">
-                              <span class="text-blue-400 shrink-0">•</span>
+                              <span class:list={['shrink-0', isRecommended ? 'text-[#A5B4FC]' : 'text-[#1841D9]']}>•</span>
                               <span>{m}</span>
                             </li>
                           ))}
@@ -196,11 +207,11 @@ const guideItems = [
                       </div>
 
                       <div>
-                        <div class="font-semibold text-white text-[11px] mb-1">Ayrı Planlananlar:</div>
-                        <ul class="space-y-1 text-[11px] text-slate-400">
+                        <div class:list={['font-semibold text-[11px] mb-1', isRecommended ? 'text-white' : 'text-[#101113]']}>Ayrı Planlananlar:</div>
+                        <ul class:list={['space-y-1 text-[11px]', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>
                           {pkg.excluded.slice(0, 3).map((ex) => (
                             <li class="flex items-start gap-1.5">
-                              <span class="text-slate-500 shrink-0">–</span>
+                              <span class:list={['shrink-0', isRecommended ? 'text-[#A1A19B]' : 'text-[#71747B]']}>–</span>
                               <span>{ex}</span>
                             </li>
                           ))}
@@ -208,8 +219,8 @@ const guideItems = [
                       </div>
 
                       <div>
-                        <div class="font-semibold text-white text-[11px] mb-1">Mobil & Ödeme:</div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">{pkg.mobileAppStatus}</p>
+                        <div class:list={['font-semibold text-[11px] mb-1', isRecommended ? 'text-white' : 'text-[#101113]']}>Mobil & Ödeme:</div>
+                        <p class:list={['text-[11px] leading-relaxed', isRecommended ? 'text-[#C8C8C0]' : 'text-[#71747B]']}>{pkg.mobileAppStatus}</p>
                       </div>
                     </div>
                   </details>
@@ -220,26 +231,26 @@ const guideItems = [
         </div>
 
         <!-- Karşılaştırma Matrisi (Tablo Görünümü) -->
-        <div id="table-view-container" class="mt-8 max-w-5xl mx-auto rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 card-gradient-border shadow-2xl">
+        <div id="table-view-container" class="mt-8 max-w-5xl mx-auto rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 card-gradient-border shadow-sm">
           <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg sm:text-xl font-display font-bold text-white">
+              <h2 class="text-lg sm:text-xl font-display font-bold text-[#101113]">
                 Tüm Paketleri Detaylı Karşılaştırın
               </h2>
-              <p class="mt-1 text-xs text-slate-400">
+              <p class="mt-1 text-xs text-[#71747B]">
                 Özelliklerin hangi pakette dahil veya opsiyonel olduğunu matriste inceleyin
               </p>
             </div>
-            <div class="flex items-center gap-3 text-[11px] tabular-nums text-slate-400 flex-wrap">
-              <span class="badge inline-flex items-center gap-1 text-emerald-400 whitespace-nowrap">
+            <div class="flex items-center gap-3 text-[11px] tabular-nums text-[#71747B] flex-wrap">
+              <span class="badge inline-flex items-center gap-1 text-[#15803D] whitespace-nowrap">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
                 Standart
               </span>
-              <span class="badge inline-flex items-center gap-1 text-blue-400 whitespace-nowrap">
+              <span class="badge inline-flex items-center gap-1 text-[#1841D9] whitespace-nowrap">
                 <span class="h-2 w-2 rounded-full bg-blue-400"></span>
                 İsteğe bağlı
               </span>
-              <span class="badge inline-flex items-center gap-1 text-purple-400 whitespace-nowrap">
+              <span class="badge inline-flex items-center gap-1 text-[#1841D9] whitespace-nowrap">
                 <span class="h-2 w-2 rounded-full bg-purple-400"></span>
                 Ayrı proje
               </span>
@@ -249,40 +260,40 @@ const guideItems = [
           <div class="overflow-x-auto relative">
             <table class="w-full text-left text-xs border-collapse min-w-[680px]">
               <!-- Yapışkan Tablo Başlığı -->
-              <thead class="sticky top-0 z-20 bg-[#0D1424] border-b border-white/10">
-                <tr class="text-slate-300">
-                  <th class="py-3.5 px-4 font-semibold sticky left-0 z-20 bg-[#0D1424] border-r border-white/8 min-w-[200px]">Özellik</th>
+              <thead class="sticky top-0 z-20 bg-white border-b border-[#DCDCD5]">
+                <tr class="text-[#4F5259]">
+                  <th class="py-3.5 px-4 font-semibold sticky left-0 z-20 bg-white border-r border-[#DCDCD5] min-w-[200px]">Özellik</th>
                   <th class="py-3.5 px-3 text-center font-semibold min-w-[120px] whitespace-nowrap">Dijital Vitrin</th>
-                  <th class="py-3.5 px-3 text-center font-semibold min-w-[140px] whitespace-nowrap text-[#E9B949]">{nbspAmp('Katalog & Yönetim')}</th>
+                  <th class="py-3.5 px-3 text-center font-semibold min-w-[140px] whitespace-nowrap text-[#1841D9]">{nbspAmp('Katalog & Yönetim')}</th>
                   <th class="py-3.5 px-3 text-center font-semibold min-w-[130px] whitespace-nowrap">İşletme Araçları</th>
                   <th class="py-3.5 px-3 text-center font-semibold min-w-[120px] whitespace-nowrap">Özel Sistem</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5">
                 {PACKAGE_COMPARISON_MATRIX.map((row: MatrixRow) => (
-                  <tr class="hover:bg-white/[0.03] transition-colors">
+                  <tr class="hover:bg-[#F6F6F2] transition-colors">
                     <!-- Mobilde Sabit Sol Sütun -->
-                    <td class="py-3.5 px-4 sticky left-0 z-10 bg-[#0D1424] border-r border-white/8">
-                      <div class="font-medium text-white">{row.feature}</div>
-                      <div class="text-[11px] text-slate-400">{row.desc}</div>
+                    <td class="py-3.5 px-4 sticky left-0 z-10 bg-white border-r border-[#DCDCD5]">
+                      <div class="font-medium text-[#101113]">{row.feature}</div>
+                      <div class="text-[11px] text-[#71747B]">{row.desc}</div>
                     </td>
                     {(['vitrin', 'katalog', 'isletme', 'ozel'] as const).map((col) => {
                       const val = row[col];
                       return (
                         <td class="py-3.5 px-3 text-center">
                           {val === 'included' && (
-                            <span class="inline-flex items-center gap-1 text-emerald-400 font-medium whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 text-[#15803D] font-medium whitespace-nowrap">
                               <Icon name="check" class="h-3.5 w-3.5" />
                               <span>Standart</span>
                             </span>
                           )}
                           {val === 'optional' && (
-                            <span class="badge rounded-full bg-blue-500/10 border border-blue-500/25 px-2.5 py-0.5 text-blue-300 text-[11px] font-medium whitespace-nowrap">
+                            <span class="badge rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-2.5 py-0.5 text-[#1841D9] text-[11px] font-medium whitespace-nowrap">
                               İsteğe bağlı
                             </span>
                           )}
                           {val === 'custom' && (
-                            <span class="badge rounded-full bg-purple-500/10 border border-purple-500/25 px-2.5 py-0.5 text-purple-300 text-[11px] font-medium whitespace-nowrap">
+                            <span class="badge rounded-full bg-[#EEF2FF] border border-purple-500/25 px-2.5 py-0.5 text-[#1841D9] text-[11px] font-medium whitespace-nowrap">
                               Ayrı proje
                             </span>
                           )}
@@ -300,23 +311,23 @@ const guideItems = [
         </div>
 
         <!-- Hangi Paket Bana Uygun? (Kısa Rehber) -->
-        <div class="mt-14 max-w-4xl mx-auto rounded-3xl border border-white/10 bg-[#0D1424] p-6 sm:p-8 card-gradient-border">
+        <div class="mt-14 max-w-4xl mx-auto rounded-3xl border border-[#DCDCD5] bg-white p-6 sm:p-8 card-gradient-border">
           <div class="flex items-center gap-2.5 mb-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#101113] text-[#1841D9] border border-[#C7D2FE]">
               <Icon name="check-circle" class="h-4 w-4" />
             </span>
-            <h2 class="text-base sm:text-lg font-display font-bold text-white">
+            <h2 class="text-base sm:text-lg font-display font-bold text-[#101113]">
               Hangi Paket İşletmeniz İçin Uygun?
             </h2>
           </div>
 
-          <div class="space-y-3 pt-2 text-xs sm:text-sm text-slate-300">
+          <div class="space-y-3 pt-2 text-xs sm:text-sm text-[#4F5259]">
             {guideItems.map((guide) => (
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-white/5 bg-[#070B14]/60">
-                <span class="text-slate-300">{guide.target}</span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-white/5 bg-[#F6F6F2]">
+                <span class="text-[#4F5259]">{guide.target}</span>
                 <a
                   href={`/teklif?package=${guide.packageId}`}
-                  class="font-semibold text-blue-400 hover:text-blue-300 shrink-0 inline-flex items-center gap-1 group"
+                  class="font-semibold text-[#1841D9] hover:text-[#1841D9] shrink-0 inline-flex items-center gap-1 group"
                 >
                   <span>{nbspAmp(guide.packageName)}</span>
                   <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -348,18 +359,18 @@ const guideItems = [
       if (!cardsBtn || !tableBtn || !cardsContainer || !tableContainer) return;
 
       cardsBtn.addEventListener('click', function() {
-        cardsBtn.className = 'inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all cursor-pointer';
+        cardsBtn.className = 'inline-flex items-center gap-2 rounded-md bg-[#101113] px-4 py-1.5 text-xs font-semibold text-[#F6F6F2] transition-colors cursor-pointer';
         cardsBtn.setAttribute('aria-pressed', 'true');
-        tableBtn.className = 'inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+        tableBtn.className = 'inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-[#71747B] hover:text-[#101113] transition-all cursor-pointer';
         tableBtn.setAttribute('aria-pressed', 'false');
 
         cardsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       tableBtn.addEventListener('click', function() {
-        tableBtn.className = 'inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all cursor-pointer';
+        tableBtn.className = 'inline-flex items-center gap-2 rounded-md bg-[#101113] px-4 py-1.5 text-xs font-semibold text-[#F6F6F2] transition-colors cursor-pointer';
         tableBtn.setAttribute('aria-pressed', 'true');
-        cardsBtn.className = 'inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+        cardsBtn.className = 'inline-flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-medium text-[#71747B] hover:text-[#101113] transition-all cursor-pointer';
         cardsBtn.setAttribute('aria-pressed', 'false');
 
         tableContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });

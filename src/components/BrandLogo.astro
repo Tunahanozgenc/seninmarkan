@@ -1,12 +1,9 @@
 ---
 /**
- * SENİN MARKAN — MERKEZİ MARKA LOGO BİLEŞENİ (BrandLogo.astro)
+ * SENİN MARKAN — İSVİÇRE MİMARİ MARKA BİLEŞENİ (BrandLogo.astro)
  *
- * Yeni Mimari Kimlik: Obsidian & Champagne-Gold Portal Seal + Platinum M/S Monogram.
- * Tipografi: Manrope ("Senin" 500 + "Markan" 800 + altın elmas vurgusu).
- *
- * Varyantlar: 'horizontal' | 'icon' | 'stacked' | 'mono' | 'full' | 'wordmark'
- * Tüm SVG gradyan ID'leri örnek bazında tekildir.
+ * Daylight Paper & Ink: Jet Ink (#101113) + Ultramarine (#1841D9) keystone mühür.
+ * Koyu bantlar (Footer, DemoShell) için `variant="mono"` ile saf beyaz çalışır.
  */
 
 interface Props {
@@ -23,316 +20,73 @@ const {
   size = 'md',
   class: className = '',
   isLink = true,
-  animate = false,
-  decorative = false
+  decorative = false,
 } = Astro.props;
 
 const activeVariant: 'horizontal' | 'icon' | 'stacked' | 'mono' =
   variant === 'full' || variant === 'wordmark' ? 'horizontal' : variant;
 
 const sizeMap = {
-  sm: {
-    iconWrapper: 'h-7 w-7 p-1 rounded-lg',
-    titleSize: 'text-sm',
-    badgeSize: 'text-[9px]',
-    diamondSize: 'h-1.5 w-1.5'
-  },
-  md: {
-    iconWrapper: 'h-9 w-9 p-1.5 rounded-xl',
-    titleSize: 'text-base',
-    badgeSize: 'text-[9.5px]',
-    diamondSize: 'h-1.5 w-1.5'
-  },
-  lg: {
-    iconWrapper: 'h-11 w-11 p-2 rounded-xl',
-    titleSize: 'text-lg',
-    badgeSize: 'text-[11px]',
-    diamondSize: 'h-2 w-2'
-  },
-  xl: {
-    iconWrapper: 'h-14 w-14 p-2.5 rounded-2xl',
-    titleSize: 'text-2xl',
-    badgeSize: 'text-xs',
-    diamondSize: 'h-2 w-2'
-  }
+  sm: { box: 'h-6 w-6', title: 'text-[15px]' },
+  md: { box: 'h-7 w-7', title: 'text-[17px]' },
+  lg: { box: 'h-9 w-9', title: 'text-xl' },
+  xl: { box: 'h-12 w-12', title: 'text-2xl' },
 };
 
 const cur = sizeMap[size];
-const uid = Math.random().toString(36).slice(2, 7);
-const gGold = `sm-logo-gold-${uid}`;
-const gSteel = `sm-logo-steel-${uid}`;
-const gPlat = `sm-logo-plat-${uid}`;
 const isMono = activeVariant === 'mono';
+const strokeColor = isMono ? '#F6F6F2' : '#101113';
+const diamondColor = isMono ? '#F6F6F2' : '#1841D9';
+const wordmarkColor = isMono ? 'text-[#F6F6F2]' : 'text-[#101113]';
 ---
 
 {isLink ? (
   <a
     href="/"
     class:list={[
-      'sm-logo-group group inline-flex items-center gap-2.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 rounded-lg select-none',
+      'inline-flex items-center gap-2.5 rounded-md select-none transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1841D9]',
       activeVariant === 'stacked' ? 'flex-col text-center' : 'flex-row',
-      animate ? 'sm-logo-animated' : '',
-      className
+      className,
     ]}
     aria-label="Senin Markan - Ana sayfa"
   >
-    <span
-      class:list={[
-        'relative inline-flex items-center justify-center shrink-0 bg-[#0A0E19] border border-[#E5A94C]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_14px_rgba(0,0,0,0.45)] group-hover:border-[#E5A94C]/65 transition-colors',
-        cur.iconWrapper
-      ]}
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 512 512"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-full w-full overflow-visible"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={gGold} gradientUnits="userSpaceOnUse" x1="112" y1="96" x2="400" y2="416">
-            <stop offset="0%" stop-color="#F6D58E" />
-            <stop offset="55%" stop-color="#E5A94C" />
-            <stop offset="100%" stop-color="#B87A20" />
-          </linearGradient>
-          <linearGradient id={gSteel} gradientUnits="userSpaceOnUse" x1="80" y1="420" x2="432" y2="92">
-            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7" />
-            <stop offset="100%" stop-color="#E5A94C" />
-          </linearGradient>
-          <linearGradient id={gPlat} gradientUnits="userSpaceOnUse" x1="140" y1="160" x2="372" y2="360">
-            <stop offset="0%" stop-color="#FFFFFF" />
-            <stop offset="100%" stop-color="#CBD5E1" />
-          </linearGradient>
-        </defs>
-        <path
-          class="sm-logo-frame-path"
-          d="M152 68 H360 L444 152 V360 L360 444 H152 L68 360 V152 Z"
-          fill="none"
-          stroke={isMono ? '#FFFFFF' : `url(#${gSteel})`}
-          stroke-width="24"
-          stroke-linejoin="round"
-          pathLength="1000"
-        />
-        <path
-          class="sm-logo-m-path"
-          d="M144 358 V178 L256 276 L368 178 V358"
-          fill="none"
-          stroke={isMono ? '#FFFFFF' : `url(#${gPlat})`}
-          stroke-width="50"
-          stroke-linecap="square"
-          stroke-linejoin="miter"
-          pathLength="1000"
-        />
-        <path
-          class="sm-logo-diamond"
-          d="M210 156 L256 112 L302 156 L256 200 Z"
-          fill={isMono ? '#FFFFFF' : `url(#${gGold})`}
-        />
-        <line
-          x1="144"
-          y1="398"
-          x2="368"
-          y2="398"
-          stroke={isMono ? '#FFFFFF' : `url(#${gGold})`}
-          stroke-width="20"
-          stroke-linecap="round"
-        />
+    <span class:list={['inline-flex items-center justify-center shrink-0', cur.box]} aria-hidden="true">
+      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-full" aria-hidden="true">
+        <path d="M132 392 V156 L256 268 L380 156 V392" fill="none" stroke={strokeColor} stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" />
+        <rect x="218" y="88" width="76" height="76" transform="rotate(45 256 126)" fill={diamondColor} />
+        <line x1="104" y1="436" x2="408" y2="436" stroke={strokeColor} stroke-width="26" stroke-linecap="square" />
       </svg>
     </span>
 
     {activeVariant !== 'icon' && (
-      <span class:list={['sm-logo-text flex flex-col leading-none', activeVariant === 'stacked' ? 'items-center text-center mt-1' : '']}>
-        <span class:list={['tracking-tight text-white flex items-center font-display', cur.titleSize]}>
-          <span class="font-medium text-slate-300">Senin</span>
-          <span class="font-extrabold text-white">Markan</span>
-          <span class:list={['inline-block rotate-45 bg-[#E5A94C] ml-1.5 shadow-[0_0_8px_rgba(229,169,76,0.65)]', cur.diamondSize]} aria-hidden="true"></span>
-        </span>
-        <span class:list={['text-slate-400 font-semibold tracking-[0.14em] uppercase whitespace-nowrap mt-0.5', cur.badgeSize]}>
-          Dijital Ürün Stüdyosu
-        </span>
+      <span class:list={['font-display tracking-[-0.03em] leading-none whitespace-nowrap', cur.title, wordmarkColor]}>
+        <span class="font-medium">Senin</span>
+        <span class="font-extrabold"> Markan</span>
       </span>
     )}
   </a>
 ) : (
   <div
     class:list={[
-      'sm-logo-group inline-flex items-center gap-2.5 select-none',
+      'inline-flex items-center gap-2.5 select-none',
       activeVariant === 'stacked' ? 'flex-col text-center' : 'flex-row',
-      animate ? 'sm-logo-animated' : '',
-      className
+      className,
     ]}
     aria-hidden={decorative ? 'true' : undefined}
   >
-    <span
-      class:list={[
-        'relative inline-flex items-center justify-center shrink-0 bg-[#0A0E19] border border-[#E5A94C]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]',
-        cur.iconWrapper
-      ]}
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 512 512"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-full w-full overflow-visible"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={gGold} gradientUnits="userSpaceOnUse" x1="112" y1="96" x2="400" y2="416">
-            <stop offset="0%" stop-color="#F6D58E" />
-            <stop offset="55%" stop-color="#E5A94C" />
-            <stop offset="100%" stop-color="#B87A20" />
-          </linearGradient>
-          <linearGradient id={gSteel} gradientUnits="userSpaceOnUse" x1="80" y1="420" x2="432" y2="92">
-            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7" />
-            <stop offset="100%" stop-color="#E5A94C" />
-          </linearGradient>
-          <linearGradient id={gPlat} gradientUnits="userSpaceOnUse" x1="140" y1="160" x2="372" y2="360">
-            <stop offset="0%" stop-color="#FFFFFF" />
-            <stop offset="100%" stop-color="#CBD5E1" />
-          </linearGradient>
-        </defs>
-        <path
-          class="sm-logo-frame-path"
-          d="M152 68 H360 L444 152 V360 L360 444 H152 L68 360 V152 Z"
-          fill="none"
-          stroke={isMono ? '#FFFFFF' : `url(#${gSteel})`}
-          stroke-width="24"
-          stroke-linejoin="round"
-          pathLength="1000"
-        />
-        <path
-          class="sm-logo-m-path"
-          d="M144 358 V178 L256 276 L368 178 V358"
-          fill="none"
-          stroke={isMono ? '#FFFFFF' : `url(#${gPlat})`}
-          stroke-width="50"
-          stroke-linecap="square"
-          stroke-linejoin="miter"
-          pathLength="1000"
-        />
-        <path
-          class="sm-logo-diamond"
-          d="M210 156 L256 112 L302 156 L256 200 Z"
-          fill={isMono ? '#FFFFFF' : `url(#${gGold})`}
-        />
-        <line
-          x1="144"
-          y1="398"
-          x2="368"
-          y2="398"
-          stroke={isMono ? '#FFFFFF' : `url(#${gGold})`}
-          stroke-width="20"
-          stroke-linecap="round"
-        />
+    <span class:list={['inline-flex items-center justify-center shrink-0', cur.box]} aria-hidden="true">
+      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-full" aria-hidden="true">
+        <path d="M132 392 V156 L256 268 L380 156 V392" fill="none" stroke={strokeColor} stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" />
+        <rect x="218" y="88" width="76" height="76" transform="rotate(45 256 126)" fill={diamondColor} />
+        <line x1="104" y1="436" x2="408" y2="436" stroke={strokeColor} stroke-width="26" stroke-linecap="square" />
       </svg>
     </span>
 
     {activeVariant !== 'icon' && (
-      <span class:list={['sm-logo-text flex flex-col leading-none', activeVariant === 'stacked' ? 'items-center text-center mt-1' : '']}>
-        <span class:list={['tracking-tight text-white flex items-center font-display', cur.titleSize]}>
-          <span class="font-medium text-slate-300">Senin</span>
-          <span class="font-extrabold text-white">Markan</span>
-          <span class:list={['inline-block rotate-45 bg-[#E5A94C] ml-1.5 shadow-[0_0_8px_rgba(229,169,76,0.65)]', cur.diamondSize]} aria-hidden="true"></span>
-        </span>
-        <span class:list={['text-slate-400 font-semibold tracking-[0.14em] uppercase whitespace-nowrap mt-0.5', cur.badgeSize]}>
-          Dijital Ürün Stüdyosu
-        </span>
+      <span class:list={['font-display tracking-[-0.03em] leading-none whitespace-nowrap', cur.title, wordmarkColor]}>
+        <span class="font-medium">Senin</span>
+        <span class="font-extrabold"> Markan</span>
       </span>
     )}
   </div>
 )}
-
-<style is:global>
-  @media (hover: hover) {
-    .sm-logo-group:hover .sm-logo-diamond {
-      transform: translateY(-14px);
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .sm-logo-group .sm-logo-diamond {
-      transition: transform 0.22s ease-out;
-      transform-origin: 256px 156px;
-    }
-  }
-
-  html:not(.sm-logo-played) .sm-logo-animated .sm-logo-frame-path {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: smFrameDraw 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  html:not(.sm-logo-played) .sm-logo-animated .sm-logo-m-path {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: smFrameDraw 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
-  }
-
-  html:not(.sm-logo-played) .sm-logo-animated .sm-logo-diamond {
-    transform-origin: 256px 156px;
-    opacity: 0;
-    transform: scale(0.2);
-    animation: smDiamondPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s forwards;
-  }
-
-  html:not(.sm-logo-played) .sm-logo-animated .sm-logo-text {
-    opacity: 0;
-    transform: translateX(-6px);
-    animation: smLogoTextIn 0.28s ease-out 0.52s forwards;
-  }
-
-  html.sm-logo-played .sm-logo-frame-path,
-  html.sm-logo-played .sm-logo-m-path {
-    stroke-dashoffset: 0 !important;
-    animation: none !important;
-  }
-  html.sm-logo-played .sm-logo-diamond,
-  html.sm-logo-played .sm-logo-text {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sm-logo-frame-path,
-    .sm-logo-m-path,
-    .sm-logo-diamond,
-    .sm-logo-text {
-      animation: none !important;
-      stroke-dashoffset: 0 !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-
-  @keyframes smFrameDraw {
-    0% { stroke-dashoffset: 1000; }
-    100% { stroke-dashoffset: 0; }
-  }
-
-  @keyframes smDiamondPop {
-    0% { opacity: 0; transform: scale(0.2); }
-    70% { opacity: 1; transform: scale(1.12); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes smLogoTextIn {
-    0% { opacity: 0; transform: translateX(-6px); }
-    100% { opacity: 1; transform: translateX(0); }
-  }
-</style>
-
-<script is:inline>
-  (function() {
-    if (typeof window !== 'undefined') {
-      if (window.__smLogoPlayed) {
-        document.documentElement.classList.add('sm-logo-played');
-      } else {
-        window.__smLogoPlayed = true;
-        setTimeout(function() {
-          document.documentElement.classList.add('sm-logo-played');
-        }, 920);
-      }
-    }
-  })();
-</script>

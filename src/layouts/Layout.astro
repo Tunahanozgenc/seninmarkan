@@ -87,14 +87,14 @@ const jsonLdString = JSON.stringify({
     <!-- Karakter Kümesi ve Görüntü Alanı -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
 
     <!-- Temel SEO Metadata -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content="#F6F6F2" />
 
     <!-- Lite Mod Tespiti (Memory <= 4GB, CPU <= 4 core veya SaveData) -->
     <script is:inline>
@@ -160,11 +160,11 @@ const jsonLdString = JSON.stringify({
       }
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[#070B14] text-[#EAF0FA] antialiased overflow-x-clip w-full m-0 font-sans pb-[calc(56px+env(safe-area-inset-bottom,0px))] lg:pb-0">
+  <body class="min-h-screen flex flex-col bg-[#F6F6F2] text-[#101113] antialiased overflow-x-clip w-full m-0 font-sans pb-[calc(60px+env(safe-area-inset-bottom,0px))] lg:pb-0">
     <!-- Erişilebilirlik İçin İçeriğe Atla Bağlantısı -->
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-[#101113] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F6F6F2] focus:outline-none"
     >
       İçeriğe Atla
     </a>

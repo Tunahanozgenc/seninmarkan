@@ -161,11 +161,11 @@ const services: ServiceItem[] = [
 function getTagBadgeClass(type: ServiceDeliverable['type']) {
   switch (type) {
     case 'Standart':
-      return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+      return 'bg-[#ECFDF5] text-[#15803D] border-[#A7F3D0]';
     case 'İsteğe bağlı':
-      return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+      return 'bg-[#EEF2FF] text-[#1841D9] border-[#C7D2FE]';
     case 'Ayrı proje':
-      return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+      return 'bg-[#F6F6F2] text-[#101113] border-[#DCDCD5]';
   }
 }
 ---
@@ -190,24 +190,24 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
     <!-- ÜSTTE YAPIŞKAN ALT-GEZİNME ÇİPLERİ -->
     <nav
       aria-label="Hizmetler Alt Gezinme"
-      class="sticky top-16 z-30 w-full border-y border-white/[0.08] bg-[#070B14]/90 backdrop-blur-md py-3 overflow-x-auto scrollbar-none"
+      class="sticky top-16 z-30 w-full border-y border-[#DCDCD5] bg-[#F6F6F2]  py-3 overflow-x-auto scrollbar-none"
     >
       <Container>
-        <div class="flex items-center gap-2 text-xs whitespace-nowrap min-w-max">
+        <div class="flex items-center gap-2 text-xs whitespace-nowrap min-w-max lg:flex-wrap lg:min-w-0 lg:justify-center">
           {services.map((s) => (
             <a
               href={`#${s.id}`}
-              class="rounded-xl border border-white/10 bg-[#0D1424] px-3.5 py-1.5 font-medium text-slate-300 hover:text-white hover:bg-white/10 hover:border-blue-500/30 transition-all flex items-center gap-2 active:scale-95"
+              class="rounded-xl border border-[#DCDCD5] bg-white px-3.5 py-1.5 font-medium text-[#4F5259] hover:text-[#101113] hover:bg-[#ECECE6] hover:border-[#C7D2FE] transition-all flex items-center gap-2 active:scale-95"
             >
-              <Icon name={s.icon} class="w-3.5 h-3.5 text-blue-400" />
+              <Icon name={s.icon} class="w-3.5 h-3.5 text-[#1841D9]" />
               <span>{s.title}</span>
             </a>
           ))}
           <a
             href="#mobil"
-            class="rounded-xl border border-purple-500/25 bg-purple-500/10 px-3.5 py-1.5 font-medium text-purple-300 hover:text-white hover:bg-purple-500/20 transition-all flex items-center gap-2 active:scale-95"
+            class="rounded-xl border border-purple-500/25 bg-[#EEF2FF] px-3.5 py-1.5 font-medium text-[#1841D9] hover:text-[#101113] hover:bg-purple-500/20 transition-all flex items-center gap-2 active:scale-95"
           >
-            <Icon name="smartphone" class="w-3.5 h-3.5 text-purple-400" />
+            <Icon name="smartphone" class="w-3.5 h-3.5 text-[#1841D9]" />
             <span>Mobil Uyumluluk</span>
           </a>
         </div>
@@ -215,7 +215,7 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
     </nav>
 
     <!-- DÖNÜŞÜMLÜ (ZİGZAG) ÇÖZÜM BLOKLARI -->
-    <section class="py-14 sm:py-20 bg-[#070B14]">
+    <section class="py-14 sm:py-20 bg-[#F6F6F2]">
       <Container>
         <div class="space-y-16 sm:space-y-24 max-w-5xl mx-auto">
           {services.map((item, idx) => {
@@ -224,7 +224,7 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
             return (
               <article
                 id={item.id}
-                class="apple-glass-card apple-spotlight-card spotlight-card card-gradient-border relative p-6 sm:p-8 lg:p-10 transition-all duration-300 shadow-2xl shadow-black/50 scroll-mt-28"
+                class="apple-glass-card apple-spotlight-card spotlight-card card-gradient-border relative p-6 sm:p-8 lg:p-10 transition-all duration-300 shadow-sm shadow-[#101113]/10 scroll-mt-28"
                 data-reveal
               >
                 {item.id === 'iletisim-kanallari' && (
@@ -235,30 +235,30 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
                   <!-- Metin Kolonu -->
                   <div class={`space-y-5 ${isReversed ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7'}`}>
                     <div class="flex items-center gap-3">
-                      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
+                      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[#1841D9]">
                         <Icon name={item.icon} class="h-5 w-5" />
                       </div>
                       <div>
-                        <span class="badge text-[10px] font-bold tracking-wider uppercase text-blue-400 block tabular-nums whitespace-nowrap">
+                        <span class="badge text-[10px] font-bold tracking-wider uppercase text-[#1841D9] block tabular-nums whitespace-nowrap">
                           {nbspAmp(item.badge)}
                         </span>
-                        <h2 class="text-xl sm:text-2xl font-display font-bold text-white text-balance">
+                        <h2 class="text-xl sm:text-2xl font-display font-bold text-[#101113] text-balance">
                           {nbspAmp(item.title)}
                         </h2>
                       </div>
                     </div>
 
-                    <p class="text-sm sm:text-base font-medium text-slate-200 leading-relaxed">
+                    <p class="text-sm sm:text-base font-medium text-[#101113] leading-relaxed">
                       {item.lead}
                     </p>
 
-                    <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed bg-[#070B14]/60 p-4 rounded-2xl border border-white/6">
+                    <div class="space-y-3 text-xs sm:text-sm text-[#4F5259] leading-relaxed bg-[#F6F6F2] p-4 rounded-2xl border border-white/6">
                       <div>
-                        <strong class="text-white font-semibold">Ne İşe Yarar? </strong>
+                        <strong class="text-[#101113] font-semibold">Ne İşe Yarar? </strong>
                         <span>{item.whatItDoes}</span>
                       </div>
                       <div>
-                        <strong class="text-white font-semibold">Kimler İçin Uygun? </strong>
+                        <strong class="text-[#101113] font-semibold">Kimler İçin Uygun? </strong>
                         <span>{item.idealFor}</span>
                       </div>
                     </div>
@@ -267,7 +267,7 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
                     <div class="pt-2 flex flex-wrap items-center gap-3">
                       <a
                         href={`/teklif?service=${item.teklifParam}`}
-                        class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 text-xs font-semibold text-white shadow-md shadow-blue-600/25 hover:brightness-110 transition-all cursor-pointer"
+                        class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#101113] px-5 text-xs font-semibold text-white shadow-md shadow-none hover:brightness-110 transition-all cursor-pointer"
                       >
                         <span>Teklif Talebine Ekle</span>
                         <Icon name="arrow-right" class="w-3.5 h-3.5 ml-1.5" />
@@ -275,7 +275,7 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
 
                       <a
                         href={item.demoRoute}
-                        class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+                        class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-4 text-xs font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] transition-all cursor-pointer"
                       >
                         {item.demoLabel}
                       </a>
@@ -285,20 +285,20 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
                   <!-- Sağ / Görsel & Kapsam Kolonu (Zigzag dönüşümlü) -->
                   <div class={`space-y-4 ${isReversed ? 'lg:col-span-5 lg:order-1' : 'lg:col-span-5'}`}>
                     <!-- Neler Dahil Listesi & Seviye Etiketleri -->
-                    <div class="rounded-2xl border border-white/8 bg-[#070B14]/80 p-5 sm:p-6 space-y-3">
-                      <div class="flex items-center justify-between border-b border-white/8 pb-2.5">
-                        <h3 class="text-xs font-bold tracking-wider uppercase text-slate-200 flex items-center gap-2">
+                    <div class="rounded-2xl border border-[#DCDCD5] bg-[#F6F6F2] p-5 sm:p-6 space-y-3">
+                      <div class="flex items-center justify-between border-b border-[#DCDCD5] pb-2.5">
+                        <h3 class="text-xs font-bold tracking-wider uppercase text-[#101113] flex items-center gap-2">
                           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                           Kapsam ve Yetenekler
                         </h3>
-                        <span class="text-[10px] tabular-nums text-slate-500">6 Kalem</span>
+                        <span class="text-[10px] tabular-nums text-[#595C62]">{item.deliverables.length} Kalem</span>
                       </div>
 
                       <ul class="space-y-2.5 pt-1">
                         {item.deliverables.map((deliv) => (
                           <li class="flex items-start justify-between gap-2.5 text-xs leading-snug">
-                            <div class="flex items-start gap-2 text-slate-300">
-                              <Icon name="check" class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <div class="flex items-start gap-2 text-[#4F5259]">
+                              <Icon name="check" class="h-3.5 w-3.5 text-[#15803D] shrink-0 mt-0.5" />
                               <span>{nbspAmp(deliv.text)}</span>
                             </div>
                             <span class={`badge text-[10px] font-semibold px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${getTagBadgeClass(deliv.type)}`}>
@@ -311,85 +311,85 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
 
                     <!-- Canlı Arayüz Parçacığı / Micro-UI Önizleme -->
                     {item.id === 'kurumsal-vitrin' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
                           <div class="flex items-center gap-1.5">
                             <span class="h-2 w-2 rounded-full bg-blue-400"></span>
-                            <span class="font-semibold text-white">Google & Harita Profili</span>
+                            <span class="font-semibold text-[#101113]">Google & Harita Profili</span>
                           </div>
-                          <span class="text-slate-400 font-medium text-[10px]">Bilgi Kartı</span>
+                          <span class="text-[#71747B] font-medium text-[10px]">Bilgi Kartı</span>
                         </div>
-                        <div class="flex items-center gap-3 bg-[#0B1120] p-2.5 rounded-xl border border-white/5">
-                          <div class="h-8 w-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+                        <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-white/5">
+                          <div class="h-8 w-8 rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center text-[#1841D9] shrink-0">
                             <Icon name="layout" class="w-4 h-4" />
                           </div>
                           <div class="min-w-0 flex-1">
-                            <div class="text-[11px] font-bold text-white truncate">ornek-isletme.example</div>
-                            <div class="text-[10px] text-slate-400 truncate">Mobil Uyumlu • SSL Korumalı</div>
+                            <div class="text-[11px] font-bold text-[#101113] truncate">ornek-isletme.example</div>
+                            <div class="text-[10px] text-[#71747B] truncate">Mobil Uyumlu • SSL Korumalı</div>
                           </div>
-                          <span class="text-[10px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">Örnek Arayüz</span>
+                          <span class="text-[10px] font-bold text-[#1841D9] bg-[#EEF2FF] px-2 py-0.5 rounded">Örnek Arayüz</span>
                         </div>
                       </div>
                     )}
 
                     {item.id === 'urun-katalogu' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
-                          <span class="font-semibold text-white">Katalog Önizleme</span>
-                          <span class="text-amber-400 font-mono text-[10px]">Filtrelenebilir</span>
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
+                          <span class="font-semibold text-[#101113]">Katalog Önizleme</span>
+                          <span class="text-[#92400E] font-sans text-[10px]">Filtrelenebilir</span>
                         </div>
-                        <div class="flex items-center justify-between bg-[#0B1120] p-2.5 rounded-xl border border-white/5">
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-white/5">
                           <div>
-                            <div class="text-[11px] font-bold text-white">Örnek Ürün #01</div>
-                            <div class="text-[10px] text-slate-400">Gramaj / varyant seçeneği</div>
+                            <div class="text-[11px] font-bold text-[#101113]">Örnek Ürün #01</div>
+                            <div class="text-[10px] text-[#71747B]">Gramaj / varyant seçeneği</div>
                           </div>
-                          <span class="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">+ Talebe Ekle</span>
+                          <span class="text-[11px] font-bold text-[#15803D] bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#A7F3D0]">+ Talebe Ekle</span>
                         </div>
                       </div>
                     )}
 
                     {item.id === 'online-randevu' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
-                          <span class="font-semibold text-white">Randevu Takvimi</span>
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
+                          <span class="font-semibold text-[#101113]">Randevu Takvimi</span>
                           <span class="text-sky-400 text-[10px] font-semibold">Bugün Müsait</span>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5">
-                          <span class="text-center py-1.5 rounded-lg bg-blue-500/20 text-blue-300 font-bold text-[10px] border border-blue-500/30">14:00 Seçili</span>
-                          <span class="text-center py-1.5 rounded-lg bg-[#0B1120] text-slate-400 text-[10px] border border-white/5">15:00</span>
-                          <span class="text-center py-1.5 rounded-lg bg-[#0B1120] text-slate-400 text-[10px] border border-white/5">16:30</span>
+                          <span class="text-center py-1.5 rounded-lg bg-blue-500/20 text-[#1841D9] font-bold text-[10px] border border-[#C7D2FE]">14:00 Seçili</span>
+                          <span class="text-center py-1.5 rounded-lg bg-white text-[#71747B] text-[10px] border border-white/5">15:00</span>
+                          <span class="text-center py-1.5 rounded-lg bg-white text-[#71747B] text-[10px] border border-white/5">16:30</span>
                         </div>
                       </div>
                     )}
 
                     {item.id === 'qr-menu' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
-                          <span class="font-semibold text-white">Masa QR Sipariş</span>
-                          <span class="text-rose-400 text-[10px] font-bold">Masa #04</span>
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
+                          <span class="font-semibold text-[#101113]">Masa QR Sipariş</span>
+                          <span class="text-[#B91C1C] text-[10px] font-bold">Masa #04</span>
                         </div>
-                        <div class="flex items-center justify-between bg-[#0B1120] p-2.5 rounded-xl border border-white/5">
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-white/5">
                           <div>
-                            <div class="text-[11px] font-bold text-white">Günün Menüsü</div>
-                            <div class="text-[10px] text-slate-400">Kolay Fiyat Güncelleme</div>
+                            <div class="text-[11px] font-bold text-[#101113]">Günün Menüsü</div>
+                            <div class="text-[10px] text-[#71747B]">Kolay Fiyat Güncelleme</div>
                           </div>
-                          <span class="text-[10px] text-slate-300 font-semibold bg-white/5 px-2 py-1 rounded">Sipariş Gönder</span>
+                          <span class="text-[10px] text-[#4F5259] font-semibold bg-[#F6F6F2] px-2 py-1 rounded">Sipariş Gönder</span>
                         </div>
                       </div>
                     )}
 
                     {item.id === 'iletisim-kanallari' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
-                          <span class="font-semibold text-white">Esnek Kanallar</span>
-                          <span class="text-purple-400 text-[10px] font-semibold">Çoklu Seçenek</span>
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
+                          <span class="font-semibold text-[#101113]">Esnek Kanallar</span>
+                          <span class="text-[#1841D9] text-[10px] font-semibold">Çoklu Seçenek</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-[10px]">
-                          <div class="p-2 rounded-xl bg-[#0B1120] border border-white/5 text-slate-300 flex items-center gap-1.5">
+                          <div class="p-2 rounded-xl bg-white border border-white/5 text-[#4F5259] flex items-center gap-1.5">
                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                             <span>Form Bildirimi</span>
                           </div>
-                          <div class="p-2 rounded-xl bg-[#0B1120] border border-white/5 text-slate-300 flex items-center gap-1.5">
+                          <div class="p-2 rounded-xl bg-white border border-white/5 text-[#4F5259] flex items-center gap-1.5">
                             <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
                             <span>WhatsApp Yönlendirme</span>
                           </div>
@@ -398,14 +398,14 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
                     )}
 
                     {item.id === 'yonetim-paneli' && (
-                      <div class="rounded-2xl border border-white/8 bg-gradient-to-b from-[#0F172A] to-[#070B14] p-4 text-xs shadow-lg space-y-2.5">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
-                          <span class="font-semibold text-white">Türkçe Yönetim Paneli</span>
-                          <span class="text-emerald-400 text-[10px] font-bold">Kolay Arayüz</span>
+                      <div class="rounded-xl border border-[#DCDCD5] bg-white p-4 text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] text-[#71747B] border-b border-white/5 pb-2">
+                          <span class="font-semibold text-[#101113]">Türkçe Yönetim Paneli</span>
+                          <span class="text-[#15803D] text-[10px] font-bold">Kolay Arayüz</span>
                         </div>
-                        <div class="flex items-center justify-between bg-[#0B1120] p-2.5 rounded-xl border border-white/5 text-[11px]">
-                          <span class="text-slate-300">Ürün / Fiyat Güncelleme</span>
-                          <span class="text-blue-400 font-bold bg-blue-500/10 px-2 py-0.5 rounded">Telefondan Yönet</span>
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-white/5 text-[11px]">
+                          <span class="text-[#4F5259]">Ürün / Fiyat Güncelleme</span>
+                          <span class="text-[#1841D9] font-bold bg-[#EEF2FF] px-2 py-0.5 rounded">Telefondan Yönet</span>
                         </div>
                       </div>
                     )}
@@ -424,28 +424,28 @@ function getTagBadgeClass(type: ServiceDeliverable['type']) {
     </section>
 
     <!-- Alt Yönlendirme CTA -->
-    <section class="border-t border-white/[0.08] py-16 sm:py-20 bg-[#070B14] relative overflow-hidden">
+    <section class="border-t border-[#DCDCD5] py-16 sm:py-20 bg-[#F6F6F2] relative overflow-hidden">
       <div
         class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(59,130,246,0.12),transparent)]"
         aria-hidden="true"
       ></div>
       <Container class="text-center max-w-3xl">
-        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
-          İşletmenizin paketini <span class="italic-accent text-gradient-aurora">birlikte</span> seçelim
+        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-[#101113] tracking-tight">
+          İşletmenizin paketini birlikte seçelim
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed text-pretty max-w-xl mx-auto">
+        <p class="mt-3 text-sm sm:text-base text-[#4F5259] leading-relaxed text-pretty max-w-xl mx-auto">
           Hazır paketlerimizi inceleyebilir veya ihtiyaç duyduğunuz özellikleri ön analiz formumuzla iletebilirsiniz.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3.5">
           <a
             href="/paketler"
-            class="btn-secondary-interaction inline-flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+            class="btn-secondary-interaction inline-flex h-12 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 text-xs sm:text-sm font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] transition-all cursor-pointer"
           >
             Paketleri İnceleyin
           </a>
           <a
             href="/teklif"
-            class="btn-primary-interaction inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-xl shadow-blue-600/30 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+            class="btn-primary-interaction inline-flex h-12 items-center justify-center rounded-xl bg-[#101113] px-7 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>Ön Analiz Al</span>
             <Icon name="arrow-right" class="w-4 h-4 ml-1.5" />

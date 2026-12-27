@@ -15,7 +15,7 @@ import Icon from '../Icon.astro';
   <button
     type="button"
     id="wz-mobile-drawer-btn"
-    class="flex items-center gap-2 rounded-full border border-blue-500/40 bg-[#0D1424]/95 px-4 py-2.5 text-xs font-bold text-white shadow-2xl shadow-blue-500/30 backdrop-blur-md cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
+    class="flex items-center gap-2 rounded-full border border-[#101113]/40 bg-white px-4 py-2.5 text-xs font-bold text-[#101113] shadow-sm shadow-none  cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
     aria-label="Seçim özetini aç"
   >
     <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -38,7 +38,7 @@ import Icon from '../Icon.astro';
 <!-- ── MOBİL BOTTOM SHEET MODAL ── -->
 <div
   id="wz-mobile-modal"
-  class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
+  class="fixed inset-0 z-50 hidden bg-[#ECECE6] backdrop-blur-sm lg:hidden transition-opacity"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
@@ -46,20 +46,20 @@ import Icon from '../Icon.astro';
 >
   <div
     id="wz-mobile-sheet-content"
-    class="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#0D1424] p-6 shadow-2xl transition-transform duration-200"
+    class="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-[#DCDCD5] bg-white p-6 shadow-sm transition-transform duration-200"
   >
     <!-- 36x4px Tutma Kulpu -->
     <div class="w-9 h-1 rounded-full bg-white/25 mx-auto mb-4" aria-hidden="true"></div>
 
-    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+    <div class="flex items-center justify-between border-b border-[#DCDCD5] pb-4 mb-4">
       <div>
-        <span id="mob-modal-title" class="text-xs font-bold uppercase tracking-wider text-blue-400 block">Kapsam Özeti</span>
-        <span class="text-[11px] text-slate-400">Seçimlerinize göre dinamik şekillenir</span>
+        <span id="mob-modal-title" class="text-xs font-bold uppercase tracking-wider text-[#1841D9] block">Kapsam Özeti</span>
+        <span class="text-[11px] text-[#71747B]">Seçimlerinize göre dinamik şekillenir</span>
       </div>
       <button
         type="button"
         id="wz-mobile-modal-close"
-        class="rounded-lg p-2 text-slate-400 hover:text-white bg-white/5 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
+        class="rounded-lg p-2 text-[#71747B] hover:text-[#101113] bg-[#F6F6F2] cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400"
         aria-label="Kapat"
       >
         <Icon name="x" class="w-5 h-5" />
@@ -69,44 +69,44 @@ import Icon from '../Icon.astro';
     <!-- Mobil Özet İçeriği -->
     <div class="space-y-3 text-xs">
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Sektör</span>
-        <span id="mob-sum-sector" class="font-semibold text-white">—</span>
+        <span class="text-[#71747B]">Sektör</span>
+        <span id="mob-sum-sector" class="font-semibold text-[#101113]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Mevcut Durum</span>
-        <span id="mob-sum-existing" class="font-semibold text-white">—</span>
+        <span class="text-[#71747B]">Mevcut Durum</span>
+        <span id="mob-sum-existing" class="font-semibold text-[#101113]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Müşteri Aksiyonları</span>
-        <span id="mob-sum-actions" class="font-semibold text-blue-300 text-right max-w-[60%]">—</span>
+        <span class="text-[#71747B]">Müşteri Aksiyonları</span>
+        <span id="mob-sum-actions" class="font-semibold text-[#1841D9] text-right max-w-[60%]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Talep Kanalları</span>
-        <span id="mob-sum-channels" class="font-semibold text-white text-right max-w-[60%]">—</span>
+        <span class="text-[#71747B]">Talep Kanalları</span>
+        <span id="mob-sum-channels" class="font-semibold text-[#101113] text-right max-w-[60%]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Ödeme Tercihi</span>
-        <span id="mob-sum-payment" class="font-semibold text-white text-right max-w-[60%]">—</span>
+        <span class="text-[#71747B]">Ödeme Tercihi</span>
+        <span id="mob-sum-payment" class="font-semibold text-[#101113] text-right max-w-[60%]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">İçerik Yönetimi</span>
-        <span id="mob-sum-cms" class="font-semibold text-white text-right max-w-[60%]">—</span>
+        <span class="text-[#71747B]">İçerik Yönetimi</span>
+        <span id="mob-sum-cms" class="font-semibold text-[#101113] text-right max-w-[60%]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Mobil Yapı</span>
-        <span id="mob-sum-mobile" class="font-semibold text-white">—</span>
+        <span class="text-[#71747B]">Mobil Yapı</span>
+        <span id="mob-sum-mobile" class="font-semibold text-[#101113]">—</span>
       </div>
       <div class="flex justify-between py-1.5 border-b border-white/5">
-        <span class="text-slate-400">Ekstralar</span>
-        <span id="mob-sum-extras" class="font-semibold text-white text-right max-w-[60%]">—</span>
+        <span class="text-[#71747B]">Ekstralar</span>
+        <span id="mob-sum-extras" class="font-semibold text-[#101113] text-right max-w-[60%]">—</span>
       </div>
     </div>
 
     <!-- Önerilen Paket -->
-    <div class="mt-5 p-4 rounded-xl border border-blue-500/30 bg-blue-500/10">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Önerilen Başlangıç Paketi</span>
-      <p id="mob-sum-package" class="font-bold text-sm text-blue-300">Ön analizde netleşir</p>
-      <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+    <div class="mt-5 p-4 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF]">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-[#71747B] block mb-0.5">Önerilen Başlangıç Paketi</span>
+      <p id="mob-sum-package" class="font-bold text-sm text-[#1841D9]">Ön analizde netleşir</p>
+      <p class="text-[10px] text-[#71747B] mt-1 leading-relaxed">
         Kapsam, fiyat ve takvim ücretsiz ön analizin ardından netleşir.
       </p>
     </div>

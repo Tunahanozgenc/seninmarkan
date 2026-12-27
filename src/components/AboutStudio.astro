@@ -1,145 +1,58 @@
 ---
 import Container from './Container.astro';
-import Icon from './Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const hasFounder = Boolean(SITE_CONFIG.founderName && SITE_CONFIG.founderName.trim().length > 0);
 
 const pillars = [
   {
-    icon: 'sparkles' as const,
-    title: 'Özel Tasarım',
-    desc: 'Hazır şablonlar yerine işletmenizin sektörüne, renklerine ve müşterisine özel arayüz tasarımı.'
+    title: 'Özel tasarım',
+    desc: 'Hazır şablonlar yerine işletmenizin sektörüne ve müşterisine uygun, sade ve okunaklı arayüz.',
   },
   {
-    icon: 'settings' as const,
-    title: 'Kolay Yönetim',
-    desc: 'Telefonunuzdan bile fotoğraf, ürün ve fiyat güncelleyebileceğiniz sade Türkçe panel.'
+    title: 'Kolay yönetim',
+    desc: 'Telefonunuzdan bile fotoğraf, ürün ve fiyat güncelleyebileceğiniz anlaşılır Türkçe panel.',
   },
   {
-    icon: 'handshake' as const,
-    title: 'Şeffaf Süreç',
-    desc: 'Gizli maliyetler veya zorunlu yıllık bağımlılıklar olmadan, baştan netleşen teslim süreci.'
-  }
+    title: 'Tam mülkiyet',
+    desc: 'Aracı komisyonları veya kilitli abonelikler olmadan, alan adı ve altyapısı size ait sistem.',
+  },
 ];
 ---
 
-<section
-  id="hakkimizda"
-  aria-labelledby="hakkimizda-title"
-  class="is-revealed relative border-b border-white/8 py-10 sm:py-20 lg:py-24 bg-[#060a14] overflow-hidden"
->
-  <!-- Ambient background glow -->
-  <div
-    class="pointer-events-none absolute -bottom-32 left-1/4 -z-10 h-80 w-80 rounded-full bg-blue-600/10 blur-3xl"
-    aria-hidden="true"
-  ></div>
-
+<section id="hakkimizda" aria-labelledby="hakkimizda-title" class="bg-[#111214] text-[#F6F6F2] py-20 sm:py-28">
   <Container>
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-14 items-center">
-      <!-- Sol Kolon: 3-4 Cümlelik Samimi Metin + Kurucu Bilgisi -->
-      <div class="lg:col-span-6 flex flex-col items-start">
-        <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-blue-400">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-          HAKKIMIZDA
-        </span>
-
-        <h2
-          id="hakkimizda-title"
-          class="mt-3 sm:mt-4 font-display font-extrabold tracking-tight text-white text-balance"
-          style="font-size: clamp(1.85rem, 4vw, 3.25rem); line-height: 1.1;"
-        >
-          Esnafın dijitaldeki <span class="italic-accent text-gradient-aurora">güvenilir</span> ortağı.
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <h2 id="hakkimizda-title" class="font-display font-bold tracking-[-0.03em] text-[#F6F6F2] leading-[1.12]" style="font-size: clamp(1.9rem, 3.8vw, 3.2rem);">
+          Hazır şablon satmıyoruz. Yerel esnafın ustalığını ve hızını ekrana taşıyan sade sistemler kuruyoruz.
         </h2>
+        <p class="text-[16px] leading-[1.7] text-[#A1A4AC] max-w-[56ch]">
+          Senin Markan; kalabalık toplantılar ve anlaşılmaz teknik terimler yerine, yerel işletmelere doğrudan çalışan dijital araçlar sunmak için kuruldu.
+        </p>
 
-        <!-- Manifesto Alıntısı (İtalik Serif Vurgulu) -->
-        <blockquote class="my-3 sm:my-5 border-l-2 border-purple-500/60 pl-3.5 py-1 text-slate-200 bg-purple-500/5 rounded-r-xl">
-          <p class="font-serif italic text-base sm:text-xl leading-relaxed text-white/95">
-            "Biz hazır şablon satmıyoruz. Yerel esnafın ustalığını, randevu hızını ve menüsünü ekrana yansıtan butik sistemler kuruyoruz."
-          </p>
-        </blockquote>
-
-        <div class="mt-1 sm:mt-2 space-y-2.5 sm:space-y-3 text-xs sm:text-sm leading-relaxed text-slate-300">
-          <p>
-            Senin Markan; kalabalık toplantılar ve anlaşılmaz teknik terimler yerine, yerel işletmelere doğrudan sonuç üreten sistemler sunmak için kuruldu.
-          </p>
-          <p class="hidden sm:block">
-            Hedefimiz, müşterilerinizin size güvenle ulaşmasını sağlamak ve aracı komisyonlar olmadan kendi markanızı büyütmenizdir.
-          </p>
-        </div>
-
-        <!-- Kurucu veya Stüdyo Yaklaşımı Bloğu -->
-        {hasFounder ? (
-          <div class="mt-4 sm:mt-7 flex items-center gap-3.5 rounded-xl border border-white/10 bg-[#0D1424] p-3 sm:p-3.5">
-            {SITE_CONFIG.founderPhoto && (
-              <img
-                src={SITE_CONFIG.founderPhoto}
-                alt={`${SITE_CONFIG.founderName} - ${SITE_CONFIG.founderTitle}`}
-                width="40"
-                height="40"
-                class="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover border border-white/10"
-              />
-            )}
-            <div>
-              <div class="text-xs font-semibold text-white">{SITE_CONFIG.founderName}</div>
-              <div class="text-[11px] text-slate-400">{SITE_CONFIG.founderTitle}</div>
-            </div>
-          </div>
-        ) : (
-          <div class="hidden sm:block mt-7 w-full rounded-2xl border border-white/10 bg-[#0D1424] p-5 card-gradient-border">
-            <div class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3 flex items-center gap-2">
-              <Icon name="check-circle" class="w-4 h-4 text-blue-400 shrink-0" />
-              <span>Stüdyo Yaklaşımı</span>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
-                <span>Baştan netleşen şeffaf kapsam ve takvim</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
-                <span>Tam dijital mülkiyet ve doğrudan iletişim</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
-                <span>Yerel esnaf ve işletmelere özel butik tasarım</span>
-              </li>
-            </ul>
+        {hasFounder && (
+          <div class="pt-2 text-[14px] text-[#A1A4AC]">
+            <strong class="text-[#F6F6F2] font-semibold">{SITE_CONFIG.founderName}</strong>
+            {SITE_CONFIG.founderTitle && ` · ${SITE_CONFIG.founderTitle}`}
           </div>
         )}
+
+        <div class="pt-2">
+          <a href="/hakkimizda" class="text-[14px] font-semibold text-[#F6F6F2] underline underline-offset-4 hover:text-[#93C5FD] transition-colors">
+            Stüdyo yaklaşımımızı tanıyın
+          </a>
+        </div>
       </div>
 
-      <!-- Sağ Kolon: 3 Somut Güvence Maddesi (Mobilde snap-scroll, masaüstünde dikey kartlar) -->
-      <div class="lg:col-span-6 flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 lg:block lg:space-y-4 lg:p-0">
+      <div class="lg:col-span-5 border-t border-white/15 divide-y divide-white/15">
         {pillars.map((item) => (
-          <div class="snap-center shrink-0 w-[85vw] max-w-sm lg:w-auto lg:max-w-none lg:shrink spotlight-card card-gradient-border rounded-xl sm:rounded-2xl border border-white/10 bg-[#0D1424] p-4 sm:p-5 transition-all duration-300 hover:border-blue-500/30 hover:bg-[#121B30]">
-            <div class="flex items-start gap-3 sm:gap-4">
-              <div class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                <Icon name={item.icon} class="h-4 w-4 sm:h-5 sm:w-5" />
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-display font-bold text-white">
-                  {item.title}
-                </h3>
-                <p class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
+          <div class="py-6">
+            <h3 class="font-display text-[18px] font-bold text-[#F6F6F2]">{item.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[1.6] text-[#A1A4AC]">{item.desc}</p>
           </div>
         ))}
       </div>
-    </div>
-
-    <!-- Hakkımızda Sayfasına Yönlendirme Linki -->
-    <div class="mt-6 sm:mt-10 text-center">
-      <a
-        href="/hakkimizda"
-        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-      >
-        <span>Stüdyo hikayemizi ve üretim standartlarımızı tanıyın</span>
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
   </Container>
 </section>

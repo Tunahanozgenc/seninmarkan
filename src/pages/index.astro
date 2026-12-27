@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Container from '../components/Container.astro';
 import HeroShowcase from '../components/hero/HeroShowcase.astro';
-import HeroThreeBackdrop from '../components/hero/HeroThreeBackdrop.astro';
 import ServicesStorytelling from '../components/ServicesStorytelling.astro';
 import RequestJourney from '../components/RequestJourney.astro';
 import DemoShowcase from '../components/DemoShowcase.astro';
@@ -12,54 +11,36 @@ import PackagesSummary from '../components/PackagesSummary.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import AboutStudio from '../components/AboutStudio.astro';
 import FinalCta from '../components/FinalCta.astro';
-import SectionRail from '../components/SectionRail.astro';
 ---
 
 <Layout
   title="Senin Markan | Esnaf ve İşletmelere Özel Web Sistemleri"
-  description="Basit bir vitrin sitesinden online siparişe, randevudan ödeme altyapısına kadar esnaf ve yerel işletmelere özel modern dijital sistemler."
+  description="Basit bir vitrin sitesinden online siparişe, randevudan yönetim paneline kadar yerel işletmelere özel modern web sistemleri."
 >
   <Header />
-  <SectionRail />
 
-  <main id="main-content" class="flex-1">
-    <!-- SECTION 1: HERO v2 (Sektör Vitrini & Açılış Koreografisi) -->
+  <main id="main-content" class="flex-1 pt-16">
     <section
       id="hero"
       aria-labelledby="hero-title"
-      class="mesh-drift-container hero-aurora-bg bg-grid-faint relative overflow-hidden border-b border-white/[0.08] py-4 sm:py-8 lg:py-16"
+      class="bg-[#F6F6F2] border-b border-[#DCDCD5] py-12 sm:py-16 lg:py-20"
     >
-      <HeroThreeBackdrop />
       <Container>
         <HeroShowcase />
       </Container>
     </section>
 
-    <!-- SECTION 2: NELER YAPIYORUZ (Bento Izgara Düzeni) -->
     <ServicesStorytelling />
-
-    <!-- SECTION 2.5: BİR TALEBİN YOLCULUĞU (4 Adımlık Sade Çizelge) -->
     <RequestJourney />
-
-    <!-- SECTION 3: DEMOLAR (6 Büyük Önizleme Kartı) -->
     <DemoShowcase />
-
-    <!-- SECTION 4: PAKETLER ÖZETİ (4 Eşit Kart, Önerilen Altın Rozet) -->
     <PackagesSummary />
-
-    <!-- SECTION 5: NASIL ÇALIŞIYORUZ (Dikey Zaman Çizelgesi & İki Kart) -->
     <HowItWorks />
-
-    <!-- SECTION 6: HAKKIMIZDA ÖZETİ (Stüdyo Yaklaşımı & Manifesto) -->
     <AboutStudio />
-
-    <!-- SECTION 7: FINAL CTA (Aurora Mesh Panel) -->
     <FinalCta />
   </main>
 
   <Footer />
 
-  <!-- Eski hash linkleri için /teklif yönlendirmesi -->
   <script is:inline>
     (function () {
       function checkLegacyHash() {

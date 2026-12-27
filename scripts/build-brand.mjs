@@ -107,63 +107,31 @@ export async function buildBrandAssets() {
     .toFile(path.join(PUBLIC_DIR, 'icon-maskable-512.png'));
   console.log('  ✓ icon-maskable-512.png (512x512 maskable) oluşturuldu');
 
-  // 7. og-image.png (1200x630, logo + tek net cümle)
+  // 7. og-image.png (1200x630, Swiss Daylight Paper & Ink)
   const ogSvgTemplate = `
   <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#060912" />
-        <stop offset="52%" stop-color="#0B1120" />
-        <stop offset="100%" stop-color="#060912" />
-      </linearGradient>
-      <linearGradient id="og-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F6D58E" />
-        <stop offset="55%" stop-color="#E5A94C" />
-        <stop offset="100%" stop-color="#B87A20" />
-      </linearGradient>
-      <linearGradient id="og-steel" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7" />
-        <stop offset="100%" stop-color="#E5A94C" />
-      </linearGradient>
-      <radialGradient id="og-glow" cx="50%" cy="28%" r="52%">
-        <stop offset="0%" stop-color="#E5A94C" stop-opacity="0.22" />
-        <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#060912" stop-opacity="0" />
-      </radialGradient>
-    </defs>
+    <rect width="1200" height="630" fill="#F6F6F2" />
+    <line x1="72" y1="128" x2="1128" y2="128" stroke="#DCDCD5" stroke-width="2" />
+    <line x1="72" y1="536" x2="1128" y2="536" stroke="#DCDCD5" stroke-width="2" />
 
-    <!-- Arka Plan -->
-    <rect width="1200" height="630" fill="url(#og-bg)" />
-    <circle cx="600" cy="180" r="460" fill="url(#og-glow)" />
-
-    <!-- Mimari Cerceve -->
-    <rect x="44" y="44" width="1112" height="542" rx="32" stroke="rgba(229,169,76,0.22)" stroke-width="1.5" />
-
-    <!-- SM Portal Muhru (Merkez Ust) -->
-    <g transform="translate(536, 92) scale(0.25)">
-      <path d="M152 68 H360 L444 152 V360 L360 444 H152 L68 360 V152 Z" fill="none" stroke="url(#og-steel)" stroke-width="24" stroke-linejoin="round" />
-      <path d="M144 358 V178 L256 276 L368 178 V358" fill="none" stroke="#F8FAFC" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" />
-      <path d="M210 156 L256 112 L302 156 L256 200 Z" fill="url(#og-gold)" />
-      <line x1="144" y1="398" x2="368" y2="398" stroke="url(#og-gold)" stroke-width="20" stroke-linecap="round" />
+    <!-- SM Portal Muhru -->
+    <g transform="translate(72, 48) scale(0.115)">
+      <path d="M132 392 V156 L256 268 L380 156 V392" fill="none" stroke="#101113" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+      <rect x="218" y="88" width="76" height="76" transform="rotate(45 256 126)" fill="#1841D9"/>
+      <line x1="104" y1="436" x2="408" y2="436" stroke="#101113" stroke-width="26" stroke-linecap="square"/>
     </g>
 
-    <!-- Wordmark & Rozet -->
-    <text x="600" y="276" text-anchor="middle" font-family="'Manrope', system-ui, sans-serif" font-size="48" letter-spacing="-0.03em">
-      <tspan fill="#CBD5E1" font-weight="500">Senin</tspan><tspan fill="#FFFFFF" font-weight="800">Markan</tspan>
+    <text x="148" y="90" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="30" letter-spacing="-0.03em">
+      <tspan font-weight="500">Senin</tspan><tspan font-weight="800"> Markan</tspan>
     </text>
-    <text x="600" y="310" text-anchor="middle" fill="#E5A94C" font-family="'Manrope', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.22em">DİJİTAL ÜRÜN STÜDYOSU</text>
 
-    <!-- Ana Vaat -->
-    <text x="600" y="388" text-anchor="middle" fill="#FFFFFF" font-family="'Manrope', system-ui, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.02em">İşletmenize Özel Web Sitesi, Sipariş ve Randevu Sistemi</text>
+    <text x="72" y="294" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="-0.035em">İşletmenize özel web,</text>
+    <text x="72" y="370" fill="#101113" font-family="'Manrope', system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="-0.035em">sipariş ve randevu sistemi.</text>
 
-    <!-- Alt Aciklama -->
-    <text x="600" y="434" text-anchor="middle" fill="#CBD5E1" font-family="'Manrope', system-ui, sans-serif" font-size="20" font-weight="500">Mülkiyeti tamamen sizde, platform komisyonlarından bağımsız dijital altyapı.</text>
+    <text x="72" y="446" fill="#4F5259" font-family="'Inter', system-ui, sans-serif" font-size="26" font-weight="400">Mülkiyeti tamamen sizde, aracı komisyonu olmadan çalışan dijital altyapı.</text>
 
-    <!-- Alt Serit -->
-    <g transform="translate(340, 492)">
-      <rect width="520" height="44" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(229,169,76,0.3)" />
-      <text x="260" y="27" text-anchor="middle" fill="#F6D58E" font-family="'Manrope', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.04em">6 Örnek Sektör Demosu · Şeffaf Kapsam · Ön Analiz</text>
-    </g>
+    <text x="72" y="582" fill="#1841D9" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="600">seninmarkan.vercel.app</text>
+    <text x="1128" y="582" text-anchor="end" fill="#4F5259" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="500">6 örnek sektör demosu</text>
   </svg>
   `;
 

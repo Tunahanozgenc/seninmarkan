@@ -1,3 +1,5 @@
+/* hallmark: v2.0.0 · genre: modern-minimal · theme: Swiss Daylight Paper & Ink (custom) */
+/* critique: replaced dark-navy neon glassmorphism, aurora blobs, and gimmicky 3D wireframe with architectural paper, jet ink, and ultramarine discipline */
 @import "tailwindcss";
 
 /* ==========================================================================
@@ -39,2021 +41,438 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/instrument-serif-latin-ext-italic.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Modern CSS @property */
-@property --gradient-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@property --sector-glow {
-  syntax: '<color>';
-  initial-value: rgba(79, 124, 255, 0.25);
-  inherits: true;
-}
-
 /* ==========================================================================
-   SENİN MARKAN - TASARIM SİSTEMİ v3 (RENKLİ AMA DİSİPLİNLİ)
+   SENİN MARKAN — SWISS DAYLIGHT PAPER & INK DESIGN SYSTEM
    ========================================================================== */
-
 :root {
-  /* FONT SİSTEMİ: Başlık Manrope (700/800), Gövde Inter, VURGU: Instrument Serif Italic */
-  --font-display: 'Manrope Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Manrope Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  /* HAREKET SİSTEMİ v4 TOKENLARI (TEK YER) */
-  --dur-micro: 150ms;
-  --dur-small: 250ms;
-  --dur-medium: 450ms;
-  --dur-large: 700ms;
+  /* Daylight Architectural Palette */
+  --ground: #F6F6F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #ECECE6;
+  --charcoal: #111214;
+  --hairline: #DCDCD5;
+  --hairline-strong: #B8B8AF;
+
+  --ink: #101113;
+  --ink-secondary: #4F5259;
+  --ink-muted: #5A5E66;
+  --ink-inverse: #F6F6F2;
+  --ink-inverse-muted: #A1A4AC;
+
+  --accent: #1841D9;
+  --accent-hover: #1133B0;
+  --accent-soft: #EEF2FF;
+
+  /* Sector Signifiers (Muted Editorial Tones) */
+  --c-berber: #B45309;
+  --c-guzellik: #BE185D;
+  --c-restoran: #3F6212;
+  --c-kuyumcu: #92400E;
+  --c-emlak: #0F766E;
+  --c-yoresel: #9A3412;
+
+  /* Semantic */
+  --ok: #15803D;
+  --warn: #B45309;
+  --err: #B91C1C;
+  --info: #1841D9;
+
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
 
-  /* Geriye dönük uyumluluk aliasları */
-  --dur-150: var(--dur-micro);
-  --dur-250: var(--dur-small);
-  --dur-400: var(--dur-medium);
-  --dur-450: var(--dur-medium);
-  --dur-700: var(--dur-large);
-  --dur-1200: 1200ms;
-  --dur-fast: var(--dur-small);
-  --dur-normal: var(--dur-medium);
-  --dur-slow: var(--dur-large);
-  --ease-premium: var(--ease-out);
-
-  /* RENK TOKENS v3 (Ana Yüzeyler) */
-  --bg: #070B14;
-  --bg-2: #0A1020;
-  --s1: #0E1526;
-  --s2: #131C33;
-  --s3: #1A2542;
-
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.14);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.24);
-  --border-focus: #4F7CFF;
-
-  --text: #EEF2FB;
-  --muted: #A3B0C7;
-  --dim: #7C8AA5;
-  --text-primary: #EEF2FB;
-  --text-secondary: #A3B0C7;
-  --text-muted: #7C8AA5;
-  --text-inverse: #070B14;
-
-  /* MARKA RENKLERİ v4 (Obsidian, Cobalt & Champagne Gold) */
-  --blue: #4F7CFF;
-  --violet: #C9943E;
-  --fuchsia: #E5A94C;
-  --cyan: #93C5FD;
-  --aurora: linear-gradient(120deg, #F6D58E 0%, #E5A94C 38%, #60A5FA 78%, #3B82F6 100%);
-  --btn-primary-bg: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-  --btn-primary-hover: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
-  --accent-blue: #4F7CFF;
-  --accent-purple: #E5A94C;
-  --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #E5A94C 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #60A5FA 0%, #F6D58E 100%);
-  --accent-glow: rgba(229, 169, 76, 0.22);
-
-  /* ANLAMSAL RENKLER */
-  --ok: #34D399;
-  --warn: #FBBF24;
-  --err: #F87171;
-  --info: #60A5FA;
-
-  /* SEKTÖR RENKLERİ (Renk Dili) */
-  --c-berber: #E58A4E;
-  --c-guzellik: #F472B6;
-  --c-restoran: #9DBF4A;
-  --c-kuyumcu: #E9B949;
-  --c-emlak: #2DD4BF;
-  --c-yoresel: #E2704A;
-
-  /* HİZMET KARTI TONLARI */
-  --c-hizmet-web: #4F7CFF;
-  --c-hizmet-katalog: #8B5CF6;
-  --c-hizmet-randevu: #22D3EE;
-  --c-hizmet-kanallar: #D946EF;
-  --c-hizmet-panel: #34D399;
-  --c-hizmet-ozel: #E9B949;
-
-  /* KÂĞIT BANTI (Açık Zemin Ritmi) */
-  --paper: #F6F3EC;
-  --ink: #0B1020;
-  --paper-bg: #F6F3EC;
-  --paper-text: #0B1020;
-  --paper-border: rgba(11, 16, 32, 0.12);
-
-  /* ÖNERİLEN ALTIN ROZET */
-  --badge-gold: #E9B949;
-  --badge-gold-bg: rgba(233, 185, 73, 0.12);
-  --badge-gold-border: rgba(233, 185, 73, 0.35);
-
-  /* RADIUS TOKENS (12/20/28/36) */
-  --r-sm: 12px;
-  --r-md: 20px;
-  --r-lg: 28px;
-  --r-xl: 36px;
-  --r-full: 9999px;
-
-  /* GÖLGE VE PARILTI TOKENS */
-  --shadow-1: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
-  --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.7);
-  --shadow-glow-blue: 0 0 40px rgba(79, 124, 255, 0.2);
-  --shadow-glow-aurora: 0 0 50px rgba(139, 92, 246, 0.22);
-  --card-lighting: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-  /* DÜZEN TOKENS */
-  --container-max-width: 78rem;
-  --header-height: 4.5rem;
-  --section-spacing-y: clamp(3.5rem, 6vw, 6.5rem);
-
-  /* Geriye dönük uyumluluk takma adları */
-  --color-bg-base: var(--bg);
-  --color-bg-surface: var(--s1);
-  --color-bg-surface-elevated: var(--s2);
-  --color-bg-subtle: rgba(255, 255, 255, 0.03);
-  --color-bg-hover: rgba(255, 255, 255, 0.06);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-border-subtle: var(--border-subtle);
-  --color-border-default: var(--border-default);
-  --color-border-strong: var(--border-strong);
-  --color-brand-primary: var(--accent-blue);
-  --color-brand-primary-hover: #3d6ae8;
-  --color-brand-accent: var(--accent-purple);
-  --color-brand-accent-glow: var(--accent-glow);
+  /* Aliases preserved for demo shells */
+  --bg: var(--ground);
+  --bg-2: var(--surface-subtle);
+  --s1: var(--surface);
+  --s2: var(--surface-subtle);
+  --s3: #E2E2DB;
+  --line: var(--hairline);
+  --line-2: var(--hairline-strong);
+  --border-subtle: var(--hairline);
+  --border-default: var(--hairline-strong);
+  --border-strong: #8F918A;
+  --border-focus: var(--accent);
+  --text: var(--ink);
+  --muted: var(--ink-secondary);
+  --dim: var(--ink-muted);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+  --text-inverse: var(--ink-inverse);
+  --blue: var(--accent);
+  --violet: var(--accent);
+  --fuchsia: var(--accent);
+  --cyan: var(--accent);
+  --paper: var(--ground);
+  --paper-bg: var(--ground);
+  --paper-text: var(--ink);
+  --paper-border: var(--hairline);
+  --container-max-width: 80rem;
+  --header-height: 4rem;
 }
 
-/* Tailwind CSS v4 Tema Haritası */
 @theme {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
-  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-charcoal: var(--charcoal);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
   --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
   --color-s1: var(--s1);
   --color-s2: var(--s2);
-  --color-s3: var(--s3);
-
   --color-line: var(--line);
-  --color-line-2: var(--line-2);
-  --color-border-subtle: var(--border-subtle);
-  --color-border-default: var(--border-default);
-  --color-border-strong: var(--border-strong);
-
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-dim: var(--dim);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-
   --color-blue: var(--blue);
-  --color-violet: var(--violet);
-  --color-fuchsia: var(--fuchsia);
-  --color-cyan: var(--cyan);
-
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-err: var(--err);
   --color-info: var(--info);
-
-  --color-c-berber: var(--c-berber);
-  --color-c-guzellik: var(--c-guzellik);
-  --color-c-restoran: var(--c-restoran);
-  --color-c-kuyumcu: var(--c-kuyumcu);
-  --color-c-emlak: var(--c-emlak);
-  --color-c-yoresel: var(--c-yoresel);
-
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-purple: var(--accent-purple);
-  --color-badge-gold: var(--badge-gold);
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-paper-bg: var(--paper-bg);
-  --color-paper-text: var(--paper-text);
-
-  --radius-sm: var(--r-sm);
-  --radius-md: var(--r-md);
-  --radius-lg: var(--r-lg);
-  --radius-xl: var(--r-xl);
-
-  --shadow-1: var(--shadow-1);
-  --shadow-2: var(--shadow-2);
-  --shadow-3: var(--shadow-3);
 }
 
 /* ==========================================================================
-   TEMEL DÜZEN VE BODY AYARLARI
+   BASE LAYER
    ========================================================================== */
-
 html {
-  box-sizing: border-box;
-  width: 100%;
-  scrollbar-gutter: stable;
+  background-color: var(--ground);
+  color: var(--ink);
   font-family: var(--font-sans);
-  background-color: var(--bg);
-  color: var(--text-primary);
-  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  tab-size: 4;
-  overflow-x: clip;
-  color-scheme: dark;
-  accent-color: var(--accent-blue);
-}
-
-*, *::before, *::after {
-  box-sizing: inherit;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  width: 100%;
-  min-width: 0;
-  min-height: 100dvh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: clip;
-  background-color: var(--bg);
-  color: var(--text-primary);
-  line-height: 1.6;
-}
-
-/* Tıklanabilirlik ve Mobil Hız Güvencesi: 300ms tap delay engelleme ve donma koruması */
-button,
-[role="button"],
-a,
-input,
-select,
-summary {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ==========================================================================
-   TİPOGRAFİ HİYERARŞİSİ v2
-   ========================================================================== */
-@layer base {
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6.5vw, 5.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    font-weight: 800;
-    text-wrap: balance;
-    color: var(--text-primary);
-  }
-
-  h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-    text-wrap: balance;
-    color: var(--text-primary);
-  }
-
-  h3 {
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.4vw, 1.6rem);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  p {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem; /* 17px */
-    line-height: 1.65;
-    text-wrap: pretty;
-    color: var(--text-secondary);
-  }
-
-  @media (min-width: 640px) {
-    p {
-      font-size: 1.125rem; /* 18px */
-    }
-  }
-}
-
-.h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.h2 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-weight: 700;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.eyebrow-text,
-.eyebrow,
-.badge,
-.chip,
-[data-label]:not(.wz-option-btn) {
-  white-space: nowrap;
-  max-width: 100%;
-  overflow-wrap: normal;
-  word-break: keep-all;
-}
-
-.eyebrow-text {
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--accent-blue);
-}
-
-.body-text {
+  min-height: 100vh;
+  background-color: var(--ground);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem; /* 17px */
-  line-height: 1.65;
-  text-wrap: pretty;
-  color: var(--text-secondary);
+  overflow-x: clip;
 }
 
-@media (min-width: 640px) {
-  .body-text {
-    font-size: 1.125rem; /* 18px */
-  }
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-/* VURGU: İtalik Serif Accent (Instrument Serif Italic) */
-.italic-accent, .serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  display: inline-block;
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Vurgulu kelime gradyan kayması (Aurora & Accent) */
-.text-gradient-accent {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-aurora {
-  background: var(--aurora);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Uzun kelimeler için taşma koruması & kelime sarma */
-p, h1, h2, h3, h4, h5, h6, span, li, a {
-  overflow-wrap: anywhere;
-}
-
-/* Metin Seçimi (Selection) */
 ::selection {
-  background-color: var(--accent-blue);
-  color: #ffffff;
+  background-color: var(--accent);
+  color: #FFFFFF;
 }
 
-/* ==========================================================================
-   ERİŞİLEBİLİRLİK & FOCUS-VISIBLE
-   ========================================================================== */
-
-:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 3px;
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
-/* Ekran okuyucu yardımcı sınıfı */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
+/* Neutralized legacy visual utility classes */
+.bg-grid-faint,
+.hero-aurora-bg,
+.mesh-drift-container {
+  background-image: none;
 }
 
-/* Medya & Görsellerin Taşmasını Önleme */
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Buton ve form kontrolleri tipografi kalıtımı */
-button, input, textarea, select {
-  font: inherit;
-  color: inherit;
-}
-
-/* ==========================================================================
-   HAREKET SİSTEMİ v4: AÇILIŞ VE HERO GEÇİŞ SİSTEMİ (LCP DOSTU <=900ms)
-   ========================================================================== */
-
-/* Header: Sabit (Düşme veya translate animasyonu YOKTUR) */
-header {
-  transform: none !important;
-}
-
-/* İçerik Önce: H1, açıklama, CTA ve seçiciler ilk boyada TAM GÖRÜNÜR (opacity: 1), metinler KAYMAZ */
-.hero-content-ready {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* Aurora Arka Plan: 800ms yumuşak opacity fade-in */
-@keyframes auroraFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.hero-aurora-bg {
-  animation: auroraFadeIn var(--dur-large) var(--ease-out) both;
-}
-
-/* Hero Çerçevesi Açılış: 120ms gecikmeyle 600ms opacity + 8px yükselme */
-@keyframes heroFrameEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-frame-opening {
-  animation: heroFrameEntrance 600ms var(--ease-out) 120ms both;
-}
-
-/* Sektör Seçicileri (SectorPicker): 40ms aralıklı opacity fade-in (metin kayması yok) */
-@keyframes sectorPickerFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.sector-chip-anim {
-  animation: sectorPickerFadeIn var(--dur-small) var(--ease-out) both;
-}
-.sector-chip-anim:nth-child(1) { animation-delay: 0ms; }
-.sector-chip-anim:nth-child(2) { animation-delay: 40ms; }
-.sector-chip-anim:nth-child(3) { animation-delay: 80ms; }
-.sector-chip-anim:nth-child(4) { animation-delay: 120ms; }
-.sector-chip-anim:nth-child(5) { animation-delay: 160ms; }
-.sector-chip-anim:nth-child(6) { animation-delay: 200ms; }
-
-/* Çift Katmanlı Mac + iPhone Vitrin Sahnesi ve Çapraz Solma Sistemi */
-.showcase-crossfade-stage,
-.showcase-desktop-stage {
-  display: grid;
-  grid-template-areas: "showcase-cell";
-  position: relative;
-  overflow: hidden;
-}
-
-.showcase-layer,
-.showcase-desktop-layer {
-  grid-area: showcase-cell;
-  width: 100%;
-  height: 100%;
-  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.showcase-layer.is-active,
-.showcase-desktop-layer.is-active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.showcase-layer.is-exiting,
-.showcase-desktop-layer.is-exiting {
-  opacity: 0;
-  transform: scale(1.025);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.showcase-layer.is-entering,
-.showcase-desktop-layer.is-entering {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 3;
-  pointer-events: auto;
-}
-
-.showcase-layer.is-transitioning,
-.showcase-desktop-layer.is-transitioning {
-  will-change: opacity, transform;
-}
-
-/* 5 Saniyelik Sinematik Kamera Yaklaşması (Canlı Nefes Hareketi) */
-@keyframes heroKenBurns {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.026);
-  }
-}
-
-.showcase-desktop-layer.is-active img {
-  animation: heroKenBurns 5.5s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase-desktop-layer.is-active img {
-    animation: none !important;
-  }
-}
-
-.lite-mode .showcase-desktop-layer.is-active img {
-  animation: none !important;
-}
-
-/* İkinci Katman: Ön Planda Yüzen iPhone Mobil Cihaz Sahnesi */
-.showcase-iphone-stage {
-  display: grid;
-  grid-template-areas: "iphone-cell";
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.showcase-iphone-layer {
-  grid-area: iphone-cell;
-  width: 100%;
-  height: 100%;
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
-              transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 70ms;
-}
-
-.showcase-iphone-layer.is-active {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.showcase-iphone-layer.is-exiting {
-  opacity: 0;
-  transform: translateY(10px) scale(0.96);
-  z-index: 1;
-  pointer-events: none;
-  transition-delay: 0ms;
-}
-
-.showcase-iphone-layer.is-entering {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  z-index: 3;
-  pointer-events: auto;
-}
-
-.showcase-iphone-layer.is-transitioning {
-  will-change: opacity, transform;
-}
-
-/* Mobil cihaz ekranı pürüzsüz kaydırma efekti */
-.showcase-iphone-layer img {
-  transition: object-position 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-  object-position: top center;
-}
-
-@media (hover: hover) {
-  .showcase-iphone-device:hover .showcase-iphone-layer img {
-    object-position: center 40%;
-  }
-}
-
-/* Cihaz Görünüm Modları (Masaüstü vs Mobil) */
-.device-toggle-btn {
-  min-height: 40px;
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.device-toggle-btn.is-active {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
-}
-
-.showcase-mac-window {
-  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
-              filter 450ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.showcase-iphone-device {
-  transition: all 450ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Masaüstü Modu Aktifken */
-[data-view-mode="desktop"] .showcase-mac-window {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-[data-view-mode="desktop"] .showcase-iphone-device {
-  position: absolute;
-  bottom: -0.75rem;
-  right: -0.5rem;
-  width: 170px;
-  z-index: 20;
-}
-
-@media (min-width: 640px) {
-  [data-view-mode="desktop"] .showcase-iphone-device {
-    bottom: -1.25rem;
-    right: -1rem;
-    width: 195px;
-  }
-}
-
-@media (min-width: 1024px) {
-  [data-view-mode="desktop"] .showcase-iphone-device {
-    bottom: -1.5rem;
-    right: -1.25rem;
-    width: 220px;
-  }
-}
-
-/* Mobil Modu Aktifken */
-[data-view-mode="mobile"] .showcase-mac-window {
-  position: absolute;
-  inset: 0 0 auto 0;
-  opacity: 0.14;
-  transform: scale(0.95);
-  filter: blur(3px);
-  pointer-events: none;
-}
-
-[data-view-mode="mobile"] .showcase-iphone-device {
-  position: relative;
-  margin-left: auto;
-  margin-right: auto;
-  width: 275px;
-  max-width: 92%;
-  z-index: 25;
-  transform: translateY(0) scale(1);
-  box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.95), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
-}
-
-@media (min-width: 640px) {
-  [data-view-mode="mobile"] .showcase-iphone-device {
-    width: 310px;
-  }
-}
-
-@media (max-width: 639px) {
-  [data-view-mode="mobile"] .showcase-mac-window {
-    display: none;
-  }
-}
-
-/* Yüzen Cam Dock Aksiyon Barı */
-.showcase-dock {
-  background: rgba(9, 14, 26, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
-  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.showcase-dock:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
-}
-
-/* Sektör Seçici Etkileşim Sözleşmesi (Apple Yay Fiziği) */
-.sector-btn-interaction {
-  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color var(--dur-micro) var(--ease-out),
-              border-color var(--dur-micro) var(--ease-out),
-              box-shadow var(--dur-micro) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .sector-btn-interaction:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.4), 0 0 16px -2px var(--sector-glow, rgba(79, 124, 255, 0.3));
-  }
-}
-
-.sector-btn-interaction:active {
-  transform: scale(0.98);
-}
-
-/* Aktif Seçici İlerleme Çizgisi */
-.sector-progress-track {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  border-bottom-left-radius: inherit;
-  border-bottom-right-radius: inherit;
-}
-
-.sector-progress-bar {
-  display: block;
-  height: 100%;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background-color: var(--chip-color, #4F7CFF);
-}
-
-.sector-progress-bar.is-animating {
-  transition: transform 5s linear;
-  transform: scaleX(1);
-}
-
-/* Desktop Ortamında Ambient Floating (Mobilde kapalıdır) */
-@media (min-width: 1024px) {
-  .hero-mockup-float {
-    animation: ambientFloating 7s ease-in-out infinite;
-  }
-}
-
-/* Mockup Kart Hover Etkileşimi (Desktop & Hover Destekli) */
-@media (hover: hover) and (min-width: 1024px) {
-  .hero-mockup-card {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.4s ease;
-  }
-  .hero-mockup-card:hover {
-    transform: translateY(-3px) scale(1.008);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px -5px rgba(37, 99, 235, 0.15);
-    border-color: rgba(255, 255, 255, 0.22);
-  }
-}
-
-/* CTA Buton Mikro Etkileşimleri */
-.btn-primary-interaction {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.2s ease,
-              box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-  .btn-primary-interaction:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
-  }
-  .btn-primary-interaction:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.3);
-  }
-}
-
-.btn-secondary-interaction {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.2s ease,
-              border-color 0.2s ease,
-              color 0.2s ease;
-}
-
-@media (hover: hover) {
-  .btn-secondary-interaction:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.28);
-    background-color: rgba(255, 255, 255, 0.08);
-  }
-  .btn-secondary-interaction:active {
-    transform: translateY(0);
-  }
-}
-
-/* Dönen Gradyan Kenarlık (@property --gradient-angle, Yalnız Önerilen Kartı ve lite modda statik) */
-@keyframes rotateBorderAngle {
-  0% {
-    --gradient-angle: 0deg;
-  }
-  100% {
-    --gradient-angle: 360deg;
-  }
-}
-
+.card-gradient-border,
+.spotlight-card,
+.apple-glass-card,
+.apple-spotlight-card,
 .border-rotate-recommended {
-  position: relative;
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-.border-rotate-recommended::before {
-  content: '';
-  position: absolute;
-  inset: -1.5px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--gradient-angle), #E9B949 0%, #4F7CFF 30%, #8B5CF6 60%, #D946EF 85%, #E9B949 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: rotateBorderAngle 6s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .border-rotate-recommended::before {
-    animation: none !important;
-  }
-}
-
-.lite-mode .border-rotate-recommended::before {
-  animation: none !important;
-}
-
-/* ==========================================================================
-   İŞLETMELERE ÖZEL ÇÖZÜMLER ANİMASYON SİSTEMİ
-   ========================================================================== */
-
-/* Fallback: JS olmayan veya hazır olmayan durumlarda bütün içerik doğrudan ve eksiksiz görünür */
-html:not(.js-ready) .solution-tag-reveal,
-html:not(.js-ready) .solution-title-reveal,
-html:not(.js-ready) .solution-desc-reveal,
-html:not(.js-ready) .solution-card-anim,
-html:not(.js-ready) .story-slide,
-html:not(.js-ready) .story-preview,
-html:not(.js-ready) .package-display-card,
-html:not(.js-ready) [class*="-reveal"],
-html:not(.js-ready) [class*="hero-anim-"],
-html:not(.js-ready) .hero-frame-opening {
-  opacity: 1 !important;
-  transform: none !important;
-  visibility: visible !important;
-  animation: none !important;
-  pointer-events: auto !important;
-}
-
-html:not(.js-ready) .package-display-card {
-  display: block !important;
-}
-
-/* Tipografi Reveal Animasyonu */
-.solution-tag-reveal {
-  transform: translateY(105%);
-  opacity: 0;
-  transition: transform var(--duration-normal) var(--ease-premium),
-              opacity var(--duration-normal) var(--ease-premium);
-}
-
-.is-revealed .solution-tag-reveal,
-.cozumler-revealed .solution-tag-reveal,
-.hizmetler-revealed .solution-tag-reveal,
-.paketler-revealed .solution-tag-reveal {
-  transform: translateY(0);
+/* Subtle reveal (always visible if scripting is off or reduced motion is active) */
+[data-reveal],
+.reveal {
   opacity: 1;
+  transform: none;
 }
 
-.solution-title-reveal {
-  transform: translateY(105%);
-  opacity: 0;
-  transition: transform var(--duration-reveal) var(--ease-premium) 60ms,
-              opacity var(--duration-normal) var(--ease-premium) 60ms;
-}
-
-.is-revealed .solution-title-reveal,
-.cozumler-revealed .solution-title-reveal,
-.hizmetler-revealed .solution-title-reveal,
-.paketler-revealed .solution-title-reveal {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.solution-desc-reveal {
-  transform: translateY(18px);
-  opacity: 0;
-  transition: transform var(--duration-reveal) var(--ease-premium) 120ms,
-              opacity var(--duration-reveal) var(--ease-premium) 120ms;
-}
-
-.is-revealed .solution-desc-reveal,
-.cozumler-revealed .solution-desc-reveal,
-.hizmetler-revealed .solution-desc-reveal,
-.paketler-revealed .solution-desc-reveal {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-/* Kart Entrance Animasyonu (Fade + TranslateY + Scale 0.985 -> 1) */
-@keyframes solutionCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.solution-card-anim {
-  opacity: 0;
-  transform: translateY(24px) scale(0.985);
-}
-
-.is-revealed .solution-card-anim,
-.cozumler-revealed .solution-card-anim {
-  animation: solutionCardIn var(--duration-reveal) var(--ease-premium) both;
-}
-
-/* Desktop Kademeli (Stagger) Gecikmeler */
-.is-revealed .solution-card-delay-0,
-.cozumler-revealed .solution-card-delay-0 { animation-delay: 40ms; }
-.is-revealed .solution-card-delay-1,
-.cozumler-revealed .solution-card-delay-1 { animation-delay: 140ms; }
-.is-revealed .solution-card-delay-2,
-.cozumler-revealed .solution-card-delay-2 { animation-delay: 240ms; }
-.is-revealed .solution-card-delay-3,
-.cozumler-revealed .solution-card-delay-3 { animation-delay: 340ms; }
-
-
-/* Mobilde Hızlı ve Akıcı Stagger */
-@media (max-width: 767px) {
-  .cozumler-revealed .solution-card-delay-0 { animation-delay: 20ms; }
-  .cozumler-revealed .solution-card-delay-1 { animation-delay: 70ms; }
-  .cozumler-revealed .solution-card-delay-2 { animation-delay: 120ms; }
-  .cozumler-revealed .solution-card-delay-3 { animation-delay: 170ms; }
-}
-
-/* Çözüm Kartı Hover & Mikro-Etkileşimleri */
-.solution-card {
-  transition: transform var(--duration-fast) var(--ease-premium),
-              border-color var(--duration-fast) ease,
-              box-shadow var(--duration-fast) ease;
-}
-
-@media (hover: hover) {
-  .solution-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 0 30px -5px rgba(37, 99, 235, 0.14);
-  }
-
-  .solution-card:hover .solution-preview {
-    transform: scale(1.01);
-  }
-
-  .solution-card:hover .solution-cta-arrow {
-    transform: translateX(4px);
-  }
-}
-
-/* UI Preview Alanı Görsel Derinlik & Scale */
-.solution-preview {
-  transform: scale(0.99);
-  transition: transform var(--duration-normal) var(--ease-premium);
-}
-
-.cozumler-revealed .solution-preview {
-  transform: scale(1);
-}
-
-.solution-cta-arrow {
-  transition: transform var(--duration-fast) var(--ease-premium);
-}
-
-/* ==========================================================================
-   HİZMETLER STORYTELLING SİSTEMİ
-   ========================================================================== */
-
-.hizmetler-revealed .solution-tag-reveal {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.hizmetler-revealed .solution-title-reveal {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.hizmetler-revealed .solution-desc-reveal {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-/* Desktop Storytelling Slayt Geçişleri */
-/* Desktop Storytelling Slayt Geçişleri (500-750ms aralığı, zero-shift, controlled opacity/transform) */
-.story-slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+html.js-ready [data-reveal]:not(.is-revealed),
+html.js-ready .reveal:not(.is-revealed) {
   opacity: 0;
   transform: translateY(14px);
-  pointer-events: none;
-  visibility: hidden;
-  transition: opacity 600ms var(--ease-premium),
-              transform 600ms var(--ease-premium),
-              visibility 600ms var(--ease-premium);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transition-delay: calc(var(--stagger-i, 0) * 45ms);
 }
 
-/* ==========================================================================
-   HAFİF ANİMASYON SİSTEMİ (0.22, 1, 0.36, 1) & INTERSECTION OBSERVER
-   ========================================================================== */
-
-/* No-JS veya JS Henüz Yüklenmediyse İçerik Tam Görünür */
-html:not(.js-ready) .reveal {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* JS Hazır Olduğunda: Sadece Transform ve Opacity Geçişi */
-html.js-ready .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity var(--dur-normal) var(--ease-out),
-              transform var(--dur-normal) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 60ms);
-}
-
+html.js-ready [data-reveal].is-revealed,
 html.js-ready .reveal.is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* ==========================================================================
-   REDUCED MOTION (Erişilebilirlik & Performans Kuralı)
+   HERO SHOWCASE STAGE (Gallery Mat — Zero OS Chrome, Zero Floating Overlap)
    ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .reveal,
-  html.js-ready .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+.showcase-layer,
+.showcase-desktop-layer,
+.showcase-iphone-layer {
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
 }
 
-/* ==========================================================================
-   ETKİLEŞİM & HOVER EFEKTLERİ (Sadece Gerçek Fare / Pointer Destekli Ekranlarda)
-   ========================================================================== */
-@media (hover: hover) and (pointer: fine) {
-  .interactive-card {
-    transition: transform var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-fast) var(--ease-out),
-                border-color var(--dur-fast) var(--ease-out);
-  }
-
-  .interactive-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
-  }
-
-  .interactive-btn {
-    transition: transform var(--dur-fast) var(--ease-out),
-                filter var(--dur-fast) var(--ease-out),
-                background-color var(--dur-fast) var(--ease-out);
-  }
-
-  .interactive-btn:hover {
-    filter: brightness(1.1);
-  }
-
-  .interactive-btn:active,
-  .interactive-card:active {
-    transform: scale(0.98);
-  }
+.showcase-desktop-layer.is-active,
+.showcase-iphone-layer.is-active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
 }
 
-/* ==========================================================================
-   HEADER SCROLL & PROGRESS BAR
-   ========================================================================== */
-#site-header {
-  transition: padding var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out);
+.showcase-desktop-layer.is-exiting,
+.showcase-iphone-layer.is-exiting {
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
-#site-header.is-scrolled {
-  background-color: rgba(11, 15, 25, 0.95);
-  border-bottom-color: rgba(255, 255, 255, 0.14);
+[data-view-mode="desktop"] .showcase-mac-window {
+  display: block;
 }
 
-#scroll-progress-bar {
-  transform-origin: left;
-  will-change: transform;
-}
-
-/* ==========================================================================
-   UTILITY FIXES & DETAILS RESET
-   ========================================================================== */
-:where(.hidden) {
+[data-view-mode="desktop"] .showcase-iphone-device {
   display: none;
 }
 
-details:not([open]) > :not(summary) {
-  display: none !important;
-}
-
-.no-scrollbar::-webkit-scrollbar {
+[data-view-mode="mobile"] .showcase-mac-window {
   display: none;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+[data-view-mode="mobile"] .showcase-iphone-device {
+  display: block;
+  width: min(100%, 330px);
+  margin: 0 auto;
 }
 
-/* View Transitions / ClientRouter Yumuşak Geçiş */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 250ms;
-  animation-timing-function: var(--ease-out);
+/* Sector picker buttons */
+.sector-tab-btn {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
-/* Hero Telefon Hafif Süzülme Animasyonu (±4px) */
-@keyframes heroFloat {
-  0%, 100% {
-    transform: translateY(-4px);
-  }
-  50% {
-    transform: translateY(4px);
-  }
+.sector-tab-btn.is-selected {
+  background-color: var(--ink) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
 }
 
-.hero-phone-float {
-  animation: heroFloat 6s ease-in-out infinite;
-  will-change: transform;
+.showcase-layer,
+.showcase-iphone-layer {
+  transition: opacity 140ms ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-phone-float {
-    animation: none !important;
-    transform: none !important;
-  }
+.sector-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
-/* ==========================================================================
-   YÜZEN HEADER & SIFIR CLS BOŞLUK ALTYAPISI
-   ========================================================================== */
-:root {
-  --header-h: 68px;
-  --announce-h: 0px;
+.sector-progress-bar.is-animating {
+  animation: smProgressFill 5000ms linear forwards;
 }
 
-@media (max-width: 1023px) {
-  :root {
-    --header-h: 60px;
-  }
+@keyframes smProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-html {
-  scroll-padding-top: calc(var(--header-h, 68px) + var(--announce-h, 0px) + 24px);
+/* Header & Device Segmented Toggle */
+.device-toggle-btn {
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-#main-content {
-  padding-top: calc(var(--header-h, 68px) + var(--announce-h, 0px) + 20px);
+.device-toggle-btn.is-active {
+  background-color: var(--ink);
+  color: #FFFFFF;
 }
 
-/* ==========================================================================
-   KURUMSAL BUTON VE KONTROL SİSTEMİ v2
-   ========================================================================== */
-.btn-primary {
+/* Apple Segmented Control (reused inside DemoShell dark top strip) */
+.apple-segmented-control {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  height: 2.875rem; /* 46px */
-  padding: 0 1.35rem;
-  border-radius: var(--r-sm);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-  background: var(--accent-gradient);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 4px 18px rgba(79, 124, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  position: relative;
-  overflow: hidden;
-  transition: transform 160ms var(--ease-premium), box-shadow 160ms ease, filter 160ms ease;
+  padding: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  filter: brightness(1.06);
-  color: #ffffff;
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-.btn-secondary {
+.apple-segmented-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  height: 2.75rem; /* 44px */
-  padding: 0 1.25rem;
-  border-radius: var(--r-sm);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-default);
-  box-shadow: var(--card-lighting);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.btn-secondary:active {
-  transform: translateY(0);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  height: 2.5rem; /* 40px */
-  padding: 0 0.75rem;
-  border-radius: var(--r-sm);
-  font-family: inherit;
-  font-size: 0.875rem;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1;
-  color: var(--text-secondary);
+  color: #CBD5E1;
   background: transparent;
-  border: 1px solid transparent;
-  text-decoration: none;
+  border: 0;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-}
-
-.btn-sm-header {
-  height: 2.5rem; /* 40px */
-  padding: 0 1rem;
-  border-radius: var(--r-sm);
-  font-size: 0.875rem;
+.apple-segmented-btn.is-active,
+.apple-segmented-btn[aria-selected="true"] {
+  background: #FFFFFF;
+  color: #101113;
   font-weight: 600;
 }
 
-/* ==========================================================================
-   TASARIM SİSTEMİ v2: DOKU & MODERN BİLEŞENLER
-   ========================================================================== */
-
-/* Mesh gradyan: 3 radial-gradient, 30s slow drift */
-.mesh-gradient-bg {
-  position: relative;
-  overflow: hidden;
-}
-
-.mesh-gradient-bg::before {
-  content: '';
-  position: absolute;
-  inset: -15%;
-  background:
-    radial-gradient(circle at 20% 25%, rgba(79, 124, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 80% 35%, rgba(124, 92, 255, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(79, 124, 255, 0.09) 0%, transparent 50%);
-  filter: blur(55px);
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-  animation: meshDrift 30s ease-in-out infinite alternate;
-}
-
-@keyframes meshDrift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-3%, 2%) scale(1.04); }
-  100% { transform: translate(2%, -2%) scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mesh-gradient-bg::before {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-/* Soluk ızgara (radial maskeli) */
-.faint-grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 36px 36px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
-  pointer-events: none;
-}
-
-/* Kart Aydınlatması & Bento Kutuları */
-.bento-card {
-  position: relative;
-  background-color: var(--s1);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
-  box-shadow: var(--card-lighting), var(--shadow-1);
-  transition: transform 200ms var(--ease-premium), border-color 200ms ease, box-shadow 200ms ease;
-  overflow: hidden;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .bento-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-default);
-    box-shadow: var(--card-lighting), var(--shadow-2);
-  }
-}
-
-/* Gradyan kenarlıklı kart (mask-composite) */
-.card-gradient-border {
-  position: relative;
-  background-color: var(--s1);
-  border-radius: var(--r-md);
-  box-shadow: var(--card-lighting), var(--shadow-1);
-}
-
-.card-gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(var(--gradient-angle, 135deg), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 40%, rgba(79, 124, 255, 0.25));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Bento Spotlight Kartı */
-.spotlight-card {
-  --spotlight-x: 50%;
-  --spotlight-y: 50%;
-  --spotlight-opacity: 0;
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(400px circle at var(--spotlight-x) var(--spotlight-y), rgba(79, 124, 255, 0.12), transparent 70%);
-    opacity: var(--spotlight-opacity);
-    transition: opacity 250ms ease;
-    pointer-events: none;
-    z-index: 1;
-  }
-}
-
-/* Kâğıt Ritim Bantı */
-.paper-band {
-  background-color: var(--paper-bg);
-  color: var(--paper-text);
-  border-top: 1px solid var(--paper-border);
-  border-bottom: 1px solid var(--paper-border);
-}
-
-.paper-band h2, .paper-band h3, .paper-band h4 {
-  color: var(--paper-text);
-}
-
-.paper-band p {
-  color: #334155;
-}
-
-/* Sektör İsim Şeridi Marquee */
-.marquee-container {
-  overflow: hidden;
-  position: relative;
-  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 2.5rem;
-  animation: marqueeScroll 40s linear infinite;
-  will-change: transform;
-}
-
-.marquee-container:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-/* Demo Kartı Uzun Ekran Görüntüsü Hover Kaydırma */
-@media (hover: hover) and (pointer: fine) {
-  .demo-card-scroll-preview {
-    transition: transform 6s linear;
-  }
-  .demo-card-container:hover .demo-card-scroll-preview,
-  .demo-card-container:focus-within .demo-card-scroll-preview {
-    transform: translateY(calc(-100% + 240px));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .demo-card-scroll-preview {
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* Süreç Bölümü Scroll-Driven Çizgi */
-@supports (animation-timeline: view()) {
-  .scroll-line-fill {
-    animation: lineProgress auto linear both;
-    animation-timeline: view();
-    animation-range: entry 20% exit 80%;
-    transform-origin: top;
-  }
-  @keyframes lineProgress {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
-  }
-}
-
-/* İnce modern scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) var(--bg);
-}
-
-
-
-/* Mesh gradyan yavaş sürüklenme (3 radial-gradient, statik; ::before katmanında transform ile 30sn) */
-.mesh-drift-container {
-  position: relative;
-  overflow: hidden;
-  contain: paint;
-}
-
-.mesh-drift-container::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    radial-gradient(circle 500px at 25% 30%, rgba(79, 124, 255, 0.12), transparent 70%),
-    radial-gradient(circle 450px at 75% 40%, rgba(124, 92, 255, 0.10), transparent 70%),
-    radial-gradient(circle 600px at 50% 80%, rgba(56, 189, 248, 0.06), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-  contain: strict;
-}
-
-@keyframes meshDrift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(3%, -3%) scale(1.05);
-  }
-  100% {
-    transform: translate(-3%, 2%) scale(0.98);
-  }
-}
-
-/* Soluk ızgara (radial maske - sadece arka plan katmanında, çocukları maskelemez) */
-.bg-grid-faint {
-  position: relative;
-}
-.bg-grid-faint::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Düşük opaklıkta grain (%3-4) */
-.bg-grain {
-  position: relative;
-}
-.bg-grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* View Transitions Fade + Slide 200ms */
-::view-transition-old(root) {
-  animation: 200ms cubic-bezier(0.16, 1, 0.3, 1) both vtFadeSlideOut;
-}
-::view-transition-new(root) {
-  animation: 200ms cubic-bezier(0.16, 1, 0.3, 1) both vtFadeSlideIn;
-}
-
-@keyframes vtFadeSlideOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-4px); }
-}
-
-@keyframes vtFadeSlideIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-frame-opening,
-  .hero-aurora-bg,
-  .sector-chip-anim,
-  .showcase-layer,
-  .sector-progress-bar,
-  .mesh-drift-container::before {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
-
-/* ==========================================================================
-   PAGE HERO AURORA TINTS (SAYFA KİMLİKLERİ)
-   ========================================================================== */
-.page-hero-aurora-home {
-  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.16), rgba(79, 124, 255, 0.14) 35%, rgba(139, 92, 246, 0.12) 70%, transparent 85%);
-}
-.page-hero-aurora-services {
-  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.20), rgba(139, 92, 246, 0.14) 60%, transparent 85%);
-}
-.page-hero-aurora-packages {
-  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.20), rgba(217, 70, 239, 0.14) 60%, transparent 85%);
-}
-.page-hero-aurora-demos {
-  background: radial-gradient(circle at 50% -20%, rgba(229, 138, 78, 0.15), rgba(45, 212, 191, 0.15) 40%, rgba(157, 191, 74, 0.12) 70%, transparent 85%);
-}
-.page-hero-aurora-process {
-  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.20), rgba(79, 124, 255, 0.14) 60%, transparent 85%);
-}
-.page-hero-aurora-about {
-  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.20), rgba(217, 70, 239, 0.14) 60%, transparent 85%);
-}
-.page-hero-aurora-contact {
-  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.20), rgba(34, 211, 238, 0.14) 60%, transparent 85%);
-}
-.page-hero-aurora-quote {
-  background: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.16) 50%, rgba(217, 70, 239, 0.12) 80%, transparent 90%);
-}
-.page-hero-aurora-faq {
-  background: radial-gradient(circle at 50% -20%, rgba(79, 124, 255, 0.14), rgba(14, 21, 38, 0.4) 70%, transparent 85%);
-}
-
-/* ==========================================================================
-   LİTE MOD & PREFERS-REDUCED-DATA & ADAPTİF PERFORMANS (PerfGuard)
-   ========================================================================== */
-@media (prefers-reduced-data: reduce) {
-  .mesh-drift-container::before,
-  .mesh-drift-container::after,
-  .aurora-mesh,
-  .hero-frame-opening,
-  .marquee-track {
-    animation: none !important;
-  }
-  .spotlight-card::before {
-    display: none !important;
-  }
-}
-
-html.lite-mode,
-html[data-lite="true"] {
-  --shadow-heavy: none;
-  --shadow-glow: none;
-}
-
-html.lite-mode .mesh-drift-container::before,
-html.lite-mode .mesh-drift-container::after,
-html[data-lite="true"] .mesh-drift-container::before,
-html[data-lite="true"] .mesh-drift-container::after,
-html.lite-mode .aurora-mesh,
-html[data-lite="true"] .aurora-mesh,
-html.lite-mode .hero-frame-opening,
-html[data-lite="true"] .hero-frame-opening,
-html.lite-mode .marquee-track,
-html[data-lite="true"] .marquee-track {
-  animation: none !important;
-  transform: none !important;
-}
-
-html.lite-mode .spotlight-card::before,
-html[data-lite="true"] .spotlight-card::before {
-  display: none !important;
-}
-
-html.lite-mode [data-parallax],
-html[data-lite="true"] [data-parallax] {
-  transform: none !important;
-}
-
-html.lite-mode .blur-3xl,
-html[data-lite="true"] .blur-3xl,
-html.lite-mode .blur-2xl,
-html[data-lite="true"] .blur-2xl {
-  filter: none !important;
-}
-
-/* Performans & GPU optimizasyonu için yardımcı sınıflar */
-.content-visibility-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 650px;
-}
-
-.contain-paint {
-  contain: paint;
-}
-
-/* ==========================================================================
-   PWA STANDALONE UYGULAMA MODU (Uygulama Kalitesi & Yerel His)
-   ========================================================================== */
-html.pwa-standalone #site-header {
-  top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
-}
-
-html.pwa-standalone body {
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-}
-
-@media (max-width: 1023px) {
-  html.pwa-standalone footer.mt-auto {
-    display: none !important;
-  }
-}
-
-@media all and (display-mode: standalone) {
-  #site-header {
-    top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
-  }
-  body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-  @media (max-width: 1023px) {
-    footer.mt-auto {
-      display: none !important;
-    }
-  }
-}
-
-/* ==========================================================================
-   APPLE GÖRSEL MİMARİSİ VE SPECULAR CAM SİSTEMİ (v5)
-   ========================================================================== */
-
-/* 1. Specular Glass Kart Sistemi */
-.apple-glass-card {
-  position: relative;
-  background: rgba(13, 18, 30, 0.72);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-  border-radius: 1.25rem;
-  overflow: hidden;
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 300ms ease,
-              box-shadow 300ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .apple-glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 28px 56px -16px rgba(0, 0, 0, 0.65);
-  }
-}
-
-/* 2. İnteraktif Cursor Spotlight Kartı (.apple-spotlight-card) */
-.apple-spotlight-card {
-  position: relative;
-  isolation: isolate;
-}
-
-.apple-spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 300ms ease;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgba(255, 255, 255, 0.09),
-    transparent 60%
-  );
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .apple-spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
-.lite-mode .apple-spotlight-card::before {
-  display: none !important;
-}
-
-/* 3. Scroll-Driven Reveal Sistemi ([data-reveal] & [data-reveal-stagger]) */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(16px) scale(0.985);
-  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal].is-revealed {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* Izgara/Liste Stagger Desteği */
-[data-reveal-stagger] > [data-reveal],
-[data-reveal-stagger] > * {
-  transition-delay: calc(var(--stagger-i, 0) * 60ms);
-}
-
-/* Erişilebilirlik & Lite-Mode & No-JS Fallback */
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-.lite-mode [data-reveal] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-/* No-JS Güvencesi: html.no-js altında asla gizli kalmaz */
-html.no-js [data-reveal],
-noscript [data-reveal] {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* 4. iOS Cam Çekmece & Menü Stagger Stilleri */
-.apple-mobile-drawer {
-  background: rgba(7, 11, 20, 0.97);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-}
-
-.apple-drawer-nav-item {
-  min-height: 48px;
+/* Command Palette Items */
+.palette-result-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transform: translateY(10px);
-  opacity: 0;
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 300ms ease;
-  transition-delay: calc(var(--stagger-index, 0) * 40ms);
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 120ms ease;
 }
 
-.is-drawer-open .apple-drawer-nav-item {
-  transform: translateY(0);
-  opacity: 1;
+.palette-result-item[aria-selected="true"],
+.palette-result-item:hover {
+  background-color: var(--surface-subtle);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .apple-drawer-nav-item {
-    transform: none !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
+.palette-result-item .p-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
-/* Hamburger Çizgilerinin X'e Dönüşmesi */
+.palette-result-item .p-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ground);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.palette-result-item .p-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.palette-result-item .p-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette-result-item .p-desc {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette-result-item .p-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.palette-result-item .p-cat {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.palette-result-item .p-enter {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  background: var(--surface);
+}
+
+.p-mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Mobile drawer hamburger bars */
 .hamburger-bar {
-  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 150ms ease;
+  transition: transform 200ms var(--ease-out), opacity 140ms ease;
   transform-origin: center;
 }
 
 button[aria-expanded="true"] .bar-top {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 button[aria-expanded="true"] .bar-mid {
   opacity: 0;
-  transform: scaleX(0);
 }
 
 button[aria-expanded="true"] .bar-bot {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
-/* 5. Apple iOS Segmented Control */
-.apple-segmented-control {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: inset 0 1px 1px 0 rgba(0, 0, 0, 0.3);
-}
-
-.apple-segmented-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #94a3b8;
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.apple-segmented-btn:hover {
-  color: #ffffff;
-}
-
-.apple-segmented-btn.is-active,
-.apple-segmented-btn[aria-selected="true"] {
-  color: #ffffff;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-}
-
-/* 6. Apple Store Ürün Yapılandırıcısı Dokunsal Çipler */
-.contact-solution-chip {
-  position: relative;
-  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 200ms ease,
-              border-color 200ms ease,
-              box-shadow 200ms ease;
-  user-select: none;
-}
-
-.contact-solution-chip:active {
-  transform: scale(0.97);
-}
-
+/* Wizard & Contact selection chips */
 .contact-solution-chip.is-selected {
-  border-color: rgba(59, 130, 246, 0.7);
-  background: rgba(59, 130, 246, 0.12);
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3), 0 4px 16px -2px rgba(59, 130, 246, 0.25);
+  border-color: var(--ink) !important;
+  background-color: var(--surface-subtle) !important;
 }
 
-.contact-solution-chip .chip-check {
-  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
-              opacity 200ms ease;
-}
-
-.contact-solution-chip:not(.is-selected) .chip-check {
-  transform: scale(0.6);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.contact-solution-chip.is-selected .chip-check {
-  transform: scale(1);
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .sector-progress-bar.is-animating {
+    animation: none !important;
+  }
 }

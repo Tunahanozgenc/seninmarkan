@@ -66,22 +66,22 @@ const philosophy = [
     />
 
     <!-- Hikaye ve Stüdyo Yaklaşımı -->
-    <section class="py-14 sm:py-20 bg-[#070B14]">
+    <section class="py-14 sm:py-20 bg-[#F6F6F2]">
       <Container>
         <div class="max-w-4xl mx-auto space-y-16">
           
           <!-- Stüdyo Manifestosu (Büyük Tipografi Alıntı) -->
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-8 sm:p-12 space-y-6 shadow-2xl">
-            <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400 tabular-nums">
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#DCDCD5] bg-white p-8 sm:p-12 space-y-6 shadow-sm">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-[#1841D9] tabular-nums">
               <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
               STÜDYO YAKLAŞIMI
             </span>
 
-            <blockquote class="border-l-2 border-purple-500/60 pl-6 sm:pl-8 text-xl sm:text-2xl lg:text-3xl font-serif italic text-white/95 leading-relaxed text-pretty">
+            <blockquote class="border-l-2 border-[#1841D9] pl-6 sm:pl-8 text-xl sm:text-2xl lg:text-3xl font-display font-semibold text-[#101113] leading-relaxed text-pretty">
               “Biz hazır şablon satmıyoruz. Bir kuyumcunun zarafetini, bir berberin randevu hızını veya bir restoranın menüsünü doğrudan ekrana yansıtan butik bir dijital ürün stüdyosuyuz.”
             </blockquote>
 
-            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300 pt-2">
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[#4F5259] pt-2">
               <p>
                 Senin Markan; kalabalık ajans toplantıları, anlaşılmaz teknik terimler ve hazır şablon sitelerin yarattığı hayal kırıklıklarına karşı kuruldu. Türkiye’deki esnafın ve yerel işletmelerin dijitalde büyümesi için gereksiz süslere değil, çalışan ve güven veren sistemlere ihtiyacı var.
               </p>
@@ -92,24 +92,24 @@ const philosophy = [
 
             <!-- Kurucu Kartı (Madde 0g kuralı: Boşsa sahte monogram/isim yerine Stüdyo Yaklaşımı kartı gösterilir) -->
             {hasFounder ? (
-              <div class="pt-6 border-t border-white/8 flex flex-wrap items-center gap-4">
+              <div class="pt-6 border-t border-[#DCDCD5] flex flex-wrap items-center gap-4">
                 {SITE_CONFIG.founderPhoto && (
                   <img
                     src={SITE_CONFIG.founderPhoto}
                     alt={`${SITE_CONFIG.founderName} - ${SITE_CONFIG.founderTitle}`}
                     width="44"
                     height="44"
-                    class="h-11 w-11 rounded-xl object-cover border border-white/10"
+                    class="h-11 w-11 rounded-xl object-cover border border-[#DCDCD5]"
                   />
                 )}
                 <div>
-                  <div class="text-sm font-semibold text-white">{SITE_CONFIG.founderName}</div>
-                  <div class="text-xs text-slate-400">{SITE_CONFIG.founderTitle}</div>
+                  <div class="text-sm font-semibold text-[#101113]">{SITE_CONFIG.founderName}</div>
+                  <div class="text-xs text-[#71747B]">{SITE_CONFIG.founderTitle}</div>
                 </div>
               </div>
             ) : (
-              <div class="pt-6 border-t border-white/8 flex items-center gap-3 text-xs text-blue-300">
-                <Icon name="check-circle" class="w-4 h-4 text-blue-400 shrink-0" />
+              <div class="pt-6 border-t border-[#DCDCD5] flex items-center gap-3 text-xs text-[#1841D9]">
+                <Icon name="check-circle" class="w-4 h-4 text-[#1841D9] shrink-0" />
                 <span>Şeffaf süreç, tam mülkiyet ve yerel esnafa özel butik üretim prensipleriyle çalışıyoruz.</span>
               </div>
             )}
@@ -118,22 +118,22 @@ const philosophy = [
           <!-- 3 İlke Bento -->
           <div class="space-y-6">
             <div class="text-center max-w-2xl mx-auto">
-              <h2 class="text-2xl sm:text-3xl font-display font-bold text-white">
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-[#101113]">
                 Çalışma İlkelerimiz
               </h2>
-              <p class="mt-2 text-xs sm:text-sm text-slate-400">
+              <p class="mt-2 text-xs sm:text-sm text-[#71747B]">
                 Tüm projelerimizde taviz vermeden uyguladığımız 3 temel standart:
               </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               {studioPrinciples.map((val) => (
-                <div class="spotlight-card card-gradient-border rounded-2xl border border-white/10 bg-[#0D1424] p-6 sm:p-7 space-y-3.5 hover:border-blue-500/40 transition-all shadow-xl">
-                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400">
+                <div class="spotlight-card card-gradient-border rounded-2xl border border-[#DCDCD5] bg-white p-6 sm:p-7 space-y-3.5 hover:border-[#101113]/40 transition-all shadow-xs">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] text-[#1841D9]">
                     <Icon name={val.icon} class="h-5 w-5" />
                   </div>
-                  <h3 class="text-base sm:text-lg font-display font-bold text-white">{val.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{val.desc}</p>
+                  <h3 class="text-base sm:text-lg font-display font-bold text-[#101113]">{val.title}</h3>
+                  <p class="text-xs sm:text-sm text-[#4F5259] leading-relaxed">{val.desc}</p>
                 </div>
               ))}
             </div>
@@ -143,22 +143,22 @@ const philosophy = [
           {verifiedCommitments.length > 0 && (
             <div class="space-y-6">
               <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-white">
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-[#101113]">
                   Şeffaf Taahhütlerimiz
                 </h2>
-                <p class="mt-2 text-xs sm:text-sm text-slate-400">
+                <p class="mt-2 text-xs sm:text-sm text-[#71747B]">
                   Müşterilerimize sunduğumuz temel çalışma prensiplerimiz:
                 </p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {verifiedCommitments.map((com) => (
-                  <div class="spotlight-card card-gradient-border rounded-2xl border border-white/10 bg-[#0D1424] p-6 space-y-3 hover:border-emerald-500/40 transition-all shadow-xl">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600/15 border border-emerald-500/30 text-emerald-400">
+                  <div class="spotlight-card card-gradient-border rounded-2xl border border-[#DCDCD5] bg-white p-6 space-y-3 hover:border-emerald-500/40 transition-all shadow-xs">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600/15 border border-[#A7F3D0] text-[#15803D]">
                       <Icon name={com.icon as any} class="h-5 w-5" />
                     </div>
-                    <h3 class="text-base font-display font-bold text-white">{com.title}</h3>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{com.desc}</p>
+                    <h3 class="text-base font-display font-bold text-[#101113]">{com.title}</h3>
+                    <p class="text-xs sm:text-sm text-[#4F5259] leading-relaxed">{com.desc}</p>
                   </div>
                 ))}
               </div>
@@ -166,17 +166,17 @@ const philosophy = [
           )}
 
           <!-- Nasıl Çalışıyoruz Felsefesi: 3 Numaralı Büyük Başlık -->
-          <div class="spotlight-card card-gradient-border rounded-3xl border border-white/10 bg-[#0D1424] p-8 sm:p-12 space-y-8 shadow-2xl">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold text-white text-center">
+          <div class="spotlight-card card-gradient-border rounded-3xl border border-[#DCDCD5] bg-white p-8 sm:p-12 space-y-8 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-[#101113] text-center">
               Üretim Felsefemiz
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
               {philosophy.map((item) => (
                 <div class="space-y-3">
-                  <span class="tabular-nums text-3xl sm:text-4xl font-extrabold text-blue-400 block">{item.step}</span>
-                  <h3 class="text-base sm:text-lg font-display font-bold text-white">{item.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.desc}</p>
+                  <span class="tabular-nums text-3xl sm:text-4xl font-extrabold text-[#1841D9] block">{item.step}</span>
+                  <h3 class="text-base sm:text-lg font-display font-bold text-[#101113]">{item.title}</h3>
+                  <p class="text-xs sm:text-sm text-[#4F5259] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -184,20 +184,20 @@ const philosophy = [
 
           <!-- CTA -->
           <div class="text-center pt-4">
-            <h2 class="text-2xl font-display font-bold text-white">İşletmeniz için ne yapabileceğimizi konuşalım</h2>
-            <p class="mt-2 text-xs sm:text-sm text-slate-300">
+            <h2 class="text-2xl font-display font-bold text-[#101113]">İşletmeniz için ne yapabileceğimizi konuşalım</h2>
+            <p class="mt-2 text-xs sm:text-sm text-[#4F5259]">
               Kısa bir tanışma görüşmesiyle işletmenize en uygun dijital adımı birlikte planlayalım.
             </p>
             <div class="mt-7 flex flex-wrap justify-center gap-3.5">
               <a
                 href="/iletisim"
-                class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                class="btn-secondary-interaction inline-flex h-11 items-center justify-center rounded-xl border border-[#DCDCD5] bg-[#F6F6F2] px-6 text-xs sm:text-sm font-semibold text-[#101113] hover:bg-[#ECECE6] hover:text-[#101113] transition-colors cursor-pointer"
               >
                 İletişime Geçin
               </a>
               <a
                 href="/teklif"
-                class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-7 text-xs sm:text-sm font-semibold text-white shadow-xl shadow-blue-600/30 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+                class="btn-primary-interaction inline-flex h-11 items-center justify-center rounded-xl bg-[#101113] px-7 text-xs sm:text-sm font-semibold text-white shadow-xs shadow-none hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>Ön Analiz Al</span>
                 <Icon name="arrow-right" class="w-3.5 h-3.5 ml-1.5" />

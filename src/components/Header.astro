@@ -1,13 +1,7 @@
 ---
 /**
- * SENİN MARKAN — PRESTİJ MASAÜSTÜ & MOBİL HEADER
- * 
- * Kurumsal, resmi, dengeli ve sıfır CLS mimarisi.
- * - Grid: auto 1fr auto (logo, merkez menü, sağ kontroller)
- * - Eşit 14.5px/500/lh:1 tipografi (link ve açılır menü butonları birebir aynı)
- * - Birleşik 40px kontrol sistemi (Ara, WhatsApp r:12, Teklif Al)
- * - Platforma duyarlı Inter kbd ipucu (Windows: Ctrl K, Mac: ⌘ K)
- * - Ref-count scroll kilidi ve View Transitions tam uyumu
+ * SENİN MARKAN — İSVİÇRE MİMARİ ÜST BARI (Header.astro)
+ * Tam genişlikte, temiz `border-b` çizgili, yüzen koyu hap olmadan.
  */
 import { NAV_ORDER, SERVICES, SECTORS } from '../config/nav';
 import { ANNOUNCEMENT } from '../config/site';
@@ -19,103 +13,78 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
 ---
 
-<!-- Opsiyonel Duyuru Çubuğu (Varsa 36px) -->
 {ANNOUNCEMENT && (
   <div
     id="site-announcement"
-    class="fixed top-0 left-0 right-0 z-[60] h-9 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-600 text-white px-4 text-xs font-medium flex items-center justify-between shadow-sm"
+    class="fixed top-0 left-0 right-0 z-[60] h-9 bg-[#101113] text-[#F6F6F2] px-4 text-xs font-medium flex items-center justify-between"
   >
     <div class="mx-auto flex items-center gap-2 truncate">
-      <span class="inline-block w-2 h-2 rounded-full bg-white"></span>
       <a href={ANNOUNCEMENT.href} class="hover:underline truncate">{ANNOUNCEMENT.text}</a>
     </div>
     <button
       type="button"
       id="announcement-dismiss"
-      class="text-white/80 hover:text-white p-1 shrink-0"
-      aria-label="Duyuruyu Kapat"
+      class="text-[#A1A4AC] hover:text-white p-1 shrink-0 cursor-pointer"
+      aria-label="Duyuruyu kapat"
     >
       <Icon name="x" size={14} />
     </button>
   </div>
 )}
 
-<!-- Ana Yüzen Header (Pill) -->
 <header
   id="site-header"
   transition:persist
-  class="header-entry-anim fixed left-0 right-0 z-50 mx-auto transition-[height,background-color,box-shadow,transform] duration-250 ease-out"
-  style="top: calc(var(--announce-h, 0px) + 12px);"
+  class="fixed top-0 left-0 right-0 z-50 w-full bg-[#F6F6F2]/95 border-b border-[#DCDCD5] backdrop-blur-md"
+  style="top: var(--announce-h, 0px);"
 >
-  <!-- Cam Pill Gövdesi: grid auto 1fr auto -->
   <div
     id="header-pill"
-    class="header-pill-container relative grid grid-cols-[auto_1fr_auto] items-center w-full h-16 min-h-[64px] pl-4 pr-3 rounded-[18px] lg:rounded-[22px] border border-white/[0.09] bg-[#080c16]/75 backdrop-blur-[16px] backdrop-saturate-[150%] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65)] transition-[height,padding,background-color,border-color] duration-250 overflow-visible"
+    class="relative mx-auto grid grid-cols-[auto_1fr_auto] items-center w-full max-w-7xl h-16 px-4 sm:px-6 lg:px-8 gap-4"
   >
-    <!-- Alt Kenar 2px Scroll İlerleme Çizgisi -->
+    <!-- Scroll hairline -->
     <div
       id="header-scroll-progress"
-      class="pointer-events-none absolute -bottom-[1px] left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 origin-left scale-x-0 transition-transform duration-75 z-20"
+      class="pointer-events-none absolute -bottom-[1px] left-0 right-0 h-[2px] bg-[#1841D9] origin-left scale-x-0 transition-transform duration-75"
       aria-hidden="true"
     ></div>
 
-    <!-- 1. SOL: Marka Logosu (BrandLogo tek kaynak) -->
-    <div class="flex items-center gap-2.5 shrink-0">
-      <BrandLogo variant="horizontal" size="md" animate={true} />
+    <!-- Sol: Logo -->
+    <div class="flex items-center shrink-0">
+      <BrandLogo variant="horizontal" size="md" />
     </div>
 
-    <!-- 2. ORTA: Masaüstü Gezinme Menüsü (Merkezde) -->
-    <nav
-      aria-label="Ana Navigasyon"
-      class="justify-self-center items-center relative shrink-0"
-      id="desktop-nav-container"
-    >
-      <ul
-        class="relative flex items-center gap-0.5 list-none p-0 m-0 shrink-0"
-        id="desktop-nav-list"
-      >
-        <!-- Kayan Pill Vurgusu (Hover/Focus) -->
-        <li
-          id="nav-pill-indicator"
-          class="pointer-events-none absolute rounded-[10px] bg-white/[0.08] transition-all duration-200 ease-out opacity-0 z-0"
-          aria-hidden="true"
-        ></li>
-
+    <!-- Orta: Masaüstü Navigasyon -->
+    <nav aria-label="Ana navigasyon" class="justify-self-center hidden lg:flex items-center shrink-0" id="desktop-nav-container">
+      <ul class="relative flex items-center gap-1 list-none p-0 m-0" id="desktop-nav-list">
+        <li id="nav-pill-indicator" class="pointer-events-none absolute rounded-md bg-[#ECECE6] transition-transform duration-200 opacity-0 z-0" aria-hidden="true"></li>
         {desktopNavItems.map((item) => {
           const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
           const isMegaTrigger = item.id === 'hizmetler' || item.id === 'demolar';
-
           return (
             <li class="relative z-10 shrink-0">
               {isMegaTrigger ? (
                 <button
                   type="button"
-                  class={`nav-link-item group inline-flex items-center gap-1.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
-                    isActive ? 'nav-link-active' : 'text-slate-300 hover:text-white'
-                  }`}
+                  class:list={[
+                    'nav-link-item inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] leading-none whitespace-nowrap cursor-pointer transition-colors',
+                    isActive ? 'text-[#101113] font-semibold' : 'text-[#4F5259] hover:text-[#101113] font-medium',
+                  ]}
                   aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls="mega-menu-panel"
                   data-mega-trigger={item.id}
                 >
                   <span>{item.label}</span>
-                  <svg
-                    class="h-3.5 w-3.5 text-slate-400 group-hover:text-white transition-transform duration-200 chevron-icon shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                  <Icon name="chevron-down" size={13} class="chevron-icon text-[#71747B]" />
                 </button>
               ) : (
                 <a
                   href={item.href}
-                  class={`nav-link-item inline-flex items-center rounded-[10px] px-3 py-2 text-[14.5px] font-medium leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 ${
-                    isActive ? 'nav-link-active' : 'text-slate-300 hover:text-white'
-                  }`}
+                  class:list={[
+                    'nav-link-item inline-flex items-center rounded-md px-3 py-2 text-[14px] leading-none whitespace-nowrap transition-colors',
+                    isActive ? 'text-[#101113] font-semibold' : 'text-[#4F5259] hover:text-[#101113] font-medium',
+                  ]}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {item.label}
@@ -127,425 +96,155 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       </ul>
     </nav>
 
-    <!-- 3. SAĞ: Kontrol Sistemi (Tümü 40px yükseklik, radius 12px, 8px aralık) -->
+    <!-- Sağ: Kontroller -->
     <div class="justify-self-end flex items-center gap-2 shrink-0">
-      <!-- İnce Ayırıcı Çizgi (Menü ile Sağ Kontroller Arası) -->
-      <div class="header-nav-divider w-px h-5 bg-white/10 shrink-0 mr-1" aria-hidden="true"></div>
-
-      <!-- (a) Ara Butonu: ≥1280px'te metin + kbd (~130px), <1280px'te 40x40 ikon -->
       <button
         type="button"
         data-open-palette
         id="header-search-trigger"
-        class="header-search-btn inline-flex items-center h-10 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 cursor-pointer"
-        aria-label="Site İçi Ara (Ctrl+K)"
+        class="inline-flex items-center justify-center xl:justify-start gap-2 h-9 w-9 xl:w-auto xl:px-3 rounded-md border border-[#DCDCD5] bg-white text-[#4F5259] hover:text-[#101113] hover:border-[#B8B8AF] transition-colors cursor-pointer"
+        aria-label="Site içi ara (Ctrl+K)"
       >
-        <span class="flex items-center justify-center w-10 h-10 shrink-0">
-          <Icon name="search" size={17} />
-        </span>
-        <span class="header-search-label hidden xl:inline text-[13px] font-medium text-slate-300 whitespace-nowrap pr-2">
-          Ara
-        </span>
-        <span class="header-search-kbd hidden xl:inline-flex items-center gap-0.5 pr-2.5 ml-auto">
-          <kbd class="kbd-mod">Ctrl</kbd>
-          <kbd class="kbd-key">K</kbd>
-        </span>
+        <Icon name="search" size={15} />
+        <span class="hidden xl:inline text-[13px] font-medium">Ara</span>
+        <kbd class="kbd-mod hidden xl:inline text-[11px] font-sans text-[#71747B] pl-1">Ctrl K</kbd>
       </button>
 
-      <!-- Teklif Al Butonu: 40px, padding 0 16px, radius 12px, gradient, 14px/600, ok 16px -->
       <a
         href="/teklif"
         data-cta="header-quote-desktop"
-        class="header-quote-btn relative overflow-hidden items-center gap-1.5 h-10 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white text-sm font-semibold shadow-md shadow-blue-600/25 active:scale-[0.98] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 group shrink-0 whitespace-nowrap hover:-translate-y-[1px]"
+        class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-md bg-[#101113] text-[#F6F6F2] text-[13.5px] font-semibold hover:bg-[#1841D9] transition-colors whitespace-nowrap"
       >
-        <span class="relative z-10">Teklif Al</span>
-        <Icon name="arrow-right" size={16} class="relative z-10 transition-transform group-hover:translate-x-0.5 shrink-0" />
+        Teklif al
       </a>
 
-      <!-- Mobil Hamburger Toggle Butonu: 44x44 dokunma alanı (Apple standardı) -->
       <button
         type="button"
         id="mobile-nav-toggle"
-        class="relative flex items-center justify-center h-11 w-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-white hover:bg-white/[0.08] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-blue-500 shrink-0 cursor-pointer"
-        aria-label="Menüyü Aç"
+        class="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-[#DCDCD5] bg-white text-[#101113] cursor-pointer"
+        aria-label="Menüyü aç"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
         <span class="sr-only">Menü</span>
-        <div class="w-5 h-4 flex flex-col justify-between items-center pointer-events-none" id="hamburger-bars">
-          <span class="hamburger-bar bar-top block w-5 h-0.5 bg-current rounded-full"></span>
-          <span class="hamburger-bar bar-mid block w-5 h-0.5 bg-current rounded-full"></span>
-          <span class="hamburger-bar bar-bot block w-5 h-0.5 bg-current rounded-full"></span>
-        </div>
+        <span class="w-4 h-3.5 flex flex-col justify-between items-center pointer-events-none" id="hamburger-bars">
+          <span class="hamburger-bar bar-top block w-4 h-[1.5px] bg-[#101113]"></span>
+          <span class="hamburger-bar bar-mid block w-4 h-[1.5px] bg-[#101113]"></span>
+          <span class="hamburger-bar bar-bot block w-4 h-[1.5px] bg-[#101113]"></span>
+        </span>
       </button>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MEGA MENÜ PANELİ (Header'ın 10px Altında, 760px Genişlik, 2 Sütun)
-       ========================================================================= -->
+  <!-- Mega Menü Paneli (Saf Beyaz Mimari Panel) -->
   <div
     id="mega-menu-panel"
-    class="hidden absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 w-full max-w-[760px] rounded-[22px] border border-white/[0.12] bg-[#0c1220]/95 backdrop-blur-[20px] backdrop-saturate-[160%] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.85)] p-5 text-slate-100 transition-all duration-200 opacity-0 -translate-y-2 z-50 pointer-events-none"
+    class="hidden absolute top-full left-1/2 -translate-x-1/2 w-[min(760px,calc(100%-32px))] bg-white border border-t-0 border-[#DCDCD5] shadow-[0_24px_48px_-20px_rgba(16,17,19,0.16)] p-6 text-[#101113] z-50 transition-opacity duration-150 opacity-0 pointer-events-none"
     role="region"
-    aria-label="Hizmetler ve Sektörler Menüsü"
+    aria-label="Hizmetler ve sektörler menüsü"
   >
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-      <!-- Sol Sütun: 6 Temel Hizmet (7 Sütun) -->
-      <div class="md:col-span-7 flex flex-col space-y-2">
-        <div class="flex items-center justify-between pb-1 border-b border-white/8">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Hizmetlerimiz</span>
-          <a href="/hizmetler" class="text-[11px] font-medium text-blue-400 hover:text-blue-300">Tümünü İncele →</a>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-7 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-[#DCDCD5]">
+          <span class="text-[12.5px] font-semibold text-[#4F5259]">Hizmetlerimiz</span>
+          <a href="/hizmetler" class="text-[12.5px] font-semibold text-[#1841D9] hover:underline">Tümü</a>
         </div>
-        <div class="grid grid-cols-1 gap-1.5 pt-1">
+        <div class="grid grid-cols-1 gap-1">
           {SERVICES.map((s) => (
-            <a
-              href={s.href}
-              class="mega-item group flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.06] transition-colors"
-            >
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <Icon name={s.icon as any} size={18} />
+            <a href={s.href} class="flex items-start gap-3 p-2 rounded-md hover:bg-[#F6F6F2] transition-colors">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F6F6F2] border border-[#DCDCD5] text-[#101113]">
+                <Icon name={s.icon as any} size={16} />
               </span>
               <div class="min-w-0">
-                <div class="text-[13.5px] font-semibold text-white group-hover:text-blue-300 transition-colors">{nbspAmp(s.title)}</div>
-                <div class="text-[11.5px] text-slate-400 truncate">{s.desc}</div>
+                <div class="text-[13.5px] font-semibold text-[#101113]">{nbspAmp(s.title)}</div>
+                <div class="text-[12px] text-[#4F5259] truncate">{s.desc}</div>
               </div>
             </a>
           ))}
         </div>
       </div>
 
-      <!-- Sağ Sütun: Sektörler & Demolar (5 Sütun) -->
-      <div class="md:col-span-5 flex flex-col space-y-2 border-t md:border-t-0 md:border-l border-white/8 pt-3 md:pt-0 md:pl-5">
-        <div class="flex items-center justify-between pb-1 border-b border-white/8">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Örnek Demolar</span>
-          <a href="/demolar" class="text-[11px] font-medium text-blue-400 hover:text-blue-300">Tüm Demolar →</a>
+      <div class="md:col-span-5 space-y-3 md:border-l md:border-[#DCDCD5] md:pl-6">
+        <div class="flex items-center justify-between pb-2 border-b border-[#DCDCD5]">
+          <span class="text-[12.5px] font-semibold text-[#4F5259]">Örnek demolar</span>
+          <a href="/demolar" class="text-[12.5px] font-semibold text-[#1841D9] hover:underline">Tümü</a>
         </div>
-        <div class="grid grid-cols-1 gap-1 pt-1">
+        <div class="grid grid-cols-1 gap-1">
           {SECTORS.map((sec) => (
-            <a
-              href={sec.href}
-              class="mega-item group flex items-center justify-between p-2 rounded-xl hover:bg-white/[0.06] transition-colors text-xs"
-            >
-              <div class="flex items-center gap-2.5">
-                <Icon name={sec.icon as any} size={15} class="text-blue-400 group-hover:text-white transition-colors" />
-                <span class="font-medium text-slate-200 group-hover:text-white">{nbspAmp(sec.title)}</span>
-              </div>
-              <span class="text-[11px] text-slate-400 group-hover:text-blue-300 group-hover:translate-x-0.5 transition-all">→</span>
+            <a href={sec.href} class="flex items-center gap-2.5 p-2 rounded-md hover:bg-[#F6F6F2] text-[13.5px] font-medium text-[#101113] transition-colors">
+              <Icon name={sec.icon as any} size={15} class="text-[#4F5259]" />
+              <span>{nbspAmp(sec.title)}</span>
             </a>
           ))}
         </div>
       </div>
-    </div>
-
-    <!-- Alt Şerit: Ücretsiz Ön Analiz & Teklif Şeridi -->
-    <div class="mt-4 pt-3 border-t border-white/8 flex items-center justify-between bg-white/[0.02] -mx-5 -mb-5 px-5 py-3 rounded-b-[22px]">
-      <div class="text-xs text-slate-300">
-        <span class="font-medium text-white">Hangi paket işletmenize uygun?</span>
-        <span class="hidden sm:inline text-slate-400 ml-1">4 adımda kapsam belirleyin.</span>
-      </div>
-      <a
-        href="/teklif"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-      >
-        <span>Ücretsiz Ön Analiz</span>
-        <span>→</span>
-      </a>
     </div>
   </div>
 </header>
 
-<!-- =========================================================================
-     MOBİL ÇEKMECE / OVERLAY (100dvh, Tam Ekran, Numaralı Bağlantılar)
-     ========================================================================= -->
+<!-- Mobil Çekmece (Daylight Paper) -->
 <div
   id="mobile-nav-drawer"
   transition:persist
-  class="apple-mobile-drawer fixed inset-0 z-[60] hidden h-[100dvh] w-full overflow-y-auto px-5 sm:px-6 pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] flex-col justify-between transition-all duration-250 ease-out opacity-0 -translate-y-2 pointer-events-none"
+  class="fixed inset-0 z-[60] hidden h-[100dvh] w-full overflow-y-auto bg-[#F6F6F2] text-[#101113] px-5 pt-4 pb-10 flex-col justify-between transition-opacity duration-200 opacity-0 pointer-events-none"
   role="dialog"
   aria-modal="true"
   aria-hidden="true"
-  aria-label="Mobil Gezinme Menüsü"
+  aria-label="Mobil navigasyon menüsü"
   tabindex="-1"
 >
-  <div class="flex flex-col space-y-4">
-    <!-- Üst Kontrol Çubuğu: Logo + Net Kapatma Butonu -->
-    <div class="w-full flex items-center justify-between pb-3 border-b border-white/10">
-      <BrandLogo variant="horizontal" size="sm" animate={false} />
+  <div class="space-y-5">
+    <div class="flex items-center justify-between pb-4 border-b border-[#DCDCD5]">
+      <BrandLogo variant="horizontal" size="md" />
       <button
         type="button"
         id="mobile-drawer-close-btn"
-        class="min-h-[44px] min-w-[44px] h-11 w-11 flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer shadow-sm"
-        aria-label="Menüyü Kapat"
+        class="h-10 w-10 flex items-center justify-center rounded-md border border-[#DCDCD5] bg-white text-[#101113] cursor-pointer"
+        aria-label="Menüyü kapat"
       >
-        <Icon name="x" size={20} />
+        <Icon name="x" size={18} />
       </button>
     </div>
 
-    <!-- Mobil Arama Butonu -->
     <button
       type="button"
       data-open-palette
-      class="flex items-center gap-3 w-full h-12 px-4 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white text-sm font-medium active:scale-[0.99] transition-all cursor-pointer"
-      aria-label="Site İçi Ara"
+      class="flex items-center gap-2.5 w-full h-11 px-3.5 rounded-md border border-[#DCDCD5] bg-white text-[#4F5259] text-sm font-medium cursor-pointer"
     >
-      <Icon name="search" size={17} class="text-slate-400" />
-      <span>Sayfa, hizmet veya sektör ara…</span>
+      <Icon name="search" size={16} />
+      <span>Sayfa, hizmet veya sektör ara</span>
     </button>
 
-    <!-- Numaralı Sayfa Bağlantıları (Apple Staggered Items) -->
-    <nav aria-label="Mobil Sayfa Bağlantıları" class="flex flex-col divide-y divide-white/8">
-      {NAV_ORDER.map((item, idx) => {
-        const num = String(idx + 1).padStart(2, '0');
+    <nav aria-label="Mobil sayfa bağlantıları" class="flex flex-col divide-y divide-[#DCDCD5]">
+      {NAV_ORDER.map((item) => {
         const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-        const isServices = item.id === 'hizmetler';
-        const isDemolar = item.id === 'demolar';
-
         return (
-          <div class="apple-drawer-nav-item py-1" style={`--stagger-index: ${idx};`}>
-            <div class="flex items-center justify-between w-full min-h-[48px]">
-              <a
-                href={item.href}
-                class={`mobile-drawer-link flex items-baseline gap-3 text-xl sm:text-2xl font-bold tracking-tight transition-all active:scale-[0.98] py-2.5 ${
-                  isActive ? 'text-blue-400 font-extrabold' : 'text-slate-100 hover:text-white'
-                }`}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <span class="text-xs font-semibold text-slate-400">{num}</span>
-                <span>{nbspAmp(item.label)}</span>
-              </a>
-
-              {/* Alt Akordeon Açma/Kapama */}
-              {(isServices || isDemolar) && (
-                <button
-                  type="button"
-                  class="mobile-sub-toggle p-2 text-slate-400 hover:text-white rounded-lg focus-visible:outline-2 focus-visible:outline-blue-500"
-                  aria-expanded="false"
-                  aria-controls={isServices ? 'mobile-sub-services' : 'mobile-sub-demolar'}
-                  aria-label={`${item.label} alt menüsünü aç`}
-                >
-                  <Icon name="chevron-down" size={20} class="transition-transform duration-200 sub-chevron" />
-                </button>
-              )}
-            </div>
-
-            {/* Hizmetler Alt Akordeon */}
-            {isServices && (
-              <div id="mobile-sub-services" class="mobile-sub-panel hidden mt-3 pl-7 pr-2 space-y-2 border-l border-white/10 ml-2">
-                {SERVICES.map((s) => (
-                  <a
-                    href={s.href}
-                    class="mobile-drawer-link flex items-center justify-between py-1.5 text-sm text-slate-300 hover:text-white"
-                  >
-                    <span>{s.title}</span>
-                    <span class="text-xs text-slate-400">→</span>
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {/* Demolar Alt Akordeon */}
-            {isDemolar && (
-              <div id="mobile-sub-demolar" class="mobile-sub-panel hidden mt-3 pl-7 pr-2 space-y-2 border-l border-white/10 ml-2">
-                {SECTORS.map((sec) => (
-                  <a
-                    href={sec.href}
-                    class="mobile-drawer-link flex items-center justify-between py-1.5 text-sm text-slate-300 hover:text-white"
-                  >
-                    <span>{sec.title}</span>
-                    <span class="text-xs text-slate-400">→</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+          <a
+            href={item.href}
+            class:list={[
+              'mobile-drawer-link py-4 text-xl font-display font-bold tracking-tight transition-colors',
+              isActive ? 'text-[#1841D9]' : 'text-[#101113]',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {nbspAmp(item.label)}
+          </a>
         );
       })}
     </nav>
   </div>
 
-  <!-- Alt Sabit Eylemler -->
-  <div class="mt-8 pt-6 border-t border-white/10 flex flex-col space-y-3">
-    <a
-      href="/teklif"
-      data-cta="mobile-drawer-quote"
-      class="mobile-drawer-link flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30"
-    >
-      <span>Teklif Al & Ön Analiz</span>
-      <Icon name="arrow-right" size={16} />
+  <div class="pt-6 border-t border-[#DCDCD5] flex flex-col gap-2.5">
+    <a href="/teklif" data-cta="mobile-drawer-quote" class="mobile-drawer-link flex h-12 w-full items-center justify-center rounded-md bg-[#101113] text-[#F6F6F2] text-sm font-semibold">
+      Ücretsiz ön analiz
     </a>
-
-    <a
-      href="/iletisim"
-      data-cta="mobile-drawer-contact"
-      class="mobile-drawer-link flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/[0.08]"
-    >
-      <Icon name="mail" size={17} />
-      <span>İletişim Formu</span>
+    <a href="/iletisim" data-cta="mobile-drawer-contact" class="mobile-drawer-link flex h-11 w-full items-center justify-center rounded-md border border-[#DCDCD5] bg-white text-[#101113] text-sm font-semibold">
+      İletişim
     </a>
-
-    <button
-      type="button"
-      data-pwa-install
-      class="hidden w-full pt-2 text-center text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
-    >
-      Uygulamayı yükle
-    </button>
   </div>
 </div>
 
-<style>
-  /* Header Boyutlandırması */
-  #site-header {
-    width: calc(100% - 16px);
-  }
-  @media (min-width: 1024px) {
-    #site-header {
-      width: min(1200px, calc(100% - 32px));
-    }
-  }
-
-  .header-pill-container {
-    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  }
-
-  /* Monogram Hover Efekti */
-  @media (hover: hover) {
-    .header-monogram:hover {
-      transform: scale(1.05) rotate(3deg);
-    }
-  }
-
-  /* Sub-logo gizleme/gösterme */
-  .header-sub-logo {
-    display: none;
-  }
-  @media (min-width: 640px) {
-    .header-sub-logo {
-      display: block;
-    }
-  }
-
-  /* Menü link ve butonlarının birebir eşit tipografisi */
-  .nav-link-item {
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: inherit;
-    color: #cbd5e1;
-    background: transparent;
-    border: 0;
-    padding: 8px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-
-  .nav-link-item:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-  }
-
-  .nav-link-active,
-  .nav-link-item[aria-current="page"] {
-    background-color: rgba(255, 255, 255, 0.06);
-    color: #ffffff !important;
-    font-weight: 500 !important;
-  }
-
-  /* Ara butonu: ≥1280px genişlik ~130px, altında 40x40 ikon */
-  .header-search-btn {
-    width: 40px;
-    justify-content: center;
-  }
-  @media (min-width: 1280px) {
-    .header-search-btn {
-      width: 132px;
-      justify-content: flex-start;
-    }
-  }
-
-  /* Inter KBD Stili */
-  .kbd-mod,
-  .kbd-key {
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94a3b8;
-  }
-
-  @media (pointer: coarse) {
-    .header-search-kbd {
-      display: none !important;
-    }
-  }
-
-  /* Scoped Responsive Display Kuralları */
-  #desktop-nav-container {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    #desktop-nav-container {
-      display: flex;
-    }
-  }
-
-  #mobile-nav-toggle {
-    display: inline-flex;
-  }
-  @media (min-width: 1024px) {
-    #mobile-nav-toggle {
-      display: none;
-    }
-  }
-
-  .header-nav-divider {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    .header-nav-divider {
-      display: block;
-    }
-  }
-
-  .header-quote-btn {
-    display: none;
-  }
-  @media (min-width: 640px) {
-    .header-quote-btn {
-      display: inline-flex;
-    }
-  }
-
-  /* Hamburger Dönüşüm Animasyonu */
-  #mobile-nav-toggle[aria-expanded="true"] .bar-top {
-    transform: translateY(7px) rotate(45deg);
-  }
-  #mobile-nav-toggle[aria-expanded="true"] .bar-mid {
-    opacity: 0;
-  }
-  #mobile-nav-toggle[aria-expanded="true"] .bar-bot {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* Backdrop-filter fallback */
-  @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-    #header-pill,
-    #mega-menu-panel,
-    #mobile-nav-drawer {
-      background-color: rgba(11, 15, 25, 0.98) !important;
-    }
-  }
-</style>
-
 <script>
-  // Global Ortak Sayaçlı (Ref-Count) Scroll Kilidi Yardımcısı
   (window as any).__smScrollLock = (window as any).__smScrollLock || {
     locks: new Set<string>(),
     y: 0,
@@ -562,33 +261,22 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
         document.body.style.overflow = '';
         window.scrollTo({ top: this.y, behavior: 'instant' });
       }
-    }
-  };
-
-  const setupKbdPlatform = () => {
-    const isMac = /(Mac|iPhone|iPod|iPad)/i.test(
-      ((navigator as any).userAgentData?.platform) || navigator.platform || navigator.userAgent || ''
-    );
-    if (isMac) {
-      document.querySelectorAll('.kbd-mod').forEach((el) => {
-        el.textContent = '⌘';
-      });
-    }
+    },
   };
 
   function initHeader() {
-    setupKbdPlatform();
-
     const header = document.getElementById('site-header');
-    const pill = document.getElementById('header-pill');
     const scrollProgress = document.getElementById('header-scroll-progress');
-    const navList = document.getElementById('desktop-nav-list');
-    const navPill = document.getElementById('nav-pill-indicator');
     const megaPanel = document.getElementById('mega-menu-panel');
     const megaTriggers = document.querySelectorAll('[data-mega-trigger]');
     const mobileToggle = document.getElementById('mobile-nav-toggle');
+    const drawerCloseBtn = document.getElementById('mobile-drawer-close-btn');
+    if (!header) return;
 
-    if (!header || !pill) return;
+    const isMac = /(Mac|iPhone|iPod|iPad)/i.test((navigator as any).userAgentData?.platform || navigator.platform || '');
+    if (isMac) {
+      document.querySelectorAll('.kbd-mod').forEach((el) => { el.textContent = '⌘ K'; });
+    }
 
     let megaOpen = false;
     let megaTimeout: any = null;
@@ -598,27 +286,19 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       if (!megaPanel) return;
       clearTimeout(megaTimeout);
       megaOpen = false;
-      megaPanel.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      megaPanel.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
-      setTimeout(() => { if (!megaOpen) megaPanel.classList.add('hidden'); }, 200);
-      megaTriggers.forEach((btn) => {
-        btn.setAttribute('aria-expanded', 'false');
-        const chev = btn.querySelector('.chevron-icon') as HTMLElement | null;
-        if (chev) chev.style.transform = '';
-      });
+      megaPanel.classList.remove('opacity-100', 'pointer-events-auto');
+      megaPanel.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => { if (!megaOpen) megaPanel.classList.add('hidden'); }, 160);
+      megaTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
     };
 
     const openMega = () => {
       if (!megaPanel) return;
       clearTimeout(megaTimeout);
       megaOpen = true;
-      megaPanel.classList.remove('hidden', 'pointer-events-none', 'opacity-0', '-translate-y-2');
-      megaPanel.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      megaTriggers.forEach((btn) => {
-        btn.setAttribute('aria-expanded', 'true');
-        const chev = btn.querySelector('.chevron-icon') as HTMLElement | null;
-        if (chev) chev.style.transform = 'rotate(180deg)';
-      });
+      megaPanel.classList.remove('hidden', 'pointer-events-none', 'opacity-0');
+      megaPanel.classList.add('opacity-100', 'pointer-events-auto');
+      megaTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
     };
 
     const closeDrawer = () => {
@@ -626,14 +306,11 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       const toggle = document.getElementById('mobile-nav-toggle');
       if (!drawer) return;
       drawerOpen = false;
-      if (toggle) {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Menüyü Aç');
-      }
-      if (pill) pill.classList.remove('opacity-0', 'pointer-events-none');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Menüyü aç');
       drawer.setAttribute('aria-hidden', 'true');
-      drawer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto', 'is-drawer-open');
-      drawer.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      drawer.classList.remove('opacity-100', 'pointer-events-auto');
+      drawer.classList.add('opacity-0', 'pointer-events-none');
       document.body.style.overflow = '';
       (window as any).__smScrollLock?.unlock('mobile-nav');
       window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: false } }));
@@ -642,7 +319,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
           drawer.classList.remove('flex');
           drawer.classList.add('hidden');
         }
-      }, 250);
+      }, 200);
     };
 
     const openDrawer = () => {
@@ -651,8 +328,7 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       if (!drawer || !toggle) return;
       drawerOpen = true;
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Menüyü Kapat');
-      if (pill) pill.classList.add('opacity-0', 'pointer-events-none');
+      toggle.setAttribute('aria-label', 'Menüyü kapat');
       drawer.setAttribute('aria-hidden', 'false');
       drawer.classList.remove('hidden', 'pointer-events-none');
       drawer.classList.add('flex');
@@ -660,228 +336,69 @@ const desktopNavItems = NAV_ORDER.filter((item) => item.id !== 'home');
       (window as any).__smScrollLock?.lock('mobile-nav');
       window.dispatchEvent(new CustomEvent('mobile-menu:toggle', { detail: { open: true } }));
       requestAnimationFrame(() => {
-        drawer.classList.remove('opacity-0', '-translate-y-2');
-        drawer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'is-drawer-open');
+        drawer.classList.remove('opacity-0');
+        drawer.classList.add('opacity-100', 'pointer-events-auto');
       });
     };
 
     (window as any).__closeMobileNav = closeDrawer;
 
-    let scrollTicking = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      if (y > 24) {
-        pill.classList.add('bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
-      } else {
-        pill.classList.remove('bg-[#080c16]/92', 'shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)]');
-      }
-
-      if (scrollProgress) {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = total > 0 ? Math.min(Math.max(y / total, 0), 1) : 0;
-        scrollProgress.style.transform = `scaleX(${ratio})`;
-      }
-      scrollTicking = false;
+      if (!scrollProgress) return;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = total > 0 ? Math.min(Math.max(window.scrollY / total, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio})`;
     };
-
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(onScroll);
-        scrollTicking = true;
-      }
-    }, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const movePill = (targetEl: Element | null) => {
-      if (!targetEl || !navList || !navPill) return;
-      const navRect = navList.getBoundingClientRect();
-      const targetRect = targetEl.getBoundingClientRect();
-      if (targetRect.width === 0) return;
-
-      const left = targetRect.left - navRect.left;
-      const top = targetRect.top - navRect.top;
-
-      navPill.style.width = `${Math.round(targetRect.width)}px`;
-      navPill.style.height = `${Math.round(targetRect.height)}px`;
-      navPill.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
-      navPill.style.opacity = '1';
-    };
-
-    const resetPill = () => {
-      if (!navList || !navPill) return;
-      const activeEl = navList.querySelector('[aria-current="page"], .nav-link-active');
-      if (activeEl) {
-        movePill(activeEl);
-      } else {
-        navPill.style.opacity = '0';
-      }
-    };
-
-    const syncNavState = () => {
-      closeMega();
-      closeDrawer();
-      (window as any).__smScrollLock?.unlock('mobile-nav');
-      document.body.style.overflow = '';
-      const path = window.location.pathname.replace(/\/$/, '') || '/';
-      document.querySelectorAll('.nav-link-item, .mobile-drawer-link').forEach((el) => {
-        const href = el.getAttribute('href');
-        if (!href) return;
-        const cleanHref = href.replace(/\/$/, '') || '/';
-        const isCurrent = cleanHref === path || (cleanHref !== '/' && path.startsWith(cleanHref));
-        if (isCurrent) {
-          el.setAttribute('aria-current', 'page');
-          if (el.classList.contains('nav-link-item')) el.classList.add('nav-link-active');
-        } else {
-          el.removeAttribute('aria-current');
-          if (el.classList.contains('nav-link-item')) el.classList.remove('nav-link-active');
-        }
-      });
-      resetPill();
-    };
-
-    syncNavState();
-
-    if (navList && navPill && !navList.dataset.bound) {
-      navList.dataset.bound = 'true';
-      navList.querySelectorAll('.nav-link-item').forEach((el) => {
-        el.addEventListener('mouseenter', () => movePill(el));
-        el.addEventListener('focus', () => movePill(el));
-      });
-      navList.addEventListener('mouseleave', resetPill);
-      requestAnimationFrame(() => setTimeout(resetPill, 60));
-    }
 
     megaTriggers.forEach((btn) => {
       if ((btn as HTMLElement).dataset.bound) return;
       (btn as HTMLElement).dataset.bound = 'true';
-      btn.addEventListener('mouseenter', () => {
-        clearTimeout(megaTimeout);
-        megaTimeout = setTimeout(openMega, 120);
-      });
-      btn.addEventListener('mouseleave', () => {
-        clearTimeout(megaTimeout);
-        megaTimeout = setTimeout(() => {
-          if (!megaPanel?.matches(':hover')) closeMega();
-        }, 180);
-      });
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        megaOpen ? closeMega() : openMega();
-      });
+      btn.addEventListener('mouseenter', () => { clearTimeout(megaTimeout); megaTimeout = setTimeout(openMega, 100); });
+      btn.addEventListener('mouseleave', () => { clearTimeout(megaTimeout); megaTimeout = setTimeout(() => { if (!megaPanel?.matches(':hover')) closeMega(); }, 180); });
+      btn.addEventListener('click', (e) => { e.stopPropagation(); megaOpen ? closeMega() : openMega(); });
     });
 
     if (megaPanel && !megaPanel.dataset.bound) {
       megaPanel.dataset.bound = 'true';
       megaPanel.addEventListener('mouseenter', () => clearTimeout(megaTimeout));
-      megaPanel.addEventListener('mouseleave', () => {
-        clearTimeout(megaTimeout);
-        megaTimeout = setTimeout(closeMega, 180);
-      });
+      megaPanel.addEventListener('mouseleave', () => { clearTimeout(megaTimeout); megaTimeout = setTimeout(closeMega, 180); });
     }
 
     if (mobileToggle && !mobileToggle.dataset.bound) {
       mobileToggle.dataset.bound = 'true';
-      mobileToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        drawerOpen ? closeDrawer() : openDrawer();
-      });
+      mobileToggle.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); drawerOpen ? closeDrawer() : openDrawer(); });
     }
 
-    const drawerCloseBtn = document.getElementById('mobile-drawer-close-btn');
     if (drawerCloseBtn && !drawerCloseBtn.dataset.bound) {
       drawerCloseBtn.dataset.bound = 'true';
-      drawerCloseBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        closeDrawer();
-      });
+      drawerCloseBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeDrawer(); });
     }
 
-    // Mobil Çekmece Aşağı Kaydırarak Kapatma Hareketi (Swipe-down to close)
-    const activeDrawer = document.getElementById('mobile-nav-drawer');
-    if (activeDrawer && !activeDrawer.dataset.touchBound) {
-      activeDrawer.dataset.touchBound = 'true';
-      let touchStartY = 0;
-      let touchMoveY = 0;
-      activeDrawer.addEventListener('touchstart', (e: TouchEvent) => {
-        if (e.touches && e.touches[0]) {
-          touchStartY = e.touches[0].clientY;
-          touchMoveY = touchStartY;
-        }
-      }, { passive: true });
-
-      activeDrawer.addEventListener('touchmove', (e: TouchEvent) => {
-        if (e.touches && e.touches[0]) {
-          touchMoveY = e.touches[0].clientY;
-        }
-      }, { passive: true });
-
-      activeDrawer.addEventListener('touchend', () => {
-        if (touchMoveY - touchStartY > 70 && activeDrawer.scrollTop <= 10) {
-          closeDrawer();
-        }
-      }, { passive: true });
-    }
-
-    document.querySelectorAll('.mobile-drawer-link').forEach((a) => {
-      if ((a as HTMLElement).dataset.bound) return;
-      (a as HTMLElement).dataset.bound = 'true';
-      a.addEventListener('click', () => {
-        closeDrawer();
-      });
+    document.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+      if ((link as HTMLElement).dataset.bound) return;
+      (link as HTMLElement).dataset.bound = 'true';
+      link.addEventListener('click', closeDrawer);
     });
 
-    document.querySelectorAll('.mobile-sub-toggle').forEach((btn) => {
-      if ((btn as HTMLElement).dataset.bound) return;
-      (btn as HTMLElement).dataset.bound = 'true';
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const targetId = btn.getAttribute('aria-controls');
-        const targetPanel = targetId ? document.getElementById(targetId) : null;
-        const icon = btn.querySelector('.sub-chevron') as HTMLElement | null;
-        const isExp = btn.getAttribute('aria-expanded') === 'true';
-
-        if (isExp) {
-          btn.setAttribute('aria-expanded', 'false');
-          targetPanel?.classList.add('hidden');
-          if (icon) icon.style.transform = '';
-        } else {
-          btn.setAttribute('aria-expanded', 'true');
-          targetPanel?.classList.remove('hidden');
-          if (icon) icon.style.transform = 'rotate(180deg)';
-        }
-      });
+    document.addEventListener('click', (e) => {
+      if (megaOpen && megaPanel && !megaPanel.contains(e.target as Node) && !(e.target as Element)?.closest('[data-mega-trigger]')) {
+        closeMega();
+      }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (megaOpen) closeMega();
-        if (drawerOpen) {
-          closeDrawer();
-          mobileToggle?.focus();
-        }
+        if (drawerOpen) closeDrawer();
       }
     });
 
-    document.addEventListener('click', (e) => {
-      const t = e.target as Node | null;
-      if (megaOpen && t && !megaPanel?.contains(t) && !Array.from(megaTriggers).some((b) => b.contains(t))) {
-        closeMega();
-      }
-    });
-
-    const annDismiss = document.getElementById('announcement-dismiss');
-    const annBar = document.getElementById('site-announcement');
-    if (annDismiss && annBar) {
-      annDismiss.addEventListener('click', () => {
-        annBar.style.display = 'none';
-        document.documentElement.style.setProperty('--announce-h', '0px');
-      });
-    }
+    closeMega();
+    closeDrawer();
   }
 
-  document.addEventListener('astro:page-load', initHeader);
   initHeader();
+  document.addEventListener('astro:page-load', initHeader);
 </script>

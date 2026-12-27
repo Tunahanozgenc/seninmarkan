@@ -1,166 +1,46 @@
 ---
-/**
- * SENİN MARKAN — BİR TALEBİN YOLCULUĞU (RequestJourney.astro)
- *
- * Sorumluluk:
- * Tek kopya render (çift DOM kaldırıldı).
- * 4 adımlık sade ve net süreç çizelgesi:
- * - Masaüstünde yatay 4 kolon, mobilde dikey akış.
- * - Scroll ile dolan bağlayıcı çizgi (yalnız transform: scale).
- * - Adımlar IntersectionObserver ile sırayla görünür (450ms fade, 60ms aralık).
- * - Tekil numaralama (1, 2, 3, 4).
- * - Sahte simülasyon kartları ve "ÖRNEK VERİ" etiketleri kaldırılmıştır.
- */
-
 import Container from './Container.astro';
 
 const STEPS = [
   {
-    step: '1',
+    num: '1',
     title: 'Müşteri sitenizi açar',
-    desc: 'Hızlı açılan sayfanızda çalışma saatlerinizi, konumunuzu ve sunduğunuz hizmetleri inceler.',
-    svgPath: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 0a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10ZM2 12h20',
-    color: '#4F7CFF'
+    desc: 'Çalışma saatlerinizi, konumunuzu ve hizmetlerinizi sade bir ekranda inceler.',
   },
   {
-    step: '2',
+    num: '2',
     title: 'Hizmet veya ürününü seçer',
-    desc: 'İstediği hizmeti, menüdeki ürünü veya uygun randevu saat dilimini birkaç saniyede belirler.',
-    svgPath: 'm9 11 3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
-    color: '#8B5CF6'
+    desc: 'Menüdeki ürünü veya uygun randevu saatini zahmetsizce belirler.',
   },
   {
-    step: '3',
+    num: '3',
     title: 'Talep düzenli iletilir',
-    desc: 'Tercih ettiğiniz kanala (form bildirimi, WhatsApp yönlendirmesi veya telefon) derli toplu bir özet olarak gelir.',
-    svgPath: 'm22 2-7 20-4-9-9-4ZM22 2 11 13',
-    color: '#22D3EE'
+    desc: 'Seçtiğiniz kanala (form, WhatsApp veya telefon) özet halinde ulaşır.',
   },
   {
-    step: '4',
-    title: 'Panelden rahatça yönetirsiniz',
-    desc: 'Telefonunuzdan veya bilgisayarınızdan Türkçe arayüzle talebi onaylar, takviminizi güncellersiniz.',
-    svgPath: 'M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6',
-    color: '#34D399'
-  }
+    num: '4',
+    title: 'Panelden yönetirsiniz',
+    desc: 'Telefonunuzdan talebi onaylar, takviminizi veya fiyatlarınızı güncellersiniz.',
+  },
 ];
 ---
 
-<section
-  id="talep-yolculugu"
-  aria-labelledby="journey-title"
-  class="relative border-b border-white/[0.08] py-8 sm:py-20 lg:py-24 bg-[#090E1C]"
->
+<section id="talep-yolculugu" aria-labelledby="journey-title" class="bg-[#ECECE6] border-b border-[#DCDCD5] py-16 sm:py-24">
   <Container>
-    <!-- Başlık Alanı -->
-    <div class="mx-auto max-w-3xl text-center mb-8 sm:mb-16">
-      <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-blue-400">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
-        BİR TALEBİN YOLCULUĞU
-      </span>
-      <h2
-        id="journey-title"
-        class="mt-4 font-display font-extrabold tracking-tight text-white text-balance"
-        style="font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1;"
-      >
-        Müşteri ekranından yönetim paneline <span class="italic-accent text-gradient-aurora">akış</span>.
+    <div class="max-w-2xl mb-12">
+      <h2 id="journey-title" class="font-display font-extrabold tracking-[-0.03em] text-[#101113] leading-[1.08]" style="font-size: clamp(1.85rem, 3.4vw, 2.75rem);">
+        Müşteri ekranından yönetim paneline akış.
       </h2>
-      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300 max-w-[56ch] mx-auto text-pretty">
-        Ziyaretçinizin sitenizi ilk açtığı andan talebin onaylanmasına kadar olan doğal ve sade süreç.
-      </p>
     </div>
 
-    <!-- 4 Adımlık Akış (Tek Kopya DOM - Masaüstü Yatay, Mobil Dikey) -->
-    <div id="journey-flow-root" class="relative w-full">
-      {/* 1. Masaüstü Bağlayıcı Çizgi (Yatay - Çift Katmanlı Işık Hattı) */}
-      <div class="journey-connector-x hidden md:block absolute top-10 left-12 right-12 h-1 bg-white/10 rounded-full overflow-hidden -z-0" aria-hidden="true">
-        <div
-          id="journey-progress-x"
-          class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 origin-left scale-x-0 transition-transform duration-700 ease-out shadow-[0_0_14px_rgba(79,124,255,0.85)]"
-        ></div>
-      </div>
-
-      {/* 2. Mobil Bağlayıcı Çizgi (Dikey - Çift Katmanlı Işık Hattı) */}
-      <div class="journey-connector-y block md:hidden absolute top-8 bottom-8 left-8 w-1 bg-white/10 rounded-full overflow-hidden -z-0" aria-hidden="true">
-        <div
-          id="journey-progress-y"
-          class="w-full bg-gradient-to-b from-blue-500 via-indigo-500 to-emerald-400 origin-top scale-y-0 transition-transform duration-700 ease-out shadow-[0_0_14px_rgba(79,124,255,0.85)]"
-        ></div>
-      </div>
-
-      {/* 3. 4 Adım Kartı */}
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 relative z-10" data-reveal-stagger>
-        {STEPS.map((s, idx) => (
-          <div
-            class="journey-step-card apple-glass-card apple-spotlight-card group relative flex flex-row md:flex-col items-start gap-4 p-5 sm:p-6 transition-all duration-300 opacity-0 translate-y-3 shadow-lg"
-            data-step-idx={idx}
-            data-reveal
-            style={`--step-color: ${s.color};`}
-          >
-            {/* Numara & İkon Rozeti */}
-            <div
-              class="journey-step-badge h-11 w-11 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-500 group-hover:scale-105"
-              style={`background-color: ${s.color}20; border-color: ${s.color}45; color: ${s.color};`}
-              aria-hidden="true"
-            >
-              <span class="text-sm sm:text-base font-extrabold font-display">{s.step}</span>
-            </div>
-
-            {/* Metin İçeriği: Başlık + Tek Cümle */}
-            <div class="flex-1 min-w-0">
-              <h3 class="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-blue-300 transition-colors">
-                {s.title}
-              </h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed text-pretty">
-                {s.desc}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#B8B8AF]">
+      {STEPS.map((s) => (
+        <div class="pt-7 pb-4 pr-6 sm:border-r sm:last:border-r-0 border-[#DCDCD5] sm:pl-6 sm:first:pl-0 flex flex-col gap-3">
+          <span class="font-display text-[32px] font-bold leading-none text-[#1841D9] tabular-nums">{s.num}</span>
+          <h3 class="font-display text-[17px] font-bold tracking-[-0.015em] text-[#101113]">{s.title}</h3>
+          <p class="text-[14.5px] leading-[1.6] text-[#4F5259]">{s.desc}</p>
+        </div>
+      ))}
     </div>
   </Container>
 </section>
-
-<script>
-  function setupRequestJourney() {
-    const root = document.getElementById('journey-flow-root');
-    if (!root || root.dataset.journeyInit === 'true') return;
-    root.dataset.journeyInit = 'true';
-
-    const cards = root.querySelectorAll<HTMLElement>('.journey-step-card');
-    const lineX = document.getElementById('journey-progress-x');
-    const lineY = document.getElementById('journey-progress-y');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          // Bağlantı çizgisi dolumu
-          if (lineX) lineX.classList.remove('scale-x-0');
-          if (lineX) lineX.classList.add('scale-x-100');
-          if (lineY) lineY.classList.remove('scale-y-0');
-          if (lineY) lineY.classList.add('scale-y-100');
-
-          // Kademeli kart ve rozet aydınlatması
-          cards.forEach((card, idx) => {
-            setTimeout(() => {
-              card.classList.remove('opacity-0', 'translate-y-3');
-              card.classList.add('opacity-100', 'translate-y-0');
-              const badge = card.querySelector<HTMLElement>('.journey-step-badge');
-              if (badge) {
-                badge.style.boxShadow = `0 0 16px ${card.style.getPropertyValue('--step-color') || '#4F7CFF'}`;
-              }
-            }, idx * 70);
-          });
-
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    observer.observe(root);
-  }
-
-  setupRequestJourney();
-  document.addEventListener('astro:page-load', setupRequestJourney);
-</script>

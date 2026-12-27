@@ -1,429 +1,107 @@
 ---
-/**
- * SENİN MARKAN — COMMAND PALETTE (Ctrl/⌘+K, "/")
- * 
- * Kesintisiz, hızlı açılan (SSR hazır), Türkçe çoklu kelime aramalı,
- * erişilebilir (Combobox ARIA, aria-activedescendant, aria-live),
- * ref-counted scroll kilidi korumalı hızlı gezinme paleti.
- */
-import Icon from './Icon.astro';
 import paletteMeta from '../config/palette-meta.json';
-import { SEARCH_INDEX } from '../config/nav';
-
-const paletteVersion = paletteMeta.hash || '1';
-
-// İlk 8 önerilen öğe (SSR HTML olarak hemen hazır)
-const initialItems = SEARCH_INDEX.slice(0, 8);
 ---
 
-<!-- Palet Modal Container (transition:persist ile View Transitions korumalı) -->
 <div
   id="command-palette-backdrop"
-  data-v={paletteVersion}
+  aria-hidden="true"
   transition:persist
-  class="fixed inset-0 z-[100] hidden items-start justify-center bg-black/75 backdrop-blur-md p-2 sm:p-6 md:p-12 overflow-y-auto"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Gezinme ve Arama Paleti"
-  tabindex="-1"
+  class="fixed inset-0 z-[90] hidden items-start justify-center bg-[#101113]/50 backdrop-blur-xs pt-[12vh] px-4"
 >
   <div
     id="command-palette-modal"
-    class="relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0e1422] shadow-2xl shadow-black/80 overflow-hidden text-slate-100 transition-all duration-200 mt-2 sm:mt-12 opacity-0 -translate-y-4 scale-95 flex flex-col max-h-[calc(100dvh-16px)] sm:max-h-[85vh]"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gezinme ve arama"
+    class="w-full max-w-xl rounded-xl border border-[#DCDCD5] bg-white shadow-[0_28px_70px_-24px_rgba(16,17,19,0.35)] overflow-hidden transition-all duration-150 opacity-0 -translate-y-4 scale-95"
   >
-    <!-- Üst Arama Girdisi -->
-    <div class="relative flex items-center border-b border-white/10 px-4 py-3.5 bg-white/[0.02] shrink-0">
-      <Icon name="search" size={20} class="text-slate-400 shrink-0 mr-3" />
+    <div class="flex items-center gap-3 px-4 h-13 border-b border-[#DCDCD5]">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" class="text-[#71747B] shrink-0" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
       <input
-        type="text"
         id="palette-search-input"
-        class="w-full bg-transparent text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none"
-        placeholder="Sayfa, hizmet veya sektör ara…"
+        type="text"
+        placeholder="Sayfa, hizmet veya sektör ara..."
+        autocomplete="off"
         role="combobox"
         aria-expanded="true"
         aria-controls="palette-results-list"
         aria-autocomplete="list"
-        autocomplete="off"
-        spellcheck="false"
+        class="flex-1 bg-transparent border-0 text-[14.5px] text-[#101113] placeholder:text-[#71747B] focus:outline-none"
       />
-      <!-- Ekran Okuyucu Sonuç Sayacı -->
-      <div id="palette-live-count" class="sr-only" aria-live="polite">8 önerilen öğe</div>
-
-      <div class="flex items-center gap-1.5 shrink-0 ml-2">
-        <kbd class="hidden sm:inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[11px] font-sans font-medium text-slate-400 bg-white/5 border border-white/10">ESC</kbd>
-        <button
-          type="button"
-          id="palette-close-btn"
-          class="sm:hidden p-2 text-slate-400 hover:text-white rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center"
-          aria-label="Kapat"
-        >
-          <Icon name="x" size={20} />
-        </button>
-      </div>
+      <button type="button" data-close-palette class="text-[11px] font-medium text-[#71747B] border border-[#DCDCD5] rounded px-1.5 py-0.5 hover:text-[#101113] cursor-pointer">
+        Esc
+      </button>
     </div>
 
-    <!-- Sonuçlar Listesi (SSR Önerilenler Hazır) -->
-    <div
-      id="palette-results-list"
-      role="listbox"
-      class="max-h-[60vh] sm:max-h-[380px] overflow-y-auto p-2 divide-y divide-white/5 no-scrollbar focus:outline-none flex-1"
-      tabindex="-1"
-    >
-      <div class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Önerilenler</div>
-      {initialItems.map((item, idx) => (
-        <a
-          href={item.href}
-          id={`palette-opt-${idx}`}
-          role="option"
-          aria-selected={idx === 0 ? "true" : "false"}
-          data-index={idx}
-          data-title={item.title}
-          data-desc={item.desc}
-          data-cat={item.category}
-          class="palette-result-item"
-        >
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="p-icon">
-              <svg viewBox="0 0 24 24">
-                <use href={`#p-ic-${item.icon || 'layout'}`}></use>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <div class="p-title">{item.title}</div>
-              <div class="p-desc">{item.desc}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="p-cat hidden sm:inline">{item.category}</span>
-            <kbd class={`p-enter hidden ${idx === 0 ? 'sm:inline-flex' : ''}`}>Enter</kbd>
-          </div>
-        </a>
-      ))}
-    </div>
+    <div id="palette-live-count" class="sr-only" aria-live="polite"></div>
 
-    <!-- Sonuç Bulunamadı Şablonu -->
+    <div id="palette-results-list" role="listbox" class="max-h-[55vh] overflow-y-auto p-2"></div>
+
     <template id="palette-empty-template">
-      <div class="py-10 text-center text-slate-400">
-        <p class="text-sm font-medium text-slate-300">Sonuç bulunamadı.</p>
-        <p class="text-xs text-slate-400 mt-1">Projeniz için teklif almak veya soru sormak ister misiniz?</p>
-        <a
-          href="/iletisim"
-          class="inline-flex items-center gap-1.5 mt-4 rounded-xl bg-blue-600/20 border border-blue-500/30 px-3.5 py-1.5 text-xs font-medium text-blue-300 hover:bg-blue-600/30 min-h-[44px]"
-        >
-          <span>Teklif Formu'na Git</span>
-          <span>→</span>
-        </a>
-      </div>
+      <div class="py-10 text-center text-[13.5px] text-[#71747B]">Sonuç bulunamadı.</div>
     </template>
 
-    <!-- Alt Bilgi Çubuğu (Tek satır kurumsal ipucu, dokunmatikte gizli) -->
-    <div class="flex items-center justify-between border-t border-white/10 bg-white/[0.015] px-4 py-2.5 text-xs text-slate-400 shrink-0">
-      <div class="hidden sm:block text-slate-400 text-xs">
-        ↑ ↓ gezin · Enter aç · Esc kapat
-      </div>
-      <div class="text-right ml-auto text-slate-400 text-xs flex items-center gap-1.5">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-        <span>Senin Markan Gezinme</span>
-      </div>
-    </div>
+    <!-- Sprite definitions used by palette-engine.js -->
+    <svg class="hidden" aria-hidden="true">
+      <symbol id="p-ic-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+      <symbol id="p-ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+      <symbol id="p-ic-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+      <symbol id="p-ic-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+      <symbol id="p-ic-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M19 21V3a4 4 0 0 0-4 4v5h4"/></symbol>
+      <symbol id="p-ic-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></symbol>
+      <symbol id="p-ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></symbol>
+      <symbol id="p-ic-shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></symbol>
+      <symbol id="p-ic-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5z"/><path d="M12 12 21 8M12 12v9M12 12 3 8"/></symbol>
+      <symbol id="p-ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    </svg>
   </div>
 </div>
 
-<!-- SVG Icon Symbols for Search Results -->
-<svg class="hidden" style="display: none;" aria-hidden="true">
-  <defs>
-    <g id="p-ic-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
-    <g id="p-ic-home"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
-    <g id="p-ic-layout"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></g>
-    <g id="p-ic-package"><path stroke-linecap="round" stroke-linejoin="round" d="m16.5 9.4-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></g>
-    <g id="p-ic-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g>
-    <g id="p-ic-clock"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
-    <g id="p-ic-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></g>
-    <g id="p-ic-help-circle"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></g>
-    <g id="p-ic-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>
-    <g id="p-ic-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></g>
-    <g id="p-ic-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></g>
-    <g id="p-ic-calendar"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></g>
-    <g id="p-ic-whatsapp"><path fill="currentColor" stroke="none" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></g>
-    <g id="p-ic-settings"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g>
-    <g id="p-ic-sparkles"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></g>
-    <g id="p-ic-scissors"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></g>
-    <g id="p-ic-coffee"><path d="M10 2v2M14 2v2M17 8h1a4 4 0 0 1 0 8h-1M6 2v2M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zM6 22h12"/></g>
-    <g id="p-ic-gem"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></g>
-    <g id="p-ic-building"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></g>
-  </defs>
-</svg>
+<script is:inline define:vars={{ paletteHash: paletteMeta.hash }}>
+  (function () {
+    let modPromise = null;
+    function loadEngine() {
+      if (!modPromise) {
+        modPromise = import('/scripts/palette-engine.js?v=' + paletteHash);
+      }
+      return modPromise;
+    }
 
-<script is:inline>
-(function() {
-  let engineModule = null;
-  let enginePromise = null;
-  let lastActiveEl = null;
-
-  function loadEngine() {
-    if (!enginePromise) {
-      const v = document.getElementById('command-palette-backdrop')?.dataset.v || '1';
-      enginePromise = import('/scripts/palette-engine.js?v=' + v).then(function(mod) {
-        engineModule = mod;
-        return mod;
-      }).catch(function(err) {
-        console.warn('Palet motoru yüklenemedi, SSR liste devrede.', err);
-        return null;
+    function bind() {
+      document.querySelectorAll('[data-open-palette]').forEach(function (el) {
+        if (el.dataset.pTriggerBound) return;
+        el.dataset.pTriggerBound = '1';
+        el.addEventListener('click', function () {
+          loadEngine().then(function () { window.__smPalette?.open(el); });
+        });
       });
+
+      document.querySelectorAll('[data-close-palette]').forEach(function (el) {
+        if (el.dataset.pCloseBound) return;
+        el.dataset.pCloseBound = '1';
+        el.addEventListener('click', function () { window.__smPalette?.close(); });
+      });
+
+      var backdrop = document.getElementById('command-palette-backdrop');
+      if (backdrop && !backdrop.dataset.pBackdropBound) {
+        backdrop.dataset.pBackdropBound = '1';
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) window.__smPalette?.close();
+        });
+      }
     }
-    return enginePromise;
-  }
 
-  // Boşta kalınca veya tetikleyiciye odaklanınca motoru önceden yükle
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(function() { loadEngine(); });
-  } else {
-    setTimeout(function() { loadEngine(); }, 1500);
-  }
-
-  // Hızlı Modal Açma (Motor yüklenmemiş olsa bile açılır)
-  function openPalette(triggerEl) {
-    lastActiveEl = triggerEl || document.activeElement;
-    window.__closeMobileNav?.();
-    window.__smScrollLock?.lock('palette');
-
-    const b = document.getElementById('command-palette-backdrop');
-    const m = document.getElementById('command-palette-modal');
-    const inp = document.getElementById('palette-search-input');
-    if (!b || !m || !inp) return;
-
-    b.classList.remove('hidden');
-    b.classList.add('flex');
-    b.setAttribute('aria-hidden', 'false');
-
-    requestAnimationFrame(function() {
-      m.classList.remove('opacity-0', '-translate-y-4', 'scale-95');
-      m.classList.add('opacity-100', 'translate-y-0', 'scale-100');
-      inp.focus();
-    });
-
-    loadEngine().then(function(mod) {
-      if (mod && typeof mod.openPalette === 'function') {
-        mod.openPalette(lastActiveEl);
-      }
-    });
-  }
-
-  function closePalette() {
-    if (engineModule && typeof engineModule.closePalette === 'function') {
-      engineModule.closePalette();
-      return;
-    }
-    const b = document.getElementById('command-palette-backdrop');
-    const m = document.getElementById('command-palette-modal');
-    if (!b || !m) return;
-    m.classList.add('opacity-0', '-translate-y-4', 'scale-95');
-    m.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
-    setTimeout(function() {
-      b.classList.add('hidden');
-      b.classList.remove('flex');
-      b.setAttribute('aria-hidden', 'true');
-      window.__smScrollLock?.unlock('palette');
-      if (lastActiveEl && typeof lastActiveEl.focus === 'function' && document.body.contains(lastActiveEl)) {
-        lastActiveEl.focus();
-      }
-    }, 160);
-  }
-
-  function togglePalette(triggerEl) {
-    const b = document.getElementById('command-palette-backdrop');
-    if (b && !b.classList.contains('hidden')) {
-      closePalette();
-    } else {
-      openPalette(triggerEl);
-    }
-  }
-
-  window.__smPalette = {
-    open: openPalette,
-    close: closePalette,
-    toggle: togglePalette
-  };
-
-  // Tek Global Dinleyici Koruması
-  if (!window.__smPaletteBound) {
-    window.__smPaletteBound = true;
-
-    // Klavye Kısayolları (Ctrl+K, Cmd+K, "/")
-    document.addEventListener('keydown', function(e) {
-      const activeEl = document.activeElement;
-      const tag = activeEl ? activeEl.tagName.toLowerCase() : '';
-      const isInput = tag === 'input' || tag === 'textarea' || tag === 'select' || activeEl?.isContentEditable;
-
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        togglePalette(activeEl);
-      } else if (e.key === '/' && !isInput && !(e.ctrlKey || e.metaKey || e.altKey) && !e.isComposing) {
-        e.preventDefault();
-        openPalette(activeEl);
-      } else if (e.key === 'Escape') {
-        const b = document.getElementById('command-palette-backdrop');
-        if (b && !b.classList.contains('hidden')) {
-          e.preventDefault();
-          closePalette();
-        }
+        loadEngine().then(function () { window.__smPalette?.toggle(); });
       }
     });
 
-    // Delegated Tıklama Dinleyicisi
-    document.addEventListener('click', function(e) {
-      const trigger = e.target?.closest?.('[data-open-palette]');
-      if (trigger) {
-        e.preventDefault();
-        openPalette(trigger);
-        return;
-      }
-      const closeBtn = e.target?.closest?.('#palette-close-btn');
-      if (closeBtn) {
-        e.preventDefault();
-        closePalette();
-        return;
-      }
-      const backdrop = document.getElementById('command-palette-backdrop');
-      if (backdrop && e.target === backdrop) {
-        closePalette();
-      }
-    });
-
-    // Tetikleyici Hover/Focus Önceden Yükleme
-    document.addEventListener('pointerenter', function(e) {
-      if (e.target?.closest?.('[data-open-palette]')) loadEngine();
-    }, { passive: true });
-
-    document.addEventListener('focusin', function(e) {
-      if (e.target?.closest?.('[data-open-palette]')) loadEngine();
-    }, { passive: true });
-
-    // View Transitions Sonrası Temizlik
-    document.addEventListener('astro:after-swap', function() {
-      closePalette();
-    });
-
-    // SSR Girdi Fallback Dinleyicisi (Motor yüklenene kadar arama yapabilmesi için)
-    document.addEventListener('input', function(e) {
-      if (e.target?.id === 'palette-search-input') {
-        if (!engineModule) {
-          const val = (e.target.value || '').toLowerCase().trim();
-          const items = document.querySelectorAll('#palette-results-list .palette-result-item');
-          let count = 0;
-          items.forEach(function(item) {
-            const title = (item.dataset.title || '').toLowerCase();
-            const desc = (item.dataset.desc || '').toLowerCase();
-            const match = !val || title.includes(val) || desc.includes(val);
-            item.style.display = match ? 'flex' : 'none';
-            if (match) count++;
-          });
-          const cnt = document.getElementById('palette-live-count');
-          if (cnt) cnt.textContent = count + ' sonuç bulundu.';
-        }
-      }
-    });
-  }
-})();
+    bind();
+    document.addEventListener('astro:page-load', bind);
+  })();
 </script>
-
-<style>
-  :global(.palette-result-item) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 0.75rem;
-    padding: 0.625rem 0.75rem;
-    margin: 0.125rem 0;
-    font-size: 0.875rem;
-    color: #cbd5e1;
-    cursor: pointer;
-    min-height: 44px;
-    text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  :global(.palette-result-item:hover),
-  :global(.palette-result-item[aria-selected="true"]) {
-    background: #2563eb;
-    color: #ffffff;
-  }
-  :global(.palette-result-item[aria-selected="true"] .p-desc) {
-    color: #dbeafe;
-  }
-  :global(.palette-result-item[aria-selected="true"] .p-icon) {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-  }
-  :global(.palette-result-item[aria-selected="true"] .p-title) {
-    color: #ffffff;
-    font-weight: 600;
-  }
-  :global(.p-icon) {
-    display: flex;
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    color: #60a5fa;
-    transition: background-color 150ms, color 150ms;
-  }
-  :global(.p-icon svg) {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-  }
-  :global(.p-title) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #e2e8f0;
-    font-weight: 500;
-  }
-  :global(.p-desc) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.75rem;
-    color: #94a3b8;
-  }
-  :global(.p-cat) {
-    flex-shrink: 0;
-    font-size: 11px;
-    opacity: 0.65;
-    margin-left: 0.5rem;
-  }
-  :global(.p-enter) {
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.25rem;
-    padding: 0.125rem 0.375rem;
-    font-size: 10px;
-    font-family: inherit;
-    color: #cbd5e1;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  :global(.p-box) {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-width: 0;
-  }
-  :global(.p-end) {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-  :global(.p-mark) {
-    background: rgba(59, 130, 246, 0.35);
-    color: #ffffff;
-    border-radius: 2px;
-    padding: 0 2px;
-  }
-</style>
