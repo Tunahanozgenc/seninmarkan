@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate palette assets
+        run: node scripts/build-palette.mjs
+
       - name: Run unit tests
         run: npm run test:unit
 
